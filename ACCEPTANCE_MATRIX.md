@@ -7,7 +7,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 |---|---|---|---|---|
 | 1 | First start | PARTIAL | server boots, workspace/token created, provider CRUD, agent creation, error path without provider | live model answer requires user key |
 | 2 | Multi-agent | PARTIAL | teams CRUD, mission planner/executor code, agent delegation through tasks | no inter-agent conversation channel; planner needs provider |
-| 3 | Computer Use | PARTIAL | real Chromium session: launch, navigate to a form, type, click, screenshot, close; API and Studio | host Chromium, not a container-isolated computer; no desktop mouse/keyboard |
+| 3 | Computer Use | VERIFIED (local) | isolated Xvfb desktop: launch, screenshot, click, type, key, close; API and Studio | container/remote/host modes not shipped |
 | 4 | Approval | PARTIAL | policy, fingerprint, approve/reject API, workflow pause/resume code | not yet exercised with a real external side effect |
 | 5 | Workflow | VERIFIED (manual/API) | created a 2-node DAG, ran it, output persisted | UI canvas run verified visually |
 | 6 | Memory | PARTIAL | create/search/delete API; restart persistence via SQLite | not yet automated E2E across restart |

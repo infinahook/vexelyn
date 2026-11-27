@@ -14,7 +14,7 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F05 | Multi-agents | OpenMausBot équipes, NOD sous-agents | permissions héritées implicitement | équipes + grants par agent | Rust | intégration | P1 | DESIGNED |
 | F06 | Orchestrateur | NOD tâches, OpenMausBot bots | dépend du modèle | planificateur + modes réels + graphe | Rust | intégration | P0 | DESIGNED |
 | F07 | Missions / tâches | NOD tasks | couplage serveur | graphe persistant, idempotence, reprise | SQLite | reprise + concurrence | P0 | DESIGNED |
-| F08 | Computer use | les deux | modes hôte risqués | 4 modes, hôte off, sessions | Rust, PTY, CDP | E2E | P1 | DESIGNED |
+| F08 | Computer use | les deux | modes hôte risqués | Xvfb isolé, souris/clavier/capture, hôte off | Rust, Xvfb/xdotool | E2E | P1 | INTEGRATED |
 | F09 | Navigateur | les deux (CDP) | pages non fiables | Chromium isolé, CDP, capture, actions | CDP/WebSocket | E2E | P1 | INTEGRATED |
 | F10 | Terminal | OpenMausBot, NOD | faux terminal possible | PTY réel, sessions, signaux | portable-pty | intégration | P1 | INTEGRATED |
 | F11 | Fichiers | NOD local-files | TOCTOU | racines, canonicalisation, refus liens | Rust | sécurité | P0 | TESTED |

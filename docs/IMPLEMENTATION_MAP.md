@@ -16,7 +16,7 @@ single purpose.
 | `syntara-tools`, `syntara-connectors` | native tool registry in runtime; OAuth connectors not shipped |
 | `syntara-workflows`, `syntara-workflow-nodes` | `crates/syntara-automation/src/workflow.rs`, `catalog.rs` |
 | `syntara-scheduler`, `syntara-triggers` | `crates/syntara-automation/src/scheduler.rs` |
-| `syntara-computer`, `syntara-browser`, `syntara-workspaces`, `syntara-sandbox` | `crates/syntara-world` (Chromium/CDP); terminal/files in API; no desktop/container session yet |
+| `syntara-computer`, `syntara-browser`, `syntara-workspaces`, `syntara-sandbox` | `crates/syntara-world` (Chromium/CDP + Xvfb desktop); terminal/files in API; container/remote/host sessions pending |
 | `syntara-memory`, `syntara-knowledge` | `crates/syntara-store` + API/Studio (dedicated service layer is future work) |
 | `syntara-vault`, `syntara-security`, `syntara-policy`, `syntara-approvals`, `syntara-audit` | `crates/syntara-trust` |
 | `syntara-mcp` | not shipped |

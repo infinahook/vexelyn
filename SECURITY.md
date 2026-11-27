@@ -52,12 +52,13 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   process running as the same user can read it.
 - SSE drops non-durable progress frames under backpressure; durable audit
   events are never intentionally dropped.
-- Computer Use desktop sessions, connectors, MCP and plugins are not integrated
-  yet; their capability flags are `false` and the Studio says so. Browser
-  automation runs a host Chromium process with a dedicated profile, not a
-  container.
-- Browser pages are untrusted data. They can read public or private network
+- Computer Use local mode runs Xvfb, Openbox and Chromium on the host with an
+  isolated display. It is not a container/VM isolation boundary; host desktop
+  mode remains disabled.
+- Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
+- Connectors, MCP, plugins and marketplace remain unavailable and are not
+  simulated.
 - The HTTP client pins the first resolved address; IPv6-only or multi-homed
   providers may need explicit configuration.
 - Sequential mission execution is implemented; bounded parallel scheduling is

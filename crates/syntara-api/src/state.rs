@@ -16,6 +16,7 @@ use syntara_runtime::tools::{NativeToolConfig, ToolExecutor, ToolRegistry, nativ
 use syntara_store::Database;
 use syntara_trust::{ApprovalService, AuditService, PolicyEngineService, VaultService};
 use syntara_world::browser::{BrowserConfig, BrowserManager};
+use syntara_world::computer::{ComputerConfig, ComputerManager};
 use tokio::sync::broadcast;
 
 pub struct AppState {
@@ -34,6 +35,7 @@ pub struct AppState {
     pub workflows: Arc<WorkflowEngine>,
     pub scheduler: Arc<Scheduler>,
     pub browser: Arc<BrowserManager>,
+    pub computer: Arc<ComputerManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -82,8 +84,17 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         ..Default::default()
     };
     let browser = Arc::new(BrowserManager::new(BrowserConfig::from_app(&config)));
+    let computer = Arc::new(ComputerManager::new(ComputerConfig {
+        data_dir: config.storage.data_dir.join("computer"),
+        width: 1280,
+        height: 800,
+        max_sessions: config.computer.max_sessions as usize,
+    }));
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
+        tool_registry.register(tool);
+    }
+    for tool in syntara_world::computer::tools(computer.clone()) {
         tool_registry.register(tool);
     }
     let tools = Arc::new(ToolExecutor::new(
@@ -140,6 +151,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         workflows,
         scheduler,
         browser,
+        computer,
         events,
         token,
         started_at: Instant::now(),

@@ -15,7 +15,7 @@ TESTED · VERIFIED · BLOCKED.
 | 8 | Streaming | INTEGRATED | SSE provider stream → SSE Studio |
 | 9 | Model router | TESTED | capability/cost/local selection, failures |
 | 10 | Agent CLI drivers | DESIGNED | contracts separated; no CLI driver shipped |
-| 11 | Computer Use | PARTIAL | real browser + terminal + files; no desktop/container/remote sessions |
+| 11 | Computer Use | INTEGRATED/TESTED (local) | isolated Xvfb desktop: screenshot, click, type, key, close; container/remote/host not shipped |
 | 12 | Terminal | INTEGRATED | real PTY via portable-pty + WebSocket |
 | 13 | File explorer | TESTED | confined roots, traversal/symlink/sensitive checks |
 | 14 | Browser automation | INTEGRATED/TESTED | Chromium CDP: launch, navigate, observe, click, type, JS eval, screenshot, close; live test |
@@ -41,7 +41,7 @@ TESTED · VERIFIED · BLOCKED.
 | 34 | Auth | TESTED | Bearer, HttpOnly cookie, Host/Origin checks |
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
-| 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball built and attached to releases |
-| 38 | Tests | 53 | unit + API integration; 1 live Chromium test is ignored by default |
+| 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
+| 38 | Tests | 56 | unit + API integration; 2 live browser/computer tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

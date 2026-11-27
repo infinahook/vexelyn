@@ -39,6 +39,7 @@ const state = {
   filePath: null,
   term: { ws: null, lines: [], current: '', connected: false },
   browser: { sessions: [], current: null, observation: null },
+  computer: { sessions: [], current: null },
   i18n: {
     fr: { dashboard: 'Tableau de bord', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Équipes', missions: 'Missions', workflows: 'Workflows', approvals: 'Approbations', scheduler: 'Planification', executions: 'Exécutions', providers: 'Providers', vault: 'Vault', memory: 'Mémoire', knowledge: 'Connaissances', usage: 'Consommation', settings: 'Réglages', audit: 'Audit', policies: 'Politiques' },
     en: { dashboard: 'Dashboard', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Teams', missions: 'Missions', workflows: 'Workflows', approvals: 'Approvals', scheduler: 'Scheduler', executions: 'Executions', providers: 'Providers', vault: 'Vault', memory: 'Memory', knowledge: 'Knowledge', usage: 'Usage', settings: 'Settings', audit: 'Audit', policies: 'Policies' },
@@ -252,6 +253,7 @@ async function renderPage() {
       case 'files': await renderFiles(content); break;
       case 'terminal': await renderTerminal(content); break;
       case 'browser': await renderBrowser(content); break;
+      case 'computer': await renderComputer(content); break;
       case 'providers': await renderProviders(content); break;
       case 'vault': await renderVault(content); break;
       case 'memory': await renderMemory(content); break;

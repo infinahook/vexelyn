@@ -1,5 +1,6 @@
 pub mod agents;
 pub mod browser;
+pub mod computer;
 pub mod core;
 pub mod files;
 pub mod knowledge;
@@ -22,6 +23,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(files::router())
         .merge(agents::router())
         .merge(browser::router())
+        .merge(computer::router())
         .merge(providers::router())
         .merge(trust::router())
         .merge(missions::router())

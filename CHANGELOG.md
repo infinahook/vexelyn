@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.3.0] — 2026-11-27
+
+### Added
+
+- Isolated Xvfb + Openbox + Chromium computer sessions in `syntara-world`.
+- Screenshot, click, double-click, move, type, key, scroll, wait and close.
+- Computer Studio page with live desktop capture and mouse/keyboard controls.
+- Authenticated `/api/v1/computer/*` API.
+- Approval-gated agent tools: `computer.open`, `computer.screenshot`,
+  `computer.click`, `computer.type`, `computer.key`, `computer.close`.
+- Automatic cleanup of Xvfb/Openbox/Chromium on close and server shutdown.
+
+### Changed
+
+- `meta.capabilities.computer` is now `true` for local isolated mode.
+- Container, remote SSH and host desktop modes remain unavailable and are
+  explicitly listed as such.
+
+### Tests
+
+- 56 tests total: 54 run by default, plus two ignored live browser/computer
+  tests (`cargo test -p syntara-world -- --ignored`).
+
 ## [0.2.0] — 2026-11-27
 
 ### Added

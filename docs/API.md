@@ -90,6 +90,16 @@ All errors use:
 | POST | `/browser/sessions/{id}/evaluate` | `{expression}` |
 | GET | `/browser/sessions/{id}/screenshot` | PNG (cookie authenticated) |
 
+## Computer
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/computer/sessions` | list / launch isolated Xvfb desktop `{url?}` |
+| GET | `/computer/modes` | supported modes (local only) |
+| GET/DELETE | `/computer/sessions/{id}` | inspect / close |
+| GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
+| POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
+
 ## Trust
 
 | Method | Path | Description |

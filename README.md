@@ -10,13 +10,16 @@ policy, approvals, secrets and audit outside the model.
 
 ![Browser](docs/assets/browser.png)
 
+![Computer](docs/assets/computer.png)
+
 ## Status
 
-**v0.2.0 — browser release.** The core vertical slice works and is tested:
+**v0.3.0 — computer release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
-chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. Desktop computer sessions are not yet integrated; a real Chromium browser
-via CDP is available. See
+chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP and an isolated Xvfb desktop with
+mouse/keyboard/screenshot are available. Container, remote and host desktop
+modes are not shipped. See See
 [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
 [`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
 simulated.
@@ -42,9 +45,9 @@ simulated.
   ingestion and chunking.
 - **Operations** — scheduler (cron/once/interval), notifications, usage,
   SSE event stream, API token/cookie auth, rate-safe request limits, CLI.
-- **Files, terminal & browser** — confined file explorer, a real PTY WebSocket,
-  and isolated Chromium sessions driven over CDP (navigate, observe, click,
-  type, evaluate, screenshot).
+- **Files, terminal, browser & computer** — confined file explorer, a real PTY
+  WebSocket, isolated Chromium sessions driven over CDP, and an isolated Xvfb
+  desktop with screenshot, click, type and key actions.
 - **Studio** — 24-section navigation, dark/light, French/English labels,
   responsive.
 
@@ -119,8 +122,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.2.0_amd64.deb`
-- `syntara-0.2.0-linux-x86_64.tar.gz`
+- `syntara_0.3.0_amd64.deb`
+- `syntara-0.3.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

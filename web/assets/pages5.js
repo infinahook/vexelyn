@@ -61,6 +61,58 @@ async function closeBrowser() {
   try { await api(`/browser/sessions/${state.browser.current}`, { method: 'DELETE' }); state.browser.current = null; state.browser.observation = null; toast('Session fermée.'); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }
 }
+
+// ---------------------------------------------------------------- computer
+async function renderComputer(root) {
+  const data = await api('/computer/sessions');
+  state.computer.sessions = data.sessions || [];
+  if (!state.computer.current || !state.computer.sessions.some((s) => s.id === state.computer.current)) {
+    state.computer.current = state.computer.sessions[0]?.id || null;
+  }
+  const current = state.computer.sessions.find((s) => s.id === state.computer.current);
+  root.innerHTML = `<div class="page-head"><div><h2>Computer</h2><p>Bureau Xvfb isolé, propriété de SYNTARA. Le bureau hôte n’est jamais touché. Les actions souris/clavier passent par xdotool dans ce display uniquement.</p></div><div class="page-actions"><button class="btn" onclick="S.launchComputer()">Nouvelle session</button>${current ? `<button class="btn danger" onclick="S.closeComputer()">Fermer</button>` : ''}</div></div>
+    <div class="grid" style="grid-template-columns:260px minmax(0,1fr)">
+      <div class="card"><div class="card-header"><h3>Sessions</h3><span class="sub">${state.computer.sessions.length}</span></div><div class="list">${state.computer.sessions.length ? state.computer.sessions.map((s) => `<div class="list-row pointer ${s.id === state.computer.current ? 'active' : ''}" onclick="S.selectComputer('${s.id}')"><div class="list-main"><div class="list-title mono small">${esc(s.display)}</div><div class="list-sub">${s.width}×${s.height} · ${shortId(s.id)}</div></div></div>`).join('') : `<div class="empty"><p>Aucune session.</p><button class="btn primary small mt" onclick="S.launchComputer()">Lancer Xvfb</button></div>`}</div></div>
+      <div class="card">${current ? `<div class="card-header" style="gap:8px;flex-wrap:wrap"><span class="badge success">Xvfb ${esc(current.display)}</span><span class="badge mono">${shortId(current.id)}</span><div class="spacer"></div><button class="btn small" onclick="S.computerShot()">Rafraîchir</button></div>
+        <div style="background:#05070d;min-height:480px;display:grid;place-items:center;overflow:auto"><img id="computer-shot" alt="Bureau isolé" style="max-width:100%;height:auto;display:block" src="/api/v1/computer/sessions/${current.id}/screenshot?t=${Date.now()}"></div>
+        <div class="card-body"><div class="grid cols-3"><div class="field"><label>Cliquer (x, y)</label><div class="row"><input class="input" id="pc-x" type="number" value="640" style="width:90px"><input class="input" id="pc-y" type="number" value="400" style="width:90px"><button class="btn small" onclick="S.computerClick()">Clic</button></div></div><div class="field"><label>Taper du texte</label><div class="row"><input class="input" id="pc-text" placeholder="texte"><button class="btn small" onclick="S.computerType()">Taper</button></div></div><div class="field"><label>Touche</label><div class="row"><input class="input mono" id="pc-key" placeholder="Return / ctrl+l"><button class="btn small" onclick="S.computerKey()">Envoyer</button></div></div></div>
+          <div class="small muted mt">Astuce : <span class="mono">ctrl+l</span> puis taper une URL et <span class="mono">Return</span> pour naviguer dans Chromium.</div>
+        </div>` : `<div class="empty" style="padding:80px 20px"><div class="icon">▣</div><h3>Aucun bureau isolé</h3><p>Lancez Xvfb + Openbox + Chromium dans un display dédié. Les dépendances sont détectées au démarrage.</p><button class="btn primary mt" onclick="S.launchComputer()">Lancer le bureau</button></div>`}</div>
+    </div>`;
+  const image = $('#computer-shot');
+  if (image) image.onerror = () => { image.replaceWith(Object.assign(document.createElement('div'), { className: 'empty', innerHTML: '<h3>Capture indisponible</h3><p>La session a peut-être été fermée.</p>' })); };
+}
+async function launchComputer() {
+  const url = prompt('URL à ouvrir dans le bureau (vide = page SYNTARA)', '');
+  if (url === null) return;
+  try { const data = await api('/computer/sessions', { method: 'POST', body: { url: url || null } }); state.computer.current = data.session.id; toast('Bureau isolé lancé.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function selectComputer(id) { state.computer.current = id; await renderPage(); }
+function computerShot() { const img = $('#computer-shot'); if (img && state.computer.current) img.src = `/api/v1/computer/sessions/${state.computer.current}/screenshot?t=${Date.now()}`; }
+async function computerClick() {
+  const x = Number($('#pc-x').value), y = Number($('#pc-y').value);
+  try { await api(`/computer/sessions/${state.computer.current}/action`, { method: 'POST', body: { type: 'click', x, y } }); toast('Clic envoyé.', 'success'); setTimeout(computerShot, 350); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function computerType() {
+  const text = $('#pc-text').value; if (!text) return;
+  try { await api(`/computer/sessions/${state.computer.current}/action`, { method: 'POST', body: { type: 'type', text } }); toast('Texte envoyé.', 'success'); setTimeout(computerShot, 350); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function computerKey() {
+  const key = $('#pc-key').value.trim(); if (!key) return;
+  try { await api(`/computer/sessions/${state.computer.current}/action`, { method: 'POST', body: { type: 'key', key } }); toast('Touche envoyée.', 'success'); setTimeout(computerShot, 500); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function closeComputer() {
+  if (!state.computer.current) return;
+  if (!(await ask('Fermer le bureau', 'Xvfb, Openbox et Chromium seront arrêtés.', 'Fermer', true))) return;
+  try { await api(`/computer/sessions/${state.computer.current}`, { method: 'DELETE' }); state.computer.current = null; toast('Bureau fermé.'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+Object.assign(S, { launchComputer, selectComputer, computerShot, computerClick, computerType, computerKey, closeComputer });
+
 Object.assign(S, { launchBrowser, selectBrowser, browserGo, browserRefresh, browserClick, browserType, browserEval, closeBrowser });
 
 boot();
