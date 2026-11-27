@@ -16,7 +16,7 @@ install -m 0755 target/release/syntara-server "$STAGE/usr/bin/syntara-server"
 install -m 0755 target/release/syntara-desktop "$STAGE/usr/bin/syntara-desktop"
 install -m 0644 packaging/syntara.desktop "$STAGE/usr/share/applications/syntara.desktop"
 install -m 0644 web/assets/logo.svg "$STAGE/usr/share/icons/hicolor/scalable/apps/syntara.svg"
-install -m 0644 packaging/syntara.service "$STAGE/usr/lib/systemd/user/syntara.service"
+install -m 0644 packaging/syntara-package.service "$STAGE/usr/lib/systemd/user/syntara.service"
 cat > "$STAGE/DEBIAN/control" <<EOF
 Package: syntara
 Version: $VERSION
