@@ -286,7 +286,11 @@ async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Re
             .unwrap_or(false)
         {
             println!("SYNTARA started at {url}");
-            println!("Studio opened in your browser.");
+            if no_open {
+                println!("Studio non ouvert (--no-open). Ouvrez {url}.");
+            } else {
+                println!("Studio ouvert dans le navigateur.");
+            }
             return Ok(());
         }
     }
@@ -609,7 +613,7 @@ async fn api(
     let config = config()?;
     let token = std::fs::read_to_string(config.storage.data_dir.join("api-token"))
         .context("SYNTARA is not initialized; run `syntara start` first")?;
-    let url = format!("{}{}", base_url()?, path);
+    let url = format!("{}/api/v1{}", base_url()?, path);
     let client = reqwest::Client::new();
     let request = match method {
         "GET" => client.get(&url),
