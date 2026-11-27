@@ -1,0 +1,162 @@
+use axum::body::{Body, to_bytes};
+use axum::http::{Request, StatusCode, header};
+use serde_json::Value;
+use std::sync::Arc;
+use syntara_api::{AppState, build_state, router};
+use syntara_domain::config::AppConfig;
+use tower::ServiceExt;
+
+async fn test_state() -> Arc<AppState> {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    // Leak the temp dir for the duration of the test process.
+    std::mem::forget(dir);
+    build_state(config).await.unwrap()
+}
+
+async fn request(
+    state: &Arc<AppState>,
+    method: &str,
+    path: &str,
+    body: Option<Value>,
+    auth: bool,
+) -> (StatusCode, Value) {
+    let mut builder = Request::builder().method(method).uri(path);
+    if auth {
+        builder = builder.header(header::AUTHORIZATION, format!("Bearer {}", state.token));
+    }
+    let body = match body {
+        Some(value) => {
+            builder = builder.header(header::CONTENT_TYPE, "application/json");
+            Body::from(value.to_string())
+        }
+        None => Body::empty(),
+    };
+    let response = router(state.clone())
+        .oneshot(builder.body(body).unwrap())
+        .await
+        .unwrap();
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), 4 * 1024 * 1024)
+        .await
+        .unwrap();
+    let value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+    (status, value)
+}
+
+#[tokio::test]
+async fn health_is_public_and_api_requires_auth() {
+    let state = test_state().await;
+    let (status, body) = request(&state, "GET", "/healthz", None, false).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["status"], "ok");
+
+    let (status, _) = request(&state, "GET", "/api/v1/meta", None, false).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    let (status, body) = request(&state, "GET", "/api/v1/meta", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["product"], "SYNTARA");
+}
+
+#[tokio::test]
+async fn agent_and_workflow_vertical_slice() {
+    let state = test_state().await;
+    let (status, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Test agent",
+            "role": "tester",
+            "tools": ["time.now"]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{agent}");
+    assert_eq!(agent["name"], "Test agent");
+    assert_eq!(agent["status"], "ready");
+
+    let (status, agents) = request(&state, "GET", "/api/v1/agents", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(agents["agents"].as_array().unwrap().len(), 1);
+
+    let (status, workflow) = request(
+        &state,
+        "POST",
+        "/api/v1/workflows",
+        Some(serde_json::json!({
+            "name": "Test workflow",
+            "nodes": [
+                {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+                {"id": "set", "kind": "set", "name": "Set", "config": {"values": {"ok": true}}}
+            ],
+            "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "set", "target_port": "main"}],
+            "activate": true
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{workflow}");
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/workflows/{workflow_id}/run"),
+        Some(serde_json::json!({"input": {}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "completed");
+    assert_eq!(run["output"]["ok"], true);
+}
+
+#[tokio::test]
+async fn files_are_confined_to_allowed_roots() {
+    let state = test_state().await;
+    let root = state.config.security.allowed_file_roots[0]
+        .to_string_lossy()
+        .to_string();
+    let path = format!("{root}/notes.txt");
+    let (status, _) = request(
+        &state,
+        "PUT",
+        "/api/v1/files/write",
+        Some(serde_json::json!({"path": path, "content": "bonjour"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, body) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/files/read?path={}", urlencoding(&path)),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["content"], "bonjour");
+
+    let (status, _) = request(
+        &state,
+        "GET",
+        "/api/v1/files/read?path=../../etc/passwd",
+        None,
+        true,
+    )
+    .await;
+    assert!(status.is_client_error());
+}
+
+fn urlencoding(value: &str) -> String {
+    value.replace('/', "%2F").replace(' ', "%20")
+}

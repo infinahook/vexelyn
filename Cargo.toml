@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/syntara-domain",
+  "crates/syntara-store",
+  "crates/syntara-trust",
+  "crates/syntara-runtime",
+  "crates/syntara-automation",
+  "crates/syntara-api",
+  "crates/syntara-cli",
+  "apps/syntara-server",
+  "apps/syntara-desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+syntara-domain = { path = "crates/syntara-domain" }
+syntara-store = { path = "crates/syntara-store" }
+syntara-trust = { path = "crates/syntara-trust" }
+syntara-runtime = { path = "crates/syntara-runtime" }
+syntara-automation = { path = "crates/syntara-automation" }
+syntara-api = { path = "crates/syntara-api" }
+
+anyhow = "1.0"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws", "macros"] }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dirs = "6.0"
+futures = "0.3"
+hex = "0.4"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "gzip"] }
+rust-embed = "8.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "uuid", "migrate"] }
+thiserror = "2.0"
+tokio = { version = "1.47", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "fs", "limit"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1.17", features = ["v7", "serde"] }
+url = "2.5"

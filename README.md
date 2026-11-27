@@ -1,0 +1,132 @@
+# SYNTARA
+
+**Local-first autonomous AI workspace — agents, missions, workflows and a trust boundary that does not trust the model.**
+
+SYNTARA is a new Rust project: a local server, a CLI, a desktop shell and a
+local Studio. It runs on SQLite, binds to `127.0.0.1` by default, and keeps
+policy, approvals, secrets and audit outside the model.
+
+![Dashboard](docs/assets/dashboard.png)
+
+## Status
+
+**v0.1.0 — foundation release.** The core vertical slice works and is tested:
+persistent agents, missions with a task graph, a workflow DAG engine,
+deterministic policy, one-use approvals, an encrypted Vault, an audit hash
+chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. Computer
+control and the browser are not yet integrated; see
+[`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
+[`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
+simulated.
+
+## What works now
+
+- **Agents** — persistent definitions, tools, model parameters, limits,
+  activation, versions, test runs, conversations.
+- **Providers** — OpenAI-compatible endpoints (OpenAI, Ollama `/v1`,
+  OpenRouter, DeepSeek, Groq, Together, xAI, Mistral, custom), Anthropic
+  Messages. API keys are Vault references, never stored in the provider row.
+- **Model router** — capability filtering, local preference, cost and failure
+  tracking. Clear error when no provider is configured.
+- **Missions** — planner produces a validated DAG, tasks persist, sequential
+  ready-task execution, resume after approval, factual report synthesis.
+- **Workflows** — versioned DAG, visual Studio (drag nodes, add links, config
+  JSON), node catalogue, execution steps, pause on approval, resume, generated
+  drafts from a prompt (never auto-activated).
+- **Trust** — server-side `PolicyEngine`, risk levels, approvals bound to a
+  SHA-256 fingerprint of the exact action, Vault (XChaCha20-Poly1305 +
+  Argon2id), hash-chained audit, secret redaction.
+- **Memory & knowledge** — provenance and trust levels, FTS5 search, text
+  ingestion and chunking.
+- **Operations** — scheduler (cron/once/interval), notifications, usage,
+  SSE event stream, API token/cookie auth, rate-safe request limits, CLI.
+- **Files & terminal** — confined file explorer and a real PTY WebSocket.
+- **Studio** — 24-section navigation, dark/light, French/English labels,
+  responsive.
+
+## Quick start
+
+Requirements: Linux x86_64, Rust stable, Chromium (desktop window optional).
+
+```bash
+git clone https://github.com/arbigenix/syntara.git
+cd syntara
+./scripts/install.sh
+syntara start          # starts the server and opens the Studio
+syntara doctor
+```
+
+Then open **Providers**, add Ollama or an OpenAI-compatible endpoint, unlock
+the Vault, store the API key, and test the connection. Create an agent and run
+it from **Assistant**.
+
+Local URLs:
+
+- Studio: <http://127.0.0.1:8787>
+- Health: <http://127.0.0.1:8787/healthz>
+- OpenAPI: <http://127.0.0.1:8787/api/v1/openapi.json>
+
+The access token is generated at first start and stored in
+`~/.local/share/syntara/api-token` with mode `0600`. The Studio receives it as
+a `SameSite=Strict` HttpOnly cookie; CLI and API clients use
+`Authorization: Bearer`.
+
+## Architecture
+
+```
+Studio (local SPA)      CLI `syntara`        external API
+        └──────────────────┬──────────────────────┘
+                    syntara-server (Axum)
+          ┌───────────────┼─────────────────┐
+    syntara-runtime  syntara-automation  syntara-trust
+    agents/missions  workflows/scheduler policy/approvals/vault/audit
+          └───────────────┼─────────────────┘
+                    syntara-store (SQLite)
+                    syntara-domain (types/contracts)
+```
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
+[`docs/research/ARCHITECTURE_DECISIONS.md`](docs/research/ARCHITECTURE_DECISIONS.md).
+
+## Security model in one paragraph
+
+The server, not the prompt, enforces permissions. Every tool call is typed,
+its risk is taken from the tool descriptor, and the deterministic policy engine
+returns allow / deny / require-approval. An approval stores a fingerprint of
+the canonical action; the executor recomputes it immediately before execution
+and rejects any drift. Secrets are encrypted at rest and never returned to a
+model. External content is wrapped as data. Audit events form a SHA-256 chain.
+Host computer control is disabled by default. See [`SECURITY.md`](SECURITY.md).
+
+## Tests
+
+```bash
+cargo fmt --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace
+cargo build --workspace --release
+```
+
+The repository includes domain, storage, trust, provider, workflow, scheduler
+and API integration tests, including approval fingerprint drift, audit
+tampering, path traversal, SSRF address classification and auth.
+
+## Documentation
+
+- [Installation](docs/INSTALL.md)
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Security](docs/SECURITY.md)
+- [Project status](PROJECT_STATUS.md)
+- [Implementation matrix](IMPLEMENTATION_MATRIX.md)
+- [Acceptance matrix](ACCEPTANCE_MATRIX.md)
+- [Technical debt](TECHNICAL_DEBT.md)
+- [Research audits](docs/research/)
+- [Implementation map](docs/IMPLEMENTATION_MAP.md)
+
+## Licence
+
+Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+SYNTARA is an independent project. It is not affiliated with OpenMausBot, NOD,
+n8n, OpenAI, Anthropic, Ollama or any other provider.

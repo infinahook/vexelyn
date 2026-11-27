@@ -1,0 +1,254 @@
+// ---------------------------------------------------------------- agents (forms)
+async function openAgentModal(id = null) {
+  await Promise.all([loadProviders(), loadTools()]);
+  const agent = id ? state.agents.find((a) => a.id === id) : null;
+  const selectedTools = new Set(agent?.tools || ['fs.list', 'fs.read', 'http.fetch', 'memory.search', 'memory.store', 'time.now']);
+  const body = `<div class="form-grid">
+    <div class="field"><label>Nom</label><input class="input" id="agent-name" value="${esc(agent?.name || '')}" placeholder="Chercheur"></div>
+    <div class="field"><label>Rôle</label><input class="input" id="agent-role" value="${esc(agent?.role || 'assistant')}" placeholder="assistant"></div>
+    <div class="field full"><label>Description</label><input class="input" id="agent-description" value="${esc(agent?.description || '')}" placeholder="Ce que cet agent sait faire"></div>
+    <div class="field full"><label>Instructions</label><textarea class="textarea" id="agent-instructions" placeholder="Instructions persistantes, ton, contraintes…">${esc(agent?.instructions || '')}</textarea></div>
+    <div class="field"><label>Provider</label><select class="select" id="agent-provider"><option value="">Routage automatique</option>${state.providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.kind)})</option>`).join('')}</select></div>
+    <div class="field"><label>Modèle</label><input class="input" id="agent-model" value="${esc(agent?.model || '')}" placeholder="laisser vide = routeur"></div>
+    <div class="field"><label>Température</label><input class="input" id="agent-temperature" type="number" step="0.05" min="0" max="2" value="${agent?.parameters?.temperature ?? 0.3}"></div>
+    <div class="field"><label>Étapes max.</label><input class="input" id="agent-steps" type="number" min="1" max="500" value="${agent?.limits?.max_steps ?? 24}"></div>
+    <div class="field full"><label>Outils autorisés</label><div class="checks">${state.tools.map((tool) => `<label class="check"><input type="checkbox" class="agent-tool" value="${esc(tool.name)}" ${selectedTools.has(tool.name) ? 'checked' : ''}>${esc(tool.name)}</label>`).join('')}</div><div class="hint">Un agent ne peut utiliser que les outils cochés. Les risques restent évalués par le PolicyEngine.</div></div>
+  </div>`;
+  openModal({
+    title: agent ? 'Modifier l’agent' : 'Créer un agent',
+    body,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.saveAgent('${id || ''}')">${agent ? 'Enregistrer' : 'Créer'}</button>`,
+  });
+}
+
+async function saveAgent(id) {
+  const tools = $$('.agent-tool:checked').map((node) => node.value);
+  const payload = {
+    name: $('#agent-name').value.trim(),
+    role: $('#agent-role').value.trim() || 'assistant',
+    description: $('#agent-description').value.trim(),
+    instructions: $('#agent-instructions').value,
+    provider_id: $('#agent-provider').value || null,
+    model: $('#agent-model').value.trim() || null,
+    tools,
+    parameters: { temperature: Number($('#agent-temperature').value), top_p: 1, max_tokens: 4096, frequency_penalty: 0, presence_penalty: 0 },
+    limits: { max_steps: Number($('#agent-steps').value) || 24, max_tool_calls: 40, max_tokens: 200000, max_cost_usd: 2, timeout_seconds: 900, autonomy: 'balanced' },
+  };
+  if (!payload.name) return toast('Le nom est requis.', 'error');
+  try {
+    if (id) await api(`/agents/${id}`, { method: 'PUT', body: payload });
+    else await api('/agents', { method: 'POST', body: payload });
+    closeModal();
+    toast(id ? 'Agent mis à jour.' : 'Agent créé.', 'success');
+    await loadAgents();
+    await renderPage();
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+async function openAgentDetail(id) {
+  const agent = await api(`/agents/${id}`);
+  const body = `<div class="row mb"><div style="width:48px;height:48px;border-radius:13px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:20px;font-weight:700">${esc(agent.avatar || 'S')}</div><div><div style="font-size:16px;font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${badge(agent.status)}</div></div></div>
+    <div class="kv"><div class="k">ID</div><div class="mono">${esc(agent.id)}</div><div class="k">Provider</div><div>${esc(agent.provider_id || 'routage automatique')}</div><div class="k">Modèle</div><div>${esc(agent.model || 'auto')}</div><div class="k">Instructions</div><div style="white-space:pre-wrap">${esc(agent.instructions || '—')}</div><div class="k">Outils</div><div>${(agent.tools || []).map((tool) => `<span class="badge mono">${esc(tool)}</span>`).join(' ')}</div><div class="k">Limites</div><div>${esc(JSON.stringify(agent.limits))}</div><div class="k">Consommation</div><div>${agent.stats.tokens_input + agent.stats.tokens_output} tokens · $${(agent.stats.estimated_cost_usd || 0).toFixed(4)}</div></div>`;
+  openModal({ title: 'Agent', body, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button><button class="btn" onclick="S.activateAgent('${id}')">Activer</button><button class="btn primary" onclick="S.openAgentRun('${id}')">Tester</button>` });
+}
+
+async function activateAgent(id) {
+  try { await api(`/agents/${id}/activate`, { method: 'POST', body: {} }); toast('Agent activé.', 'success'); closeModal(); await loadAgents(); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+
+async function openAgentRun(id) {
+  const agent = state.agents.find((a) => a.id === id) || await api(`/agents/${id}`);
+  openModal({ title: `Tester ${agent.name}`, body: `<div class="field"><label>Message</label><textarea class="textarea" id="test-prompt" placeholder="Donnez un objectif concret à l’agent…"></textarea></div><div id="test-result"></div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button><button class="btn primary" onclick="S.runAgentTest('${id}')">Exécuter</button>` });
+}
+async function runAgentTest(id) {
+  const prompt = $('#test-prompt').value.trim();
+  if (!prompt) return toast('Écrivez un message.', 'error');
+  $('#test-result').innerHTML = '<div class="muted small mt">Exécution en cours…</div>';
+  try {
+    const result = await api(`/agents/${id}/run`, { method: 'POST', body: { prompt } });
+    $('#test-result').innerHTML = `<div class="divider"></div><div class="row">${badge(result.status)}<span class="badge mono">${shortId(result.execution_id)}</span></div><div class="code mt">${esc(result.content || result.error || '')}</div>${result.approval ? `<div class="badge warning mt">Approbation requise : ${esc(result.approval.action)}</div>` : ''}`;
+    await loadAgents();
+  } catch (error) { $('#test-result').innerHTML = `<div class="badge danger mt">${esc(error.message)}</div>`; }
+}
+
+// ---------------------------------------------------------------- teams
+async function loadTeams() { state.teams = (await api('/teams')).teams || []; }
+async function renderTeams(root) {
+  await Promise.all([loadTeams(), loadAgents()]);
+  const agents = state.agents.filter((a) => a.status !== 'archived');
+  root.innerHTML = `<div class="page-head"><div><h2>Équipes</h2><p>Une équipe regroupe un orchestrateur et des membres. Les droits restent individuels : un membre ne reçoit pas automatiquement les permissions de ses collègues.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openTeamModal()">Créer une équipe</button></div></div>
+    <div class="grid cols-3">${state.teams.length ? state.teams.map((team) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(team.name)}</div><div class="spacer"></div><span class="badge">${team.member_ids.length} membres</span></div><p class="small muted">${esc(team.description || 'Aucune description.')}</p><div class="small">Orchestrateur : ${esc(agents.find((a) => a.id === team.orchestrator_id)?.name || shortId(team.orchestrator_id))}</div><div class="row wrap mt">${team.member_ids.map((id) => `<span class="badge mono">${esc(agents.find((a) => a.id === id)?.name || shortId(id))}</span>`).join('')}</div><div class="row mt"><button class="btn small" onclick="S.openTeamModal('${team.id}')">Modifier</button><div class="spacer"></div><button class="btn danger small" onclick="S.deleteTeam('${team.id}')">Supprimer</button></div></div>`).join('') : `<div class="card"><div class="empty"><h3>Aucune équipe</h3><p>Composez une équipe de recherche, de développement ou d’analyse.</p></div></div>`}</div>`;
+}
+async function openTeamModal(id = null) {
+  await loadAgents();
+  const team = id ? state.teams.find((t) => t.id === id) : null;
+  const agents = state.agents.filter((a) => a.status !== 'archived');
+  openModal({
+    title: team ? 'Modifier l’équipe' : 'Créer une équipe',
+    body: `<div class="field"><label>Nom</label><input class="input" id="team-name" value="${esc(team?.name || '')}"></div><div class="field"><label>Description</label><textarea class="textarea" id="team-desc">${esc(team?.description || '')}</textarea></div><div class="field"><label>Orchestrateur</label><select class="select" id="team-orchestrator">${agents.map((a) => `<option value="${esc(a.id)}" ${team?.orchestrator_id === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Membres</label><div class="checks">${agents.map((a) => `<label class="check"><input type="checkbox" class="team-member" value="${esc(a.id)}" ${team?.member_ids?.includes(a.id) ? 'checked' : ''}>${esc(a.name)}</label>`).join('')}</div></div><div class="field"><label>Règles de communication</label><textarea class="textarea" id="team-rules">${esc(team?.rules || '')}</textarea></div><label class="check"><input type="checkbox" id="team-shared" ${team?.shared_memory ? 'checked' : ''}> Mémoire partagée</label>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.saveTeam('${id || ''}')">Enregistrer</button>`,
+  });
+}
+async function saveTeam(id) {
+  const payload = { name: $('#team-name').value.trim(), description: $('#team-desc').value, orchestrator_id: $('#team-orchestrator').value, member_ids: $$('.team-member:checked').map((n) => n.value), rules: $('#team-rules').value, shared_memory: $('#team-shared').checked };
+  if (!payload.name || !payload.orchestrator_id) return toast('Nom et orchestrateur requis.', 'error');
+  try { await api(id ? `/teams/${id}` : '/teams', { method: id ? 'PUT' : 'POST', body: payload }); closeModal(); toast('Équipe enregistrée.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function deleteTeam(id) { if (!(await ask('Supprimer l’équipe', 'Cette action est définitive.', 'Supprimer', true))) return; await api(`/teams/${id}`, { method: 'DELETE' }); toast('Équipe supprimée.'); await renderPage(); }
+
+// ---------------------------------------------------------------- missions
+async function loadMissions() { state.missions = (await api('/missions?limit=200')).missions || []; }
+async function renderMissions(root) {
+  await Promise.all([loadMissions(), loadAgents()]);
+  root.innerHTML = `<div class="page-head"><div><h2>Missions</h2><p>Un objectif devient un graphe de tâches persistant, exécuté par des agents. Les actions sensibles suspendent la mission jusqu’à approbation.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openMissionModal()">Nouvelle mission</button></div></div>
+    <div class="card"><table class="table"><thead><tr><th>Mission</th><th>Mode</th><th>Statut</th><th>Créée</th><th class="right"></th></tr></thead><tbody>
+    ${state.missions.length ? state.missions.map((m) => `<tr><td><div style="font-weight:500">${esc(m.title)}</div><div class="small muted">${esc((m.objective || '').slice(0, 90))}</div></td><td><span class="badge violet">${esc(m.mode)}</span></td><td>${badge(m.status)}</td><td class="muted small">${relTime(m.created_at)}</td><td class="right"><button class="btn small" onclick="S.openMission('${m.id}')">Inspecter</button></td></tr>`).join('') : `<tr><td colspan="5">${emptyRow('Aucune mission', 'Créez une mission et laissez l’orchestrateur construire le plan.')}</td></tr>`}
+    </tbody></table></div>`;
+}
+async function openMissionModal() {
+  await loadAgents();
+  const agents = state.agents.filter((a) => a.status !== 'archived');
+  openModal({
+    title: 'Nouvelle mission',
+    body: `<div class="field"><label>Titre</label><input class="input" id="mission-title" placeholder="Veille concurrentielle"></div><div class="field"><label>Objectif</label><textarea class="textarea" id="mission-objective" placeholder="Décrivez le résultat attendu, les sources et les contraintes."></textarea></div><div class="form-grid"><div class="field"><label>Mode</label><select class="select" id="mission-mode"><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="deep">Deep</option><option value="research">Research</option><option value="precision">Precision</option><option value="economical">Economical</option></select></div><div class="field"><label>Budget (USD)</label><input class="input" id="mission-budget" type="number" min="0" step="0.5" value="5"></div></div><div class="field"><label>Agents</label><div class="checks">${agents.map((a) => `<label class="check"><input type="checkbox" class="mission-agent" value="${esc(a.id)}">${esc(a.name)}</label>`).join('')}</div><div class="hint">Laissez vide pour utiliser tous les agents ayant un modèle.</div></div><label class="check"><input type="checkbox" id="mission-plan" checked> Planifier immédiatement</label>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.createMission()">Créer</button>`,
+  });
+}
+async function createMission() {
+  const payload = { title: $('#mission-title').value.trim(), objective: $('#mission-objective').value.trim(), mode: $('#mission-mode').value, budget_usd: Number($('#mission-budget').value || 5), agent_ids: $$('.mission-agent:checked').map((n) => n.value), plan: $('#mission-plan').checked };
+  if (!payload.title || !payload.objective) return toast('Titre et objectif requis.', 'error');
+  try { const result = await api('/missions', { method: 'POST', body: payload }); closeModal(); toast(result.planned ? 'Mission planifiée.' : 'Mission créée.', 'success'); await loadMissions(); await renderPage(); if (result.mission) await openMission(result.mission.id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function openMission(id) {
+  const data = await api(`/missions/${id}`);
+  const m = data.mission;
+  const tasks = data.tasks || [];
+  const canStart = ['planning', 'ready', 'paused'].includes(m.status);
+  const waiting = tasks.find((t) => t.status === 'waiting_approval');
+  const executionId = waiting?.output?.execution_id;
+  openModal({
+    title: m.title, wide: true,
+    body: `<div class="row wrap">${badge(m.status)}<span class="badge violet">${esc(m.mode)}</span><span class="badge mono">${shortId(m.id)}</span><span class="spacer"></span><span class="muted small">${fmtDate(m.created_at)}</span></div>
+      <p class="mt">${esc(m.objective)}</p>
+      ${m.plan ? `<div class="card pad"><div class="small muted">Plan</div><p class="small">${esc(m.plan.rationale || '')}</p></div>` : ''}
+      <div class="section-title">Tâches</div>
+      <div class="list card">${tasks.length ? tasks.map((task) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(task.title)}</div><div class="list-sub">${esc(task.description || '')}</div><div class="row wrap mt">${badge(task.status)}${task.agent_id ? `<span class="badge mono">${shortId(task.agent_id)}</span>` : ''}${task.dependencies?.length ? `<span class="badge">${task.dependencies.length} dépendances</span>` : ''}</div></div><div class="list-actions"><button class="btn ghost small" onclick="S.openTaskOutput('${id}','${task.id}')">Sortie</button></div></div>`).join('') : emptyRow('Pas encore de plan', 'Planifiez la mission pour générer le graphe de tâches.')}</div>
+      ${m.report ? `<div class="section-title">Rapport</div><div class="card pad"><div style="white-space:pre-wrap">${esc(m.report.summary)}</div></div>` : ''}`,
+    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
+  });
+}
+async function openTaskOutput(missionId, taskId) {
+  const full = await api(`/missions/${missionId}`);
+  const task = full.tasks.find((t) => t.id === taskId);
+  openModal({ title: task?.title || 'Sortie', body: `<div class="code">${esc(JSON.stringify(task?.output ?? task?.error ?? {}, null, 2))}</div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>` });
+}
+async function planMission(id) {
+  try { await api(`/missions/${id}/plan`, { method: 'POST', body: {} }); toast('Plan généré.', 'success'); closeModal(); await renderPage(); await openMission(id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function startMission(id) {
+  try { const result = await api(`/missions/${id}/start`, { method: 'POST', body: {} }); toast(result.status === 'waiting_approval' ? 'Mission en attente d’approbation.' : 'Mission démarrée.', result.status === 'waiting_approval' ? 'error' : 'success'); closeModal(); await renderPage(); if (result.status !== 'failed') await openMission(id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function resumeMission(id, executionId) {
+  try { const result = await api(`/missions/${id}/resume`, { method: 'POST', body: { execution_id: executionId } }); toast('Mission reprise.', 'success'); closeModal(); await renderPage(); await openMission(id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function cancelMission(id) {
+  if (!(await ask('Annuler la mission', 'Les tâches en cours seront marquées annulées.', 'Annuler la mission', true))) return;
+  try { await api(`/missions/${id}/cancel`, { method: 'POST', body: {} }); toast('Mission annulée.'); closeModal(); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+
+// ---------------------------------------------------------------- approvals
+async function renderApprovals(root) {
+  const pending = (await api('/approvals?status=pending')).approvals || [];
+  const history = (await api('/approvals?limit=50')).approvals || [];
+  state.approvals = pending;
+  root.innerHTML = `<div class="page-head"><div><h2>Approbations</h2><p>Chaque action est liée à une empreinte SHA-256 des paramètres exacts. Si un paramètre change, l’approbation devient invalide.</p></div><div class="page-actions"><button class="btn" onclick="S.renderPage()">Rafraîchir</button></div></div>
+    <div class="grid cols-2">${pending.length ? pending.map((a) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(a.action)}</div><div class="spacer"></div>${riskBadge(a.risk)}</div><div class="small muted mt">${esc(a.reason)}</div><div class="kv mt"><div class="k">Outil</div><div class="mono">${esc(a.tool)}</div><div class="k">Cible</div><div class="mono">${esc(a.target || '—')}</div><div class="k">Empreinte</div><div class="mono small">${esc(a.fingerprint)}</div><div class="k">Expire</div><div>${fmtDate(a.expires_at)}</div></div><div class="code mt">${esc(JSON.stringify(a.params, null, 2))}</div><div class="row mt"><button class="btn danger" onclick="S.decideApproval('${a.id}',false)">Refuser</button><div class="spacer"></div><button class="btn primary" onclick="S.decideApproval('${a.id}',true)">Approuver</button></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">✓</div><h3>Aucune approbation en attente</h3><p>Les agents peuvent continuer leur travail.</p></div></div>`}</div>
+    <div class="section-title">Historique</div><div class="card"><table class="table"><thead><tr><th>Action</th><th>Risque</th><th>Statut</th><th>Décidée</th></tr></thead><tbody>${history.length ? history.map((a) => `<tr><td>${esc(a.action)}<div class="small muted mono">${esc(a.tool)}</div></td><td>${riskBadge(a.risk)}</td><td>${badge(a.status)}</td><td class="small muted">${relTime(a.decided_at || a.requested_at)}</td></tr>`).join('') : `<tr><td colspan="4" class="muted">Aucune décision.</td></tr>`}</tbody></table></div>`;
+}
+async function decideApproval(id, approved) {
+  const note = prompt(approved ? 'Note d’approbation (optionnel)' : 'Raison du refus (optionnel)') || null;
+  try {
+    const result = await api(`/approvals/${id}/${approved ? 'approve' : 'reject'}`, { method: 'POST', body: { note } });
+    toast(approved ? 'Action approuvée et reprise.' : 'Action refusée.', approved ? 'success' : 'info');
+    if (result.resumed?.error) toast(result.resumed.error, 'error');
+    await renderPage();
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+// ---------------------------------------------------------------- providers
+async function renderProviders(root) {
+  await Promise.all([loadProviders(), loadDashboard()]);
+  const vault = await api('/vault/status');
+  state.vault = vault;
+  root.innerHTML = `<div class="page-head"><div><h2>Providers</h2><p>Les clés API sont chiffrées dans le Vault. Les capacités non disponibles sont déclarées, jamais simulées.</p></div><div class="page-actions"><button class="btn" onclick="S.openVaultUnlock()">${vault.vault?.state === 'unlocked' ? 'Vault ouvert' : 'Déverrouiller le Vault'}</button><button class="btn primary" onclick="S.openProviderModal()">Ajouter un provider</button></div></div>
+    ${vault.vault?.state !== 'unlocked' ? `<div class="card pad mb" style="border-color:rgba(246,193,119,.3);background:var(--amber-soft)"><div class="row"><span class="badge warning">Vault verrouillé</span><span class="small">Les providers avec clé API ne peuvent pas être testés tant que le Vault est verrouillé.</span><div class="spacer"></div><button class="btn small" onclick="S.openVaultUnlock()">Déverrouiller</button></div></div>` : ''}
+    <div class="card"><table class="table"><thead><tr><th>Nom</th><th>Type</th><th>Modèle</th><th>Statut</th><th class="right"></th></tr></thead><tbody>
+    ${state.providers.length ? state.providers.map((p) => `<tr><td><div style="font-weight:500">${esc(p.name)}</div><div class="small muted mono">${esc(p.base_url)}</div></td><td><span class="badge">${esc(p.kind)}</span></td><td class="mono small">${esc(p.default_model || '—')}</td><td>${badge(p.status)}${p.last_error ? `<div class="small" style="color:var(--danger)">${esc(p.last_error.slice(0, 100))}</div>` : ''}</td><td class="right"><button class="btn small" onclick="S.testProvider('${p.id}')">Tester</button> <button class="btn danger small" onclick="S.deleteProvider('${p.id}')">Suppr.</button></td></tr>`).join('') : `<tr><td colspan="5">${emptyRow('Aucun provider', 'Commencez par Ollama en local ou un endpoint compatible OpenAI.')}</td></tr>`}
+    </tbody></table></div>`;
+}
+async function openProviderModal() {
+  const catalog = await api('/providers/catalog');
+  openModal({
+    title: 'Ajouter un provider',
+    body: `<div class="form-grid"><div class="field"><label>Nom</label><input class="input" id="provider-name" placeholder="Ollama local"></div><div class="field"><label>Type</label><select class="select" id="provider-kind">${catalog.kinds.map((k) => `<option value="${esc(k.kind)}" data-url="${esc(k.base_url || '')}">${esc(k.kind)}</option>`).join('')}</select></div><div class="field full"><label>Base URL</label><input class="input mono" id="provider-url" placeholder="laisser vide pour l’URL par défaut"><div class="hint">Pour Ollama : http://127.0.0.1:11434/v1. Pour un endpoint OpenAI-compatible : l’URL /v1.</div></div><div class="field"><label>Modèle par défaut</label><input class="input mono" id="provider-model" placeholder="llama3.2"></div><div class="field"><label>Clé API (optionnel)</label><input class="input" id="provider-key" type="password" placeholder="stockée dans le Vault"></div><div class="field full"><label>Capacités</label><div class="checks"><label class="check"><input type="checkbox" id="cap-tools" checked> tool calling</label><label class="check"><input type="checkbox" id="cap-vision"> vision</label><label class="check"><input type="checkbox" id="cap-json" checked> sorties structurées</label></div></div></div>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.createProvider()">Ajouter</button>`,
+  });
+  $('#provider-kind').addEventListener('change', (event) => { const url = event.target.selectedOptions[0]?.dataset.url; if (url) $('#provider-url').value = ''; });
+}
+async function createProvider() {
+  const payload = { name: $('#provider-name').value.trim(), kind: $('#provider-kind').value, base_url: $('#provider-url').value.trim() || null, default_model: $('#provider-model').value.trim() || null, api_key: $('#provider-key').value || null, capabilities: { streaming: true, tool_calling: $('#cap-tools').checked, vision: $('#cap-vision').checked, structured_output: $('#cap-json').checked, embeddings: false, json_mode: true, max_context_tokens: 8192 } };
+  if (!payload.name) return toast('Nom requis.', 'error');
+  try { await api('/providers', { method: 'POST', body: payload }); closeModal(); toast('Provider ajouté.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function testProvider(id) { try { const result = await api(`/providers/${id}/test`, { method: 'POST', body: {} }); toast(`Connexion OK — ${result.models?.length || 0} modèles.`, 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); await renderPage(); } }
+async function deleteProvider(id) { if (!(await ask('Supprimer le provider', 'La clé reste dans le Vault et peut être supprimée séparément.', 'Supprimer', true))) return; await api(`/providers/${id}`, { method: 'DELETE' }); toast('Provider supprimé.'); await renderPage(); }
+
+// ---------------------------------------------------------------- vault
+async function openVaultUnlock() {
+  const status = await api('/vault/status');
+  const initialized = status.initialized;
+  openModal({
+    title: initialized ? 'Déverrouiller le Vault' : 'Initialiser le Vault',
+    body: `<p class="small muted">${initialized ? 'Le mot de passe dérive la clé locale (Argon2id). Il n’est jamais stocké.' : 'Choisissez une phrase secrète de 8 caractères minimum. Sans elle, les secrets sont irrécupérables.'}</p><div class="field"><label>Phrase secrète</label><input class="input" type="password" id="vault-pass"></div>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.submitVault('${initialized ? 'unlock' : 'init'}')">${initialized ? 'Déverrouiller' : 'Initialiser'}</button>`,
+  });
+}
+async function submitVault(action) {
+  const passphrase = $('#vault-pass').value;
+  if (passphrase.length < 8) return toast('8 caractères minimum.', 'error');
+  try { await api(`/vault/${action}`, { method: 'POST', body: { passphrase } }); closeModal(); toast('Vault déverrouillé.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function renderVault(root) {
+  const status = await api('/vault/status');
+  const items = (await api('/vault/items')).items || [];
+  state.vault = status;
+  root.innerHTML = `<div class="page-head"><div><h2>Vault</h2><p>Secrets chiffrés au repos (XChaCha20-Poly1305, clé Argon2id). Les modèles ne voient jamais les valeurs.</p></div><div class="page-actions">${status.vault?.state === 'unlocked' ? `<button class="btn" onclick="S.lockVault()">Verrouiller</button><button class="btn primary" onclick="S.openVaultItemModal()">Ajouter un secret</button>` : `<button class="btn primary" onclick="S.openVaultUnlock()">${status.initialized ? 'Déverrouiller' : 'Initialiser'}</button>`}</div></div>
+    <div class="grid cols-3"><div class="card stat"><div class="label">État</div><div class="value" style="font-size:20px">${status.vault?.state === 'unlocked' ? 'Ouvert' : 'Verrouillé'}</div><div class="meta">verrouillage auto ${status.vault?.auto_lock_minutes} min</div></div><div class="card stat"><div class="label">Secrets</div><div class="value">${items.length}</div><div class="meta">références opaques</div></div><div class="card stat"><div class="label">Dernière utilisation</div><div class="value" style="font-size:16px">${status.vault?.last_used_at ? relTime(status.vault.last_used_at) : '—'}</div></div></div>
+    <div class="section-title">Entrées</div><div class="card"><table class="table"><thead><tr><th>Nom</th><th>Type</th><th>Créé</th><th class="right"></th></tr></thead><tbody>${items.length ? items.map((item) => `<tr><td>${esc(item.name)}<div class="small muted mono">${shortId(item.id)}</div></td><td><span class="badge">${esc(item.kind)}</span></td><td class="small muted">${fmtDate(item.created_at)}</td><td class="right"><button class="btn small" onclick="S.revealVaultItem('${item.id}')">Révéler</button> <button class="btn danger small" onclick="S.deleteVaultItem('${item.id}')">Suppr.</button></td></tr>`).join('') : `<tr><td colspan="4">${emptyRow('Aucun secret', 'Ajoutez une clé API, un token OAuth ou un identifiant.')}</td></tr>`}</tbody></table></div>`;
+}
+async function openVaultItemModal() {
+  openModal({ title: 'Ajouter un secret', body: `<div class="field"><label>Nom</label><input class="input" id="vault-name" placeholder="OpenAI production"></div><div class="field"><label>Type</label><select class="select" id="vault-kind"><option value="api_key">Clé API</option><option value="oauth_token">Token OAuth</option><option value="password">Mot de passe</option><option value="certificate">Certificat</option><option value="reference">Référence</option></select></div><div class="field"><label>Valeur</label><textarea class="textarea mono" id="vault-secret" placeholder="La valeur est chiffrée avant stockage."></textarea></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.saveVaultItem()">Enregistrer</button>` });
+}
+async function saveVaultItem() {
+  const payload = { name: $('#vault-name').value.trim(), kind: $('#vault-kind').value, secret: $('#vault-secret').value, metadata: {} };
+  if (!payload.name || !payload.secret) return toast('Nom et valeur requis.', 'error');
+  try { await api('/vault/items', { method: 'POST', body: payload }); closeModal(); toast('Secret enregistré.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function revealVaultItem(id) {
+  const purpose = prompt('Pourquoi révéler ce secret ? (audité)');
+  if (!purpose || purpose.trim().length < 3) return;
+  try { const result = await api(`/vault/items/${id}/reveal`, { method: 'POST', body: { purpose } }); openModal({ title: 'Secret révélé', body: `<p class="small muted">Cette révélation est auditée. Ne collez pas cette valeur dans un prompt.</p><div class="code">${esc(result.secret)}</div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>` }); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function deleteVaultItem(id) { if (!(await ask('Supprimer le secret', 'Les providers qui le référencent cesseront de fonctionner.', 'Supprimer', true))) return; await api(`/vault/items/${id}`, { method: 'DELETE' }); toast('Secret supprimé.'); await renderPage(); }
+async function lockVault() { await api('/vault/lock', { method: 'POST', body: {} }); toast('Vault verrouillé.'); await renderPage(); }

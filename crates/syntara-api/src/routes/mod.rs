@@ -1,0 +1,31 @@
+pub mod agents;
+pub mod core;
+pub mod files;
+pub mod knowledge;
+pub mod missions;
+pub mod providers;
+pub mod schedules;
+pub mod teams;
+pub mod terminal;
+pub mod trust;
+pub mod workflows;
+
+use axum::Router;
+use std::sync::Arc;
+
+use crate::state::AppState;
+
+pub fn api_router() -> Router<Arc<AppState>> {
+    Router::new()
+        .merge(core::router())
+        .merge(files::router())
+        .merge(agents::router())
+        .merge(providers::router())
+        .merge(trust::router())
+        .merge(missions::router())
+        .merge(workflows::router())
+        .merge(knowledge::router())
+        .merge(schedules::router())
+        .merge(teams::router())
+        .merge(terminal::router())
+}

@@ -1,0 +1,211 @@
+use base64::Engine;
+use rand::RngCore;
+use rand::rngs::OsRng;
+use std::sync::Arc;
+use std::time::Instant;
+use syntara_automation::scheduler::Scheduler;
+use syntara_automation::workflow::WorkflowEngine;
+use syntara_domain::config::AppConfig;
+use syntara_domain::error::Result;
+use syntara_domain::events::EventEnvelope;
+use syntara_domain::workspace::Workspace;
+use syntara_runtime::agent::AgentRuntime;
+use syntara_runtime::mission::MissionExecutor;
+use syntara_runtime::provider::{ModelRouter, ProviderRegistry};
+use syntara_runtime::tools::{NativeToolConfig, ToolExecutor, ToolRegistry, native_registry};
+use syntara_store::Database;
+use syntara_trust::{ApprovalService, AuditService, PolicyEngineService, VaultService};
+use tokio::sync::broadcast;
+
+pub struct AppState {
+    pub config: Arc<AppConfig>,
+    pub db: Database,
+    pub workspace: Workspace,
+    pub vault: Arc<VaultService>,
+    pub policy: Arc<PolicyEngineService>,
+    pub approvals: Arc<ApprovalService>,
+    pub audit: AuditService,
+    pub registry: Arc<ProviderRegistry>,
+    pub router: Arc<ModelRouter>,
+    pub tools: Arc<ToolExecutor>,
+    pub agents: Arc<AgentRuntime>,
+    pub missions: Arc<MissionExecutor>,
+    pub workflows: Arc<WorkflowEngine>,
+    pub scheduler: Arc<Scheduler>,
+    pub events: broadcast::Sender<EventEnvelope>,
+    pub token: String,
+    pub started_at: Instant,
+}
+
+impl AppState {
+    pub async fn reload_providers(&self) -> Result<usize> {
+        self.registry.rebuild(&self.db, &self.vault).await
+    }
+
+    pub async fn emit(&self, event: EventEnvelope) -> Result<()> {
+        let stored = self.db.append_event(&event).await?;
+        let _ = self.events.send(stored);
+        Ok(())
+    }
+}
+
+pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
+    config.validate()?;
+    config.ensure_directories()?;
+    let db = Database::connect(&config.storage.database_path).await?;
+    let workspace = db.ensure_workspace("Personal").await?;
+    let policy = Arc::new(PolicyEngineService::new(
+        db.clone(),
+        config.security.approval_mode,
+        config.security.host_computer_enabled,
+    ));
+    policy.seed_builtin_policies(&workspace.id).await?;
+    let approvals = Arc::new(ApprovalService::new(db.clone(), 30));
+    let audit = AuditService::new(db.clone());
+    let vault = Arc::new(VaultService::new(
+        db.clone(),
+        config.security.vault_auto_lock_minutes,
+    ));
+    let registry = Arc::new(ProviderRegistry::new());
+    let _ = registry.rebuild(&db, &vault).await;
+    let router = Arc::new(ModelRouter::new(registry.clone()));
+    let tool_config = NativeToolConfig {
+        workspace_id: workspace.id.clone(),
+        allowed_roots: if config.security.allowed_file_roots.is_empty() {
+            vec![dirs_home()]
+        } else {
+            config.security.allowed_file_roots.clone()
+        },
+        allow_private_http: config.security.allow_private_http,
+        ..Default::default()
+    };
+    let tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
+    let tools = Arc::new(ToolExecutor::new(
+        Arc::new(tool_registry),
+        policy.clone(),
+        approvals.clone(),
+        workspace.id.clone(),
+    ));
+    let (events, _) = broadcast::channel(4096);
+    let agents = Arc::new(AgentRuntime::new(
+        db.clone(),
+        router.clone(),
+        tools.clone(),
+        approvals.clone(),
+        workspace.id.clone(),
+        events.clone(),
+    ));
+    let missions = Arc::new(MissionExecutor::new(
+        db.clone(),
+        router.clone(),
+        agents.clone(),
+        events.clone(),
+    ));
+    let workflows = Arc::new(WorkflowEngine::new(
+        db.clone(),
+        tools.clone(),
+        router.clone(),
+        agents.clone(),
+        approvals.clone(),
+        events.clone(),
+        workspace.id.clone(),
+    ));
+    let scheduler = Arc::new(Scheduler::new(
+        db.clone(),
+        workflows.clone(),
+        missions.clone(),
+        events.clone(),
+        workspace.id.clone(),
+    ));
+    let token = load_or_create_token(&config)?;
+    let state = Arc::new(AppState {
+        config: Arc::new(config),
+        db,
+        workspace,
+        vault,
+        policy,
+        approvals,
+        audit,
+        registry,
+        router,
+        tools,
+        agents,
+        missions,
+        workflows,
+        scheduler,
+        events,
+        token,
+        started_at: Instant::now(),
+    });
+    let _ = state
+        .db
+        .recover_interrupted_work()
+        .await
+        .map_err(|error| tracing::warn!(%error, "interrupted work recovery failed"));
+    let _ = state
+        .emit(EventEnvelope::new(
+            state.workspace.id.clone(),
+            "server.started",
+            serde_json::json!({
+                "version": syntara_domain::VERSION,
+                "workspace": state.workspace.name,
+            }),
+        ))
+        .await;
+    Ok(state)
+}
+
+fn dirs_home() -> std::path::PathBuf {
+    std::env::var_os("HOME")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::PathBuf::from("."))
+}
+
+fn load_or_create_token(config: &AppConfig) -> Result<String> {
+    if let Ok(token) = std::env::var("SYNTARA_AUTH_TOKEN") {
+        if token.len() >= 16 {
+            return Ok(token);
+        }
+    }
+    let path = config.storage.data_dir.join("api-token");
+    if path.exists() {
+        let token = std::fs::read_to_string(&path)?;
+        let token = token.trim().to_owned();
+        if token.len() >= 16 {
+            return Ok(token);
+        }
+    }
+    let mut bytes = [0u8; 32];
+    OsRng.fill_bytes(&mut bytes);
+    let token = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::write(&path, &token)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))?;
+    }
+    Ok(token)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn state_builds_in_a_temp_data_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut config = AppConfig::default();
+        config.storage.data_dir = dir.path().to_path_buf();
+        config.storage.database_path = dir.path().join("syntara.db");
+        config.storage.backups_dir = dir.path().join("backups");
+        config.computer.session_root = dir.path().join("sessions");
+        config.security.require_auth = true;
+        let state = build_state(config).await.unwrap();
+        assert_eq!(state.workspace.name, "Personal");
+        assert!(state.token.len() >= 16);
+        assert!(state.db.health().await.is_ok());
+    }
+}

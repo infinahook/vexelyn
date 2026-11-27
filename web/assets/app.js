@@ -1,0 +1,461 @@
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = (value) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+};
+const relTime = (value) => {
+  if (!value) return '—';
+  const seconds = Math.round((Date.now() - new Date(value).getTime()) / 1000);
+  if (seconds < 60) return 'à l’instant';
+  if (seconds < 3600) return `il y a ${Math.floor(seconds / 60)} min`;
+  if (seconds < 86400) return `il y a ${Math.floor(seconds / 3600)} h`;
+  return `il y a ${Math.floor(seconds / 86400)} j`;
+};
+const shortId = (value) => String(value || '').slice(0, 8);
+
+const state = {
+  meta: null,
+  dashboard: null,
+  agents: [],
+  providers: [],
+  tools: [],
+  conversations: [],
+  teams: [],
+  missions: [],
+  workflows: [],
+  approvals: [],
+  schedules: [],
+  memories: [],
+  docs: [],
+  route: 'dashboard',
+  theme: localStorage.getItem('syntara.theme') || 'dark',
+  lang: localStorage.getItem('syntara.lang') || 'fr',
+  chat: { agentId: null, conversationId: null, messages: [], live: '', sending: false, loading: false },
+  lastEvents: [],
+  filePath: null,
+  term: { ws: null, lines: [], current: '', connected: false },
+  i18n: {
+    fr: { dashboard: 'Tableau de bord', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Équipes', missions: 'Missions', workflows: 'Workflows', approvals: 'Approbations', scheduler: 'Planification', executions: 'Exécutions', providers: 'Providers', vault: 'Vault', memory: 'Mémoire', knowledge: 'Connaissances', usage: 'Consommation', settings: 'Réglages', audit: 'Audit', policies: 'Politiques' },
+    en: { dashboard: 'Dashboard', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Teams', missions: 'Missions', workflows: 'Workflows', approvals: 'Approvals', scheduler: 'Scheduler', executions: 'Executions', providers: 'Providers', vault: 'Vault', memory: 'Memory', knowledge: 'Knowledge', usage: 'Usage', settings: 'Settings', audit: 'Audit', policies: 'Policies' },
+  },
+};
+
+function t(key) { return state.i18n[state.lang]?.[key] || state.i18n.fr[key] || key; }
+
+async function api(path, options = {}) {
+  const response = await fetch(`/api/v1${path}`, {
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!response.ok) {
+    const message = data?.error?.message || data?.message || `HTTP ${response.status}`;
+    if (response.status === 401) {
+      document.body.innerHTML = `<div class="empty" style="padding-top:20vh"><h3>Session SYNTARA expirée</h3><p>Rechargez la page depuis le serveur local.</p></div>`;
+    }
+    throw new Error(message);
+  }
+  return data;
+}
+
+function toast(message, kind = 'info') {
+  let stack = $('#toasts');
+  if (!stack) { stack = document.createElement('div'); stack.id = 'toasts'; stack.className = 'toast-stack'; document.body.appendChild(stack); }
+  const node = document.createElement('div');
+  node.className = `toast ${kind}`;
+  node.textContent = message;
+  stack.appendChild(node);
+  setTimeout(() => { node.style.opacity = '0'; node.style.transition = 'opacity .3s'; }, 4200);
+  setTimeout(() => node.remove(), 4700);
+}
+
+function openModal({ title, body, footer = '', wide = false }) {
+  closeModal();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-backdrop';
+  overlay.id = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>${esc(title)}</h3><div class="spacer"></div><button class="btn ghost small" onclick="S.closeModal()">✕</button></div>
+    <div class="modal-body">${body}</div>
+    ${footer ? `<div class="modal-foot">${footer}</div>` : ''}
+  </div>`;
+  overlay.addEventListener('mousedown', (event) => { if (event.target === overlay) closeModal(); });
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.querySelector('input,textarea,select')?.focus(), 30);
+}
+function closeModal() { $('#modal-overlay')?.remove(); }
+
+function ask(title, message, confirmLabel = 'Confirmer', danger = false) {
+  return new Promise((resolve) => {
+    openModal({
+      title,
+      body: `<p>${esc(message)}</p>`,
+      footer: `<button class="btn" onclick="S.closeModal();S._resolveAsk(false)">Annuler</button>
+               <button class="btn ${danger ? 'danger' : 'primary'}" onclick="S.closeModal();S._resolveAsk(true)">${esc(confirmLabel)}</button>`,
+    });
+    state._askResolve = resolve;
+  });
+}
+function _resolveAsk(value) { state._askResolve?.(value); state._askResolve = null; }
+
+function setLoading(target, label = 'Chargement…') {
+  const node = typeof target === 'string' ? $(target) : target;
+  if (node) node.innerHTML = `<div class="empty"><div class="icon">◌</div><h3>${esc(label)}</h3><p>Les données arrivent du serveur local.</p></div>`;
+}
+
+function badge(value, tone = '') {
+  const tones = { active: 'success', ready: 'success', completed: 'success', idle: 'success', approved: 'success', executed: 'success', running: 'accent', planning: 'violet', pending: 'warning', waiting: 'warning', waiting_approval: 'warning', paused: 'warning', draft: '', failed: 'danger', rejected: 'danger', error: 'danger', cancelled: 'danger', expired: 'danger', archived: '' };
+  const map = { running: 'en cours', waiting_approval: 'attente approbation', completed: 'terminé', failed: 'échec', ready: 'prêt', idle: 'inactif', pending: 'en attente', approved: 'approuvé', rejected: 'refusé', executed: 'exécuté', expired: 'expiré', paused: 'en pause', planning: 'planification', cancelled: 'annulé', draft: 'brouillon', active: 'actif', disabled: 'désactivé', error: 'erreur', archived: 'archivé', created: 'créé', configured: 'configuré', stopping: 'arrêt' };
+  return `<span class="badge ${tone || tones[value] || ''}">${esc(map[value] || value || '—')}</span>`;
+}
+
+function riskBadge(risk) {
+  const tone = ['financial', 'secrets', 'system_control'].includes(risk) ? 'danger' : ['external_communication', 'publish', 'delete', 'execute'].includes(risk) ? 'warning' : risk === 'read' ? 'accent' : 'violet';
+  return `<span class="badge ${tone}">${esc(risk)}</span>`;
+}
+
+const NAV = [
+  { group: 'Pilotage', items: [['dashboard', 'Tableau de bord', 'grid'], ['assistant', 'Assistant', 'spark'], ['conversations', 'Conversations', 'chat']] },
+  { group: 'Intelligence', items: [['agents', 'Agents', 'bot'], ['teams', 'Équipes', 'users'], ['missions', 'Missions', 'flag']] },
+  { group: 'Automatisation', items: [['workflows', 'Workflows', 'flow'], ['scheduler', 'Planification', 'clock'], ['executions', 'Exécutions', 'activity']] },
+  { group: 'Ordinateur', items: [['computer', 'Computer', 'monitor'], ['browser', 'Navigateur', 'globe'], ['terminal', 'Terminal', 'terminal'], ['files', 'Fichiers', 'folder']] },
+  { group: 'Données', items: [['connectors', 'Connecteurs', 'plug'], ['mcp', 'MCP', 'node'], ['memory', 'Mémoire', 'brain'], ['knowledge', 'Connaissances', 'book']] },
+  { group: 'Confiance', items: [['approvals', 'Approbations', 'shield'], ['vault', 'Vault', 'lock'], ['audit', 'Audit', 'receipt'], ['policies', 'Politiques', 'scale']] },
+  { group: 'Système', items: [['providers', 'Providers', 'cpu'], ['plugins', 'Plugins', 'puzzle'], ['marketplace', 'Marketplace', 'store'], ['usage', 'Consommation', 'chart'], ['settings', 'Réglages', 'gear']] },
+];
+
+function icon(name) {
+  const paths = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    spark: '<path d="M12 2l1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7L12 2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.7 9.7 0 0 1-4-.9L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/>',
+    bot: '<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M8 12h.01M16 12h.01M8 16h8"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    flag: '<path d="M4 21V4a1 1 0 0 1 1-1h13l-2 5 2 5H5"/>',
+    flow: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v3M6 9v4a3 3 0 0 0 3 3h6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    monitor: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+    plug: '<path d="M8 12h8M12 8v8M7 4v4M17 4v4M5 8h14v5a7 7 0 0 1-14 0V8zM12 20v2"/>',
+    node: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l3.5 8M17 7l-3.5 8M7.5 6h9"/>',
+    brain: '<path d="M9 4a3 3 0 0 0-3 3v1a3 3 0 0 0-1 5.8V16a4 4 0 0 0 4 4h1V4H9zM15 4a3 3 0 0 1 3 3v1a3 3 0 0 1 1 5.8V16a4 4 0 0 1-4 4h-1V4h1z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    receipt: '<path d="M5 3v18l3-2 4 2 4-2 3 2V3H5zM9 8h6M9 12h6M9 16h4"/>',
+    scale: '<path d="M12 3v18M5 7l7-2 7 2M5 7l-3 7h6L5 7zM19 7l-3 7h6l-3-7z"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+    puzzle: '<path d="M10 3a2 2 0 1 1 4 0v2h3a2 2 0 0 1 2 2v3h2a2 2 0 1 1 0 4h-2v3a2 2 0 0 1-2 2h-3v2a2 2 0 1 1-4 0v-2H7a2 2 0 0 1-2-2v-3H3a2 2 0 1 1 0-4h2V7a2 2 0 0 1 2-2h3V3z"/>',
+    store: '<path d="M3 9l2-5h14l2 5M3 9h18v11H3zM3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  };
+  return `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name] || paths.grid}</svg>`;
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  localStorage.setItem('syntara.theme', state.theme);
+}
+function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); renderShell(); renderPage(); }
+
+function renderShell() {
+  const pending = state.dashboard?.counts?.approvals_pending || 0;
+  document.body.innerHTML = `<div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img class="brand-mark" src="/assets/logo.svg" alt=""><div><div class="brand-name">SYNTARA</div><div class="brand-sub">Autonomous workspace</div></div></div>
+      ${NAV.map((group) => `<div class="nav-group"><div class="nav-label">${group.group}</div>${group.items.map(([id, label, ico]) => `
+        <button class="nav-item" data-route="${id}" onclick="S.nav('${id}')">${icon(ico)}<span>${label}</span>${id === 'approvals' && pending ? `<span class="nav-badge">${pending}</span>` : ''}</button>`).join('')}</div>`).join('')}
+      <div class="sidebar-footer">
+        <div class="status"><span class="dot" id="server-dot"></span><span id="server-label">Serveur local</span></div>
+        <div class="row small muted" style="margin-top:6px"><span id="version-label">v—</span><span class="spacer"></span><span id="workspace-label">—</span></div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn ghost small" id="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none">☰</button>
+        <div><div class="crumb">SYNTARA / <span id="crumb">${state.route}</span></div><h1 id="page-title">${t('dashboard')}</h1></div>
+        <div class="topbar-actions">
+          <span class="status-pill"><span class="dot" id="top-dot"></span><span id="top-status">local</span></span>
+          <button class="btn ghost small" onclick="S.toggleTheme()" title="Thème">${state.theme === 'dark' ? '☾' : '☀'}</button>
+          <button class="btn small" onclick="S.nav('settings')">Réglages</button>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div><div id="toasts" class="toast-stack"></div>`;
+  applyTheme();
+  updateShellMeta();
+  if (window.innerWidth < 820) $('#mobile-menu').style.display = 'inline-flex';
+}
+
+function updateShellMeta() {
+  if (!state.meta) return;
+  $('#version-label').textContent = `v${state.meta.version}`;
+  $('#workspace-label').textContent = state.meta.workspace?.name || 'Local';
+  $('#server-label').textContent = 'Serveur local actif';
+  $('#top-status').textContent = state.meta.vault?.state === 'unlocked' ? 'Vault ouvert' : 'local';
+  $('#server-dot').className = 'dot';
+  $('#top-dot').className = 'dot';
+}
+
+function updateActiveNav() {
+  $$('.nav-item').forEach((node) => node.classList.toggle('active', node.dataset.route === state.route));
+  const all = NAV.flatMap((group) => group.items);
+  const found = all.find(([id]) => id === state.route);
+  const title = found ? found[1] : state.route;
+  $('#page-title').textContent = title;
+  $('#crumb').textContent = title;
+}
+
+async function nav(route) {
+  state.route = route;
+  location.hash = `#${route}`;
+  updateActiveNav();
+  await renderPage();
+  $('#sidebar')?.classList.remove('open');
+}
+
+async function renderPage() {
+  const content = $('#content');
+  if (!content) return;
+  if (state.term.ws && state.route !== 'terminal') {
+    try { state.term.ws.close(); } catch {}
+    state.term.ws = null;
+    state.term.connected = false;
+  }
+  setLoading(content);
+  try {
+    switch (state.route) {
+      case 'dashboard': await renderDashboard(content); break;
+      case 'assistant': await renderAssistant(content); break;
+      case 'conversations': await renderConversations(content); break;
+      case 'agents': await renderAgents(content); break;
+      case 'teams': await renderTeams(content); break;
+      case 'missions': await renderMissions(content); break;
+      case 'workflows': await renderWorkflows(content); break;
+      case 'approvals': await renderApprovals(content); break;
+      case 'scheduler': await renderScheduler(content); break;
+      case 'executions': await renderExecutions(content); break;
+      case 'files': await renderFiles(content); break;
+      case 'terminal': await renderTerminal(content); break;
+      case 'providers': await renderProviders(content); break;
+      case 'vault': await renderVault(content); break;
+      case 'memory': await renderMemory(content); break;
+      case 'knowledge': await renderKnowledge(content); break;
+      case 'usage': await renderUsage(content); break;
+      case 'audit': await renderAudit(content); break;
+      case 'policies': await renderPolicies(content); break;
+      case 'settings': await renderSettings(content); break;
+      default: renderUnavailable(content, state.route); break;
+    }
+  } catch (error) {
+    content.innerHTML = `<div class="empty"><h3>Impossible de charger la page</h3><p>${esc(error.message)}</p><button class="btn mt" onclick="S.renderPage()">Réessayer</button></div>`;
+    toast(error.message, 'error');
+  }
+}
+
+async function loadDashboard() {
+  state.dashboard = await api('/dashboard');
+}
+async function loadAgents() { state.agents = (await api('/agents?include_archived=true')).agents || []; }
+async function loadProviders() { state.providers = (await api('/providers')).providers || []; }
+async function loadTools() { state.tools = await api('/tools'); }
+async function loadConversations() { state.conversations = (await api('/conversations')).conversations || []; }
+
+window.addEventListener('hashchange', () => {
+  const route = location.hash.replace(/^#\/?/, '') || 'dashboard';
+  if (route !== state.route) { state.route = route; updateActiveNav(); renderPage(); }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeModal();
+  if ((event.metaKey || event.ctrlKey) && event.key === 'k') { event.preventDefault(); nav('assistant'); }
+});
+
+window.S = {
+  nav, renderPage, toggleTheme, closeModal, _resolveAsk,
+  state, api, toast, openModal, ask, fmtDate, relTime, esc, badge, riskBadge,
+};
+
+// ---------------------------------------------------------------- dashboard
+async function renderDashboard(root) {
+  await loadDashboard();
+  const d = state.dashboard;
+  const c = d.counts || {};
+  const missions = d.missions || [];
+  const approvals = d.approvals || [];
+  const events = d.events || [];
+  const providers = d.providers || [];
+  root.innerHTML = `
+    <div class="page-head"><div><h2>Bonjour.</h2><p>Votre espace autonome local. Tout ce qui est affiché provient de la base SQLite et des services réels de SYNTARA.</p></div>
+      <div class="page-actions"><button class="btn" onclick="S.nav('assistant')">Ouvrir l’assistant</button><button class="btn primary" onclick="S.openMissionModal()">Nouvelle mission</button></div></div>
+    <div class="grid cols-4">
+      <div class="card stat accent"><div class="label">Missions actives</div><div class="value">${c.missions_active ?? 0}</div><div class="meta">${c.missions_completed ?? 0} terminées</div></div>
+      <div class="card stat violet"><div class="label">Agents disponibles</div><div class="value">${c.agents ?? 0}</div><div class="meta">${c.agents_busy ?? 0} en activité</div></div>
+      <div class="card stat amber"><div class="label">Approbations</div><div class="value">${c.approvals_pending ?? 0}</div><div class="meta">décisions humaines requises</div></div>
+      <div class="card stat"><div class="label">Consommation</div><div class="value">$${(c.cost_usd ?? 0).toFixed(2)}</div><div class="meta">${((c.tokens_input ?? 0) + (c.tokens_output ?? 0)).toLocaleString('fr-FR')} tokens</div></div>
+    </div>
+    <div class="grid cols-3 mt">
+      <div class="card" style="grid-column: span 2">
+        <div class="card-header"><h3>Missions récentes</h3><span class="sub">${missions.length} affichées</span><div class="spacer"></div><button class="btn ghost small" onclick="S.nav('missions')">Tout voir</button></div>
+        <div class="list">${missions.length ? missions.slice(0, 5).map((m) => `<div class="list-row pointer" onclick="S.openMission('${m.id}')"><div class="list-main"><div class="list-title">${esc(m.title)}</div><div class="list-sub">${esc(m.mode)} · ${relTime(m.created_at)}</div></div>${badge(m.status)}</div>`).join('') : emptyRow('Aucune mission', 'Créez une mission pour mobiliser vos agents.')}</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Approbations en attente</h3><div class="spacer"></div><button class="btn ghost small" onclick="S.nav('approvals')">Voir</button></div>
+        <div class="list">${approvals.length ? approvals.slice(0, 4).map((a) => `<div class="list-row pointer" onclick="S.nav('approvals')"><div class="list-main"><div class="list-title">${esc(a.action)}</div><div class="list-sub">${esc(a.tool)} · ${esc(a.risk)}</div></div>${badge('pending')}</div>`).join('') : emptyRow('Rien à approuver', 'Les actions sensibles apparaîtront ici.')}</div>
+      </div>
+    </div>
+    <div class="grid cols-3 mt">
+      <div class="card" style="grid-column: span 2">
+        <div class="card-header"><h3>Activité récente</h3><span class="sub">SSE en direct</span></div>
+        <div class="card-body" style="padding:0"><table class="table"><thead><tr><th>Événement</th><th>Niveau</th><th>Temps</th></tr></thead><tbody>
+        ${events.length ? events.slice(0, 7).map((e) => `<tr><td class="mono small">${esc(e.kind)}</td><td>${badge(e.level === 'error' || e.level === 'critical' ? 'failed' : e.level === 'warning' ? 'pending' : 'active', e.level === 'error' || e.level === 'critical' ? 'danger' : e.level === 'warning' ? 'warning' : 'accent')}</td><td class="muted small">${relTime(e.timestamp)}</td></tr>`).join('') : `<tr><td colspan="3" class="muted">Aucun événement.</td></tr>`}
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Providers</h3><div class="spacer"></div><button class="btn ghost small" onclick="S.nav('providers')">Configurer</button></div>
+        <div class="list">${providers.length ? providers.map((p) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(p.name)}</div><div class="list-sub">${esc(p.kind)}</div></div>${badge(p.status)}</div>`).join('') : emptyRow('Aucun provider', 'Ajoutez Ollama, OpenAI ou un endpoint compatible.')}</div>
+      </div>
+    </div>`;
+}
+
+function emptyRow(title, text) {
+  return `<div class="empty"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
+}
+
+// ---------------------------------------------------------------- assistant
+async function renderAssistant(root) {
+  if (!state.agents.length) await loadAgents();
+  await loadConversations();
+  if (!state.chat.agentId && state.agents.length) state.chat.agentId = state.agents[0].id;
+  const conversations = state.conversations;
+  if (state.chat.conversationId) {
+    try {
+      const data = await api(`/conversations/${state.chat.conversationId}`);
+      state.chat.messages = data.messages || [];
+      state.chat.agentId = data.conversation?.agent_id || state.chat.agentId;
+    } catch { state.chat.conversationId = null; }
+  }
+  const agent = state.agents.find((a) => a.id === state.chat.agentId);
+  root.innerHTML = `<div class="page-head"><div><h2>Assistant</h2><p>Parlez à un agent. Les actions sensibles s’arrêtent au centre d’approbation ; rien n’est exécuté sans décision.</p></div>
+    <div class="page-actions"><select class="select" id="chat-agent" style="width:220px" onchange="S.selectChatAgent(this.value)">${state.agents.map((a) => `<option value="${esc(a.id)}" ${a.id === state.chat.agentId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select><button class="btn" onclick="S.newChat()">Nouvelle conversation</button></div></div>
+    <div class="card" style="overflow:hidden">
+      <div class="chat">
+        <div class="chat-list">
+          <div class="row small muted" style="padding:0 8px 8px">Conversations</div>
+          ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="title">${esc(c.title)}</div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
+        </div>
+        <div class="chat-main">
+          <div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}</div>
+          <div class="chat-log" id="chat-log">${renderMessages()}</div>
+          <div class="composer">
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
+            <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  const input = $('#chat-input');
+  if (input) input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); S.sendChat(); } });
+  scrollChat();
+}
+
+function renderMessages() {
+  const messages = state.chat.messages || [];
+  if (!messages.length && !state.chat.live) {
+    return `<div class="empty"><div class="icon">✦</div><h3>Commencez par un objectif</h3><p>« Analyse ce dossier et prépare un plan d’action » ou « Résume mes notes récentes ».</p></div>`;
+  }
+  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div><div class="meta">${m.role === 'user' ? 'vous' : 'agent'} · ${fmtDate(m.created_at)}</div></div></div>`).join('') +
+    (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
+}
+
+function formatMessage(text) {
+  let safe = esc(text || '');
+  safe = safe.replace(/```([\s\S]*?)```/g, (_, code) => `<pre class="code" style="margin:8px 0">${code.trim()}</pre>`);
+  safe = safe.replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:4px">$1</code>');
+  safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  safe = safe.replace(/\n/g, '<br>');
+  return safe;
+}
+
+function scrollChat() { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; }
+
+async function selectChatAgent(id) {
+  state.chat.agentId = id;
+  state.chat.conversationId = null;
+  state.chat.messages = [];
+  await renderPage();
+}
+async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.live = ''; await renderPage(); }
+async function openConversation(id) {
+  state.chat.conversationId = id;
+  await renderPage();
+}
+
+async function sendChat() {
+  const input = $('#chat-input');
+  const prompt = input?.value?.trim();
+  if (!prompt || !state.chat.agentId || state.chat.sending) return;
+  state.chat.sending = true;
+  state.chat.live = '';
+  state.chat.messages.push({ role: 'user', content: prompt, created_at: new Date().toISOString() });
+  if (input) input.value = '';
+  $('#chat-log').innerHTML = renderMessages();
+  scrollChat();
+  try {
+    const payload = { prompt };
+    if (state.chat.conversationId) payload.conversation_id = state.chat.conversationId;
+    const result = await api(`/agents/${state.chat.agentId}/run`, { method: 'POST', body: payload });
+    state.chat.conversationId = result.conversation_id || state.chat.conversationId;
+    state.chat.live = '';
+    state.chat.sending = false;
+    if (result.status === 'waiting_approval') {
+      toast('Action en attente d’approbation. Consultez le centre d’approbation.', 'error');
+      state.chat.messages.push({ role: 'assistant', content: `${result.content || ''}\n\n⏸ Action en attente d’approbation (${result.approval?.action || result.approval?.tool || 'action'}).`, created_at: new Date().toISOString() });
+    } else if (result.status === 'failed') {
+      toast(result.error || 'Échec de l’agent', 'error');
+      state.chat.messages.push({ role: 'assistant', content: `Erreur : ${result.error || 'inconnue'}`, created_at: new Date().toISOString() });
+    }
+    await renderPage();
+  } catch (error) {
+    state.chat.sending = false;
+    state.chat.live = '';
+    toast(error.message, 'error');
+    await renderPage();
+  }
+}
+
+// ---------------------------------------------------------------- conversations
+async function renderConversations(root) {
+  await loadConversations();
+  root.innerHTML = `<div class="page-head"><div><h2>Conversations</h2><p>Historique persistant des échanges avec vos agents.</p></div><div class="page-actions"><button class="btn primary" onclick="S.nav('assistant')">Nouvelle conversation</button></div></div>
+    <div class="card"><div class="list">${state.conversations.length ? state.conversations.map((c) => `<div class="list-row pointer" onclick="S.openConversationFromList('${c.id}')"><div class="list-main"><div class="list-title">${esc(c.title)}</div><div class="list-sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div><div class="list-actions"><span class="badge mono">${shortId(c.id)}</span><span class="badge">${esc(c.agent_id?.slice(0, 8) || 'agent')}</span></div></div>`).join('') : emptyRow('Aucune conversation', 'Lancez une conversation depuis l’assistant.')}</div></div>`;
+}
+async function openConversationFromList(id) { state.chat.conversationId = id; state.route = 'assistant'; location.hash = '#assistant'; updateActiveNav(); await renderPage(); }
+
+// ---------------------------------------------------------------- agents
+async function renderAgents(root) {
+  await Promise.all([loadAgents(), loadProviders(), loadTools()]);
+  const agents = state.agents.filter((a) => a.status !== 'archived');
+  root.innerHTML = `<div class="page-head"><div><h2>Agents</h2><p>Chaque agent possède ses instructions, ses outils, ses limites et ses permissions. Les droits ne sont jamais hérités automatiquement.</p></div>
+    <div class="page-actions"><button class="btn primary" onclick="S.openAgentModal()">Créer un agent</button></div></div>
+    <div class="grid cols-3">${agents.length ? agents.map(agentCard).join('') : `<div class="card"><div class="empty"><h3>Aucun agent</h3><p>Créez votre premier agent et donnez-lui un rôle précis.</p><button class="btn primary mt" onclick="S.openAgentModal()">Créer un agent</button></div></div>`}</div>`;
+}
+function agentCard(agent) {
+  return `<div class="card pad"><div class="row"><div style="width:38px;height:38px;border-radius:11px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-weight:700">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)}</div></div><div class="spacer"></div>${badge(agent.status)}</div>
+    <p class="small muted" style="min-height:36px;margin:12px 0">${esc(agent.description || 'Aucune description.')}</p>
+    <div class="row wrap small"><span class="badge mono">${esc(agent.model || 'auto')}</span><span class="badge">${(agent.tools || []).length} outils</span><span class="badge">${agent.stats?.tasks_completed || 0} tâches</span></div>
+    <div class="divider"></div><div class="row"><button class="btn small" onclick="S.openAgentDetail('${agent.id}')">Inspecter</button><button class="btn small" onclick="S.openAgentModal('${agent.id}')">Modifier</button><div class="spacer"></div><button class="btn primary small" onclick="S.openAgentRun('${agent.id}')">Tester</button></div></div>`;
+}

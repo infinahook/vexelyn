@@ -1,0 +1,66 @@
+# Security policy
+
+SYNTARA acts on behalf of its user and stores secrets. Please report
+vulnerabilities privately.
+
+## Reporting
+
+Use GitHub private vulnerability reporting on the repository:
+`https://github.com/arbigenix/syntara/security/advisories/new`.
+
+Include the version, commit, platform, a minimal reproduction with synthetic
+data, and the impact. Do not include real secrets or personal data. We aim to
+acknowledge within 3 working days and provide an initial assessment within 10.
+
+## Supported versions
+
+| Version | Supported |
+|---|---|
+| `main` | yes |
+| latest release | yes |
+| older releases | no |
+
+## Security boundaries
+
+- The server binds to `127.0.0.1` by default. Exposing it requires explicit
+  configuration and authentication.
+- API access requires a random local token, presented as a Bearer header or a
+  `SameSite=Strict` HttpOnly cookie. Cookie mutations require a matching
+  Origin, and the Host header must be a configured local address (DNS
+  rebinding defence).
+- Every model/tool action is evaluated by a deterministic policy engine. The
+  model cannot change policies.
+- Approvals are bound to a SHA-256 fingerprint of the canonical action. The
+  executor re-validates status, expiry and fingerprint before running.
+- Secrets are encrypted with XChaCha20-Poly1305; the key is derived with
+  Argon2id. The model sees opaque references, not values.
+- The audit log is a SHA-256 hash chain; `/api/v1/audit/verify` validates it.
+- File tools are confined to configured roots. Traversal, symlink escapes and
+  a deny-list of sensitive paths are refused.
+- HTTP tools resolve the host once, reject private/loopback/link-local/
+  metadata addresses, pin the validated IP, and do not follow redirects.
+- Host computer control is disabled by default.
+- Plugin execution is not enabled in v0.1.0. No downloaded code runs.
+
+## Known limitations
+
+- The model can still be manipulated by prompt injection. The boundary limits
+  consequences; it does not make the model trustworthy.
+- The Vault is only as strong as the passphrase and the local machine. There
+  is no HSM.
+- The local API token lives on the same filesystem as the database; a local
+  process running as the same user can read it.
+- SSE drops non-durable progress frames under backpressure; durable audit
+  events are never intentionally dropped.
+- Computer Use, browser automation, connectors, MCP and plugins are not
+  integrated in v0.1.0; their capability flags are `false` and the Studio says
+  so instead of simulating them.
+- The HTTP client pins the first resolved address; IPv6-only or multi-homed
+  providers may need explicit configuration.
+- Sequential mission execution is implemented; bounded parallel scheduling is
+  on the roadmap.
+
+## Research rules
+
+Test only installations and accounts you own. Use synthetic data. Do not
+attack third-party services or access other people's data.

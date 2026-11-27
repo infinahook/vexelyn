@@ -1,0 +1,298 @@
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+
+pub const DEFAULT_PORT: u16 = 8787;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ServerConfig {
+    pub host: String,
+    pub port: u16,
+    #[serde(default)]
+    pub public_url: Option<String>,
+    #[serde(default)]
+    pub cors_origins: Vec<String>,
+    #[serde(default = "default_request_limit")]
+    pub max_request_body_mb: usize,
+}
+
+fn default_request_limit() -> usize {
+    32
+}
+
+impl Default for ServerConfig {
+    fn default() -> Self {
+        Self {
+            host: "127.0.0.1".to_owned(),
+            port: DEFAULT_PORT,
+            public_url: None,
+            cors_origins: Vec::new(),
+            max_request_body_mb: default_request_limit(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StorageConfig {
+    pub data_dir: PathBuf,
+    pub database_path: PathBuf,
+    pub backups_dir: PathBuf,
+    pub max_backups: u32,
+}
+
+impl Default for StorageConfig {
+    fn default() -> Self {
+        let data = dirs::data_dir()
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("syntara");
+        Self {
+            database_path: data.join("syntara.db"),
+            backups_dir: data.join("backups"),
+            data_dir: data,
+            max_backups: 10,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ApprovalMode {
+    /// Every write, execute and external effect asks.
+    Strict,
+    /// Reads and drafts are automatic; risky actions ask.
+    #[default]
+    Balanced,
+    /// Only high-risk actions ask; every action remains policy-checked and audited.
+    Autonomous,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SecurityConfig {
+    pub approval_mode: ApprovalMode,
+    pub require_auth: bool,
+    pub session_ttl_hours: u64,
+    pub allowed_file_roots: Vec<PathBuf>,
+    pub host_computer_enabled: bool,
+    pub allow_private_http: bool,
+    pub vault_auto_lock_minutes: u64,
+    pub max_prompt_injection_chars: usize,
+}
+
+impl Default for SecurityConfig {
+    fn default() -> Self {
+        Self {
+            approval_mode: ApprovalMode::Balanced,
+            require_auth: true,
+            session_ttl_hours: 72,
+            allowed_file_roots: vec![dirs::home_dir().unwrap_or_else(|| PathBuf::from("."))],
+            host_computer_enabled: false,
+            allow_private_http: false,
+            vault_auto_lock_minutes: 15,
+            max_prompt_injection_chars: 200_000,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ComputerConfig {
+    pub default_mode: crate::computer::ComputerMode,
+    pub browser_path: Option<PathBuf>,
+    pub browser_headless: bool,
+    pub terminal_shell: Option<String>,
+    pub session_root: PathBuf,
+    pub max_sessions: u32,
+}
+
+impl Default for ComputerConfig {
+    fn default() -> Self {
+        let data = StorageConfig::default().data_dir;
+        Self {
+            default_mode: crate::computer::ComputerMode::Local,
+            browser_path: None,
+            browser_headless: true,
+            terminal_shell: None,
+            session_root: data.join("sessions"),
+            max_sessions: 8,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum Theme {
+    #[default]
+    Dark,
+    Light,
+    System,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UiConfig {
+    pub theme: Theme,
+    pub language: String,
+    pub open_browser: bool,
+    pub reduced_motion: bool,
+}
+
+impl Default for UiConfig {
+    fn default() -> Self {
+        Self {
+            theme: Theme::Dark,
+            language: "fr".to_owned(),
+            open_browser: true,
+            reduced_motion: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TelemetryConfig {
+    pub log_level: String,
+    pub json_logs: bool,
+    pub retention_days: u32,
+    pub expose_prometheus: bool,
+}
+
+impl Default for TelemetryConfig {
+    fn default() -> Self {
+        Self {
+            log_level: "info".to_owned(),
+            json_logs: false,
+            retention_days: 30,
+            expose_prometheus: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct AppConfig {
+    #[serde(default)]
+    pub server: ServerConfig,
+    #[serde(default)]
+    pub storage: StorageConfig,
+    #[serde(default)]
+    pub security: SecurityConfig,
+    #[serde(default)]
+    pub computer: ComputerConfig,
+    #[serde(default)]
+    pub ui: UiConfig,
+    #[serde(default)]
+    pub telemetry: TelemetryConfig,
+}
+
+impl AppConfig {
+    pub fn config_dir() -> PathBuf {
+        dirs::config_dir()
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("syntara")
+    }
+
+    pub fn default_config_path() -> PathBuf {
+        Self::config_dir().join("config.toml")
+    }
+
+    pub fn load(path: Option<&Path>) -> crate::Result<Self> {
+        let path = path
+            .map(Path::to_path_buf)
+            .unwrap_or_else(Self::default_config_path);
+        let mut config: Self = if path.exists() {
+            let raw = std::fs::read_to_string(&path)?;
+            toml::from_str(&raw).map_err(|error| {
+                crate::SyntaraError::Validation(format!(
+                    "invalid config {}: {error}",
+                    path.display()
+                ))
+            })?
+        } else {
+            Self::default()
+        };
+        config.apply_env();
+        Ok(config)
+    }
+
+    pub fn apply_env(&mut self) {
+        if let Ok(value) = std::env::var("SYNTARA_DATA_DIR") {
+            let dir = PathBuf::from(value);
+            self.storage.data_dir = dir.clone();
+            self.storage.database_path = dir.join("syntara.db");
+            self.storage.backups_dir = dir.join("backups");
+            self.computer.session_root = dir.join("sessions");
+        }
+        if let Ok(value) = std::env::var("SYNTARA_BIND") {
+            self.server.host = value;
+        }
+        if let Ok(value) = std::env::var("SYNTARA_PORT") {
+            if let Ok(port) = value.parse() {
+                self.server.port = port;
+            }
+        }
+        if let Ok(value) = std::env::var("SYNTARA_LOG") {
+            self.telemetry.log_level = value;
+        }
+        if let Ok(value) = std::env::var("SYNTARA_APPROVAL_MODE") {
+            self.security.approval_mode = match value.as_str() {
+                "strict" => ApprovalMode::Strict,
+                "autonomous" => ApprovalMode::Autonomous,
+                _ => ApprovalMode::Balanced,
+            };
+        }
+    }
+
+    pub fn ensure_directories(&self) -> crate::Result<()> {
+        for dir in [
+            &self.storage.data_dir,
+            &self.storage.backups_dir,
+            &self.computer.session_root,
+        ] {
+            std::fs::create_dir_all(dir)?;
+        }
+        if let Some(parent) = self.storage.database_path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        Ok(())
+    }
+
+    pub fn validate(&self) -> crate::Result<()> {
+        if self.server.port == 0 {
+            return Err(crate::SyntaraError::Validation(
+                "server port cannot be zero".to_owned(),
+            ));
+        }
+        if self.server.host != "127.0.0.1" && self.server.host != "localhost" {
+            // Binding a public interface is allowed, but the caller must have
+            // explicitly configured auth; never silently expose the Studio.
+            if !self.security.require_auth {
+                return Err(crate::SyntaraError::Validation(
+                    "non-loopback binding requires authentication".to_owned(),
+                ));
+            }
+        }
+        if self.storage.database_path.as_os_str().is_empty() {
+            return Err(crate::SyntaraError::Validation(
+                "database path is required".to_owned(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub fn bind_address(&self) -> String {
+        format!("{}:{}", self.server.host, self.server.port)
+    }
+
+    pub fn base_url(&self) -> String {
+        format!("http://{}", self.bind_address())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_config_is_loopback_and_auth() {
+        let config = AppConfig::default();
+        assert_eq!(config.server.host, "127.0.0.1");
+        assert!(config.security.require_auth);
+        assert!(!config.security.host_computer_enabled);
+        assert!(config.validate().is_ok());
+    }
+}

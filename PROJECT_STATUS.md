@@ -1,0 +1,90 @@
+# PROJECT STATUS
+
+**Product:** SYNTARA  
+**Version:** 0.1.0  
+**Date:** 2026-11-27  
+**Repository:** `https://github.com/arbigenix/syntara`  
+**Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
+
+This file is the factual status. A feature is not listed as done because code
+exists somewhere: it must be wired to the API/Studio and covered by a test.
+
+## Implemented and tested
+
+| Area | State | Evidence |
+|---|---|---|
+| Domain types, IDs, state machines, DAG validation | TESTED | `cargo test -p syntara-domain` |
+| SQLite schema + migrations | TESTED | store tests create a real DB from migrations |
+| Agents CRUD + versions | INTEGRATED/TESTED | API integration test |
+| Conversations + messages | INTEGRATED | API + Studio assistant |
+| Provider registry + OpenAI-compatible client + Anthropic | IMPLEMENTED | mock-free code, router tests; live provider requires user key |
+| Model router | TESTED | fallback/default model tests |
+| Tool registry, path confinement, SSRF filter | TESTED | unit tests + API file test |
+| Policy engine | TESTED | host deny, balanced mode, tool grants |
+| Approvals + fingerprint | TESTED | domain + store lifecycle; API endpoints |
+| Vault encryption | TESTED | Argon2id + XChaCha20 round-trip, ciphertext check |
+| Audit hash chain | TESTED | tamper detection test |
+| Missions/planner/executor | INTEGRATED | real HTTP workflow/agent path; planner requires provider |
+| Workflow DAG engine | TESTED/INTEGRATED | API test runs a real workflow |
+| Workflow Studio canvas | INTEGRATED | visual editor in Studio, save/run |
+| Scheduler | TESTED | cron/interval/once unit tests |
+| Memory + FTS5 | TESTED | search test |
+| Knowledge ingestion + FTS5 | INTEGRATED | API endpoints |
+| SSE events | INTEGRATED | server stream + Studio listener |
+| API auth (Bearer + HttpOnly cookie, Host/Origin checks) | TESTED | API auth test |
+| CLI | INTEGRATED | built; commands hit the same API |
+| Files explorer | TESTED | API confinement test + Studio |
+| Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
+| Installer / desktop entry / systemd unit | IMPLEMENTED | install script and packaging files |
+
+## Partial
+
+| Area | What is partial |
+|---|---|
+| Mission execution | Ready tasks run sequentially. `max_parallel` and mode affect planning but bounded parallel execution is not implemented. |
+| Model routing | No embeddings, cost catalog is user-supplied, circuit breaker is simple (3 failures / 60 s). |
+| Anthropic | Non-streaming only; streaming capability is declared false. |
+| Planner | Depends entirely on a configured provider. No deterministic planner fallback is presented as AI. |
+| Workflow AI generation | Draft only; validation happens, but complex prompts may produce invalid graphs and fail explicitly. |
+| Terminal | Real PTY, minimal ANSI rendering (not a full terminal emulator). One session per WebSocket. |
+| Files | Text files only in the preview; binary upload/download is not exposed. |
+| Teams | CRUD and mission membership; inter-agent communication protocol is not implemented. |
+| Providers | Catalog UI and capabilities; live testing requires user credentials. No AWS Bedrock/Vertex SDK integration yet. |
+| Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
+| Notifications | Local center + events; email/Telegram channels not implemented. |
+
+## Not available in v0.1.0
+
+- Computer Use sessions (local container/remote/host desktop control).
+- Chromium browser driver and observation.
+- OAuth connectors (Gmail, Calendar, GitHub, Slack, Notion, etc.).
+- Universal HTTP connector as a first-class connector (the safer agent tools
+  `http.fetch` / `http.request` exist).
+- MCP client/server.
+- Plugin runtime, signing and marketplace.
+- Voice.
+- Bounded parallel mission scheduler and automatic rollback.
+- AppImage/RPM packages and Windows/macOS builds.
+
+These are advertised as unavailable in the Studio and in
+`IMPLEMENTATION_MATRIX.md`. No empty module is presented as operational.
+
+## Reproductibility
+
+```bash
+cargo fmt --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace
+cargo build --workspace --release
+```
+
+Test count is reported in `CHANGELOG.md` and the final delivery report after the
+last run.
+
+## Known operational constraints
+
+- No AI provider is bundled. Configure Ollama or an API endpoint.
+- A provider key requires an initialized/unlocked Vault.
+- The Studio is served by the Rust server; it is not a standalone static site.
+- The desktop shell opens Chromium in `--app` mode; if Chromium is absent it
+  falls back to the default browser. It does not impose Electron.

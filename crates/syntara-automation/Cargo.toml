@@ -1,0 +1,24 @@
+[package]
+name = "syntara-automation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "SYNTARA workflow engine, node catalogue and scheduler"
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+chrono-tz = "0.10"
+cron = "0.12"
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+syntara-domain.workspace = true
+syntara-runtime.workspace = true
+syntara-store.workspace = true
+syntara-trust.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true

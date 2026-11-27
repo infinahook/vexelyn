@@ -1,0 +1,51 @@
+# ROADMAP
+
+## 0.1.0 — Foundation (current)
+
+- Rust workspace, SQLite, API, CLI, desktop shell, Studio.
+- Agents, providers, router, tools, missions, workflows, approvals, Vault,
+  audit, memory, knowledge, scheduler, files, PTY terminal.
+- Security tests and API integration tests.
+
+## 0.2.0 — Computer & Browser
+
+- Chromium CDP driver: navigate, DOM, click/type, screenshot, downloads.
+- Computer sessions: local root, Docker/Podman, remote SSH, host (off by default).
+- Observation stream with redaction and backpressure.
+- E2E scenario 3 and 8 on a real session.
+
+## 0.3.0 — Connectors & MCP
+
+- OAuth 2.0 + PKCE, refresh/revoke, Vault-held tokens, scope display.
+- Gmail, Google Calendar, GitHub, Slack, Notion, generic HTTP connector.
+- MCP client over stdio/SSE, tools marked external-untrusted, server mode.
+- SSRF/DNS tests per connector.
+
+## 0.4.0 — Teams & Parallelism
+
+- Bounded parallel task scheduler with deterministic merge and cancellation.
+- Inter-agent mailbox with explicit grants and audit.
+- Team templates: research, dev, marketing, admin, analysis, finance, support,
+  documents, automation.
+- Mission resume after process kill, idempotence tests.
+
+## 0.5.0 — Extensions
+
+- Signed plugin manifest, permission scopes, isolated process host.
+- Skills, SDK templates, local marketplace index.
+- Import/export of agents, teams and workflows.
+
+## 0.6.0 — Distribution
+
+- `.deb`, `.rpm`, Arch package, AppImage, portable tarball.
+- GitHub Actions matrix, reproducible releases, checksums.
+- Auto-update with signature verification and rollback.
+- Windows/macOS builds.
+
+## 1.0.0 — Production
+
+- Threat model review, external security audit.
+- Backup/restore with integrity checks.
+- Prometheus/OTLP metrics, log rotation.
+- Accessibility audit, complete FR/EN translation.
+- 10/10 acceptance scenarios verified.

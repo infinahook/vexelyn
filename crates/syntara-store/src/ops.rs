@@ -1,0 +1,780 @@
+use crate::db::{Database, db_err, parse_time, time};
+use crate::models::{DashboardCounts, ResourceSnapshot, UsageByModel, UsageRecord, UsageSummary};
+use chrono::Utc;
+use syntara_domain::error::{Result, SyntaraError};
+use syntara_domain::events::{EventEnvelope, EventLevel};
+use syntara_domain::ids::{EventId, NotificationId, ProviderId, ScheduleId, WorkspaceId};
+use syntara_domain::notification::Notification;
+use syntara_domain::provider::{ProviderRecord, ProviderStatus};
+use syntara_domain::schedule::Schedule;
+
+impl Database {
+    pub async fn upsert_provider(&self, provider: &ProviderRecord) -> Result<()> {
+        provider.validate()?;
+        sqlx::query(
+            "INSERT INTO providers (id, workspace_id, name, kind, status, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               status = excluded.status,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(provider.id.as_str())
+        .bind(provider.workspace_id.as_str())
+        .bind(&provider.name)
+        .bind(format!("{:?}", provider.kind).to_lowercase())
+        .bind(format!("{:?}", provider.status).to_lowercase())
+        .bind(serde_json::to_string(provider)?)
+        .bind(time(provider.created_at))
+        .bind(time(provider.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_provider(&self, id: &ProviderId) -> Result<ProviderRecord> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM providers WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("provider {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid provider row: {error}")))
+    }
+
+    pub async fn list_providers(&self) -> Result<Vec<ProviderRecord>> {
+        let rows: Vec<(String,)> = sqlx::query_as("SELECT data FROM providers ORDER BY name ASC")
+            .fetch_all(&self.pool)
+            .await
+            .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid provider row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn delete_provider(&self, id: &ProviderId) -> Result<()> {
+        sqlx::query("DELETE FROM providers WHERE id = ?")
+            .bind(id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn set_provider_status(
+        &self,
+        id: &ProviderId,
+        status: ProviderStatus,
+        error: Option<String>,
+    ) -> Result<()> {
+        let mut provider = self.get_provider(id).await?;
+        provider.status = status;
+        provider.last_error = error;
+        provider.last_checked_at = Some(Utc::now());
+        provider.updated_at = Utc::now();
+        self.upsert_provider(&provider).await
+    }
+
+    pub async fn upsert_schedule(&self, schedule: &Schedule) -> Result<()> {
+        schedule.validate()?;
+        sqlx::query(
+            "INSERT INTO schedules (id, workspace_id, name, kind, enabled, next_run_at, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               enabled = excluded.enabled,
+               next_run_at = excluded.next_run_at,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(schedule.id.as_str())
+        .bind(schedule.workspace_id.as_str())
+        .bind(&schedule.name)
+        .bind(format!("{:?}", schedule.kind).to_lowercase())
+        .bind(schedule.enabled as i64)
+        .bind(schedule.next_run_at.map(time))
+        .bind(serde_json::to_string(schedule)?)
+        .bind(time(schedule.created_at))
+        .bind(time(schedule.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_schedule(&self, id: &ScheduleId) -> Result<Schedule> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM schedules WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("schedule {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid schedule row: {error}")))
+    }
+
+    pub async fn list_schedules(&self) -> Result<Vec<Schedule>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM schedules ORDER BY created_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid schedule row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn due_schedules(&self, now: chrono::DateTime<Utc>) -> Result<Vec<Schedule>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM schedules WHERE enabled = 1 AND next_run_at IS NOT NULL AND next_run_at <= ? ORDER BY next_run_at ASC LIMIT 50",
+        )
+        .bind(time(now))
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid schedule row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn delete_schedule(&self, id: &ScheduleId) -> Result<()> {
+        sqlx::query("DELETE FROM schedules WHERE id = ?")
+            .bind(id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn insert_notification(&self, notification: &Notification) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO notifications (id, workspace_id, category, level, read, data, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(notification.id.as_str())
+        .bind(notification.workspace_id.as_str())
+        .bind(format!("{:?}", notification.category).to_lowercase())
+        .bind(format!("{:?}", notification.level).to_lowercase())
+        .bind(notification.read as i64)
+        .bind(serde_json::to_string(notification)?)
+        .bind(time(notification.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_notifications(&self, limit: i64) -> Result<Vec<Notification>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM notifications ORDER BY created_at DESC LIMIT ?")
+                .bind(limit.clamp(1, 500))
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid notification row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn mark_notification_read(&self, id: &NotificationId) -> Result<()> {
+        let mut notification = self.get_notification(id).await?;
+        notification.read = true;
+        sqlx::query("UPDATE notifications SET read = 1, data = ? WHERE id = ?")
+            .bind(serde_json::to_string(&notification)?)
+            .bind(id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_notification(&self, id: &NotificationId) -> Result<Notification> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM notifications WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("notification {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid notification row: {error}")))
+    }
+
+    pub async fn append_event(&self, event: &EventEnvelope) -> Result<EventEnvelope> {
+        sqlx::query(
+            "INSERT INTO events (id, workspace_id, mission_id, task_id, agent_id, kind, level, correlation_id, data, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(event.id.as_str())
+        .bind(event.workspace_id.as_str())
+        .bind(event.mission_id.as_ref().map(|id| id.as_str()))
+        .bind(event.task_id.as_ref().map(|id| id.as_str()))
+        .bind(event.agent_id.as_ref().map(|id| id.as_str()))
+        .bind(&event.kind)
+        .bind(level_str(event.level))
+        .bind(&event.correlation_id)
+        .bind(event.payload.to_string())
+        .bind(time(event.timestamp))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        let sequence: i64 = sqlx::query_scalar("SELECT last_insert_rowid()")
+            .fetch_one(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let mut stored = event.clone();
+        stored.sequence = sequence as u64;
+        Ok(stored)
+    }
+
+    pub async fn list_events_since(&self, sequence: u64, limit: i64) -> Result<Vec<EventEnvelope>> {
+        let rows: Vec<(i64, String, String, Option<String>, Option<String>, Option<String>, String, String, String, String)> =
+            sqlx::query_as(
+                "SELECT sequence, id, workspace_id, mission_id, task_id, agent_id, kind, level, correlation_id, created_at FROM events \
+                 WHERE sequence > ? ORDER BY sequence ASC LIMIT ?",
+            )
+            .bind(sequence as i64)
+            .bind(limit.clamp(1, 1000))
+            .fetch_all(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let mut events = Vec::new();
+        for row in rows {
+            let payload: Option<(String,)> =
+                sqlx::query_as("SELECT data FROM events WHERE sequence = ?")
+                    .bind(row.0)
+                    .fetch_optional(&self.pool)
+                    .await
+                    .map_err(db_err)?;
+            events.push(EventEnvelope {
+                id: EventId::from(row.1),
+                sequence: row.0 as u64,
+                timestamp: parse_time(&row.9)?,
+                workspace_id: WorkspaceId::from(row.2),
+                mission_id: row.3.map(syntara_domain::ids::MissionId::from),
+                task_id: row.4.map(syntara_domain::ids::TaskId::from),
+                agent_id: row.5.map(syntara_domain::ids::AgentId::from),
+                kind: row.6,
+                level: parse_level(&row.7),
+                correlation_id: row.8,
+                payload: payload
+                    .and_then(|(data,)| serde_json::from_str(&data).ok())
+                    .unwrap_or(serde_json::Value::Null),
+            });
+        }
+        Ok(events)
+    }
+
+    pub async fn recent_events(&self, limit: i64) -> Result<Vec<EventEnvelope>> {
+        let max: i64 = sqlx::query_scalar("SELECT COALESCE(MAX(sequence), 0) FROM events")
+            .fetch_one(&self.pool)
+            .await
+            .map_err(db_err)?;
+        self.list_events_since((max - limit.clamp(1, 1000)).max(0) as u64, limit)
+            .await
+    }
+
+    pub async fn upsert_team(&self, team: &syntara_domain::agent::AgentTeam) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO agent_teams (id, workspace_id, name, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(team.id.as_str())
+        .bind(team.workspace_id.as_str())
+        .bind(&team.name)
+        .bind(serde_json::to_string(team)?)
+        .bind(time(team.created_at))
+        .bind(time(team.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_teams(&self) -> Result<Vec<syntara_domain::agent::AgentTeam>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM agent_teams ORDER BY updated_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data)
+                    .map_err(|error| SyntaraError::Storage(format!("invalid team row: {error}")))
+            })
+            .collect()
+    }
+
+    pub async fn get_team(
+        &self,
+        id: &syntara_domain::ids::TeamId,
+    ) -> Result<syntara_domain::agent::AgentTeam> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM agent_teams WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("team {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid team row: {error}")))
+    }
+
+    pub async fn delete_team(&self, id: &syntara_domain::ids::TeamId) -> Result<()> {
+        sqlx::query("DELETE FROM agent_teams WHERE id = ?")
+            .bind(id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn create_conversation(
+        &self,
+        conversation: &syntara_domain::conversation::Conversation,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO conversations (id, workspace_id, agent_id, title, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(conversation.id.as_str())
+        .bind(conversation.workspace_id.as_str())
+        .bind(conversation.agent_id.as_str())
+        .bind(&conversation.title)
+        .bind(serde_json::to_string(conversation)?)
+        .bind(time(conversation.created_at))
+        .bind(time(conversation.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_conversation(
+        &self,
+        id: &syntara_domain::ids::ConversationId,
+    ) -> Result<syntara_domain::conversation::Conversation> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM conversations WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("conversation {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid conversation row: {error}")))
+    }
+
+    pub async fn list_conversations(
+        &self,
+    ) -> Result<Vec<syntara_domain::conversation::Conversation>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM conversations ORDER BY updated_at DESC LIMIT 200")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid conversation row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn update_conversation(
+        &self,
+        conversation: &syntara_domain::conversation::Conversation,
+    ) -> Result<()> {
+        sqlx::query("UPDATE conversations SET title = ?, data = ?, updated_at = ? WHERE id = ?")
+            .bind(&conversation.title)
+            .bind(serde_json::to_string(conversation)?)
+            .bind(time(conversation.updated_at))
+            .bind(conversation.id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn insert_message(
+        &self,
+        message: &syntara_domain::conversation::ConversationMessage,
+    ) -> Result<()> {
+        let role = format!("{:?}", message.role).to_lowercase();
+        sqlx::query(
+            "INSERT INTO messages (id, conversation_id, role, content, data, created_at)
+             VALUES (?, ?, ?, ?, ?, ?)",
+        )
+        .bind(message.id.as_str())
+        .bind(message.conversation_id.as_str())
+        .bind(role)
+        .bind(&message.content)
+        .bind(serde_json::to_string(message)?)
+        .bind(time(message.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_messages(
+        &self,
+        conversation_id: &syntara_domain::ids::ConversationId,
+        limit: i64,
+    ) -> Result<Vec<syntara_domain::conversation::ConversationMessage>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM messages WHERE conversation_id = ? ORDER BY created_at ASC LIMIT ?",
+        )
+        .bind(conversation_id.as_str())
+        .bind(limit.clamp(1, 1000))
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data)
+                    .map_err(|error| SyntaraError::Storage(format!("invalid message row: {error}")))
+            })
+            .collect()
+    }
+
+    pub async fn list_waiting_executions(&self) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM executions WHERE status = 'waiting_approval' ORDER BY created_at DESC LIMIT 200",
+        )
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn list_waiting_workflow_runs(
+        &self,
+    ) -> Result<Vec<syntara_domain::workflow::WorkflowRun>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM workflow_runs WHERE status = 'waiting_approval' ORDER BY started_at DESC LIMIT 200",
+        )
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| {
+                serde_json::from_str::<syntara_domain::workflow::WorkflowRun>(&data).ok()
+            })
+            .collect())
+    }
+
+    pub async fn save_execution(
+        &self,
+        id: &str,
+        mission_id: Option<&str>,
+        task_id: Option<&str>,
+        agent_id: Option<&str>,
+        status: &str,
+        data: &serde_json::Value,
+        finished_at: Option<chrono::DateTime<Utc>>,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO executions (id, mission_id, task_id, agent_id, status, data, created_at, finished_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               status = excluded.status,
+               data = excluded.data,
+               finished_at = excluded.finished_at",
+        )
+        .bind(id)
+        .bind(mission_id)
+        .bind(task_id)
+        .bind(agent_id)
+        .bind(status)
+        .bind(data.to_string())
+        .bind(time(Utc::now()))
+        .bind(finished_at.map(time))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_execution_data(&self, id: &str) -> Result<serde_json::Value> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM executions WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("execution {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid execution row: {error}")))
+    }
+
+    pub async fn list_executions(&self, limit: i64) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM executions ORDER BY created_at DESC LIMIT ?")
+                .bind(limit.clamp(1, 500))
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn record_usage(&self, usage: &UsageRecord) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO usage_records (workspace_id, mission_id, provider_id, model, input_tokens, output_tokens, cost_usd, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(usage.workspace_id.as_str())
+        .bind(&usage.mission_id)
+        .bind(&usage.provider_id)
+        .bind(&usage.model)
+        .bind(usage.input_tokens)
+        .bind(usage.output_tokens)
+        .bind(usage.cost_usd)
+        .bind(time(Utc::now()))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn usage_summary(&self) -> Result<UsageSummary> {
+        let (input, output, cost, requests): (i64, i64, f64, i64) = sqlx::query_as(
+            "SELECT COALESCE(SUM(input_tokens),0), COALESCE(SUM(output_tokens),0), COALESCE(SUM(cost_usd),0.0), COUNT(*) FROM usage_records",
+        )
+        .fetch_one(&self.pool)
+        .await
+        .map_err(db_err)?;
+        let rows: Vec<(Option<String>, Option<String>, i64, i64, f64, i64)> = sqlx::query_as(
+            "SELECT provider_id, model, COALESCE(SUM(input_tokens),0), COALESCE(SUM(output_tokens),0), COALESCE(SUM(cost_usd),0.0), COUNT(*) \
+             FROM usage_records GROUP BY provider_id, model ORDER BY SUM(cost_usd) DESC",
+        )
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(UsageSummary {
+            input_tokens: input,
+            output_tokens: output,
+            cost_usd: cost,
+            requests,
+            by_model: rows
+                .into_iter()
+                .map(|row| UsageByModel {
+                    provider: row.0.unwrap_or_else(|| "unknown".to_owned()),
+                    model: row.1.unwrap_or_else(|| "unknown".to_owned()),
+                    input_tokens: row.2,
+                    output_tokens: row.3,
+                    cost_usd: row.4,
+                    requests: row.5,
+                })
+                .collect(),
+        })
+    }
+
+    pub async fn dashboard_counts(&self) -> Result<DashboardCounts> {
+        let agents: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM agents WHERE status <> 'archived'")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let agents_busy: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM agents WHERE status IN ('running','waiting')")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let missions_active: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM missions WHERE status IN ('planning','ready','running','waiting_approval','paused')")
+            .fetch_one(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let missions_completed: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM missions WHERE status = 'completed'")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let workflows_active: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM workflows WHERE status = 'active'")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let approvals_pending: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM approvals WHERE status = 'pending'")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let executions_recent: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM workflow_runs WHERE started_at >= datetime('now','-1 day')",
+        )
+        .fetch_one(&self.pool)
+        .await
+        .map_err(db_err)?;
+        let errors_recent: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM events WHERE level IN ('error','critical') AND created_at >= datetime('now','-1 day')")
+            .fetch_one(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let notifications_unread: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM notifications WHERE read = 0")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let memories: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM memories WHERE status = 'active'")
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let documents: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM knowledge_documents WHERE status <> 'deleted'",
+        )
+        .fetch_one(&self.pool)
+        .await
+        .map_err(db_err)?;
+        let summary = self.usage_summary().await?;
+        Ok(DashboardCounts {
+            agents,
+            agents_busy,
+            missions_active,
+            missions_completed,
+            workflows_active,
+            approvals_pending,
+            executions_recent,
+            errors_recent,
+            notifications_unread,
+            memories,
+            documents,
+            tokens_input: summary.input_tokens,
+            tokens_output: summary.output_tokens,
+            cost_usd: summary.cost_usd,
+        })
+    }
+
+    pub async fn record_resource_snapshot(&self, snapshot: &ResourceSnapshot) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO resource_snapshots (cpu_percent, memory_used_mb, memory_total_mb, disk_used_gb, disk_total_gb, sessions, data, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(snapshot.cpu_percent)
+        .bind(snapshot.memory_used_mb)
+        .bind(snapshot.memory_total_mb)
+        .bind(snapshot.disk_used_gb)
+        .bind(snapshot.disk_total_gb)
+        .bind(snapshot.sessions)
+        .bind(snapshot.data.to_string())
+        .bind(time(snapshot.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn latest_resource_snapshot(&self) -> Result<Option<ResourceSnapshot>> {
+        let row: Option<(f64, i64, i64, f64, f64, i64, String, String)> = sqlx::query_as(
+            "SELECT cpu_percent, memory_used_mb, memory_total_mb, disk_used_gb, disk_total_gb, sessions, data, created_at \
+             FROM resource_snapshots ORDER BY id DESC LIMIT 1",
+        )
+        .fetch_optional(&self.pool)
+        .await
+        .map_err(db_err)?;
+        row.map(|row| {
+            Ok(ResourceSnapshot {
+                cpu_percent: row.0,
+                memory_used_mb: row.1,
+                memory_total_mb: row.2,
+                disk_used_gb: row.3,
+                disk_total_gb: row.4,
+                sessions: row.5,
+                data: serde_json::from_str(&row.6).unwrap_or(serde_json::Value::Null),
+                created_at: parse_time(&row.7)?,
+            })
+        })
+        .transpose()
+    }
+}
+
+fn level_str(level: EventLevel) -> &'static str {
+    match level {
+        EventLevel::Debug => "debug",
+        EventLevel::Info => "info",
+        EventLevel::Warning => "warning",
+        EventLevel::Error => "error",
+        EventLevel::Critical => "critical",
+    }
+}
+
+fn parse_level(value: &str) -> EventLevel {
+    match value {
+        "debug" => EventLevel::Debug,
+        "warning" => EventLevel::Warning,
+        "error" => EventLevel::Error,
+        "critical" => EventLevel::Critical,
+        _ => EventLevel::Info,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn events_are_sequenced() {
+        let db = Database::connect_memory().await.unwrap();
+        let workspace = db.ensure_workspace("Test").await.unwrap();
+        let mut event = EventEnvelope::new(
+            workspace.id.clone(),
+            "test.event",
+            serde_json::json!({"value": 1}),
+        );
+        event.sequence = 0;
+        let first = db.append_event(&event).await.unwrap();
+        let mut other = event.clone();
+        other.id = EventId::new();
+        let second = db.append_event(&other).await.unwrap();
+        assert!(second.sequence > first.sequence);
+        let events = db.list_events_since(0, 10).await.unwrap();
+        assert_eq!(events.len(), 2);
+    }
+
+    #[tokio::test]
+    async fn usage_summary_totals() {
+        let db = Database::connect_memory().await.unwrap();
+        let workspace = db.ensure_workspace("Test").await.unwrap();
+        db.record_usage(&UsageRecord {
+            workspace_id: workspace.id,
+            mission_id: None,
+            provider_id: Some("p".to_owned()),
+            model: "m".to_owned(),
+            input_tokens: 10,
+            output_tokens: 5,
+            cost_usd: 0.01,
+        })
+        .await
+        .unwrap();
+        let summary = db.usage_summary().await.unwrap();
+        assert_eq!(summary.input_tokens, 10);
+        assert_eq!(summary.by_model.len(), 1);
+    }
+}

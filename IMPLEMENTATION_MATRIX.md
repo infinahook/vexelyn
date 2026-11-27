@@ -1,0 +1,47 @@
+# IMPLEMENTATION MATRIX
+
+Legend: NOT_STARTED · DESIGNED · IMPLEMENTING · IMPLEMENTED · INTEGRATED ·
+TESTED · VERIFIED · BLOCKED.
+
+| # | Capability | State | Notes / evidence |
+|---|---|---|---|
+| 1 | Persistent agents | INTEGRATED/TESTED | CRUD, status, tools, versions; API test |
+| 2 | Agent Builder | INTEGRATED | Studio form, tools, model, limits |
+| 3 | Multi-agent teams | PARTIAL | team CRUD + mission membership; no inter-agent channel |
+| 4 | Orchestrator | IMPLEMENTED | LLM planner, validated DAG, modes affect prompt/budget |
+| 5 | Mission task graph | INTEGRATED | persistence, resume, idempotence flags, cycle detection |
+| 6 | Parallel task execution | NOT_STARTED | sequential ready task scheduler |
+| 7 | Providers | INTEGRATED | OpenAI-compatible + Anthropic; registry/router |
+| 8 | Streaming | INTEGRATED | SSE provider stream → SSE Studio |
+| 9 | Model router | TESTED | capability/cost/local selection, failures |
+| 10 | Agent CLI drivers | DESIGNED | contracts separated; no CLI driver shipped |
+| 11 | Computer Use | NOT_STARTED | capability false; no simulation |
+| 12 | Terminal | INTEGRATED | real PTY via portable-pty + WebSocket |
+| 13 | File explorer | TESTED | confined roots, traversal/symlink/sensitive checks |
+| 14 | Browser automation | NOT_STARTED | capability false |
+| 15 | Workflow engine | TESTED | DAG, branches, HTTP/files/LLM/agent/approval nodes |
+| 16 | Workflow canvas | INTEGRATED | drag nodes, add links, config, save, run |
+| 17 | AI workflow generation | IMPLEMENTED | JSON schema, validation, always Draft |
+| 18 | Connectors (OAuth) | NOT_STARTED | no fake connectors |
+| 19 | HTTP tool | TESTED | SSRF filter, pinned DNS, no redirects |
+| 20 | MCP | NOT_STARTED | capability false |
+| 21 | Plugins/marketplace | NOT_STARTED | capability false; no downloaded code executed |
+| 22 | Memory | TESTED | 8 kinds, trust levels, provenance, FTS5 |
+| 23 | Knowledge | INTEGRATED | text/MD/JSON/CSV/HTML ingestion, chunking, FTS5 |
+| 24 | Vault | TESTED | XChaCha20-Poly1305 + Argon2id, auto-lock, audit |
+| 25 | Policy engine | TESTED | deterministic, risk-based, builtin protections |
+| 26 | Approvals | TESTED/INTEGRATED | fingerprint, TTL, one-use, resume |
+| 27 | Audit | TESTED | SHA-256 chain + verify endpoint |
+| 28 | Scheduler | INTEGRATED | cron/once/interval, timezone, persistence |
+| 29 | Notifications | PARTIAL | local center + SSE; no external channels |
+| 30 | Resource manager | PARTIAL | snapshot schema/endpoint; no admission control |
+| 31 | Desktop shell | IMPLEMENTED | Rust binary, Chromium --app, server supervision |
+| 32 | API | INTEGRATED | REST + SSE + WS + OpenAPI subset |
+| 33 | CLI | INTEGRATED | start/stop/status/doctor/agents/missions/workflows/... |
+| 34 | Auth | TESTED | Bearer, HttpOnly cookie, Host/Origin checks |
+| 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
+| 36 | Restore | NOT_STARTED | manual procedure documented only |
+| 37 | Packaging | PARTIAL | install script + .desktop + systemd; .deb script pending |
+| 38 | Tests | 32+ | unit + API integration; see final report |
+| 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
+| 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

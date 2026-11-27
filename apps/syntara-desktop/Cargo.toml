@@ -1,0 +1,11 @@
+[package]
+name = "syntara-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "SYNTARA desktop shell"
+
+[dependencies]
+anyhow.workspace = true
+syntara-domain.workspace = true

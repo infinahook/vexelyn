@@ -1,0 +1,45 @@
+# Changelog
+
+## [0.1.0] — 2026-11-27
+
+First public foundation release.
+
+### Added
+
+- New Rust workspace (domain, store, trust, runtime, automation, API, CLI,
+  server, desktop shell).
+- SQLite schema and migrations for agents, teams, conversations, providers,
+  missions, tasks, executions, workflows, approvals, policies, audit, Vault,
+  memory, knowledge, schedules, notifications, plugins, usage and resources.
+- Deterministic policy engine with risk levels and built-in protections.
+- One-use approvals bound to a SHA-256 action fingerprint.
+- XChaCha20-Poly1305 Vault with Argon2id key derivation and audit trail.
+- SHA-256 hash-chained audit log and verification endpoint.
+- OpenAI-compatible provider (OpenAI, Ollama, OpenRouter, DeepSeek, Groq,
+  Together, xAI, Mistral, custom), Anthropic Messages, provider registry,
+  capability-aware router.
+- Agent runtime with tools, limits, conversations and persisted execution.
+- Mission planner/executor with validated task graph and approval pause.
+- Workflow DAG engine, node catalogue, visual Studio, AI-generated drafts,
+  runs and step inspection.
+- Scheduler (cron/once/interval), notifications, usage and dashboard.
+- Memory and knowledge with FTS5, provenance and trust levels.
+- Local Studio with 24 sections, dark/light theme, responsive layout.
+- CLI `syntara` (start/stop/status/doctor/config/agents/missions/workflows/
+  providers/approvals/memory/scheduler/backup/logs/desktop).
+- Files explorer with root confinement and a real PTY terminal.
+- Installer, desktop entry, systemd user unit.
+- Research audits, architecture decisions, security policy, implementation and
+  acceptance matrices.
+
+### Known gaps
+
+Computer Use, browser automation, OAuth connectors, MCP, plugins, marketplace,
+voice, parallel missions and external notification channels are not shipped.
+See `PROJECT_STATUS.md`.
+
+### Tests
+
+51 tests at the time of the release commit (domain 17, store 11, trust 6,
+runtime 8, automation 5, API integration 3, server 1). `cargo clippy
+--workspace --all-targets --all-features -- -D warnings` passes.
