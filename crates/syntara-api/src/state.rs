@@ -11,6 +11,7 @@ use syntara_domain::error::Result;
 use syntara_domain::events::EventEnvelope;
 use syntara_domain::workspace::Workspace;
 use syntara_mcp::manager::McpManager;
+use syntara_plugins::manager::PluginManager;
 use syntara_runtime::agent::AgentRuntime;
 use syntara_runtime::mission::MissionExecutor;
 use syntara_runtime::provider::{ModelRouter, ProviderRegistry};
@@ -40,6 +41,7 @@ pub struct AppState {
     pub computer: Arc<ComputerManager>,
     pub mcp: Arc<McpManager>,
     pub connectors: Arc<ConnectorManager>,
+    pub plugins: Arc<PluginManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -105,6 +107,11 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         workspace.id.to_string(),
         config.security.allow_private_http,
     ));
+    let plugins = Arc::new(PluginManager::new(
+        db.clone(),
+        workspace.id.to_string(),
+        config.storage.data_dir.clone(),
+    ));
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
         tool_registry.register(tool);
@@ -116,6 +123,9 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         tool_registry.register(tool);
     }
     for tool in syntara_connectors::connector_tools(connectors.clone()) {
+        tool_registry.register(tool);
+    }
+    for tool in syntara_plugins::plugin_tools(plugins.clone()) {
         tool_registry.register(tool);
     }
     let tools = Arc::new(ToolExecutor::new(
@@ -175,6 +185,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         computer,
         mcp,
         connectors,
+        plugins,
         events,
         token,
         started_at: Instant::now(),

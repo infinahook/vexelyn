@@ -57,6 +57,10 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   mode remains disabled.
 - Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
+- Plugins are separate processes but not hard-sandboxed (no seccomp/container);
+  declared permissions are not an OS enforcement boundary. Plugins require an
+  explicit install, checksum verification, enable and start. Never install a
+  plugin you do not trust.
 - OAuth uses Authorization Code + PKCE S256, a one-time expiring state, an
   exact redirect URI and Vault-stored tokens. The callback route is public but
   grants nothing without a valid state and code.

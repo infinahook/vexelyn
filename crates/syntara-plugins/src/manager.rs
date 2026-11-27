@@ -1,0 +1,409 @@
+use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use syntara_domain::error::{Result, SyntaraError};
+use syntara_mcp::client::{McpServerConfig, McpTool, McpTransport};
+use syntara_store::Database;
+use tokio::sync::RwLock;
+
+const ALLOWED_PERMISSIONS: &[&str] = &[
+    "network",
+    "filesystem:read",
+    "filesystem:write",
+    "secrets",
+    "computer",
+];
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PluginManifest {
+    pub name: String,
+    pub version: String,
+    #[serde(default)]
+    pub description: String,
+    pub entrypoint: String,
+    #[serde(default)]
+    pub args: Vec<String>,
+    #[serde(default)]
+    pub permissions: Vec<String>,
+    #[serde(default = "default_protocol")]
+    pub protocol: String,
+}
+
+fn default_protocol() -> String {
+    "mcp-stdio".to_owned()
+}
+
+impl PluginManifest {
+    fn validate(&self) -> Result<()> {
+        if self.name.is_empty()
+            || !self
+                .name
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+        {
+            return Err(SyntaraError::Validation(
+                "plugin name must contain only letters, digits, '-', '_' or '.'".to_owned(),
+            ));
+        }
+        if self.version.trim().is_empty() {
+            return Err(SyntaraError::Validation(
+                "plugin version is required".to_owned(),
+            ));
+        }
+        if self.protocol != "mcp-stdio" {
+            return Err(SyntaraError::Unsupported(format!(
+                "plugin protocol '{}' is not supported; use mcp-stdio",
+                self.protocol
+            )));
+        }
+        let entrypoint = Path::new(&self.entrypoint);
+        if entrypoint.is_absolute()
+            || entrypoint
+                .components()
+                .any(|component| matches!(component, std::path::Component::ParentDir))
+        {
+            return Err(SyntaraError::Validation(
+                "plugin entrypoint must be a relative path without '..'".to_owned(),
+            ));
+        }
+        for permission in &self.permissions {
+            if !ALLOWED_PERMISSIONS.contains(&permission.as_str()) {
+                return Err(SyntaraError::Validation(format!(
+                    "unknown plugin permission: {permission}"
+                )));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PluginRecord {
+    pub id: String,
+    pub manifest: PluginManifest,
+    pub install_dir: PathBuf,
+    pub checksum: String,
+    pub enabled: bool,
+    pub status: String,
+    pub tools: Vec<McpTool>,
+    pub last_error: Option<String>,
+    pub installed_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PluginView {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub description: String,
+    pub permissions: Vec<String>,
+    pub enabled: bool,
+    pub status: String,
+    pub tools: Vec<McpTool>,
+    pub last_error: Option<String>,
+    pub installed_at: DateTime<Utc>,
+    pub checksum: String,
+}
+
+impl PluginView {
+    fn from_record(record: &PluginRecord, running: bool) -> Self {
+        Self {
+            id: record.id.clone(),
+            name: record.manifest.name.clone(),
+            version: record.manifest.version.clone(),
+            description: record.manifest.description.clone(),
+            permissions: record.manifest.permissions.clone(),
+            enabled: record.enabled,
+            status: if running {
+                "running".to_owned()
+            } else if record.enabled {
+                record.status.clone()
+            } else {
+                "disabled".to_owned()
+            },
+            tools: record.tools.clone(),
+            last_error: record.last_error.clone(),
+            installed_at: record.installed_at,
+            checksum: record.checksum.clone(),
+        }
+    }
+}
+
+pub struct PluginManager {
+    db: Database,
+    workspace_id: String,
+    data_dir: PathBuf,
+    clients: RwLock<HashMap<String, Arc<syntara_mcp::client::McpClient>>>,
+}
+
+impl PluginManager {
+    pub fn new(db: Database, workspace_id: String, data_dir: PathBuf) -> Self {
+        let data_dir = data_dir.join("plugins");
+        Self {
+            db,
+            workspace_id,
+            data_dir,
+            clients: RwLock::new(HashMap::new()),
+        }
+    }
+
+    pub async fn list(&self) -> Result<Vec<PluginView>> {
+        let values = self.db.list_plugins().await?;
+        let clients = self.clients.read().await;
+        Ok(values
+            .into_iter()
+            .filter_map(|value| serde_json::from_value::<PluginRecord>(value).ok())
+            .map(|record| PluginView::from_record(&record, clients.contains_key(&record.id)))
+            .collect())
+    }
+
+    pub async fn install(&self, source: &Path) -> Result<PluginView> {
+        let source = source.canonicalize().map_err(|error| {
+            SyntaraError::Validation(format!("plugin source is not accessible: {error}"))
+        })?;
+        if !source.is_dir() {
+            return Err(SyntaraError::Validation(
+                "plugin source must be a directory".to_owned(),
+            ));
+        }
+        let manifest_path = source.join("plugin.json");
+        let raw_manifest = std::fs::read_to_string(&manifest_path).map_err(|error| {
+            SyntaraError::Validation(format!("cannot read plugin.json: {error}"))
+        })?;
+        let manifest: PluginManifest = serde_json::from_str(&raw_manifest)
+            .map_err(|error| SyntaraError::Validation(format!("invalid plugin.json: {error}")))?;
+        manifest.validate()?;
+        let source_entry = source.join(&manifest.entrypoint);
+        let entry = source_entry.canonicalize().map_err(|error| {
+            SyntaraError::Validation(format!("plugin entrypoint is not accessible: {error}"))
+        })?;
+        if !entry.starts_with(&source) || !entry.is_file() {
+            return Err(SyntaraError::Forbidden(
+                "plugin entrypoint escapes the plugin directory".to_owned(),
+            ));
+        }
+        let checksum = checksum(&manifest_path, &entry)?;
+        let id = uuid::Uuid::now_v7().to_string();
+        let install_dir = self.data_dir.join(&id);
+        if install_dir.starts_with(&source) {
+            return Err(SyntaraError::Validation(
+                "cannot install a plugin into its own source directory".to_owned(),
+            ));
+        }
+        tokio::fs::create_dir_all(&install_dir).await?;
+        copy_dir(&source, &install_dir)?;
+        let installed_entry = install_dir.join(&manifest.entrypoint);
+        if !installed_entry.is_file() {
+            let _ = tokio::fs::remove_dir_all(&install_dir).await;
+            return Err(SyntaraError::Validation(
+                "installed plugin entrypoint is missing".to_owned(),
+            ));
+        }
+        let record = PluginRecord {
+            id,
+            manifest,
+            install_dir,
+            checksum,
+            enabled: false,
+            status: "installed".to_owned(),
+            tools: Vec::new(),
+            last_error: None,
+            installed_at: Utc::now(),
+        };
+        self.save(&record).await?;
+        Ok(PluginView::from_record(&record, false))
+    }
+
+    pub async fn get(&self, id: &str) -> Result<PluginView> {
+        let record = self.load(id).await?;
+        let running = self.clients.read().await.contains_key(id);
+        Ok(PluginView::from_record(&record, running))
+    }
+
+    async fn load(&self, id: &str) -> Result<PluginRecord> {
+        let value = self.db.get_plugin(id).await?;
+        serde_json::from_value(value)
+            .map_err(|error| SyntaraError::Storage(format!("invalid plugin: {error}")))
+    }
+
+    async fn save(&self, record: &PluginRecord) -> Result<()> {
+        self.db
+            .save_plugin(
+                &record.id,
+                &self.workspace_id,
+                &record.manifest.name,
+                &record.manifest.version,
+                record.enabled,
+                &record.status,
+                &serde_json::to_value(record)?,
+            )
+            .await
+    }
+
+    pub async fn enable(&self, id: &str) -> Result<PluginView> {
+        let mut record = self.load(id).await?;
+        record.enabled = true;
+        record.status = "installed".to_owned();
+        self.save(&record).await?;
+        Ok(PluginView::from_record(&record, false))
+    }
+
+    pub async fn disable(&self, id: &str) -> Result<PluginView> {
+        if let Some(client) = self.clients.write().await.remove(id) {
+            let _ = client.close().await;
+        }
+        let mut record = self.load(id).await?;
+        record.enabled = false;
+        record.status = "disabled".to_owned();
+        self.save(&record).await?;
+        Ok(PluginView::from_record(&record, false))
+    }
+
+    pub async fn start(&self, id: &str) -> Result<PluginView> {
+        let mut record = self.load(id).await?;
+        if !record.enabled {
+            return Err(SyntaraError::Conflict(
+                "enable the plugin before starting it".to_owned(),
+            ));
+        }
+        verify_checksum(&record)?;
+        let config = McpServerConfig {
+            id: record.id.clone(),
+            name: record.manifest.name.clone(),
+            transport: McpTransport::Stdio,
+            command: Some(
+                record
+                    .install_dir
+                    .join(&record.manifest.entrypoint)
+                    .to_string_lossy()
+                    .to_string(),
+            ),
+            args: record.manifest.args.clone(),
+            env: Default::default(),
+            endpoint: None,
+            enabled: true,
+            status: "running".to_owned(),
+            tools: Vec::new(),
+            last_error: None,
+        };
+        let client = match syntara_mcp::client::McpClient::connect(config, Default::default()).await
+        {
+            Ok(client) => client,
+            Err(error) => {
+                record.status = "error".to_owned();
+                record.last_error = Some(error.to_string());
+                self.save(&record).await?;
+                return Err(error);
+            }
+        };
+        let tools = match client.list_tools().await {
+            Ok(tools) => tools,
+            Err(error) => {
+                let _ = client.close().await;
+                record.status = "error".to_owned();
+                record.last_error = Some(error.to_string());
+                self.save(&record).await?;
+                return Err(error);
+            }
+        };
+        record.tools = tools.clone();
+        record.status = "running".to_owned();
+        record.last_error = None;
+        self.save(&record).await?;
+        self.clients
+            .write()
+            .await
+            .insert(record.id.clone(), Arc::new(client));
+        Ok(PluginView::from_record(&record, true))
+    }
+
+    pub async fn stop(&self, id: &str) -> Result<PluginView> {
+        if let Some(client) = self.clients.write().await.remove(id) {
+            let _ = client.close().await;
+        }
+        let mut record = self.load(id).await?;
+        record.status = "installed".to_owned();
+        self.save(&record).await?;
+        Ok(PluginView::from_record(&record, false))
+    }
+
+    pub async fn call(
+        &self,
+        id: &str,
+        tool: &str,
+        arguments: serde_json::Value,
+    ) -> Result<serde_json::Value> {
+        let client = self
+            .clients
+            .read()
+            .await
+            .get(id)
+            .cloned()
+            .ok_or_else(|| SyntaraError::Conflict("plugin is not running".to_owned()))?;
+        client.call_tool(tool, arguments).await
+    }
+
+    pub async fn uninstall(&self, id: &str) -> Result<()> {
+        if let Some(client) = self.clients.write().await.remove(id) {
+            let _ = client.close().await;
+        }
+        let record = self.load(id).await?;
+        if record.install_dir.starts_with(&self.data_dir) {
+            let _ = tokio::fs::remove_dir_all(&record.install_dir).await;
+        }
+        self.db.delete_plugin(id).await
+    }
+
+    pub async fn close_all(&self) {
+        let clients: Vec<Arc<syntara_mcp::client::McpClient>> = {
+            let mut map = self.clients.write().await;
+            map.drain().map(|(_, client)| client).collect()
+        };
+        for client in clients {
+            let _ = client.close().await;
+        }
+    }
+}
+
+fn checksum(manifest: &Path, entry: &Path) -> Result<String> {
+    let mut hasher = Sha256::new();
+    hasher.update(std::fs::read(manifest)?);
+    hasher.update([0u8]);
+    hasher.update(std::fs::read(entry)?);
+    Ok(hex::encode(hasher.finalize()))
+}
+
+fn verify_checksum(record: &PluginRecord) -> Result<()> {
+    let manifest = record.install_dir.join("plugin.json");
+    let entry = record.install_dir.join(&record.manifest.entrypoint);
+    let actual = checksum(&manifest, &entry)?;
+    if actual != record.checksum {
+        return Err(SyntaraError::Forbidden(
+            "plugin files changed after installation; reinstall the plugin".to_owned(),
+        ));
+    }
+    Ok(())
+}
+
+fn copy_dir(source: &Path, target: &Path) -> Result<()> {
+    for entry in std::fs::read_dir(source)? {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        let target_path = target.join(entry.file_name());
+        if file_type.is_symlink() {
+            return Err(SyntaraError::Forbidden(
+                "plugin source contains a symbolic link".to_owned(),
+            ));
+        }
+        if file_type.is_dir() {
+            std::fs::create_dir_all(&target_path)?;
+            copy_dir(&entry.path(), &target_path)?;
+        } else if file_type.is_file() {
+            std::fs::copy(entry.path(), &target_path)?;
+        }
+    }
+    Ok(())
+}

@@ -42,7 +42,7 @@
 - Mission cancellation and retry policies across parallel batches.
 - Mission resume after process kill, idempotence tests.
 
-## 0.9.0 — Extensions
+## 0.9.0 — Extensions (plugins shipped, marketplace pending)
 
 - Signed plugin manifest, permission scopes, isolated process host.
 - Skills, SDK templates, local marketplace index.

@@ -197,4 +197,34 @@ async function callConnector(id) {
 }
 Object.assign(S, { openConnectorModal, createConnector, connectorTest, deleteConnector, openConnectorRequest, callConnector, startConnectorOAuth, openOAuthUrl });
 
+
+// ---------------------------------------------------------------- plugins
+async function renderPlugins(root) {
+  const data = await api('/plugins');
+  state.plugins.items = data.plugins || [];
+  root.innerHTML = `<div class="page-head"><div><h2>Plugins</h2><p>Plugins locaux exécutés dans un processus séparé via MCP stdio. Installation explicite, checksum, permissions déclarées ; aucun démarrage automatique.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openPluginInstall()">Installer un plugin</button></div></div>
+    <div class="grid cols-2">${state.plugins.items.length ? state.plugins.items.map((p) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(p.name)} <span class="badge mono">v${esc(p.version)}</span></div><div class="spacer"></div>${badge(p.status === 'running' ? 'active' : p.status === 'error' ? 'failed' : p.enabled ? 'ready' : 'paused', p.status === 'running' ? 'success' : p.status === 'error' ? 'danger' : 'warning')}</div><p class="small muted">${esc(p.description || '')}</p><div class="row wrap">${p.permissions.length ? p.permissions.map((perm) => `<span class="badge warning mono">${esc(perm)}</span>`).join('') : '<span class="badge">aucune permission déclarée</span>'}<span class="badge mono">${esc(p.checksum.slice(0, 12))}…</span></div><div class="row wrap mt">${p.tools.map((t) => `<span class="badge violet mono">${esc(t.name)}</span>`).join('')}</div>${p.last_error ? `<div class="small" style="color:var(--danger);margin-top:6px">${esc(p.last_error)}</div>` : ''}<div class="row mt">${p.enabled ? `<button class="btn small" onclick="S.disablePlugin('${p.id}')">Désactiver</button>` : `<button class="btn small" onclick="S.enablePlugin('${p.id}')">Activer</button>`}${p.status === 'running' ? `<button class="btn small" onclick="S.stopPlugin('${p.id}')">Arrêter</button>` : `<button class="btn primary small" onclick="S.startPlugin('${p.id}')" ${p.enabled ? '' : 'disabled'}>Démarrer</button>`}<button class="btn small" onclick="S.openPluginCall('${p.id}')" ${p.status === 'running' ? '' : 'disabled'}>Appeler</button><div class="spacer"></div><button class="btn danger small" onclick="S.deletePlugin('${p.id}')">Désinstaller</button></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">◇</div><h3>Aucun plugin installé</h3><p>Installez un répertoire contenant <code>plugin.json</code> et un serveur MCP stdio.</p><button class="btn primary mt" onclick="S.openPluginInstall()">Installer</button></div></div>`}</div>`;
+}
+function openPluginInstall() {
+  openModal({ title: 'Installer un plugin local', body: `<p class="small muted">Le dossier doit contenir <code>plugin.json</code> et son entrypoint. Les liens symboliques sont refusés. Les fichiers sont copiés dans le répertoire de données SYNTARA, avec checksum.</p><div class="field"><label>Chemin du dossier</label><input class="input mono" id="plugin-path" placeholder="/chemin/vers/plugin"></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.installPlugin()">Installer</button>` });
+}
+async function installPlugin() {
+  const path = $('#plugin-path').value.trim(); if (!path) return;
+  try { await api('/plugins', { method: 'POST', body: { path } }); closeModal(); toast('Plugin installé.', 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); }
+}
+async function enablePlugin(id) { try { await api(`/plugins/${id}/enable`, { method: 'POST', body: {} }); toast('Plugin activé.'); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function disablePlugin(id) { try { await api(`/plugins/${id}/disable`, { method: 'POST', body: {} }); toast('Plugin désactivé.'); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function startPlugin(id) { try { await api(`/plugins/${id}/start`, { method: 'POST', body: {} }); toast('Plugin démarré.', 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); await renderPage(); } }
+async function stopPlugin(id) { try { await api(`/plugins/${id}/stop`, { method: 'POST', body: {} }); toast('Plugin arrêté.'); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function deletePlugin(id) { if (!(await ask('Désinstaller le plugin', 'Le processus sera arrêté et les fichiers copiés supprimés.', 'Désinstaller', true))) return; try { await api(`/plugins/${id}`, { method: 'DELETE' }); toast('Plugin désinstallé.'); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function openPluginCall(id) {
+  const plugin = state.plugins.items.find((p) => p.id === id);
+  openModal({ title: `Plugin ${plugin?.name || ''}`, body: `<div class="field"><label>Outil</label><select class="select" id="plugin-tool">${(plugin?.tools || []).map((t) => `<option value="${esc(t.name)}">${esc(t.name)} — ${esc(t.description)}</option>`).join('')}</select></div><div class="field"><label>Arguments JSON</label><textarea class="textarea mono" id="plugin-args" style="min-height:130px">{}</textarea></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.callPlugin('${id}')">Appeler</button>` });
+}
+async function callPlugin(id) {
+  let args = {}; try { args = JSON.parse($('#plugin-args').value || '{}'); } catch { return toast('Arguments JSON invalides.', 'error'); }
+  try { const data = await api(`/plugins/${id}/call`, { method: 'POST', body: { tool: $('#plugin-tool').value, arguments: args } }); openModal({ title: 'Résultat plugin', body: `<div class="small muted">Données externes non fiables.</div><div class="code mt">${esc(JSON.stringify(data.result, null, 2))}</div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>` }); } catch (error) { toast(error.message, 'error'); }
+}
+Object.assign(S, { openPluginInstall, installPlugin, enablePlugin, disablePlugin, startPlugin, stopPlugin, deletePlugin, openPluginCall, callPlugin });
+
 boot();

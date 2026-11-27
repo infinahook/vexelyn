@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.8.0] — 2026-11-27
+
+### Added
+
+- `syntara-plugins`: local plugin installer and MCP stdio runtime.
+- Strict `plugin.json` validation: name, version, relative entrypoint, allowed
+  permissions, `mcp-stdio` protocol only.
+- Plugin files copied into the SYNTARA data directory, symlinks refused,
+  SHA-256 checksum verified before every start.
+- Explicit enable/start/stop/disable/uninstall; no auto-run at startup.
+- Plugin Studio, authenticated `/api/v1/plugins/*` API and approval-gated
+  `plugin.call` agent tool.
+- Example `hello` plugin and install/escape tests.
+
+### Limitations
+
+- Declared permissions are descriptive; the plugin process is not
+  seccomp/container sandboxed yet.
+- No signature verification and no marketplace distribution.
+
+### Tests
+
+- 64 tests total: 62 run by default, two ignored live browser/computer tests.
+
 ## [0.7.0] — 2026-11-27
 
 ### Added

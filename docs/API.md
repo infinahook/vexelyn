@@ -100,6 +100,19 @@ All errors use:
 | GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
 | POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
 
+## Plugins
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/plugins` | list / install `{path}` (local directory with plugin.json) |
+| GET/DELETE | `/plugins/{id}` | inspect / uninstall |
+| POST | `/plugins/{id}/enable`, `/disable`, `/start`, `/stop` | lifecycle |
+| GET | `/plugins/{id}/tools` | discovered MCP tools |
+| POST | `/plugins/{id}/call` | `{tool,arguments}` |
+
+Plugins are copied into the data directory and checksummed; install, enable and
+start are separate explicit actions.
+
 ## Connectors
 
 | Method | Path | Description |

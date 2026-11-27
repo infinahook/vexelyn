@@ -489,6 +489,75 @@ impl Database {
             .collect())
     }
 
+    pub async fn save_plugin(
+        &self,
+        id: &str,
+        workspace_id: &str,
+        name: &str,
+        version: &str,
+        enabled: bool,
+        status: &str,
+        data: &serde_json::Value,
+    ) -> Result<()> {
+        let now = time(Utc::now());
+        sqlx::query(
+            "INSERT INTO plugins (id, workspace_id, name, version, status, enabled, data, installed_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               version = excluded.version,
+               status = excluded.status,
+               enabled = excluded.enabled,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(id)
+        .bind(workspace_id)
+        .bind(name)
+        .bind(version)
+        .bind(status)
+        .bind(enabled as i64)
+        .bind(data.to_string())
+        .bind(&now)
+        .bind(&now)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_plugins(&self) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM plugins ORDER BY updated_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn get_plugin(&self, id: &str) -> Result<serde_json::Value> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM plugins WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("plugin {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid plugin row: {error}")))
+    }
+
+    pub async fn delete_plugin(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM plugins WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn save_connector(
         &self,
         id: &str,

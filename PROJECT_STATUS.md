@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.7.0  
+**Version:** 0.8.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -39,6 +39,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | isolated Xvfb + Openbox + Chromium, screenshot, click, type, key, close; live test |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
 | Connectors | INTEGRATED/TESTED | explicit HTTP registry, Vault auth, SSRF-safe request/test, OAuth 2.0/PKCE callback, token refresh; mock OAuth test |
+| Plugins | PARTIAL | local manifest install, checksum, copied files, permissions, MCP stdio process, enable/start/call; no signature or hard sandbox |
 | Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
 
 ## Partial
@@ -64,7 +65,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
 - MCP server mode (SYNTARA exposing its own tools) and resource/prompt support beyond tools.
-- Plugin runtime, signing and marketplace.
+- Plugin signing, hard sandbox (seccomp/container) and marketplace distribution.
 - Voice.
 - Bounded parallel mission scheduler and automatic rollback.
 - AppImage/RPM packages and Windows/macOS builds.
@@ -82,7 +83,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 62 tests (60 run by default, 2 live browser/computer tests ignored in CI).
+last run. Current suite: 64 tests (62 run by default, 2 live browser/computer tests ignored in CI).
 
 ## Known operational constraints
 

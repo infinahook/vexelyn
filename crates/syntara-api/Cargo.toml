@@ -26,6 +26,7 @@ syntara-automation.workspace = true
 syntara-connectors.workspace = true
 syntara-domain.workspace = true
 syntara-mcp.workspace = true
+syntara-plugins.workspace = true
 syntara-runtime.workspace = true
 syntara-store.workspace = true
 syntara-trust.workspace = true

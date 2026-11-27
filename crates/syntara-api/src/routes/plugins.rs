@@ -1,0 +1,130 @@
+use axum::extract::{Path, State};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::Deserialize;
+use std::sync::Arc;
+
+use crate::error::{ApiError, ApiResult};
+use crate::state::AppState;
+
+pub fn router() -> Router<Arc<AppState>> {
+    Router::new()
+        .route("/plugins", get(list).post(install))
+        .route("/plugins/{id}", get(inspect).delete(uninstall))
+        .route("/plugins/{id}/enable", post(enable))
+        .route("/plugins/{id}/disable", post(disable))
+        .route("/plugins/{id}/start", post(start))
+        .route("/plugins/{id}/stop", post(stop))
+        .route("/plugins/{id}/tools", get(tools))
+        .route("/plugins/{id}/call", post(call))
+}
+
+async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "plugins": state.plugins.list().await? }),
+    ))
+}
+
+#[derive(Debug, Deserialize)]
+struct InstallRequest {
+    path: String,
+}
+
+async fn install(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<InstallRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    if request.path.trim().is_empty() {
+        return Err(ApiError::bad_request("plugin directory path is required"));
+    }
+    let plugin = state
+        .plugins
+        .install(std::path::Path::new(&request.path))
+        .await?;
+    Ok(Json(serde_json::json!({ "plugin": plugin })))
+}
+
+async fn inspect(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "plugin": state.plugins.get(&id).await? }),
+    ))
+}
+
+async fn enable(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "plugin": state.plugins.enable(&id).await? }),
+    ))
+}
+
+async fn disable(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "plugin": state.plugins.disable(&id).await? }),
+    ))
+}
+
+async fn start(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let plugin = state.plugins.start(&id).await.map_err(|error| {
+        ApiError::new(
+            axum::http::StatusCode::BAD_GATEWAY,
+            "plugin_start_failed",
+            error.to_string(),
+        )
+    })?;
+    Ok(Json(serde_json::json!({ "plugin": plugin })))
+}
+
+async fn stop(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "plugin": state.plugins.stop(&id).await? }),
+    ))
+}
+
+async fn tools(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let plugin = state.plugins.get(&id).await?;
+    Ok(Json(serde_json::json!({ "tools": plugin.tools })))
+}
+
+#[derive(Debug, Deserialize)]
+struct CallRequest {
+    tool: String,
+    #[serde(default)]
+    arguments: serde_json::Value,
+}
+
+async fn call(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<CallRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let result = state
+        .plugins
+        .call(&id, &request.tool, request.arguments)
+        .await?;
+    Ok(Json(serde_json::json!({ "result": result })))
+}
+
+async fn uninstall(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.uninstall(&id).await?;
+    Ok(Json(serde_json::json!({ "deleted": true })))
+}
