@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.6.0] — 2026-11-27
+
+### Added
+
+- `syntara-connectors`: explicit connector registry persisted in SQLite.
+- Vault-backed bearer credentials (`vault://<id>`), custom headers and default
+  base URLs for GitHub, GitLab, Slack, Notion, Gmail and Calendar.
+- SSRF-safe request execution: host pinning, private-network refusal, no
+  redirects, relative-path enforcement, 2 MiB response cap.
+- Connector Studio page with test and request consoles.
+- Authenticated `/api/v1/connectors/*` API.
+- Approval-gated agent tools `connector.list` and `connector.request`.
+
+### Verified
+
+- Real GitHub API test and `/zen` request succeeded through the connector.
+
+### Limitations
+
+- Interactive OAuth 2.0/PKCE authorization/callback is not shipped yet; use a
+  Vault-stored token/PAT.
+
+### Tests
+
+- 61 tests total: 59 run by default, two ignored live browser/computer tests.
+
 ## [0.5.0] — 2026-11-27
 
 ### Added

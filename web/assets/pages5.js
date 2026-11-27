@@ -152,4 +152,34 @@ async function callMcp(id) {
 }
 Object.assign(S, { openMcpModal, createMcp, connectMcp, disconnectMcp, deleteMcp, openMcpCall, callMcp });
 
+
+// ---------------------------------------------------------------- connectors
+async function renderConnectors(root) {
+  const data = await api('/connectors');
+  state.connectors.items = data.connectors || [];
+  root.innerHTML = `<div class="page-head"><div><h2>Connecteurs</h2><p>Connecteurs HTTP explicites. Les credentials sont des références Vault ; les réponses sont des données externes non fiables. Les flux OAuth interactifs ne sont pas encore livrés.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openConnectorModal()">Ajouter un connecteur</button></div></div>
+    <div class="grid cols-2">${state.connectors.items.length ? state.connectors.items.map((c) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(c.name)}</div><div class="spacer"></div>${badge(c.status === 'ready' ? 'active' : c.status === 'error' ? 'failed' : 'paused', c.status === 'ready' ? 'success' : c.status === 'error' ? 'danger' : 'warning')}</div><div class="small muted mono mt">${esc(c.kind)} · ${esc(c.base_url)}</div>${c.last_error ? `<div class="small" style="color:var(--danger);margin-top:6px">${esc(c.last_error)}</div>` : ''}<div class="row wrap mt"><span class="badge ${c.auth_configured ? 'success' : ''}">${c.auth_configured ? 'auth Vault' : 'sans auth'}</span>${c.header_keys.map((k) => `<span class="badge mono">${esc(k)}</span>`).join('')}</div><div class="row mt"><button class="btn small" onclick="S.connectorTest('${c.id}')">Tester</button><button class="btn primary small" onclick="S.openConnectorRequest('${c.id}')">Requête</button><div class="spacer"></div><button class="btn danger small" onclick="S.deleteConnector('${c.id}')">Suppr.</button></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">⌁</div><h3>Aucun connecteur</h3><p>Configurez une API HTTP, GitHub, GitLab, Slack ou Notion avec une référence Vault.</p></div></div>`}</div>`;
+}
+function openConnectorModal() {
+  openModal({ title: 'Ajouter un connecteur', body: `<div class="form-grid"><div class="field"><label>Nom</label><input class="input" id="conn-name" placeholder="GitHub personnel"></div><div class="field"><label>Type</label><select class="select" id="conn-kind"><option value="generic_http">HTTP générique</option><option value="github">GitHub</option><option value="gitlab">GitLab</option><option value="slack">Slack</option><option value="notion">Notion</option><option value="gmail">Gmail</option><option value="calendar">Calendar</option><option value="webhook">Webhook</option></select></div><div class="field full"><label>Base URL</label><input class="input mono" id="conn-url" placeholder="https://api.github.com"></div><div class="field"><label>Auth (vault://id)</label><input class="input mono" id="conn-auth" placeholder="vault://..."></div><div class="field"><label>Headers (KEY=value, une par ligne)</label><textarea class="textarea mono" id="conn-headers" placeholder="X-Custom=value"></textarea></div></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.createConnector()">Ajouter</button>` });
+}
+async function createConnector() {
+  const headers = {};
+  for (const line of ($('#conn-headers').value || '').split('\n')) { const i = line.indexOf('='); if (i > 0) headers[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+  const body = { name: $('#conn-name').value.trim(), kind: $('#conn-kind').value, base_url: $('#conn-url').value.trim(), auth_ref: $('#conn-auth').value.trim() || null, headers, enabled: true };
+  if (!body.name) return toast('Nom requis.', 'error');
+  try { await api('/connectors', { method: 'POST', body }); closeModal(); toast('Connecteur ajouté.', 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); }
+}
+async function connectorTest(id) { try { const data = await api(`/connectors/${id}/test`, { method: 'POST', body: {} }); toast(`Connecteur OK — HTTP ${data.response.status}`, 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); await renderPage(); } }
+async function deleteConnector(id) { if (!(await ask('Supprimer le connecteur', 'La configuration sera supprimée ; le secret Vault reste intact.', 'Supprimer', true))) return; await api(`/connectors/${id}`, { method: 'DELETE' }); toast('Connecteur supprimé.'); await renderPage(); }
+async function openConnectorRequest(id) {
+  openModal({ title: 'Requête connecteur', wide: true, body: `<div class="form-grid"><div class="field"><label>Méthode</label><select class="select" id="conn-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></div><div class="field"><label>Chemin relatif</label><input class="input mono" id="conn-path" placeholder="/repos/owner/repo"></div><div class="field full"><label>Body</label><textarea class="textarea mono" id="conn-body" placeholder="{...}"></textarea></div></div><div id="conn-result"></div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button><button class="btn primary" onclick="S.callConnector('${id}')">Envoyer</button>` });
+}
+async function callConnector(id) {
+  const body = $('#conn-body').value.trim() || null;
+  try { const data = await api(`/connectors/${id}/request`, { method: 'POST', body: { method: $('#conn-method').value, path: $('#conn-path').value.trim(), body } }); const r = data.response; $('#conn-result').innerHTML = `<div class="divider"></div><div class="row"><span class="badge ${r.status < 400 ? 'success' : 'danger'}">HTTP ${r.status}</span>${r.truncated ? '<span class="badge warning">tronqué</span>' : ''}</div><div class="code mt">${esc(r.body)}</div>`; }
+  catch (error) { toast(error.message, 'error'); }
+}
+Object.assign(S, { openConnectorModal, createConnector, connectorTest, deleteConnector, openConnectorRequest, callConnector });
+
 boot();

@@ -53,6 +53,7 @@ async fn meta(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::
             "files": true,
             "terminal": true,
             "mcp": true,
+            "connectors": true,
             "plugins": false,
         }
     })))

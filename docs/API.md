@@ -100,6 +100,19 @@ All errors use:
 | GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
 | POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
 
+## Connectors
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/connectors` | list/create `{name,kind,base_url,auth_ref,headers}` |
+| GET | `/connectors/kinds` | supported connector kinds |
+| GET/DELETE | `/connectors/{id}` | inspect/delete |
+| POST | `/connectors/{id}/test` | authenticated reachability test |
+| POST | `/connectors/{id}/request` | `{method,path,query,headers,body}` relative to base URL |
+
+Auth values are `vault://<item-id>` references. Requests reject path escapes,
+private targets unless explicitly allowed, redirects and oversized bodies.
+
 ## MCP
 
 | Method | Path | Description |

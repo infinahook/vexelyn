@@ -13,7 +13,7 @@ single purpose.
 | `syntara-runtime`, `syntara-agents`, `syntara-orchestrator` | `crates/syntara-runtime` |
 | `syntara-agent-teams` | domain type + `agent_teams` table + `/teams` API |
 | `syntara-models`, `syntara-providers`, `syntara-cli-drivers` | `crates/syntara-runtime/src/provider.rs` (CLI driver contract separate) |
-| `syntara-tools`, `syntara-connectors` | native tool registry in runtime; OAuth connectors not shipped |
+| `syntara-tools`, `syntara-connectors` | `crates/syntara-connectors` (registry, Vault auth, safe HTTP); OAuth interactive flow pending |
 | `syntara-workflows`, `syntara-workflow-nodes` | `crates/syntara-automation/src/workflow.rs`, `catalog.rs` |
 | `syntara-scheduler`, `syntara-triggers` | `crates/syntara-automation/src/scheduler.rs` |
 | `syntara-computer`, `syntara-browser`, `syntara-workspaces`, `syntara-sandbox` | `crates/syntara-world` (Chromium/CDP + Xvfb desktop); terminal/files in API; container/remote/host sessions pending |

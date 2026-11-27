@@ -489,6 +489,74 @@ impl Database {
             .collect())
     }
 
+    pub async fn save_connector(
+        &self,
+        id: &str,
+        workspace_id: &str,
+        name: &str,
+        kind: &str,
+        enabled: bool,
+        status: &str,
+        data: &serde_json::Value,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO connectors (id, workspace_id, name, kind, enabled, status, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               kind = excluded.kind,
+               enabled = excluded.enabled,
+               status = excluded.status,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(id)
+        .bind(workspace_id)
+        .bind(name)
+        .bind(kind)
+        .bind(enabled as i64)
+        .bind(status)
+        .bind(data.to_string())
+        .bind(time(Utc::now()))
+        .bind(time(Utc::now()))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_connectors(&self) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM connectors ORDER BY updated_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn get_connector(&self, id: &str) -> Result<serde_json::Value> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM connectors WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("connector {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid connector row: {error}")))
+    }
+
+    pub async fn delete_connector(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM connectors WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn save_mcp_server(
         &self,
         id: &str,

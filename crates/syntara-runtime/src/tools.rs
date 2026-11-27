@@ -932,7 +932,7 @@ fn is_public_v6(ip: Ipv6Addr) -> bool {
 
 /// Resolve the host once, reject private targets, and pin the client to the
 /// validated address. This closes the easy DNS-rebinding window.
-async fn build_pinned_client(
+pub async fn build_pinned_client(
     url: &str,
     allow_private: bool,
 ) -> Result<(reqwest::Client, url::Url)> {

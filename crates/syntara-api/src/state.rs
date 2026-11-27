@@ -5,6 +5,7 @@ use std::sync::Arc;
 use std::time::Instant;
 use syntara_automation::scheduler::Scheduler;
 use syntara_automation::workflow::WorkflowEngine;
+use syntara_connectors::manager::ConnectorManager;
 use syntara_domain::config::AppConfig;
 use syntara_domain::error::Result;
 use syntara_domain::events::EventEnvelope;
@@ -38,6 +39,7 @@ pub struct AppState {
     pub browser: Arc<BrowserManager>,
     pub computer: Arc<ComputerManager>,
     pub mcp: Arc<McpManager>,
+    pub connectors: Arc<ConnectorManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -97,6 +99,12 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         vault.clone(),
         workspace.id.to_string(),
     ));
+    let connectors = Arc::new(ConnectorManager::new(
+        db.clone(),
+        vault.clone(),
+        workspace.id.to_string(),
+        config.security.allow_private_http,
+    ));
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
         tool_registry.register(tool);
@@ -105,6 +113,9 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         tool_registry.register(tool);
     }
     for tool in syntara_mcp::mcp_tools(mcp.clone()) {
+        tool_registry.register(tool);
+    }
+    for tool in syntara_connectors::connector_tools(connectors.clone()) {
         tool_registry.register(tool);
     }
     let tools = Arc::new(ToolExecutor::new(
@@ -163,6 +174,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         browser,
         computer,
         mcp,
+        connectors,
         events,
         token,
         started_at: Instant::now(),

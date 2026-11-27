@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.5.0  
+**Version:** 0.6.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -38,6 +38,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | isolated Xvfb + Openbox + Chromium, screenshot, click, type, key, close; live test |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
+| Connectors | PARTIAL | explicit HTTP registry, Vault auth, SSRF-safe request/test API and Studio; interactive OAuth not shipped |
 | Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
 
 ## Partial
@@ -60,9 +61,9 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 
 - Computer container/remote/host modes (host stays disabled by default).
 - Persistent browser/computer profiles and per-agent ownership.
-- OAuth connectors (Gmail, Calendar, GitHub, Slack, Notion, etc.).
-- Universal HTTP connector as a first-class connector (the safer agent tools
-  `http.fetch` / `http.request` exist).
+- Interactive OAuth 2.0/PKCE flow with callback UI (connector entries use Vault
+  tokens/PATs for now).
+- Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - MCP server mode (SYNTARA exposing its own tools) and resource/prompt support beyond tools.
 - Plugin runtime, signing and marketplace.
 - Voice.
@@ -82,7 +83,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 59 tests (57 run by default, 2 live browser/computer tests ignored in CI).
+last run. Current suite: 61 tests (59 run by default, 2 live browser/computer tests ignored in CI).
 
 ## Known operational constraints
 

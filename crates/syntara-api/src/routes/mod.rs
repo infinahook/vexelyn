@@ -1,6 +1,7 @@
 pub mod agents;
 pub mod browser;
 pub mod computer;
+pub mod connectors;
 pub mod core;
 pub mod files;
 pub mod knowledge;
@@ -21,6 +22,7 @@ use crate::state::AppState;
 pub fn api_router() -> Router<Arc<AppState>> {
     Router::new()
         .merge(core::router())
+        .merge(connectors::router())
         .merge(files::router())
         .merge(agents::router())
         .merge(browser::router())

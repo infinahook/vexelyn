@@ -23,6 +23,7 @@ serde_json.workspace = true
 sha2.workspace = true
 subtle = "2.6"
 syntara-automation.workspace = true
+syntara-connectors.workspace = true
 syntara-domain.workspace = true
 syntara-mcp.workspace = true
 syntara-runtime.workspace = true
