@@ -8,6 +8,10 @@ description = "SYNTARA connector registry and safe HTTP execution"
 
 [dependencies]
 async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+rand.workspace = true
+sha2.workspace = true
 futures.workspace = true
 reqwest.workspace = true
 serde.workspace = true

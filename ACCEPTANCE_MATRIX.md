@@ -11,7 +11,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | 4 | Approval | PARTIAL | policy, fingerprint, approve/reject API, workflow pause/resume code | not yet exercised with a real external side effect |
 | 5 | Workflow | VERIFIED (manual/API) | created a 2-node DAG, ran it, output persisted | UI canvas run verified visually |
 | 6 | Memory | PARTIAL | create/search/delete API; restart persistence via SQLite | not yet automated E2E across restart |
-| 7 | Connector | PARTIAL | real GitHub API test and `/zen` request through the connector; Vault auth supported | OAuth authorization/callback flow not shipped; no live token test |
+| 7 | Connector | VERIFIED (mock OAuth) | GitHub API test, `/zen` request, OAuth authorization URL, S256 PKCE, callback token exchange, Bearer use and refresh path | no real provider client credentials |
 | 8 | Recovery | TESTED (unit) | interrupted mission/task recovery marks non-idempotent tasks uncertain | not yet tested against a killed real process |
 | 9 | Security | PARTIAL | auth, path traversal, SSRF classification, vault ciphertext, audit tamper, approval drift | no browser injection test; no plugin sandbox |
 | 10 | Installation | VERIFIED (user-local) | installer script, desktop entry, systemd user unit, installed binaries, service active, Studio loaded, `syntara doctor` green; .deb built and extract-checked | .deb not installed system-wide (user-local chosen to avoid root) |

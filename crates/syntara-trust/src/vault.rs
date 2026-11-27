@@ -251,6 +251,53 @@ impl VaultService {
 
     /// Resolve a secret for an authorized operation. Callers must never place
     /// the returned value in a model prompt, log or SSE event.
+    /// Re-encrypt an existing item in place. Used for OAuth token refresh; the
+    /// item id and metadata stay stable.
+    pub async fn update_secret(
+        &self,
+        id: &VaultItemId,
+        secret: &str,
+        actor: &str,
+    ) -> Result<VaultItem> {
+        if secret.is_empty() {
+            return Err(SyntaraError::Validation(
+                "vault secret cannot be empty".to_owned(),
+            ));
+        }
+        let key = self.ensure_unlocked().await?;
+        let mut record = self.db.get_vault_record(id).await?;
+        let aad = format!("{}:{}", record.id, record.kind);
+        let nonce = random_nonce();
+        record.ciphertext = encrypt(&key, &nonce, aad.as_bytes(), secret.as_bytes())?;
+        record.nonce = nonce.to_vec();
+        record.updated_at = Utc::now();
+        self.db.put_vault_item(&record).await?;
+        self.db
+            .log_vault_access(Some(id), actor, "update", true)
+            .await?;
+        crate::audit::AuditService::new(self.db.clone())
+            .record(
+                &record.workspace_id,
+                "vault.item_updated",
+                actor,
+                "vault.update",
+                Some(&id.to_string()),
+                Some("allowed"),
+                serde_json::json!({ "name": record.name, "kind": record.kind }),
+            )
+            .await?;
+        Ok(VaultItem {
+            id: record.id,
+            workspace_id: record.workspace_id,
+            name: record.name,
+            kind: record.kind,
+            metadata: record.metadata,
+            created_at: record.created_at,
+            updated_at: record.updated_at,
+            last_used_at: record.last_used_at,
+        })
+    }
+
     pub async fn reveal(
         &self,
         id: &VaultItemId,

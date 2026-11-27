@@ -7,6 +7,7 @@ pub mod files;
 pub mod knowledge;
 pub mod mcp;
 pub mod missions;
+pub mod oauth;
 pub mod providers;
 pub mod schedules;
 pub mod teams;
@@ -23,6 +24,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
     Router::new()
         .merge(core::router())
         .merge(connectors::router())
+        .merge(oauth::router())
         .merge(files::router())
         .merge(agents::router())
         .merge(browser::router())

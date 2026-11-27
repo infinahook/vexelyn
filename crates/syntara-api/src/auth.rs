@@ -12,7 +12,11 @@ use crate::state::AppState;
 pub const COOKIE_NAME: &str = "syntara_session";
 
 fn is_public_path(path: &str) -> bool {
-    path == "/" || path == "/healthz" || path == "/favicon.ico" || path.starts_with("/assets/")
+    path == "/"
+        || path == "/healthz"
+        || path == "/favicon.ico"
+        || path == "/api/v1/oauth/callback"
+        || path.starts_with("/assets/")
 }
 
 fn host_allowed(state: &AppState, headers: &HeaderMap) -> bool {

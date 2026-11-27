@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.0] — 2026-11-27
+
+### Added
+
+- OAuth 2.0 Authorization Code + PKCE (S256) for connectors.
+- One-time, expiring OAuth state; authorization URL generation.
+- Public callback `/api/v1/oauth/callback` protected by state/PKCE, not a
+  cookie.
+- Token exchange, refresh-token flow, Vault token storage and in-place refresh.
+- Connector Studio OAuth fields, "Connecter OAuth" action and callback page.
+
+### Tests
+
+- Mock OAuth token/resource servers verify PKCE, code exchange, Vault storage,
+  Bearer use and callback flow.
+- 62 tests total: 60 run by default, two ignored live browser/computer tests.
+
 ## [0.6.0] — 2026-11-27
 
 ### Added

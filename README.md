@@ -18,7 +18,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.6.0 — connectors release.** The core vertical slice works and is tested:
+**v0.7.0 — OAuth connectors release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, and an explicit
@@ -52,8 +52,8 @@ simulated.
 - **MCP** — stdio and HTTP JSON-RPC client, explicit connection, tool discovery,
   authenticated call API and approval-gated agent tools.
 - **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
-  Vault-backed auth, SSRF-safe requests, test and request API/Studio. Full
-  interactive OAuth flows are not shipped yet.
+  Vault-backed auth, SSRF-safe requests, OAuth 2.0 + PKCE authorization and
+  callback, token refresh, test and request API/Studio.
 - **Files, terminal, browser & computer** — confined file explorer, a real PTY
   WebSocket, isolated Chromium sessions driven over CDP, and an isolated Xvfb
   desktop with screenshot, click, type and key actions.
@@ -131,8 +131,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.6.0_amd64.deb`
-- `syntara-0.6.0-linux-x86_64.tar.gz`
+- `syntara_0.7.0_amd64.deb`
+- `syntara-0.7.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

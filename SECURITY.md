@@ -57,6 +57,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   mode remains disabled.
 - Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
+- OAuth uses Authorization Code + PKCE S256, a one-time expiring state, an
+  exact redirect URI and Vault-stored tokens. The callback route is public but
+  grants nothing without a valid state and code.
 - Connectors use a configured base URL and relative paths; path escapes, private
   network targets (unless explicitly allowed), redirects and oversized bodies
   are refused. Tokens are Vault references. Interactive OAuth is not shipped.

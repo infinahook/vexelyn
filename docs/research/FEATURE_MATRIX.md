@@ -19,7 +19,7 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F10 | Terminal | OpenMausBot, NOD | faux terminal possible | PTY réel, sessions, signaux | portable-pty | intégration | P1 | INTEGRATED |
 | F11 | Fichiers | NOD local-files | TOCTOU | racines, canonicalisation, refus liens | Rust | sécurité | P0 | TESTED |
 | F12 | Workflows | NOD/n8n héritage | UI lourde | moteur DAG + éditeur SVG | Rust + JS | unit + E2E | P0 | DESIGNED |
-| F13 | Connecteurs | OpenMausBot Composio, NOD apps | dépendances externes | registre HTTP/GitHub/GitLab/Slack/Notion, auth Vault, SSRF | Rust | mock + réel | P1 | INTEGRATED |
+| F13 | Connecteurs | OpenMausBot Composio, NOD apps | dépendances externes | registre HTTP, auth Vault, OAuth PKCE, SSRF | Rust | mock + réel | P1 | INTEGRATED |
 | F14 | MCP | NOD | outils non fiables | client stdio/HTTP, outils « external trust », appels approuvés | Rust, JSON-RPC | mock + réel | P1 | INTEGRATED |
 | F15 | Mémoire | NOD | auto-mémoire risquée | 8 couches, provenance, confiance | SQLite FTS5 | unit + sécurité | P0 | DESIGNED |
 | F16 | Knowledge | NOD partiel | formats limités | ingestion multi-format, chunks, citations | Rust | intégration | P1 | DESIGNED |

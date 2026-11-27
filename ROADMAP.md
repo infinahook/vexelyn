@@ -27,14 +27,14 @@
 - Observation stream with redaction and backpressure.
 - E2E scenario 8 on an isolated session.
 
-## 0.5.0 — Connectors (shipped, partial)
+## 0.5.0 — Connectors (shipped)
 
 - OAuth 2.0 + PKCE, refresh/revoke, Vault-held tokens, scope display.
 - Gmail, Google Calendar, GitHub, Slack, Notion, generic HTTP connector.
 - MCP client over stdio/SSE, tools marked external-untrusted, server mode.
 - SSRF/DNS tests per connector.
 
-## 0.7.0 — Teams & collaboration
+## 0.8.0 — Teams & collaboration
 
 - Inter-agent mailbox with explicit grants and audit.
 - Team templates: research, dev, marketing, admin, analysis, finance, support,
@@ -42,13 +42,13 @@
 - Mission cancellation and retry policies across parallel batches.
 - Mission resume after process kill, idempotence tests.
 
-## 0.8.0 — Extensions
+## 0.9.0 — Extensions
 
 - Signed plugin manifest, permission scopes, isolated process host.
 - Skills, SDK templates, local marketplace index.
 - Import/export of agents, teams and workflows.
 
-## 0.9.0 — Distribution
+## 1.0.0 — Distribution
 
 - `.deb`, `.rpm`, Arch package, AppImage, portable tarball.
 - GitHub Actions matrix, reproducible releases, checksums.

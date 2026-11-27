@@ -22,7 +22,7 @@ TESTED · VERIFIED · BLOCKED.
 | 15 | Workflow engine | TESTED | DAG, branches, HTTP/files/LLM/agent/approval nodes |
 | 16 | Workflow canvas | INTEGRATED | drag nodes, add links, config, save, run |
 | 17 | AI workflow generation | IMPLEMENTED | JSON schema, validation, always Draft |
-| 18 | Connectors (OAuth) | PARTIAL | token/PAT connector registry; OAuth 2.0 PKCE flow pending |
+| 18 | Connectors (OAuth) | INTEGRATED/TESTED | authorization URL, S256 PKCE, one-time state, callback, token exchange, refresh, Vault storage |
 | 19 | HTTP tool | TESTED | SSRF filter, pinned DNS, no redirects |
 | 20 | MCP | INTEGRATED/TESTED | stdio/HTTP client, initialize, tools/list, tools/call, API/Studio, approval-gated `mcp.call`; mock server test |
 | 21 | Plugins/marketplace | NOT_STARTED | capability false; no downloaded code executed |
@@ -42,6 +42,6 @@ TESTED · VERIFIED · BLOCKED.
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
-| 38 | Tests | 61 | unit + API integration; 2 live browser/computer tests ignored by default |
+| 38 | Tests | 62 | unit + API integration; 2 live browser/computer tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

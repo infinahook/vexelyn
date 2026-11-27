@@ -4,7 +4,7 @@ use axum::{Json, Router};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use syntara_connectors::manager::{ConnectorConfig, ConnectorKind};
+use syntara_connectors::manager::{ConnectorConfig, ConnectorKind, OAuthConfig};
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
@@ -15,6 +15,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/connectors/kinds", get(kinds))
         .route("/connectors/{id}", get(inspect).delete(delete))
         .route("/connectors/{id}/test", post(test))
+        .route("/connectors/{id}/oauth/start", post(oauth_start))
         .route("/connectors/{id}/request", post(request))
 }
 
@@ -50,6 +51,8 @@ struct CreateConnector {
     auth_ref: Option<String>,
     #[serde(default)]
     headers: BTreeMap<String, String>,
+    #[serde(default)]
+    oauth: Option<OAuthConfig>,
     #[serde(default = "default_enabled")]
     enabled: bool,
 }
@@ -69,6 +72,7 @@ async fn create(
         base_url: request.base_url,
         auth_ref: request.auth_ref,
         headers: request.headers,
+        oauth: request.oauth,
         enabled: request.enabled,
         status: "unconfigured".to_owned(),
         last_error: None,
@@ -92,6 +96,14 @@ async fn delete(
 ) -> ApiResult<Json<serde_json::Value>> {
     state.connectors.delete(&id).await?;
     Ok(Json(serde_json::json!({ "deleted": true })))
+}
+
+async fn oauth_start(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let start = state.connectors.start_oauth(&id).await?;
+    Ok(Json(serde_json::json!({ "oauth": start })))
 }
 
 async fn test(

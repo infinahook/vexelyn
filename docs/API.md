@@ -109,6 +109,8 @@ All errors use:
 | GET/DELETE | `/connectors/{id}` | inspect/delete |
 | POST | `/connectors/{id}/test` | authenticated reachability test |
 | POST | `/connectors/{id}/request` | `{method,path,query,headers,body}` relative to base URL |
+| POST | `/connectors/{id}/oauth/start` | authorization URL + one-time state |
+| GET | `/oauth/callback` | public OAuth callback (state + PKCE validated) |
 
 Auth values are `vault://<item-id>` references. Requests reject path escapes,
 private targets unless explicitly allowed, redirects and oversized bodies.

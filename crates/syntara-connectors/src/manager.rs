@@ -1,6 +1,11 @@
+use base64::Engine;
+use chrono::{Duration, Utc};
+use rand::RngCore;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
+use std::time::Duration as StdDuration;
 use syntara_domain::error::{Result, SyntaraError};
 use syntara_domain::ids::VaultItemId;
 use syntara_runtime::tools::build_pinned_client;
@@ -49,6 +54,48 @@ impl ConnectorKind {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OAuthConfig {
+    pub authorization_url: String,
+    pub token_url: String,
+    pub client_id: String,
+    #[serde(default)]
+    pub client_secret_ref: Option<String>,
+    #[serde(default)]
+    pub scopes: Vec<String>,
+    #[serde(default = "default_redirect")]
+    pub redirect_uri: String,
+}
+
+fn default_redirect() -> String {
+    "http://127.0.0.1:8787/api/v1/oauth/callback".to_owned()
+}
+
+impl OAuthConfig {
+    fn validate(&self) -> Result<()> {
+        for (label, value) in [
+            ("authorization_url", &self.authorization_url),
+            ("token_url", &self.token_url),
+            ("redirect_uri", &self.redirect_uri),
+        ] {
+            let url = Url::parse(value).map_err(|_| {
+                SyntaraError::Validation(format!("OAuth {label} is not a valid URL"))
+            })?;
+            if !matches!(url.scheme(), "http" | "https") {
+                return Err(SyntaraError::Validation(format!(
+                    "OAuth {label} must use http or https"
+                )));
+            }
+        }
+        if self.client_id.trim().is_empty() {
+            return Err(SyntaraError::Validation(
+                "OAuth client_id is required".to_owned(),
+            ));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConnectorConfig {
     pub id: String,
     pub name: String,
@@ -58,6 +105,8 @@ pub struct ConnectorConfig {
     pub auth_ref: Option<String>,
     #[serde(default)]
     pub headers: BTreeMap<String, String>,
+    #[serde(default)]
+    pub oauth: Option<OAuthConfig>,
     #[serde(default)]
     pub enabled: bool,
     #[serde(default)]
@@ -86,6 +135,9 @@ impl ConnectorConfig {
                 "credentials in connector URLs are not allowed".to_owned(),
             ));
         }
+        if let Some(oauth) = &self.oauth {
+            oauth.validate()?;
+        }
         Ok(())
     }
 }
@@ -97,6 +149,10 @@ pub struct ConnectorView {
     pub kind: ConnectorKind,
     pub base_url: String,
     pub auth_configured: bool,
+    pub oauth_configured: bool,
+    pub oauth_connected: bool,
+    pub oauth_authorization_url: Option<String>,
+    pub oauth_scopes: Vec<String>,
     pub header_keys: Vec<String>,
     pub enabled: bool,
     pub status: String,
@@ -112,6 +168,17 @@ impl ConnectorView {
             kind: config.kind,
             base_url: config.base_url.clone(),
             auth_configured: config.auth_ref.is_some(),
+            oauth_configured: config.oauth.is_some(),
+            oauth_connected: config.oauth.is_some() && config.auth_ref.is_some(),
+            oauth_authorization_url: config
+                .oauth
+                .as_ref()
+                .map(|oauth| oauth.authorization_url.clone()),
+            oauth_scopes: config
+                .oauth
+                .as_ref()
+                .map(|oauth| oauth.scopes.clone())
+                .unwrap_or_default(),
             header_keys: config.headers.keys().cloned().collect(),
             enabled: config.enabled,
             status: config.status.clone(),
@@ -135,6 +202,33 @@ pub struct ConnectorManager {
     workspace_id: String,
     allow_private: bool,
     max_bytes: usize,
+    oauth_states: tokio::sync::RwLock<HashMap<String, PendingOAuth>>,
+}
+
+struct PendingOAuth {
+    connector_id: String,
+    verifier: String,
+    redirect_uri: String,
+    created_at: std::time::Instant,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct TokenSet {
+    access_token: String,
+    #[serde(default)]
+    refresh_token: Option<String>,
+    #[serde(default)]
+    token_type: String,
+    #[serde(default)]
+    scope: String,
+    #[serde(default)]
+    expires_at: Option<chrono::DateTime<Utc>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OAuthStart {
+    pub authorization_url: String,
+    pub state: String,
 }
 
 impl ConnectorManager {
@@ -150,6 +244,7 @@ impl ConnectorManager {
             workspace_id,
             allow_private,
             max_bytes: 2 * 1024 * 1024,
+            oauth_states: tokio::sync::RwLock::new(HashMap::new()),
         }
     }
 
@@ -210,20 +305,230 @@ impl ConnectorManager {
         self.db.delete_connector(id).await
     }
 
+    pub async fn start_oauth(&self, id: &str) -> Result<OAuthStart> {
+        let config = self.load(id).await?;
+        let oauth = config.oauth.as_ref().ok_or_else(|| {
+            SyntaraError::Validation("connector has no OAuth configuration".to_owned())
+        })?;
+        oauth.validate()?;
+        let mut verifier_bytes = [0u8; 32];
+        rand::rngs::OsRng.fill_bytes(&mut verifier_bytes);
+        let verifier = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(verifier_bytes);
+        let challenge = base64::engine::general_purpose::URL_SAFE_NO_PAD
+            .encode(Sha256::digest(verifier.as_bytes()));
+        let mut state_bytes = [0u8; 24];
+        rand::rngs::OsRng.fill_bytes(&mut state_bytes);
+        let state = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(state_bytes);
+        let mut url = Url::parse(&oauth.authorization_url).map_err(|error| {
+            SyntaraError::Validation(format!("invalid authorization URL: {error}"))
+        })?;
+        {
+            let mut query = url.query_pairs_mut();
+            query.append_pair("response_type", "code");
+            query.append_pair("client_id", &oauth.client_id);
+            query.append_pair("redirect_uri", &oauth.redirect_uri);
+            query.append_pair("state", &state);
+            query.append_pair("code_challenge", &challenge);
+            query.append_pair("code_challenge_method", "S256");
+            if !oauth.scopes.is_empty() {
+                query.append_pair("scope", &oauth.scopes.join(" "));
+            }
+        }
+        self.oauth_states.write().await.insert(
+            state.clone(),
+            PendingOAuth {
+                connector_id: id.to_owned(),
+                verifier,
+                redirect_uri: oauth.redirect_uri.clone(),
+                created_at: std::time::Instant::now(),
+            },
+        );
+        Ok(OAuthStart {
+            authorization_url: url.to_string(),
+            state,
+        })
+    }
+
+    pub async fn complete_oauth(&self, state: &str, code: &str) -> Result<ConnectorView> {
+        let pending = self
+            .oauth_states
+            .write()
+            .await
+            .remove(state)
+            .ok_or_else(|| {
+                SyntaraError::ApprovalInvalid("unknown or expired OAuth state".to_owned())
+            })?;
+        if pending.created_at.elapsed() > StdDuration::from_secs(600) {
+            return Err(SyntaraError::ApprovalInvalid(
+                "OAuth state expired".to_owned(),
+            ));
+        }
+        let mut config = self.load(&pending.connector_id).await?;
+        let oauth = config.oauth.clone().ok_or_else(|| {
+            SyntaraError::Validation("connector has no OAuth configuration".to_owned())
+        })?;
+        let token = self
+            .exchange_code(&oauth, code, &pending.verifier, &pending.redirect_uri)
+            .await?;
+        let token_json = serde_json::to_string(&token)?;
+        let workspace = syntara_domain::ids::WorkspaceId::from(self.workspace_id.clone());
+        let item = if let Some(reference) = &config.auth_ref {
+            self.vault
+                .update_secret(
+                    &VaultItemId::from(reference.trim_start_matches("vault://")),
+                    &token_json,
+                    "oauth",
+                )
+                .await?
+        } else {
+            self.vault
+                .put(
+                    &workspace,
+                    &format!("OAuth {}", config.name),
+                    "oauth_token",
+                    &token_json,
+                    serde_json::json!({ "connector_id": config.id }),
+                )
+                .await?
+        };
+        config.auth_ref = Some(format!("vault://{}", item.id));
+        config.status = "ready".to_owned();
+        config.last_error = None;
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
+    }
+
+    async fn exchange_code(
+        &self,
+        oauth: &OAuthConfig,
+        code: &str,
+        verifier: &str,
+        redirect_uri: &str,
+    ) -> Result<TokenSet> {
+        let mut form = vec![
+            ("grant_type".to_owned(), "authorization_code".to_owned()),
+            ("code".to_owned(), code.to_owned()),
+            ("redirect_uri".to_owned(), redirect_uri.to_owned()),
+            ("client_id".to_owned(), oauth.client_id.clone()),
+            ("code_verifier".to_owned(), verifier.to_owned()),
+        ];
+        if let Some(secret) = self.client_secret(oauth).await? {
+            form.push(("client_secret".to_owned(), secret));
+        }
+        self.token_request(&oauth.token_url, form).await
+    }
+
+    async fn refresh(&self, oauth: &OAuthConfig, refresh_token: &str) -> Result<TokenSet> {
+        let mut form = vec![
+            ("grant_type".to_owned(), "refresh_token".to_owned()),
+            ("refresh_token".to_owned(), refresh_token.to_owned()),
+            ("client_id".to_owned(), oauth.client_id.clone()),
+        ];
+        if let Some(secret) = self.client_secret(oauth).await? {
+            form.push(("client_secret".to_owned(), secret));
+        }
+        self.token_request(&oauth.token_url, form).await
+    }
+
+    async fn client_secret(&self, oauth: &OAuthConfig) -> Result<Option<String>> {
+        match &oauth.client_secret_ref {
+            Some(reference) => Ok(Some(
+                self.vault
+                    .reveal(
+                        &VaultItemId::from(reference.trim_start_matches("vault://")),
+                        "oauth",
+                        "OAuth client secret",
+                    )
+                    .await?
+                    .to_string(),
+            )),
+            None => Ok(None),
+        }
+    }
+
+    async fn token_request(
+        &self,
+        token_url: &str,
+        form: Vec<(String, String)>,
+    ) -> Result<TokenSet> {
+        let (client, url) = build_pinned_client(token_url, self.allow_private).await?;
+        let response =
+            client.post(url).form(&form).send().await.map_err(|error| {
+                SyntaraError::Tool(format!("OAuth token request failed: {error}"))
+            })?;
+        let status = response.status();
+        let body = response.text().await.unwrap_or_default();
+        if !status.is_success() {
+            return Err(SyntaraError::Tool(format!(
+                "OAuth token endpoint returned HTTP {status}: {}",
+                body.chars().take(300).collect::<String>()
+            )));
+        }
+        let value: serde_json::Value = serde_json::from_str(&body).map_err(|error| {
+            SyntaraError::Tool(format!("invalid OAuth token response: {error}"))
+        })?;
+        let access_token = value
+            .get("access_token")
+            .and_then(|value| value.as_str())
+            .ok_or_else(|| SyntaraError::Tool("OAuth response has no access_token".to_owned()))?;
+        let expires_in = value.get("expires_in").and_then(|value| value.as_i64());
+        let expires_at = expires_in.map(|seconds| Utc::now() + Duration::seconds(seconds));
+        Ok(TokenSet {
+            access_token: access_token.to_owned(),
+            refresh_token: value
+                .get("refresh_token")
+                .and_then(|value| value.as_str())
+                .map(str::to_owned),
+            token_type: value
+                .get("token_type")
+                .and_then(|value| value.as_str())
+                .unwrap_or("Bearer")
+                .to_owned(),
+            scope: value
+                .get("scope")
+                .and_then(|value| value.as_str())
+                .unwrap_or("")
+                .to_owned(),
+            expires_at,
+        })
+    }
+
     async fn auth_token(&self, config: &ConnectorConfig) -> Result<Option<String>> {
         let Some(reference) = &config.auth_ref else {
             return Ok(None);
         };
-        let id = reference.trim_start_matches("vault://");
-        let token = self
+        let id = VaultItemId::from(reference.trim_start_matches("vault://"));
+        let raw = self
             .vault
-            .reveal(
-                &VaultItemId::from(id),
-                "connector",
-                &format!("connector {}", config.name),
-            )
+            .reveal(&id, "connector", &format!("connector {}", config.name))
             .await?;
-        Ok(Some(token.to_string()))
+        let Ok(mut token) = serde_json::from_str::<TokenSet>(&raw) else {
+            return Ok(Some(raw.to_string()));
+        };
+        let needs_refresh = token
+            .expires_at
+            .is_some_and(|expiry| expiry <= Utc::now() + Duration::seconds(30));
+        if needs_refresh {
+            let oauth = config.oauth.as_ref().ok_or_else(|| {
+                SyntaraError::ApprovalInvalid(
+                    "OAuth token expired and no OAuth config exists".to_owned(),
+                )
+            })?;
+            let refresh_token = token.refresh_token.clone().ok_or_else(|| {
+                SyntaraError::ApprovalInvalid(
+                    "OAuth token expired and no refresh token exists".to_owned(),
+                )
+            })?;
+            let mut refreshed = self.refresh(oauth, &refresh_token).await?;
+            if refreshed.refresh_token.is_none() {
+                refreshed.refresh_token = Some(refresh_token);
+            }
+            self.vault
+                .update_secret(&id, &serde_json::to_string(&refreshed)?, "oauth")
+                .await?;
+            token = refreshed;
+        }
+        Ok(Some(token.access_token))
     }
 
     pub async fn test(&self, id: &str) -> Result<ConnectorResponse> {
