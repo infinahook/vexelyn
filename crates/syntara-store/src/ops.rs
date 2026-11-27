@@ -489,6 +489,77 @@ impl Database {
             .collect())
     }
 
+    pub async fn save_mcp_server(
+        &self,
+        id: &str,
+        workspace_id: &str,
+        name: &str,
+        transport: &str,
+        endpoint: Option<&str>,
+        enabled: bool,
+        status: &str,
+        data: &serde_json::Value,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO mcp_servers (id, workspace_id, name, transport, endpoint, enabled, status, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               transport = excluded.transport,
+               endpoint = excluded.endpoint,
+               enabled = excluded.enabled,
+               status = excluded.status,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(id)
+        .bind(workspace_id)
+        .bind(name)
+        .bind(transport)
+        .bind(endpoint)
+        .bind(enabled as i64)
+        .bind(status)
+        .bind(data.to_string())
+        .bind(time(Utc::now()))
+        .bind(time(Utc::now()))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_mcp_servers(&self) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM mcp_servers ORDER BY updated_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn get_mcp_server(&self, id: &str) -> Result<serde_json::Value> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM mcp_servers WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("MCP server {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid MCP server row: {error}")))
+    }
+
+    pub async fn delete_mcp_server(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM mcp_servers WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn save_execution(
         &self,
         id: &str,

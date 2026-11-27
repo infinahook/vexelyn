@@ -9,6 +9,7 @@ use syntara_domain::config::AppConfig;
 use syntara_domain::error::Result;
 use syntara_domain::events::EventEnvelope;
 use syntara_domain::workspace::Workspace;
+use syntara_mcp::manager::McpManager;
 use syntara_runtime::agent::AgentRuntime;
 use syntara_runtime::mission::MissionExecutor;
 use syntara_runtime::provider::{ModelRouter, ProviderRegistry};
@@ -36,6 +37,7 @@ pub struct AppState {
     pub scheduler: Arc<Scheduler>,
     pub browser: Arc<BrowserManager>,
     pub computer: Arc<ComputerManager>,
+    pub mcp: Arc<McpManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -90,11 +92,19 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         height: 800,
         max_sessions: config.computer.max_sessions as usize,
     }));
+    let mcp = Arc::new(McpManager::new(
+        db.clone(),
+        vault.clone(),
+        workspace.id.to_string(),
+    ));
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
         tool_registry.register(tool);
     }
     for tool in syntara_world::computer::tools(computer.clone()) {
+        tool_registry.register(tool);
+    }
+    for tool in syntara_mcp::mcp_tools(mcp.clone()) {
         tool_registry.register(tool);
     }
     let tools = Arc::new(ToolExecutor::new(
@@ -152,6 +162,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         scheduler,
         browser,
         computer,
+        mcp,
         events,
         token,
         started_at: Instant::now(),

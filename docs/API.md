@@ -100,6 +100,20 @@ All errors use:
 | GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
 | POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
 
+## MCP
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/mcp/servers` | list/create `{name,transport,command,args,env,endpoint}` |
+| GET/DELETE | `/mcp/servers/{id}` | inspect/delete |
+| POST | `/mcp/servers/{id}/connect` | spawn, initialize, discover tools |
+| POST | `/mcp/servers/{id}/disconnect` | stop the MCP process |
+| GET | `/mcp/servers/{id}/tools` | discovered tools |
+| POST | `/mcp/servers/{id}/call` | `{tool,arguments}` |
+
+Environment values may be `vault://<item-id>` references; the API returns only
+the environment keys, never the values.
+
 ## Trust
 
 | Method | Path | Description |

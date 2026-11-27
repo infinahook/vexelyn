@@ -27,7 +27,7 @@
 - Observation stream with redaction and backpressure.
 - E2E scenario 8 on an isolated session.
 
-## 0.5.0 — Connectors & MCP
+## 0.5.0 — Connectors
 
 - OAuth 2.0 + PKCE, refresh/revoke, Vault-held tokens, scope display.
 - Gmail, Google Calendar, GitHub, Slack, Notion, generic HTTP connector.

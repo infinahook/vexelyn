@@ -1,0 +1,134 @@
+use axum::extract::{Path, State};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::Deserialize;
+use std::sync::Arc;
+use syntara_mcp::client::{McpServerConfig, McpTransport};
+
+use crate::error::{ApiError, ApiResult};
+use crate::state::AppState;
+
+pub fn router() -> Router<Arc<AppState>> {
+    Router::new()
+        .route("/mcp/servers", get(list).post(create))
+        .route("/mcp/servers/{id}", get(inspect).delete(delete))
+        .route("/mcp/servers/{id}/connect", post(connect))
+        .route("/mcp/servers/{id}/disconnect", post(disconnect))
+        .route("/mcp/servers/{id}/tools", get(tools))
+        .route("/mcp/servers/{id}/call", post(call))
+}
+
+async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "servers": state.mcp.list().await? }),
+    ))
+}
+
+#[derive(Debug, Deserialize)]
+struct CreateServer {
+    name: String,
+    #[serde(default)]
+    transport: McpTransport,
+    #[serde(default)]
+    command: Option<String>,
+    #[serde(default)]
+    args: Vec<String>,
+    #[serde(default)]
+    env: std::collections::BTreeMap<String, String>,
+    #[serde(default)]
+    endpoint: Option<String>,
+    #[serde(default = "default_enabled")]
+    enabled: bool,
+}
+
+fn default_enabled() -> bool {
+    true
+}
+
+async fn create(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<CreateServer>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let config = McpServerConfig {
+        id: String::new(),
+        name: request.name,
+        transport: request.transport,
+        command: request.command,
+        args: request.args,
+        env: request.env,
+        endpoint: request.endpoint,
+        enabled: request.enabled,
+        status: "disconnected".to_owned(),
+        tools: Vec::new(),
+        last_error: None,
+    };
+    let view = state.mcp.create(config).await?;
+    Ok(Json(serde_json::json!({ "server": view })))
+}
+
+async fn inspect(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "server": state.mcp.get(&id).await? }),
+    ))
+}
+
+async fn delete(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.mcp.delete(&id).await?;
+    Ok(Json(serde_json::json!({ "deleted": true })))
+}
+
+async fn connect(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let server = state.mcp.connect(&id).await.map_err(|error| {
+        ApiError::new(
+            axum::http::StatusCode::BAD_GATEWAY,
+            "mcp_connection_failed",
+            error.to_string(),
+        )
+    })?;
+    Ok(Json(serde_json::json!({ "server": server })))
+}
+
+async fn disconnect(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "server": state.mcp.disconnect(&id).await? }),
+    ))
+}
+
+async fn tools(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let server = state.mcp.get(&id).await?;
+    Ok(Json(serde_json::json!({ "tools": server.tools })))
+}
+
+#[derive(Debug, Deserialize)]
+struct CallRequest {
+    tool: String,
+    #[serde(default)]
+    arguments: serde_json::Value,
+}
+
+async fn call(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<CallRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let result = state
+        .mcp
+        .call(&id, &request.tool, request.arguments)
+        .await?;
+    Ok(Json(serde_json::json!({ "result": result })))
+}

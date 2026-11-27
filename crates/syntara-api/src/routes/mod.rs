@@ -4,6 +4,7 @@ pub mod computer;
 pub mod core;
 pub mod files;
 pub mod knowledge;
+pub mod mcp;
 pub mod missions;
 pub mod providers;
 pub mod schedules;
@@ -29,6 +30,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(missions::router())
         .merge(workflows::router())
         .merge(knowledge::router())
+        .merge(mcp::router())
         .merge(schedules::router())
         .merge(teams::router())
         .merge(terminal::router())

@@ -24,7 +24,7 @@ TESTED · VERIFIED · BLOCKED.
 | 17 | AI workflow generation | IMPLEMENTED | JSON schema, validation, always Draft |
 | 18 | Connectors (OAuth) | NOT_STARTED | no fake connectors |
 | 19 | HTTP tool | TESTED | SSRF filter, pinned DNS, no redirects |
-| 20 | MCP | NOT_STARTED | capability false |
+| 20 | MCP | INTEGRATED/TESTED | stdio/HTTP client, initialize, tools/list, tools/call, API/Studio, approval-gated `mcp.call`; mock server test |
 | 21 | Plugins/marketplace | NOT_STARTED | capability false; no downloaded code executed |
 | 22 | Memory | TESTED | 8 kinds, trust levels, provenance, FTS5 |
 | 23 | Knowledge | INTEGRATED | text/MD/JSON/CSV/HTML ingestion, chunking, FTS5 |
@@ -42,6 +42,6 @@ TESTED · VERIFIED · BLOCKED.
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
-| 38 | Tests | 56 | unit + API integration; 2 live browser/computer tests ignored by default |
+| 38 | Tests | 58 | unit + API integration; 2 live browser/computer tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

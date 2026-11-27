@@ -20,7 +20,7 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F11 | Fichiers | NOD local-files | TOCTOU | racines, canonicalisation, refus liens | Rust | sécurité | P0 | TESTED |
 | F12 | Workflows | NOD/n8n héritage | UI lourde | moteur DAG + éditeur SVG | Rust + JS | unit + E2E | P0 | DESIGNED |
 | F13 | Connecteurs | OpenMausBot Composio, NOD apps | dépendances externes | connecteurs natifs + HTTP + MCP | Rust | mocks + réel | P1 | DESIGNED |
-| F14 | MCP | NOD | outils non fiables | client/serveur, outils « external trust » | Rust, JSON-RPC | mocks | P1 | DESIGNED |
+| F14 | MCP | NOD | outils non fiables | client stdio/HTTP, outils « external trust », appels approuvés | Rust, JSON-RPC | mock + réel | P1 | INTEGRATED |
 | F15 | Mémoire | NOD | auto-mémoire risquée | 8 couches, provenance, confiance | SQLite FTS5 | unit + sécurité | P0 | DESIGNED |
 | F16 | Knowledge | NOD partiel | formats limités | ingestion multi-format, chunks, citations | Rust | intégration | P1 | DESIGNED |
 | F17 | Vault | NOD | pas de HSM | XChaCha20 + Argon2id, références | RustCrypto | unit + audit | P0 | DESIGNED |

@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.4.0] — 2026-11-27
+
+### Added
+
+- `syntara-mcp`: stdio and HTTP JSON-RPC client, `initialize`, `tools/list`,
+  `tools/call`, explicit connect/disconnect and process cleanup.
+- MCP Studio: server registry, explicit connection, discovered tools, tool call
+  panel and environment-key display (values never returned).
+- Authenticated `/api/v1/mcp/*` endpoints.
+- Approval-gated agent tools `mcp.list` and `mcp.call`.
+- Vault references (`vault://<id>`) for MCP environment variables.
+- Mock stdio MCP server fixture and integration tests.
+
+### Changed
+
+- `meta.capabilities.mcp` is now `true`.
+- MCP servers are never connected automatically at startup.
+
+### Tests
+
+- 58 tests total: 56 run by default, plus two ignored live browser/computer
+  tests.
+
 ## [0.3.0] — 2026-11-27
 
 ### Added

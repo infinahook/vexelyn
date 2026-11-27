@@ -24,6 +24,7 @@ sha2.workspace = true
 subtle = "2.6"
 syntara-automation.workspace = true
 syntara-domain.workspace = true
+syntara-mcp.workspace = true
 syntara-runtime.workspace = true
 syntara-store.workspace = true
 syntara-trust.workspace = true

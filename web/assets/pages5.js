@@ -115,4 +115,41 @@ Object.assign(S, { launchComputer, selectComputer, computerShot, computerClick, 
 
 Object.assign(S, { launchBrowser, selectBrowser, browserGo, browserRefresh, browserClick, browserType, browserEval, closeBrowser });
 
+
+// ---------------------------------------------------------------- MCP
+async function renderMcp(root) {
+  const data = await api('/mcp/servers');
+  state.mcp.servers = data.servers || [];
+  root.innerHTML = `<div class="page-head"><div><h2>MCP</h2><p>Serveurs MCP locaux ou HTTP. Chaque outil découvert est une capacité externe non fiable ; les appels d’agents passent par le PolicyEngine.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openMcpModal()">Ajouter un serveur</button></div></div>
+    <div class="grid cols-2">${state.mcp.servers.length ? state.mcp.servers.map((s) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(s.name)}</div><div class="spacer"></div>${badge(s.status === 'connected' ? 'active' : s.status === 'error' ? 'failed' : 'paused', s.status === 'connected' ? 'success' : s.status === 'error' ? 'danger' : 'warning')}</div><div class="small muted mono mt">${esc(s.transport)} · ${esc(s.command || s.endpoint || '')}</div>${s.last_error ? `<div class="small" style="color:var(--danger);margin-top:6px">${esc(s.last_error)}</div>` : ''}<div class="row wrap mt">${s.tools.length ? s.tools.map((t) => `<span class="badge violet mono">${esc(t.name)}</span>`).join('') : '<span class="small muted">Aucun outil découvert.</span>'}</div><div class="row mt">${s.status === 'connected' ? `<button class="btn small" onclick="S.disconnectMcp('${s.id}')">Déconnecter</button>` : `<button class="btn primary small" onclick="S.connectMcp('${s.id}')">Connecter</button>`}<button class="btn small" onclick="S.openMcpCall('${s.id}')" ${s.status === 'connected' ? '' : 'disabled'}>Appeler un outil</button><div class="spacer"></div><button class="btn danger small" onclick="S.deleteMcp('${s.id}')">Suppr.</button></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">⌘</div><h3>Aucun serveur MCP</h3><p>Déclarez un serveur stdio ou HTTP, puis connectez-le explicitement. Aucun serveur n’est lancé automatiquement.</p></div></div>`}</div>
+    <div class="card mt"><div class="card-header"><h3>Outils agents</h3></div><div class="card-body"><div class="row wrap"><span class="badge mono">mcp.list</span><span class="badge mono">mcp.call</span><span class="small muted">Risque lecture / communication externe. Approbation en mode balanced.</span></div></div></div>`;
+}
+function openMcpModal() {
+  openModal({ title: 'Ajouter un serveur MCP', body: `<div class="field"><label>Nom</label><input class="input" id="mcp-name" placeholder="Mon serveur"></div><div class="form-grid"><div class="field"><label>Transport</label><select class="select" id="mcp-transport"><option value="stdio">stdio</option><option value="http">http</option></select></div><div class="field"><label>Command (stdio)</label><input class="input mono" id="mcp-command" placeholder="python3"></div><div class="field"><label>Args (JSON array)</label><input class="input mono" id="mcp-args" value="[]" placeholder="[&quot;server.py&quot;]"></div><div class="field"><label>Endpoint (http)</label><input class="input mono" id="mcp-endpoint" placeholder="https://…/mcp"></div></div><div class="field"><label>Env (KEY=vault://id, une par ligne)</label><textarea class="textarea mono" id="mcp-env" placeholder="API_KEY=vault://..."></textarea></div><div class="small muted">Aucun serveur n’est lancé avant l’action « Connecter ». Les valeurs d’environnement ne sont jamais renvoyées par l’API.</div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.createMcp()">Ajouter</button>` });
+}
+async function createMcp() {
+  let args = []; let env = {};
+  try { args = JSON.parse($('#mcp-args').value || '[]'); } catch { return toast('Args JSON invalide.', 'error'); }
+  for (const line of ($('#mcp-env').value || '').split('\n')) {
+    const idx = line.indexOf('='); if (idx > 0) env[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+  }
+  const body = { name: $('#mcp-name').value.trim(), transport: $('#mcp-transport').value, command: $('#mcp-command').value.trim() || null, args, endpoint: $('#mcp-endpoint').value.trim() || null, env, enabled: true };
+  if (!body.name) return toast('Nom requis.', 'error');
+  try { await api('/mcp/servers', { method: 'POST', body }); closeModal(); toast('Serveur MCP ajouté.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function connectMcp(id) { try { await api(`/mcp/servers/${id}/connect`, { method: 'POST', body: {} }); toast('Serveur connecté.', 'success'); await renderPage(); } catch (error) { toast(error.message, 'error'); await renderPage(); } }
+async function disconnectMcp(id) { try { await api(`/mcp/servers/${id}/disconnect`, { method: 'POST', body: {} }); toast('Serveur déconnecté.'); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function deleteMcp(id) { if (!(await ask('Supprimer le serveur MCP', 'Le processus sera arrêté et la configuration supprimée.', 'Supprimer', true))) return; await api(`/mcp/servers/${id}`, { method: 'DELETE' }); toast('Serveur supprimé.'); await renderPage(); }
+async function openMcpCall(id) {
+  const server = state.mcp.servers.find((s) => s.id === id);
+  openModal({ title: `Appeler ${server?.name || 'MCP'}`, body: `<div class="field"><label>Outil</label><select class="select" id="mcp-tool">${(server?.tools || []).map((t) => `<option value="${esc(t.name)}">${esc(t.name)} — ${esc(t.description)}</option>`).join('')}</select></div><div class="field"><label>Arguments JSON</label><textarea class="textarea mono" id="mcp-args-call" style="min-height:140px">{}</textarea></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.callMcp('${id}')">Appeler</button>` });
+}
+async function callMcp(id) {
+  let args = {}; try { args = JSON.parse($('#mcp-args-call').value || '{}'); } catch { return toast('Arguments JSON invalides.', 'error'); }
+  try { const result = await api(`/mcp/servers/${id}/call`, { method: 'POST', body: { tool: $('#mcp-tool').value, arguments: args } }); openModal({ title: 'Résultat MCP', body: `<div class="small muted">Données externes non fiables.</div><div class="code mt">${esc(JSON.stringify(result.result, null, 2))}</div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>` }); }
+  catch (error) { toast(error.message, 'error'); }
+}
+Object.assign(S, { openMcpModal, createMcp, connectMcp, disconnectMcp, deleteMcp, openMcpCall, callMcp });
+
 boot();

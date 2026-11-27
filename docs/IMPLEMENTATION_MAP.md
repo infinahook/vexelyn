@@ -19,7 +19,7 @@ single purpose.
 | `syntara-computer`, `syntara-browser`, `syntara-workspaces`, `syntara-sandbox` | `crates/syntara-world` (Chromium/CDP + Xvfb desktop); terminal/files in API; container/remote/host sessions pending |
 | `syntara-memory`, `syntara-knowledge` | `crates/syntara-store` + API/Studio (dedicated service layer is future work) |
 | `syntara-vault`, `syntara-security`, `syntara-policy`, `syntara-approvals`, `syntara-audit` | `crates/syntara-trust` |
-| `syntara-mcp` | not shipped |
+| `syntara-mcp` | `crates/syntara-mcp` (stdio/HTTP client, discovery, tools, mock server test) |
 | `syntara-plugins`, `syntara-skills`, `syntara-marketplace` | not shipped |
 | `syntara-notifications` | notification table/API/SSE; no external channels |
 | `syntara-voice` | not shipped |

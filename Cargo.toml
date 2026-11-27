@@ -7,6 +7,7 @@ members = [
   "crates/syntara-runtime",
   "crates/syntara-automation",
   "crates/syntara-world",
+  "crates/syntara-mcp",
   "crates/syntara-api",
   "crates/syntara-cli",
   "apps/syntara-server",
@@ -14,7 +15,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 rust-version = "1.85"
 license = "Apache-2.0"
@@ -26,6 +27,7 @@ syntara-trust = { path = "crates/syntara-trust" }
 syntara-runtime = { path = "crates/syntara-runtime" }
 syntara-automation = { path = "crates/syntara-automation" }
 syntara-world = { path = "crates/syntara-world" }
+syntara-mcp = { path = "crates/syntara-mcp" }
 syntara-api = { path = "crates/syntara-api" }
 
 anyhow = "1.0"

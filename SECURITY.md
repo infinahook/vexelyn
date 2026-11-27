@@ -57,8 +57,10 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   mode remains disabled.
 - Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
-- Connectors, MCP, plugins and marketplace remain unavailable and are not
-  simulated.
+- MCP servers execute local commands (stdio) or receive HTTP requests. They are
+  untrusted external capabilities; they are never connected automatically,
+  their tool results are data, and agent calls are policy-gated.
+- Connectors, plugins and marketplace remain unavailable and are not simulated.
 - The HTTP client pins the first resolved address; IPv6-only or multi-homed
   providers may need explicit configuration.
 - Sequential mission execution is implemented; bounded parallel scheduling is

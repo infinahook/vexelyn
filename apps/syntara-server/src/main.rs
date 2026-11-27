@@ -55,6 +55,7 @@ async fn main() -> anyhow::Result<()> {
         .await?;
     state.browser.close_all().await;
     state.computer.close_all().await;
+    state.mcp.close_all().await;
     tracing::info!("SYNTARA server stopped");
     Ok(())
 }
