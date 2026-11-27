@@ -41,7 +41,7 @@ TESTED · VERIFIED · BLOCKED.
 | 34 | Auth | TESTED | Bearer, HttpOnly cookie, Host/Origin checks |
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
-| 37 | Packaging | PARTIAL | install script + .desktop + systemd; .deb script pending |
+| 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb (8.3 MB) and portable tarball built and attached to v0.1.0 |
 | 38 | Tests | 32+ | unit + API integration; see final report |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

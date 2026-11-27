@@ -14,7 +14,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | 7 | Connector | NOT_STARTED | — | no OAuth connector |
 | 8 | Recovery | TESTED (unit) | interrupted mission/task recovery marks non-idempotent tasks uncertain | not yet tested against a killed real process |
 | 9 | Security | PARTIAL | auth, path traversal, SSRF classification, vault ciphertext, audit tamper, approval drift | no browser injection test; no plugin sandbox |
-| 10 | Installation | PARTIAL | installer script, desktop entry, systemd unit | final release install to be run |
+| 10 | Installation | VERIFIED (user-local) | installer script, desktop entry, systemd user unit, installed binaries, service active, Studio loaded, `syntara doctor` green; .deb built and extract-checked | .deb not installed system-wide (user-local chosen to avoid root) |
 
 ## Minimum acceptance for this release
 

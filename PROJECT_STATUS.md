@@ -35,7 +35,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | CLI | INTEGRATED | built; commands hit the same API |
 | Files explorer | TESTED | API confinement test + Studio |
 | Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
-| Installer / desktop entry / systemd unit | IMPLEMENTED | install script and packaging files |
+| Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
 
 ## Partial
 

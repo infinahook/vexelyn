@@ -111,6 +111,19 @@ The repository includes domain, storage, trust, provider, workflow, scheduler
 and API integration tests, including approval fingerprint drift, audit
 tampering, path traversal, SSRF address classification and auth.
 
+## Packages
+
+Release `v0.1.0` provides a Debian package and a portable Linux archive:
+
+- `syntara_0.1.0_amd64.deb`
+- `syntara-0.1.0-linux-x86_64.tar.gz`
+- `SHA256SUMS`
+
+<https://github.com/arbigenix/syntara/releases/tag/v0.1.0>
+
+The recommended installation remains `./scripts/install.sh` (user-local, no
+root, builds from source).
+
 ## Documentation
 
 - [Installation](docs/INSTALL.md)
