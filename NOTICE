@@ -22,6 +22,7 @@ licences are compatible with the Apache License 2.0:
 - UUID (Apache-2.0 OR MIT), Chrono (MIT OR Apache-2.0)
 - Argon2, ChaCha20-Poly1305 and RustCrypto crates (Apache-2.0 OR MIT)
 - portable-pty (MIT)
+- tokio-tungstenite and tungstenite (MIT)
 - clap (MIT OR Apache-2.0)
 - rust-embed (MIT)
 - cron and chrono-tz (MIT OR Apache-2.0)

@@ -230,6 +230,8 @@ code, pre, .mono { font-family: var(--mono); }
 .composer textarea { min-height: 64px; max-height: 180px; }
 .composer-row { display: flex; gap: 8px; align-items: flex-end; }
 
+#browser-shot { max-height: 60vh; object-fit: contain; }
+
 .canvas-wrap { position: relative; overflow: auto; min-height: 560px; border-radius: 0 0 var(--radius) var(--radius); background-image: radial-gradient(circle, var(--line) 1px, transparent 1px); background-size: 20px 20px; }
 .canvas { position: relative; width: 1800px; height: 1000px; }
 .wf-node { position: absolute; width: 190px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 11px; padding: 10px 12px; cursor: grab; user-select: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }

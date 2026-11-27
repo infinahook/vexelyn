@@ -8,13 +8,15 @@ policy, approvals, secrets and audit outside the model.
 
 ![Dashboard](docs/assets/dashboard.png)
 
+![Browser](docs/assets/browser.png)
+
 ## Status
 
-**v0.1.0 — foundation release.** The core vertical slice works and is tested:
+**v0.2.0 — browser release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
-chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. Computer
-control and the browser are not yet integrated; see
+chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. Desktop computer sessions are not yet integrated; a real Chromium browser
+via CDP is available. See
 [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
 [`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
 simulated.
@@ -40,7 +42,9 @@ simulated.
   ingestion and chunking.
 - **Operations** — scheduler (cron/once/interval), notifications, usage,
   SSE event stream, API token/cookie auth, rate-safe request limits, CLI.
-- **Files & terminal** — confined file explorer and a real PTY WebSocket.
+- **Files, terminal & browser** — confined file explorer, a real PTY WebSocket,
+  and isolated Chromium sessions driven over CDP (navigate, observe, click,
+  type, evaluate, screenshot).
 - **Studio** — 24-section navigation, dark/light, French/English labels,
   responsive.
 
@@ -113,13 +117,13 @@ tampering, path traversal, SSRF address classification and auth.
 
 ## Packages
 
-Release `v0.1.0` provides a Debian package and a portable Linux archive:
+The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.1.0_amd64.deb`
-- `syntara-0.1.0-linux-x86_64.tar.gz`
+- `syntara_0.2.0_amd64.deb`
+- `syntara-0.2.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
-<https://github.com/arbigenix/syntara/releases/tag/v0.1.0>
+<https://github.com/arbigenix/syntara/releases/latest>
 
 The recommended installation remains `./scripts/install.sh` (user-local, no
 root, builds from source).

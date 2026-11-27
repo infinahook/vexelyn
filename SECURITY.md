@@ -52,9 +52,12 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   process running as the same user can read it.
 - SSE drops non-durable progress frames under backpressure; durable audit
   events are never intentionally dropped.
-- Computer Use, browser automation, connectors, MCP and plugins are not
-  integrated in v0.1.0; their capability flags are `false` and the Studio says
-  so instead of simulating them.
+- Computer Use desktop sessions, connectors, MCP and plugins are not integrated
+  yet; their capability flags are `false` and the Studio says so. Browser
+  automation runs a host Chromium process with a dedicated profile, not a
+  container.
+- Browser pages are untrusted data. They can read public or private network
+  resources reachable from the host; the browser is not an SSRF boundary.
 - The HTTP client pins the first resolved address; IPv6-only or multi-homed
   providers may need explicit configuration.
 - Sequential mission execution is implemented; bounded parallel scheduling is

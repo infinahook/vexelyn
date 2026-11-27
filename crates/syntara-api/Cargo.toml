@@ -27,6 +27,7 @@ syntara-domain.workspace = true
 syntara-runtime.workspace = true
 syntara-store.workspace = true
 syntara-trust.workspace = true
+syntara-world.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 tokio-stream.workspace = true

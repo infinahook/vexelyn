@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.2.0] — 2026-11-27
+
+### Added
+
+- Real Chromium sessions over the DevTools Protocol in `syntara-world`:
+  launch, navigate, observe (URL/title/text/DOM), click, type, JavaScript
+  evaluation, screenshot and close.
+- Browser Studio page with isolated sessions, live screenshot, navigation,
+  click/type/JS actions and observation panel.
+- Authenticated browser API and agent tools (`browser.open`, `browser.navigate`,
+  `browser.observe`, `browser.click`, `browser.type`, `browser.close`), with
+  external-communication risk and approval gating.
+- Browser process cleanup on server shutdown.
+- URL scheme restrictions (`http`, `https`, `data`, `about`) and credential-free
+  URL enforcement.
+
+### Changed
+
+- `meta.capabilities.browser` is now `true`.
+- Computer Use remains partial: browser, terminal and files are real; desktop
+  sessions/container/remote are not shipped.
+
+### Tests
+
+- 53 tests total (adds 2 browser tests, including a live Chromium
+  navigation/screenshot test when Chromium is available).
+
 ## [0.1.0] — 2026-11-27
 
 First public foundation release.

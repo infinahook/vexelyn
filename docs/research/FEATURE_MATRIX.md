@@ -15,9 +15,9 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F06 | Orchestrateur | NOD tâches, OpenMausBot bots | dépend du modèle | planificateur + modes réels + graphe | Rust | intégration | P0 | DESIGNED |
 | F07 | Missions / tâches | NOD tasks | couplage serveur | graphe persistant, idempotence, reprise | SQLite | reprise + concurrence | P0 | DESIGNED |
 | F08 | Computer use | les deux | modes hôte risqués | 4 modes, hôte off, sessions | Rust, PTY, CDP | E2E | P1 | DESIGNED |
-| F09 | Navigateur | les deux (CDP) | pages non fiables | Chromium isolé, CDP, capture, actions | CDP/WebSocket | E2E | P1 | DESIGNED |
-| F10 | Terminal | OpenMausBot, NOD | faux terminal possible | PTY réel, sessions, signaux | portable-pty | intégration | P1 | DESIGNED |
-| F11 | Fichiers | NOD local-files | TOCTOU | racines, canonicalisation, refus liens | Rust | sécurité | P0 | DESIGNED |
+| F09 | Navigateur | les deux (CDP) | pages non fiables | Chromium isolé, CDP, capture, actions | CDP/WebSocket | E2E | P1 | INTEGRATED |
+| F10 | Terminal | OpenMausBot, NOD | faux terminal possible | PTY réel, sessions, signaux | portable-pty | intégration | P1 | INTEGRATED |
+| F11 | Fichiers | NOD local-files | TOCTOU | racines, canonicalisation, refus liens | Rust | sécurité | P0 | TESTED |
 | F12 | Workflows | NOD/n8n héritage | UI lourde | moteur DAG + éditeur SVG | Rust + JS | unit + E2E | P0 | DESIGNED |
 | F13 | Connecteurs | OpenMausBot Composio, NOD apps | dépendances externes | connecteurs natifs + HTTP + MCP | Rust | mocks + réel | P1 | DESIGNED |
 | F14 | MCP | NOD | outils non fiables | client/serveur, outils « external trust » | Rust, JSON-RPC | mocks | P1 | DESIGNED |
@@ -34,7 +34,7 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F25 | Desktop | les deux | Electron/Node | shell natif + Studio web local | Rust | E2E | P0 | DESIGNED |
 | F26 | API | les deux | couplage interne | REST versionnée + SSE + WS | Axum | contrat | P0 | DESIGNED |
 | F27 | CLI | exigence spec | — | clap, mêmes services | Rust | CLI | P0 | DESIGNED |
-| F28 | Packaging | OpenMausBot | Electron | binaire + .deb + tarball + AppImage (P1) | cargo-deb, dpkg | installation | P0 | DESIGNED |
+| F28 | Packaging | OpenMausBot | Electron | binaire + .deb + tarball | dpkg-deb, scripts | installation | P0 | IMPLEMENTED |
 | F29 | Observabilité | les deux | logs partiels | tracing, corrélation, métriques | tracing | unit | P0 | DESIGNED |
 | F30 | Resource manager | OpenMausBot | peu visible | admission control, profils | sysinfo | intégration | P1 | DESIGNED |
 

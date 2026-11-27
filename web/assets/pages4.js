@@ -312,4 +312,3 @@ function termClear() { state.term.lines = []; state.term.current = ''; appendTer
 function termReconnect() { if (state.term.ws) state.term.ws.close(); state.term.lines = []; state.term.current = ''; connectTerminal(); }
 Object.assign(S, { termReconnect, termClear });
 
-boot();

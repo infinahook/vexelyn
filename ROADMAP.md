@@ -7,21 +7,28 @@
   audit, memory, knowledge, scheduler, files, PTY terminal.
 - Security tests and API integration tests.
 
-## 0.2.0 — Computer & Browser
+## 0.2.0 — Browser (shipped)
 
-- Chromium CDP driver: navigate, DOM, click/type, screenshot, downloads.
-- Computer sessions: local root, Docker/Podman, remote SSH, host (off by default).
+- Chromium CDP driver: launch, navigate, DOM/text observation, click/type, JS
+  evaluation, screenshot, close.
+- Browser Studio and authenticated screenshot endpoint.
+- Browser tools for agents, approval-gated at external-communication risk.
+
+## 0.3.0 — Computer sessions
+
+- Local root, Docker/Podman, remote SSH, host (off by default).
+- Desktop mouse/keyboard/window capture.
 - Observation stream with redaction and backpressure.
-- E2E scenario 3 and 8 on a real session.
+- E2E scenario 3 and 8 on an isolated session.
 
-## 0.3.0 — Connectors & MCP
+## 0.4.0 — Connectors & MCP
 
 - OAuth 2.0 + PKCE, refresh/revoke, Vault-held tokens, scope display.
 - Gmail, Google Calendar, GitHub, Slack, Notion, generic HTTP connector.
 - MCP client over stdio/SSE, tools marked external-untrusted, server mode.
 - SSRF/DNS tests per connector.
 
-## 0.4.0 — Teams & Parallelism
+## 0.5.0 — Teams & Parallelism
 
 - Bounded parallel task scheduler with deterministic merge and cancellation.
 - Inter-agent mailbox with explicit grants and audit.
@@ -29,13 +36,13 @@
   documents, automation.
 - Mission resume after process kill, idempotence tests.
 
-## 0.5.0 — Extensions
+## 0.6.0 — Extensions
 
 - Signed plugin manifest, permission scopes, isolated process host.
 - Skills, SDK templates, local marketplace index.
 - Import/export of agents, teams and workflows.
 
-## 0.6.0 — Distribution
+## 0.7.0 — Distribution
 
 - `.deb`, `.rpm`, Arch package, AppImage, portable tarball.
 - GitHub Actions matrix, reproducible releases, checksums.

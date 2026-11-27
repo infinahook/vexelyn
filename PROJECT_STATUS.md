@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -35,6 +35,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | CLI | INTEGRATED | built; commands hit the same API |
 | Files explorer | TESTED | API confinement test + Studio |
 | Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
+| Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
 
 ## Partial
@@ -56,7 +57,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 ## Not available in v0.1.0
 
 - Computer Use sessions (local container/remote/host desktop control).
-- Chromium browser driver and observation.
+- Persistent browser profiles and per-agent browser ownership.
 - OAuth connectors (Gmail, Calendar, GitHub, Slack, Notion, etc.).
 - Universal HTTP connector as a first-class connector (the safer agent tools
   `http.fetch` / `http.request` exist).
@@ -79,11 +80,13 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run.
+last run. Current suite: 53 tests.
 
 ## Known operational constraints
 
 - No AI provider is bundled. Configure Ollama or an API endpoint.
+- The browser runs a host Chromium process with a dedicated profile; it is not
+  a container-isolated desktop.
 - A provider key requires an initialized/unlocked Vault.
 - The Studio is served by the Rust server; it is not a standalone static site.
 - The desktop shell opens Chromium in `--app` mode; if Chromium is absent it

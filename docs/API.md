@@ -77,6 +77,19 @@ All errors use:
 | POST | `/workflows/runs/{run_id}/resume` | after approval |
 | POST | `/workflows/runs/{run_id}/cancel` | cancel |
 
+## Browser
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/browser/sessions` | list / launch Chromium `{url?}` |
+| GET/DELETE | `/browser/sessions/{id}` | inspect / close |
+| GET | `/browser/sessions/{id}/observation` | URL, title, text, DOM, tabs |
+| POST | `/browser/sessions/{id}/navigate` | `{url}` |
+| POST | `/browser/sessions/{id}/click` | `{selector}` |
+| POST | `/browser/sessions/{id}/type` | `{selector,text}` |
+| POST | `/browser/sessions/{id}/evaluate` | `{expression}` |
+| GET | `/browser/sessions/{id}/screenshot` | PNG (cookie authenticated) |
+
 ## Trust
 
 | Method | Path | Description |

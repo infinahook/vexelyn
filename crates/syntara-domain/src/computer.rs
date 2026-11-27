@@ -90,6 +90,7 @@ pub enum BrowserAction {
 pub struct BrowserObservation {
     pub url: String,
     pub title: String,
+    pub text: Option<String>,
     pub screenshot_png_base64: Option<String>,
     pub dom: Option<String>,
     pub tabs: Vec<BrowserTab>,

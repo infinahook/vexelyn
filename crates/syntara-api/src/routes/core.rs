@@ -49,7 +49,7 @@ async fn meta(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::
             "knowledge": true,
             "scheduler": true,
             "computer": false,
-            "browser": false,
+            "browser": true,
             "files": true,
             "terminal": true,
             "mcp": false,

@@ -15,6 +15,7 @@ use syntara_runtime::provider::{ModelRouter, ProviderRegistry};
 use syntara_runtime::tools::{NativeToolConfig, ToolExecutor, ToolRegistry, native_registry};
 use syntara_store::Database;
 use syntara_trust::{ApprovalService, AuditService, PolicyEngineService, VaultService};
+use syntara_world::browser::{BrowserConfig, BrowserManager};
 use tokio::sync::broadcast;
 
 pub struct AppState {
@@ -32,6 +33,7 @@ pub struct AppState {
     pub missions: Arc<MissionExecutor>,
     pub workflows: Arc<WorkflowEngine>,
     pub scheduler: Arc<Scheduler>,
+    pub browser: Arc<BrowserManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -79,7 +81,11 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         allow_private_http: config.security.allow_private_http,
         ..Default::default()
     };
-    let tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
+    let browser = Arc::new(BrowserManager::new(BrowserConfig::from_app(&config)));
+    let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
+    for tool in syntara_world::browser::tools(browser.clone()) {
+        tool_registry.register(tool);
+    }
     let tools = Arc::new(ToolExecutor::new(
         Arc::new(tool_registry),
         policy.clone(),
@@ -133,6 +139,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         missions,
         workflows,
         scheduler,
+        browser,
         events,
         token,
         started_at: Instant::now(),

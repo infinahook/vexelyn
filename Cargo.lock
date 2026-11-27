@@ -2602,7 +2602,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-api"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -2624,6 +2624,7 @@ dependencies = [
  "syntara-runtime",
  "syntara-store",
  "syntara-trust",
+ "syntara-world",
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
@@ -2637,7 +2638,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-automation"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2658,7 +2659,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2676,7 +2677,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-desktop"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "syntara-domain",
@@ -2684,7 +2685,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-domain"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2703,7 +2704,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-runtime"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -2727,7 +2728,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-server"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -2741,7 +2742,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-store"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "hex",
@@ -2759,7 +2760,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-trust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "argon2",
  "async-trait",
@@ -2777,6 +2778,26 @@ dependencies = [
  "tracing",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "syntara-world"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "syntara-domain",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
