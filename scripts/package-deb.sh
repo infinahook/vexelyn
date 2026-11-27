@@ -2,12 +2,12 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+export PATH="${HOME}/.cargo/bin:${PATH}"
 VERSION="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
 ARCH="$(dpkg --print-architecture)"
 PKG="syntara_${VERSION}_${ARCH}"
 DIST="$ROOT/dist"
 STAGE="$DIST/$PKG"
-export PATH="${HOME}/.cargo/bin:${PATH}"
 cargo build --release -p syntara-server -p syntara-cli -p syntara-desktop
 rm -rf "$STAGE"
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/scalable/apps" "$STAGE/usr/lib/systemd/user"
