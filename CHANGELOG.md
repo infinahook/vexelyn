@@ -24,8 +24,8 @@
 
 ### Tests
 
-- 53 tests total (adds 2 browser tests, including a live Chromium
-  navigation/screenshot test when Chromium is available).
+- 53 tests total: 52 run by default, plus one ignored live Chromium
+  navigation/screenshot test (`cargo test -p syntara-world -- --ignored`).
 
 ## [0.1.0] — 2026-11-27
 

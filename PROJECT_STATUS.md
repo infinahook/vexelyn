@@ -80,7 +80,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 53 tests.
+last run. Current suite: 53 tests (52 run by default, 1 live Chromium test ignored in CI).
 
 ## Known operational constraints
 

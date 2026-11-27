@@ -42,6 +42,6 @@ TESTED · VERIFIED · BLOCKED.
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball built and attached to releases |
-| 38 | Tests | 53 | unit + API integration + live browser; see final report |
+| 38 | Tests | 53 | unit + API integration; 1 live Chromium test is ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

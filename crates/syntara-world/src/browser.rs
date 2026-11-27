@@ -861,6 +861,7 @@ mod tests {
     }
 
     #[tokio::test]
+    #[ignore = "requires a working Chromium installation; run with --ignored"]
     async fn live_browser_navigates_and_screenshots() {
         if find_browser(None).is_err() {
             return;
