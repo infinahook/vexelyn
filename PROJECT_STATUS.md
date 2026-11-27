@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -24,7 +24,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Approvals + fingerprint | TESTED | domain + store lifecycle; API endpoints |
 | Vault encryption | TESTED | Argon2id + XChaCha20 round-trip, ciphertext check |
 | Audit hash chain | TESTED | tamper detection test |
-| Missions/planner/executor | INTEGRATED | real HTTP workflow/agent path; planner requires provider |
+| Missions/planner/executor | INTEGRATED/TESTED | validated DAG, bounded parallel ready batches, approval pause; mock-provider parallel mission completed in 970 ms for three 0.9 s tasks |
 | Workflow DAG engine | TESTED/INTEGRATED | API test runs a real workflow |
 | Workflow Studio canvas | INTEGRATED | visual editor in Studio, save/run |
 | Scheduler | TESTED | cron/interval/once unit tests |
@@ -44,7 +44,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 
 | Area | What is partial |
 |---|---|
-| Mission execution | Ready tasks run sequentially. `max_parallel` and mode affect planning but bounded parallel execution is not implemented. |
+| Mission execution | Bounded parallel batches up to `max_parallel` (8 max). A failed task fails the mission; automatic retry/rollback is not implemented. |
 | Model routing | No embeddings, cost catalog is user-supplied, circuit breaker is simple (3 failures / 60 s). |
 | Anthropic | Non-streaming only; streaming capability is declared false. |
 | Planner | Depends entirely on a configured provider. No deterministic planner fallback is presented as AI. |
@@ -82,7 +82,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 58 tests (56 run by default, 2 live browser/computer tests ignored in CI).
+last run. Current suite: 59 tests (57 run by default, 2 live browser/computer tests ignored in CI).
 
 ## Known operational constraints
 

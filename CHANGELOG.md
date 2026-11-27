@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.5.0] — 2026-11-27
+
+### Added
+
+- Bounded parallel mission execution: independent ready tasks run in batches
+  up to `max_parallel` (hard cap 8), while dependencies remain strict.
+- Parallel batches preserve per-task approval pauses; multiple approvals can be
+  handled one by one.
+- Mock OpenAI-compatible server fixture for parallel mission verification.
+- Unit coverage for bounded ready-batch selection and dependencies.
+
+### Fixed
+
+- Missions no longer mark an agent `running` before starting it, which blocked
+  legitimate concurrent task execution.
+- A task execution error is now persisted as a failed task instead of leaving
+  the mission in an unstable state.
+
+### Verified
+
+- Three independent 0.9 s tasks, three agents, mock provider: mission completed
+  in **970 ms** with three `completed` tasks and a merged report.
+
+### Tests
+
+- 59 tests total: 57 run by default, plus two ignored live browser/computer
+  tests.
+
 ## [0.4.0] — 2026-11-27
 
 ### Added

@@ -5,7 +5,7 @@ concrete exit condition.
 
 | ID | Debt | Impact | Exit condition |
 |---|---|---|---|
-| TD-01 | Mission execution is sequential | slower multi-agent missions | bounded scheduler with per-mission semaphore and deterministic merge |
+| TD-01 | Mission batches fail fast and lack retry/rollback | a failed parallel task fails the mission; no compensation | per-task retry policy and compensation/rollback |
 | TD-02 | Workflow `state` is stored as JSON in `workflow_runs.state` | schema is flexible but not queryable | normalize run state into typed columns when replay requirements stabilize |
 | TD-03 | `list_events_since` performs one payload query per row | O(n) queries on large histories | join payload in the main SELECT (the column is already in `events`) |
 | TD-04 | Native tools are registered globally, grants are per-agent | risk of future grant drift | tool catalog per workspace + explicit capability descriptors |

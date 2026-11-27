@@ -10,7 +10,7 @@ TESTED · VERIFIED · BLOCKED.
 | 3 | Multi-agent teams | PARTIAL | team CRUD + mission membership; no inter-agent channel |
 | 4 | Orchestrator | IMPLEMENTED | LLM planner, validated DAG, modes affect prompt/budget |
 | 5 | Mission task graph | INTEGRATED | persistence, resume, idempotence flags, cycle detection |
-| 6 | Parallel task execution | NOT_STARTED | sequential ready task scheduler |
+| 6 | Parallel task execution | INTEGRATED/TESTED | bounded batches via `join_all`, max 8; mock-provider 3×0.9 s mission completed in 970 ms |
 | 7 | Providers | INTEGRATED | OpenAI-compatible + Anthropic; registry/router |
 | 8 | Streaming | INTEGRATED | SSE provider stream → SSE Studio |
 | 9 | Model router | TESTED | capability/cost/local selection, failures |
@@ -42,6 +42,6 @@ TESTED · VERIFIED · BLOCKED.
 | 35 | Backup | INTEGRATED | SQLite VACUUM INTO via CLI |
 | 36 | Restore | NOT_STARTED | manual procedure documented only |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
-| 38 | Tests | 58 | unit + API integration; 2 live browser/computer tests ignored by default |
+| 38 | Tests | 59 | unit + API integration; 2 live browser/computer tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

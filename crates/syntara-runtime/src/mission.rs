@@ -455,11 +455,8 @@ impl MissionExecutor {
                 .filter(|task| task.status == TaskStatus::Completed)
                 .map(|task| task.id.clone())
                 .collect();
-            let ready = tasks
-                .iter()
-                .filter(|task| task.is_ready(&completed))
-                .max_by_key(|task| task.priority);
-            let Some(task) = ready.cloned() else {
+            let ready = ready_batch(&tasks, &completed, mission.max_parallel);
+            if ready.is_empty() {
                 // No ready task and no running task means a broken graph or a
                 // blocked dependency. Never spin forever.
                 if tasks.iter().all(|task| task.status.is_terminal()) {
@@ -480,76 +477,105 @@ impl MissionExecutor {
                 return Err(SyntaraError::Internal(
                     "mission has no runnable task and no terminal state".to_owned(),
                 ));
-            };
-            let outcome = self.execute_task(&mission, &task, &tasks).await?;
-            match outcome {
-                TaskExecution::Completed {
-                    content,
-                    execution_id,
-                } => {
-                    let mut task = self.db.get_task(&task.id).await?;
-                    task.status = TaskStatus::Completed;
-                    task.completed_at = Some(Utc::now());
-                    task.output = Some(serde_json::json!({
-                        "content": content,
-                        "execution_id": execution_id,
-                    }));
-                    task.attempts += 1;
-                    self.db.upsert_task(&task).await?;
-                    self.emit(
-                        EventEnvelope::new(
-                            mission.workspace_id.clone(),
-                            kind::TASK_STATUS,
-                            serde_json::json!({
-                                "mission_id": mission.id,
-                                "task_id": task.id,
-                                "status": "completed",
-                            }),
-                        )
-                        .with_mission(mission.id.clone())
-                        .with_task(task.id.clone()),
-                    )
-                    .await?;
-                }
-                TaskExecution::WaitingApproval {
-                    execution_id,
-                    approval,
-                } => {
-                    let mut task = self.db.get_task(&task.id).await?;
-                    task.status = TaskStatus::WaitingApproval;
-                    task.output = Some(serde_json::json!({
-                        "execution_id": execution_id,
-                        "approval_id": approval.id,
-                    }));
-                    self.db.upsert_task(&task).await?;
-                    mission.status = MissionStatus::WaitingApproval;
-                    self.db.upsert_mission(&mission).await?;
-                    return Ok(MissionOutcome::WaitingApproval {
-                        mission_id: mission.id,
-                        task_id: task.id,
+            }
+            let outcomes = futures::future::join_all(
+                ready
+                    .iter()
+                    .map(|task| self.execute_task(&mission, task, &tasks)),
+            )
+            .await;
+            let mut waiting: Option<(TaskId, ExecutionId, syntara_domain::ids::ApprovalId)> = None;
+            let mut failure: Option<(TaskId, String)> = None;
+            for (task, outcome) in ready.iter().zip(outcomes) {
+                match outcome {
+                    Ok(TaskExecution::Completed {
+                        content,
                         execution_id,
-                        approval_id: approval.id,
-                    });
-                }
-                TaskExecution::Failed {
-                    error,
-                    execution_id,
-                } => {
-                    let mut task = self.db.get_task(&task.id).await?;
-                    task.status = TaskStatus::Failed;
-                    task.completed_at = Some(Utc::now());
-                    task.error = Some(error.clone());
-                    task.attempts += 1;
-                    task.output = Some(serde_json::json!({ "execution_id": execution_id }));
-                    self.db.upsert_task(&task).await?;
-                    mission.status = MissionStatus::Failed;
-                    mission.completed_at = Some(Utc::now());
-                    self.db.upsert_mission(&mission).await?;
-                    return Ok(MissionOutcome::Failed {
-                        mission_id: mission.id,
+                    }) => {
+                        let mut task = self.db.get_task(&task.id).await?;
+                        task.status = TaskStatus::Completed;
+                        task.completed_at = Some(Utc::now());
+                        task.output = Some(serde_json::json!({
+                            "content": content,
+                            "execution_id": execution_id,
+                        }));
+                        task.attempts += 1;
+                        self.db.upsert_task(&task).await?;
+                        self.emit(
+                            EventEnvelope::new(
+                                mission.workspace_id.clone(),
+                                kind::TASK_STATUS,
+                                serde_json::json!({
+                                    "mission_id": mission.id,
+                                    "task_id": task.id,
+                                    "status": "completed",
+                                }),
+                            )
+                            .with_mission(mission.id.clone())
+                            .with_task(task.id.clone()),
+                        )
+                        .await?;
+                    }
+                    Ok(TaskExecution::WaitingApproval {
+                        execution_id,
+                        approval,
+                    }) => {
+                        let mut task = self.db.get_task(&task.id).await?;
+                        task.status = TaskStatus::WaitingApproval;
+                        task.output = Some(serde_json::json!({
+                            "execution_id": execution_id,
+                            "approval_id": approval.id,
+                        }));
+                        self.db.upsert_task(&task).await?;
+                        if waiting.is_none() {
+                            waiting = Some((task.id, execution_id, approval.id));
+                        }
+                    }
+                    Ok(TaskExecution::Failed {
                         error,
-                    });
+                        execution_id,
+                    }) => {
+                        let mut task = self.db.get_task(&task.id).await?;
+                        task.status = TaskStatus::Failed;
+                        task.completed_at = Some(Utc::now());
+                        task.error = Some(error.clone());
+                        task.attempts += 1;
+                        task.output = Some(serde_json::json!({ "execution_id": execution_id }));
+                        self.db.upsert_task(&task).await?;
+                        if failure.is_none() {
+                            failure = Some((task.id, error));
+                        }
+                    }
+                    Err(error) => {
+                        let mut task = self.db.get_task(&task.id).await?;
+                        task.status = TaskStatus::Failed;
+                        task.completed_at = Some(Utc::now());
+                        task.error = Some(error.to_string());
+                        self.db.upsert_task(&task).await?;
+                        if failure.is_none() {
+                            failure = Some((task.id, error.to_string()));
+                        }
+                    }
                 }
+            }
+            if let Some((_task_id, error)) = failure {
+                mission.status = MissionStatus::Failed;
+                mission.completed_at = Some(Utc::now());
+                self.db.upsert_mission(&mission).await?;
+                return Ok(MissionOutcome::Failed {
+                    mission_id: mission.id,
+                    error,
+                });
+            }
+            if let Some((task_id, execution_id, approval_id)) = waiting {
+                mission.status = MissionStatus::WaitingApproval;
+                self.db.upsert_mission(&mission).await?;
+                return Ok(MissionOutcome::WaitingApproval {
+                    mission_id: mission.id,
+                    task_id,
+                    execution_id,
+                    approval_id,
+                });
             }
         }
     }
@@ -570,8 +596,6 @@ impl MissionExecutor {
                 agent.name
             )));
         }
-        agent.status = syntara_domain::agent::AgentStatus::Running;
-        self.db.upsert_agent(&agent).await?;
         let mut task = task.clone();
         task.status = TaskStatus::Running;
         task.started_at = Some(Utc::now());
@@ -833,6 +857,15 @@ enum TaskExecution {
     },
 }
 
+fn ready_batch(tasks: &[Task], completed: &[TaskId], max_parallel: usize) -> Vec<Task> {
+    tasks
+        .iter()
+        .filter(|task| task.is_ready(completed))
+        .take(max_parallel.clamp(1, 8))
+        .cloned()
+        .collect()
+}
+
 fn parse_plan(content: &str) -> Result<PlanResponse> {
     let trimmed = content.trim();
     let json = if let Some(start) = trimmed.find('{') {
@@ -864,5 +897,49 @@ mod tests {
     #[test]
     fn invalid_plan_is_rejected() {
         assert!(parse_plan("not json").is_err());
+    }
+
+    #[test]
+    fn ready_batch_is_bounded_and_respects_dependencies() {
+        use chrono::Utc;
+        use syntara_domain::ids::{MissionId, TaskId, WorkspaceId};
+        use syntara_domain::mission::{TaskPriority, TaskStatus};
+        let mission_id = MissionId::new();
+        let workspace_id = WorkspaceId::new();
+        let make = |title: &str, deps: Vec<TaskId>| Task {
+            id: TaskId::new(),
+            mission_id: mission_id.clone(),
+            workspace_id: workspace_id.clone(),
+            parent_id: None,
+            agent_id: None,
+            title: title.to_owned(),
+            description: String::new(),
+            status: TaskStatus::Pending,
+            priority: TaskPriority::Normal,
+            dependencies: deps,
+            inputs: serde_json::Value::Null,
+            expected_output: String::new(),
+            output: None,
+            attempts: 0,
+            max_attempts: 2,
+            idempotent: true,
+            timeout_seconds: 60,
+            created_at: Utc::now(),
+            started_at: None,
+            completed_at: None,
+            error: None,
+        };
+        let a = make("a", vec![]);
+        let b = make("b", vec![]);
+        let c = make("c", vec![a.id.clone()]);
+        let batch = ready_batch(&[a.clone(), b.clone(), c.clone()], &[], 2);
+        assert_eq!(batch.len(), 2);
+        assert!(batch.iter().all(|task| task.id != c.id));
+        let batch = ready_batch(
+            &[a.clone(), b.clone(), c.clone()],
+            std::slice::from_ref(&a.id),
+            8,
+        );
+        assert!(batch.iter().any(|task| task.id == c.id));
     }
 }

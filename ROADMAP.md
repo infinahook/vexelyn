@@ -34,12 +34,12 @@
 - MCP client over stdio/SSE, tools marked external-untrusted, server mode.
 - SSRF/DNS tests per connector.
 
-## 0.6.0 — Teams & Parallelism
+## 0.6.0 — Teams & collaboration
 
-- Bounded parallel task scheduler with deterministic merge and cancellation.
 - Inter-agent mailbox with explicit grants and audit.
 - Team templates: research, dev, marketing, admin, analysis, finance, support,
   documents, automation.
+- Mission cancellation and retry policies across parallel batches.
 - Mission resume after process kill, idempotence tests.
 
 ## 0.7.0 — Extensions

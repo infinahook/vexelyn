@@ -16,7 +16,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.4.0 — MCP release.** The core vertical slice works and is tested:
+**v0.5.0 — parallel missions release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, and an explicit
@@ -35,8 +35,8 @@ simulated.
   Messages. API keys are Vault references, never stored in the provider row.
 - **Model router** — capability filtering, local preference, cost and failure
   tracking. Clear error when no provider is configured.
-- **Missions** — planner produces a validated DAG, tasks persist, sequential
-  ready-task execution, resume after approval, factual report synthesis.
+- **Missions** — planner produces a validated DAG, tasks persist, bounded
+  parallel ready-task batches, resume after approval, factual report synthesis.
 - **Workflows** — versioned DAG, visual Studio (drag nodes, add links, config
   JSON), node catalogue, execution steps, pause on approval, resume, generated
   drafts from a prompt (never auto-activated).
@@ -126,8 +126,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.4.0_amd64.deb`
-- `syntara-0.4.0-linux-x86_64.tar.gz`
+- `syntara_0.5.0_amd64.deb`
+- `syntara-0.5.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>
