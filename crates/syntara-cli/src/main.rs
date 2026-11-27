@@ -233,7 +233,7 @@ fn server_binary() -> anyhow::Result<PathBuf> {
 
 async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Result<()> {
     let config = config()?;
-    if runtime_file(&config).exists() && status().await.is_ok() {
+    if is_running().await {
         println!("SYNTARA is already running.");
         return Ok(());
     }
@@ -300,6 +300,23 @@ async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Re
 async fn stop() -> anyhow::Result<()> {
     let config = config()?;
     let pid_path = pid_file(&config);
+    if !pid_path.exists() {
+        let service_active = Command::new("systemctl")
+            .args(["--user", "is-active", "--quiet", "syntara.service"])
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false);
+        if service_active {
+            let status = Command::new("systemctl")
+                .args(["--user", "stop", "syntara.service"])
+                .status()?;
+            if !status.success() {
+                bail!("could not stop the SYNTARA user service");
+            }
+            println!("SYNTARA service stopped.");
+            return Ok(());
+        }
+    }
     let pid = std::fs::read_to_string(&pid_path)
         .context("SYNTARA is not running (no pid file)")?
         .trim()
@@ -317,6 +334,16 @@ async fn stop() -> anyhow::Result<()> {
     let _ = std::fs::remove_file(runtime_file(&config));
     println!("SYNTARA stopped.");
     Ok(())
+}
+
+async fn is_running() -> bool {
+    match base_url() {
+        Ok(url) => reqwest::get(format!("{url}/healthz"))
+            .await
+            .map(|response| response.status().is_success())
+            .unwrap_or(false),
+        Err(_) => false,
+    }
 }
 
 async fn status() -> anyhow::Result<()> {
