@@ -142,6 +142,16 @@ private targets unless explicitly allowed, redirects and oversized bodies.
 Environment values may be `vault://<item-id>` references; the API returns only
 the environment keys, never the values.
 
+### MCP server mode
+
+```bash
+syntara mcp serve
+```
+
+A read-only MCP stdio server. It exposes `syntara_meta`, `syntara_agents`,
+`syntara_missions`, `syntara_workflows`, `syntara_approvals`,
+`syntara_memory_search` and `syntara_usage` through the local API.
+
 ## Trust
 
 | Method | Path | Description |

@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.9.0] — 2026-11-27
+
+### Added
+
+- `syntara mcp serve`: read-only MCP stdio server exposing the local SYNTARA
+  API to MCP clients.
+- Tools: `syntara_meta`, `syntara_agents`, `syntara_missions`,
+  `syntara_workflows`, `syntara_approvals`, `syntara_memory_search`,
+  `syntara_usage`.
+- Initialize/ping/tools/list/tools/call/shutdown handling and error content.
+- CLI tests for tool names and schemas.
+
+### Limitations
+
+- MCP server is read-only; resources/prompts and mutating tools are not exposed.
+- It uses the normal local API token from the data directory.
+
+### Tests
+
+- 66 tests total: 64 run by default, two ignored live browser/computer tests.
+
 ## [0.8.0] — 2026-11-27
 
 ### Added

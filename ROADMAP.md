@@ -42,13 +42,13 @@
 - Mission cancellation and retry policies across parallel batches.
 - Mission resume after process kill, idempotence tests.
 
-## 0.9.0 — Extensions (plugins shipped, marketplace pending)
+## 0.10.0 — Extensions (plugins shipped, marketplace pending)
 
 - Signed plugin manifest, permission scopes, isolated process host.
 - Skills, SDK templates, local marketplace index.
 - Import/export of agents, teams and workflows.
 
-## 1.0.0 — Distribution
+## 1.1.0 — Distribution
 
 - `.deb`, `.rpm`, Arch package, AppImage, portable tarball.
 - GitHub Actions matrix, reproducible releases, checksums.

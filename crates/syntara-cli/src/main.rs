@@ -4,6 +4,8 @@ use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use syntara_domain::config::AppConfig;
 
+mod mcp_server;
+
 #[derive(Parser, Debug)]
 #[command(
     name = "syntara",
@@ -63,6 +65,11 @@ enum Commands {
     Scheduler {
         #[command(subcommand)]
         command: SchedulerCommand,
+    },
+    /// MCP server mode: expose read-only SYNTARA tools over stdio.
+    Mcp {
+        #[command(subcommand)]
+        command: McpCommand,
     },
     /// Back up the SQLite database.
     Backup {
@@ -166,6 +173,12 @@ enum MemoryCommand {
 }
 
 #[derive(Subcommand, Debug)]
+enum McpCommand {
+    /// Serve MCP over stdin/stdout (read-only tools).
+    Serve,
+}
+
+#[derive(Subcommand, Debug)]
 enum SchedulerCommand {
     List,
 }
@@ -199,6 +212,9 @@ async fn main() -> anyhow::Result<()> {
         Commands::Approval { command } => approval(command).await,
         Commands::Memory { command } => memory(command).await,
         Commands::Scheduler { command } => scheduler(command).await,
+        Commands::Mcp { command } => match command {
+            McpCommand::Serve => mcp_server::run().await,
+        },
         Commands::Backup { output } => backup(output).await,
         Commands::Logs { lines } => logs(lines),
     }

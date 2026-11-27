@@ -67,6 +67,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
 - Connectors use a configured base URL and relative paths; path escapes, private
   network targets (unless explicitly allowed), redirects and oversized bodies
   are refused. Tokens are Vault references. Interactive OAuth is not shipped.
+- The MCP server exposed by `syntara mcp serve` is read-only and uses the local
+  API token. MCP clients run as the same local user; stdin/stdout is the only
+  channel.
 - MCP servers execute local commands (stdio) or receive HTTP requests. They are
   untrusted external capabilities; they are never connected automatically,
   their tool results are data, and agent calls are policy-gated.
