@@ -87,6 +87,13 @@ PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV and Markdown are extracted before
 chunk retrieval. Office extraction is local (ZIP/XML), size-bounded and never
 fetches remote resources. Scanned PDFs are marked `needs_ocr`.
 
+## Folder search
+
+`documents.search` recursively reads bounded text/code/JSON/CSV files under an
+allowed root, scores 1,000-character chunks against the query and returns the
+path, starting line and excerpt. Those results become persisted chat sources
+with `path:line` citations.
+
 ## Attachment retrieval
 
 Long attachments are split into page-aware chunks. The API scores chunks

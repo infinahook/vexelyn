@@ -599,6 +599,10 @@ pub fn native_registry(
         idempotent: false,
     }));
     registry.register(Arc::new(MathTool));
+    registry.register(Arc::new(DocumentSearchTool {
+        roots: config.allowed_roots.clone().into(),
+        max_bytes: config.max_read_bytes,
+    }));
     registry.register(Arc::new(PythonTool {
         max_bytes: config.max_read_bytes,
         timeout: config.shell_timeout,
@@ -1212,6 +1216,194 @@ impl Tool for ShellTool {
             started,
             truncated,
         ))
+    }
+}
+
+pub struct DocumentSearchTool {
+    roots: Arc<Vec<PathBuf>>,
+    max_bytes: usize,
+}
+
+#[async_trait]
+impl Tool for DocumentSearchTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-documents-search"))
+    }
+    fn name(&self) -> &str {
+        "documents.search"
+    }
+    fn description(&self) -> &str {
+        "Search text, Markdown, code, JSON and CSV files under an allowed directory and return cited chunks with line numbers."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "path": {"type": "string"},
+                "query": {"type": "string"},
+                "limit": {"type": "integer"},
+            }),
+            vec!["path", "query"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let path = match absolute_arg(&arguments, "path") {
+            Ok(path) => path,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let query = match absolute_arg(&arguments, "query") {
+            Ok(query) if !query.trim().is_empty() => query,
+            _ => return Ok(tool_failure("query must not be empty", false, started)),
+        };
+        let limit = arguments
+            .get("limit")
+            .and_then(|value| value.as_u64())
+            .unwrap_or(10)
+            .clamp(1, 30) as usize;
+        let root = match safe_path(&self.roots, &path) {
+            Ok(root) => root,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let words = query
+            .to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|word| word.len() > 2)
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+        if words.is_empty() {
+            return Ok(tool_failure(
+                "query has no searchable terms",
+                false,
+                started,
+            ));
+        }
+        let mut files = Vec::new();
+        collect_text_files(&root, 0, &mut files, 200);
+        let mut hits: Vec<(usize, String, usize, String)> = Vec::new();
+        for file in files {
+            let Ok(metadata) = std::fs::metadata(&file) else {
+                continue;
+            };
+            if metadata.len() > self.max_bytes as u64 {
+                continue;
+            }
+            let Ok(content) = std::fs::read_to_string(&file) else {
+                continue;
+            };
+            let mut chunk = String::new();
+            let mut start_line = 1;
+            for (offset, line) in content.lines().enumerate() {
+                let line_number = offset + 1;
+                chunk.push_str(line);
+                chunk.push('\n');
+                if chunk.chars().count() >= 1000 {
+                    score_document_chunk(&mut hits, &words, &file, start_line, &chunk);
+                    chunk.clear();
+                    start_line = line_number + 1;
+                }
+            }
+            if !chunk.trim().is_empty() {
+                score_document_chunk(&mut hits, &words, &file, start_line, &chunk);
+            }
+        }
+        hits.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        let results = hits
+            .into_iter()
+            .filter(|(score, _, _, _)| *score > 0)
+            .take(limit)
+            .map(|(score, path, line, text)| {
+                serde_json::json!({
+                    "path": path,
+                    "line": line,
+                    "score": score,
+                    "text": text.trim(),
+                })
+            })
+            .collect::<Vec<_>>();
+        Ok(tool_success(
+            serde_json::json!({"query": query, "results": results}),
+            started,
+            false,
+        ))
+    }
+}
+
+fn score_document_chunk(
+    hits: &mut Vec<(usize, String, usize, String)>,
+    words: &[String],
+    file: &Path,
+    line: usize,
+    chunk: &str,
+) {
+    let lower = chunk.to_lowercase();
+    let score = words
+        .iter()
+        .filter(|word| lower.contains(word.as_str()))
+        .count();
+    if score > 0 {
+        hits.push((score, file.display().to_string(), line, chunk.to_owned()));
+    }
+}
+
+fn collect_text_files(root: &Path, depth: usize, files: &mut Vec<PathBuf>, limit: usize) {
+    if depth > 6 || files.len() >= limit {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(root) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        if files.len() >= limit {
+            return;
+        }
+        let path = entry.path();
+        let Ok(file_type) = entry.file_type() else {
+            continue;
+        };
+        if file_type.is_symlink() {
+            continue;
+        }
+        if file_type.is_dir() {
+            collect_text_files(&path, depth + 1, files, limit);
+            continue;
+        }
+        if !file_type.is_file() {
+            continue;
+        }
+        let extension = path
+            .extension()
+            .and_then(|value| value.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if matches!(
+            extension.as_str(),
+            "txt"
+                | "md"
+                | "markdown"
+                | "json"
+                | "csv"
+                | "xml"
+                | "yaml"
+                | "yml"
+                | "rs"
+                | "py"
+                | "js"
+                | "ts"
+                | "tsx"
+                | "jsx"
+                | "toml"
+                | "sql"
+                | "html"
+        ) {
+            files.push(path);
+        }
     }
 }
 
@@ -3625,5 +3817,40 @@ mod tests {
             .await
             .unwrap();
         assert!(matches!(outcome, ToolOutcome::Success { .. }));
+    }
+
+    #[tokio::test]
+    async fn document_search_returns_cited_chunks() {
+        let root = std::env::temp_dir().join(format!("syntara-docs-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(root.join("nested")).unwrap();
+        std::fs::write(root.join("notes.md"), "Alpha pricing is 42 dollars.").unwrap();
+        std::fs::write(root.join("nested/code.rs"), "fn unrelated() {}").unwrap();
+        let tool = DocumentSearchTool {
+            roots: Arc::new(vec![root.clone()]),
+            max_bytes: 100_000,
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"path": root, "query": "pricing"}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                assert_eq!(output["results"].as_array().unwrap().len(), 1);
+                assert!(
+                    output["results"][0]["path"]
+                        .as_str()
+                        .unwrap()
+                        .ends_with("notes.md")
+                );
+                assert!(
+                    output["results"][0]["text"]
+                        .as_str()
+                        .unwrap()
+                        .contains("42")
+                );
+            }
+            other => panic!("document search failed: {other:?}"),
+        }
+        let _ = std::fs::remove_dir_all(root);
     }
 }

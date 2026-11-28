@@ -1034,6 +1034,14 @@ fn collect_sources(outcome: &ToolOutcome, sources: &mut Vec<serde_json::Value>) 
                     "snippet": row.get("snippet").and_then(|value| value.as_str()),
                     "provider": output.get("source").and_then(|value| value.as_str()),
                 }));
+            } else if let Some(path) = row.get("path").and_then(|value| value.as_str()) {
+                sources.push(serde_json::json!({
+                    "path": path,
+                    "line": row.get("line"),
+                    "title": path,
+                    "snippet": row.get("text").and_then(|value| value.as_str()),
+                    "provider": "documents.search",
+                }));
             }
         }
     }

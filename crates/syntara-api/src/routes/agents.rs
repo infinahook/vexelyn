@@ -483,6 +483,7 @@ fn default_tools() -> Vec<String> {
         "data.csv_summary".to_owned(),
         "research.gather".to_owned(),
         "data.python".to_owned(),
+        "documents.search".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),
