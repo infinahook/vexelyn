@@ -259,3 +259,10 @@ and connector diagnostics, read from the real APIs.
 On reconnect, the MCP manager compares tool names and input schemas with the
 last discovery. A change sets `last_error` to require re-verification; no
 capability is auto-certified.
+
+
+## OAuth local flow v1.29
+
+`crates/syntara-connectors/tests/oauth_local.rs` exercises PKCE authorization URL
+generation, the local token endpoint exchange, and Vault persistence. The test
+does not use production credentials.

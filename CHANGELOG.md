@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Local OAuth flow test
+
+### Added
+
+- PKCE OAuth authorization-code flow against a local token endpoint, storing the
+  token in an isolated test Vault.
 ## [Unreleased] — MCP success audit
 
 ### Added
