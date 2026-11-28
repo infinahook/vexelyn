@@ -226,3 +226,12 @@ is not executed. Consumption/execution after approval is not yet wired.
 Test `mcp_call_requires_and_consumes_approval` uses the local mock MCP server:
 first call returns 409, creates a pending approval; after approval the call
 executes with the approval id and consumes it.
+
+
+## Connector policy v1.19
+
+`POST /connectors/{id}/request` now evaluates PolicyEngine as
+`connector.request` (ExternalCommunication). Deny blocks; require-approval
+creates a durable approval and returns 409 with its id; a subsequent request
+with `approval_id` validates fingerprint/workspace, executes, and marks the
+approval executed or failed.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Connector request policy
+
+### Fixed
+
+- Connector requests no longer bypass PolicyEngine; deny and require-approval
+  are enforced, with durable approvals and consumption.
 ## [Unreleased] — MCP approval flow test
 
 ### Added

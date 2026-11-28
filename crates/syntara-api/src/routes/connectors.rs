@@ -5,6 +5,7 @@ use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 use syntara_connectors::manager::{ConnectorConfig, ConnectorKind, OAuthConfig};
+use syntara_domain::policy::{ActionRequest, PolicyDecision, RiskLevel};
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
@@ -133,6 +134,8 @@ struct RequestBody {
     headers: BTreeMap<String, String>,
     #[serde(default)]
     body: Option<String>,
+    #[serde(default)]
+    approval_id: Option<String>,
 }
 
 fn default_method() -> String {
@@ -144,7 +147,48 @@ async fn request(
     Path(id): Path<String>,
     Json(request): Json<RequestBody>,
 ) -> ApiResult<Json<serde_json::Value>> {
-    let response = state
+    let action = ActionRequest {
+        action: "connector.request".to_owned(),
+        tool: "connector.request".to_owned(),
+        agent_id: None,
+        mission_id: None,
+        task_id: None,
+        params: serde_json::json!({
+            "connector": id, "method": request.method, "path": request.path,
+            "query": request.query, "headers": request.headers, "body": request.body
+        }),
+        target: Some(id.clone()),
+        risk: RiskLevel::ExternalCommunication,
+        idempotency_key: None,
+        context: serde_json::Value::Null,
+    };
+    match state.policy.evaluate_detailed(&action).await? {
+        PolicyDecision::Deny { reason } => return Err(ApiError::forbidden(reason)),
+        PolicyDecision::RequireApproval { reason, .. } => {
+            if let Some(approval_id) = request.approval_id.as_deref() {
+                let approval_id = syntara_domain::ids::ApprovalId::from(approval_id);
+                let approval = state
+                    .approvals
+                    .authorize_execution(&approval_id, &action)
+                    .await?;
+                if approval.workspace_id != state.workspace.id {
+                    return Err(ApiError::forbidden("approval belongs to another workspace"));
+                }
+            } else {
+                let approval = state
+                    .approvals
+                    .request(&state.workspace.id, &action, reason.clone())
+                    .await?;
+                return Err(ApiError::new(
+                    axum::http::StatusCode::CONFLICT,
+                    "approval_required",
+                    format!("{reason}; approval_id={}", approval.id),
+                ));
+            }
+        }
+        PolicyDecision::Allow => {}
+    }
+    let result = state
         .connectors
         .request(
             &id,
@@ -154,7 +198,28 @@ async fn request(
             request.headers,
             request.body,
         )
-        .await?;
+        .await;
+    if let Some(approval_id) = request.approval_id.as_deref() {
+        let approval_id = syntara_domain::ids::ApprovalId::from(approval_id);
+        match &result {
+            Ok(value) => {
+                state
+                    .approvals
+                    .mark_executed(
+                        &approval_id,
+                        serde_json::to_value(value).unwrap_or(serde_json::Value::Null),
+                    )
+                    .await?
+            }
+            Err(error) => {
+                state
+                    .approvals
+                    .mark_failed(&approval_id, &error.to_string())
+                    .await?
+            }
+        };
+    }
+    let response = result?;
     Ok(Json(serde_json::json!({ "response": response })))
 }
 
