@@ -27,6 +27,14 @@ pub fn router() -> Router<Arc<AppState>> {
             "/plugins/revoked-keys/{key}",
             axum::routing::delete(unrevoke_key),
         )
+        .route(
+            "/plugins/revoked-checksums",
+            get(revoked_checksums).post(revoke_checksum),
+        )
+        .route(
+            "/plugins/revoked-checksums/{checksum}",
+            axum::routing::delete(unrevoke_checksum),
+        )
 }
 
 async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
@@ -65,6 +73,35 @@ async fn unrevoke_key(
     state.plugins.unrevoke_key(&key).await?;
     Ok(Json(
         serde_json::json!({ "keys": state.plugins.revoked_keys().await }),
+    ))
+}
+
+async fn revoked_checksums(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    Json(serde_json::json!({ "checksums": state.plugins.revoked_checksums().await }))
+}
+
+#[derive(Debug, Deserialize)]
+struct ChecksumRequest {
+    checksum: String,
+}
+
+async fn revoke_checksum(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<ChecksumRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.revoke_checksum(&request.checksum).await?;
+    Ok(Json(
+        serde_json::json!({ "checksums": state.plugins.revoked_checksums().await }),
+    ))
+}
+
+async fn unrevoke_checksum(
+    State(state): State<Arc<AppState>>,
+    Path(checksum): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.unrevoke_checksum(&checksum).await?;
+    Ok(Json(
+        serde_json::json!({ "checksums": state.plugins.revoked_checksums().await }),
     ))
 }
 

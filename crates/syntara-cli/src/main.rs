@@ -208,6 +208,12 @@ enum PluginCommand {
     Unrevoke { public_key: String },
     /// List revoked plugin public keys.
     Revoked,
+    /// Revoke an installed plugin artifact checksum.
+    RevokeChecksum { checksum: String },
+    /// Remove an artifact checksum revocation.
+    UnrevokeChecksum { checksum: String },
+    /// List revoked artifact checksums.
+    RevokedChecksums,
 }
 
 #[derive(Subcommand, Debug)]
@@ -948,6 +954,28 @@ async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
         PluginCommand::Revoked => {
             let keys = crate::api("GET", "/plugins/revoked-keys", None).await?;
             println!("{}", serde_json::to_string_pretty(&keys)?);
+        }
+        PluginCommand::RevokeChecksum { checksum } => {
+            crate::api(
+                "POST",
+                "/plugins/revoked-checksums",
+                Some(serde_json::json!({ "checksum": checksum })),
+            )
+            .await?;
+            println!("Plugin checksum revoked.");
+        }
+        PluginCommand::UnrevokeChecksum { checksum } => {
+            crate::api(
+                "DELETE",
+                &format!("/plugins/revoked-checksums/{checksum}"),
+                None,
+            )
+            .await?;
+            println!("Plugin checksum unrevoked.");
+        }
+        PluginCommand::RevokedChecksums => {
+            let checksums = crate::api("GET", "/plugins/revoked-checksums", None).await?;
+            println!("{}", serde_json::to_string_pretty(&checksums)?);
         }
     }
     Ok(())

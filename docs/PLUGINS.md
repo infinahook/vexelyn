@@ -77,6 +77,9 @@ syntara plugin untrust <public-key>
 syntara plugin revoke <public-key>
 syntara plugin unrevoke <public-key>
 syntara plugin revoked
+syntara plugin revoke-checksum <checksum>
+syntara plugin unrevoke-checksum <checksum>
+syntara plugin revoked-checksums
 ```
 
 Signature verification does not replace the sandbox; it proves which publisher

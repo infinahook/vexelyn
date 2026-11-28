@@ -158,6 +158,7 @@ pub struct PluginManager {
     clients: RwLock<HashMap<String, Arc<syntara_mcp::client::McpClient>>>,
     trusted_keys: RwLock<Vec<String>>,
     revoked_keys: RwLock<Vec<String>>,
+    revoked_checksums: RwLock<Vec<String>>,
 }
 
 impl PluginManager {
@@ -171,6 +172,10 @@ impl PluginManager {
             .ok()
             .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
             .unwrap_or_default();
+        let revoked_checksums = std::fs::read_to_string(data_dir.join("revoked-checksums.json"))
+            .ok()
+            .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
+            .unwrap_or_default();
         Self {
             db,
             workspace_id,
@@ -178,6 +183,7 @@ impl PluginManager {
             clients: RwLock::new(HashMap::new()),
             trusted_keys: RwLock::new(trusted_keys),
             revoked_keys: RwLock::new(revoked_keys),
+            revoked_checksums: RwLock::new(revoked_checksums),
         }
     }
 
@@ -185,16 +191,18 @@ impl PluginManager {
         let values = self.db.list_plugins().await?;
         let clients = self.clients.read().await;
         let revoked = self.revoked_keys.read().await;
+        let revoked_sums = self.revoked_checksums.read().await;
         let mut views: Vec<PluginView> = values
             .into_iter()
             .filter_map(|value| serde_json::from_value::<PluginRecord>(value).ok())
             .map(|record| PluginView::from_record(&record, clients.contains_key(&record.id)))
             .collect();
         for view in &mut views {
-            view.revoked = view
-                .signer
-                .as_ref()
-                .is_some_and(|signer| revoked.contains(signer));
+            view.revoked = revoked_sums.contains(&view.checksum)
+                || view
+                    .signer
+                    .as_ref()
+                    .is_some_and(|signer| revoked.contains(signer));
         }
         Ok(views)
     }
@@ -205,6 +213,29 @@ impl PluginManager {
 
     pub async fn revoked_keys(&self) -> Vec<String> {
         self.revoked_keys.read().await.clone()
+    }
+
+    pub async fn revoked_checksums(&self) -> Vec<String> {
+        self.revoked_checksums.read().await.clone()
+    }
+
+    pub async fn revoke_checksum(&self, checksum: &str) -> Result<()> {
+        let checksum = normalize_checksum(checksum)?;
+        let mut revoked = self.revoked_checksums.write().await;
+        if !revoked.contains(&checksum) {
+            revoked.push(checksum);
+            self.persist_key_list("revoked-checksums.json", &revoked)
+                .await?;
+        }
+        Ok(())
+    }
+
+    pub async fn unrevoke_checksum(&self, checksum: &str) -> Result<()> {
+        let checksum = normalize_checksum(checksum)?;
+        let mut revoked = self.revoked_checksums.write().await;
+        revoked.retain(|existing| existing != &checksum);
+        self.persist_key_list("revoked-checksums.json", &revoked)
+            .await
     }
 
     pub async fn revoke_key(&self, public_key: &str) -> Result<()> {
@@ -324,6 +355,11 @@ impl PluginManager {
             ));
         }
         let checksum = checksum(&manifest_path, &entry)?;
+        if self.revoked_checksums.read().await.contains(&checksum) {
+            return Err(SyntaraError::Forbidden(
+                "plugin artifact checksum is revoked".to_owned(),
+            ));
+        }
         let signature_path = source.join("plugin.sig");
         let (signed, signer) = if signature_path.exists() {
             let signature = std::fs::read_to_string(&signature_path)?;
@@ -371,11 +407,13 @@ impl PluginManager {
         let record = self.load(id).await?;
         let running = self.clients.read().await.contains_key(id);
         let revoked = self.revoked_keys.read().await;
+        let revoked_sums = self.revoked_checksums.read().await;
         let mut view = PluginView::from_record(&record, running);
-        view.revoked = record
-            .signer
-            .as_ref()
-            .is_some_and(|signer| revoked.contains(signer));
+        view.revoked = revoked_sums.contains(&record.checksum)
+            || record
+                .signer
+                .as_ref()
+                .is_some_and(|signer| revoked.contains(signer));
         Ok(view)
     }
 
@@ -426,6 +464,16 @@ impl PluginManager {
             ));
         }
         verify_checksum(&record)?;
+        if self
+            .revoked_checksums
+            .read()
+            .await
+            .contains(&record.checksum)
+        {
+            return Err(SyntaraError::Forbidden(
+                "plugin artifact checksum is revoked".to_owned(),
+            ));
+        }
         if let Some(signer) = &record.signer {
             if self.revoked_keys.read().await.contains(signer) {
                 return Err(SyntaraError::Forbidden(
@@ -620,6 +668,20 @@ pub fn digest_directory(directory: &Path) -> Result<String> {
         ));
     }
     checksum(&manifest_path, &entry)
+}
+
+fn normalize_checksum(checksum: &str) -> Result<String> {
+    let checksum = checksum.trim().to_ascii_lowercase();
+    if checksum.len() != 64
+        || hex::decode(&checksum)
+            .map(|bytes| bytes.len() != 32)
+            .unwrap_or(true)
+    {
+        return Err(SyntaraError::Validation(
+            "plugin checksum must be 64 hex characters".to_owned(),
+        ));
+    }
+    Ok(checksum)
 }
 
 fn normalize_public_key(public_key: &str) -> Result<String> {

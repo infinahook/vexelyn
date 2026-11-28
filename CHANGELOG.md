@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.23.0] — 2026-11-28
+
+### Added
+
+- Artifact checksum revocation persisted in `revoked-checksums.json`.
+- Revoked artifacts cannot be installed and installed copies cannot start.
+- API/CLI/Studio controls for revoking, unrevoking and listing artifacts.
+- Test for install/start refusal after checksum revocation.
+
+### Limitations
+
+- Revocation lists are local; no propagation to remote catalogs.
+- No revocation expiry.
+
+### Tests
+
+- 79 tests total: 76 run by default, 3 ignored live tests.
+
 ## [0.22.0] — 2026-11-28
 
 ### Added

@@ -42,7 +42,7 @@ const state = {
   computer: { sessions: [], current: null },
   mcp: { servers: [] },
   connectors: { items: [] },
-  plugins: { items: [], keys: [], revoked: [] },
+  plugins: { items: [], keys: [], revoked: [], revokedChecksums: [] },
   notifications: { channels: [], items: [], deliveries: [] },
   marketplace: { entries: [], root: '' },
   i18n: {

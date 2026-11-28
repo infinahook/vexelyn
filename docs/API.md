@@ -130,7 +130,9 @@ All errors use:
 | GET/POST | `/plugins/trusted-keys` | list / add `{public_key}` |
 | DELETE | `/plugins/trusted-keys/{key}` | remove a trusted key |
 | GET/POST | `/plugins/revoked-keys` | list / revoke `{public_key}` |
-| DELETE | `/plugins/revoked-keys/{key}` | remove a revocation |
+| DELETE | `/plugins/revoked-keys/{key}` | remove a key revocation |
+| GET/POST | `/plugins/revoked-checksums` | list / revoke `{checksum}` |
+| DELETE | `/plugins/revoked-checksums/{checksum}` | remove an artifact revocation |
 
 Plugins are copied into the data directory and checksummed; install, enable and
 start are separate explicit actions.
