@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP agent gateway
+
+### Added
+
+- Registered `mcp.call` tool backed by McpManager, executed only through
+  ToolExecutor policy/approval.
 ## [Unreleased] — Local OAuth flow test
 
 ### Added

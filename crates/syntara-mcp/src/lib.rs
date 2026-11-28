@@ -3,6 +3,7 @@
 
 pub mod client;
 pub mod manager;
+pub mod tool;
 pub mod tools;
 
 pub use client::{McpClient, McpServerConfig, McpTool, McpTransport};

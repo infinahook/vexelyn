@@ -2990,6 +2990,7 @@ async fn mcp_call_requires_and_consumes_approval() {
     .await;
     assert_eq!(status, StatusCode::OK);
     let server_id = server["server"]["id"].as_str().unwrap().to_owned();
+    assert!(state.tools.registry().get("mcp.call").is_some());
     let (status, connected) = request(
         &state,
         "POST",

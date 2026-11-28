@@ -266,3 +266,11 @@ capability is auto-certified.
 `crates/syntara-connectors/tests/oauth_local.rs` exercises PKCE authorization URL
 generation, the local token endpoint exchange, and Vault persistence. The test
 does not use production credentials.
+
+
+## MCP agent gateway v1.30
+
+`mcp.call` is now a real ToolRegistry tool backed by the existing McpManager.
+Agents reach MCP only through ToolExecutor policy/approval; the gateway accepts
+`server`, `tool` and `arguments`. Extension-linked agents still require
+`tool.mcp.execute` verification, which remains unsupported (honest negative).
