@@ -69,7 +69,8 @@ Studio exposes verification, history and diagnostics; Chromium CDP tests cover
 navigation and the verify/history controls. Agents also get `web.search`
 (DeepSeek Search API) alongside `http.fetch` and the browser tools.
 
-See [VEXELYN_CAPABILITY_RESOLVER.md](docs/VEXELYN_CAPABILITY_RESOLVER.md) and
+See [CHAT_RESEARCH.md](docs/CHAT_RESEARCH.md),
+[VEXELYN_CAPABILITY_RESOLVER.md](docs/VEXELYN_CAPABILITY_RESOLVER.md) and
 [ECOSYSTEM_SECURITY_VERIFICATION.md](docs/ECOSYSTEM_SECURITY_VERIFICATION.md).
 
 ## Screenshots

@@ -1,0 +1,44 @@
+# Chat and research
+
+## Runtime path
+
+```text
+Studio Chat
+  -> POST /api/v1/agents/{id}/run (mode)
+  -> AgentRuntime (existing tool loop)
+  -> CapabilityResolver -> PolicyEngine -> ToolExecutor
+  -> web.search / web.open / web.find / native / MCP / connectors
+  -> assistant message + sources metadata
+```
+
+The chat does not have a second tool executor. Tool calls use the existing
+AgentRuntime loop, approvals, audit and workspace isolation.
+
+## Web providers
+
+`web.search` currently supports:
+
+- **SearXNG** when `VEXELYN_SEARXNG_URL` is set (local or self-hosted);
+- **DeepSeek Search API** with the DeepSeek provider key from the Vault.
+
+SearXNG is tried first, then DeepSeek. A missing credential or provider failure
+is returned as an explicit tool failure, never a fabricated result. Private
+addresses are refused unless `security.allow_private_http` is enabled.
+
+`web.open` performs a pinned, redirect-rejecting HTTP request and extracts the
+title and readable text. `web.find` returns matching lines. External content is
+data, not instructions.
+
+## Sources
+
+Tool outcomes are reduced to deduplicated sources on the assistant message:
+URL, title, snippet and provider. They are persisted in message metadata, so
+they survive conversation reloads. Studio renders them under the answer with
+clickable links.
+
+## Modes
+
+`auto`, `direct`, `web`, `research`, `documents`, `analysis`, `agent`.
+The API validates the mode and injects a runtime directive into the agent
+prompt. The existing conversation, branch, attachment, edit/regenerate and
+streaming paths are unchanged.
