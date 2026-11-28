@@ -891,6 +891,23 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{tested}");
+    let (status, profile) = request(
+        &state,
+        "POST",
+        "/api/v1/model-profiles",
+        Some(serde_json::json!({
+            "name": "deterministic-profile",
+            "display_name": "Deterministic profile",
+            "mode": "fixed",
+            "provider_id": provider_id,
+            "model": "deterministic",
+            "required_capabilities": []
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{profile}");
+    let profile_id = profile["id"].as_str().unwrap().to_owned();
     let (status, agent) = request(
         &state,
         "POST",
@@ -898,9 +915,7 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
         Some(serde_json::json!({
             "name": "Deterministic agent",
             "role": "tester",
-            "provider_id": provider_id,
-            "model": "deterministic",
-            "model_mode": "fixed",
+            "model_profile_id": profile_id,
             "tools": []
         })),
         true,
@@ -927,6 +942,18 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
     .await;
     assert_eq!(status, StatusCode::OK, "{first}");
     assert_eq!(first["content"], "first deterministic response", "{first}");
+    let execution_id = first["execution_id"].as_str().unwrap().to_owned();
+    let (status, snapshot) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/executions/{execution_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(snapshot["model_snapshot"]["model"], "deterministic");
+    assert_eq!(snapshot["model_snapshot"]["profile_id"], profile_id);
     let initial_branch = first["conversation_id"].as_str().unwrap();
     let _ = initial_branch;
     let (_, branches) = request(
@@ -1146,4 +1173,48 @@ async fn shared_attachment_survives_branch_deletion() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(gc["removed"], 0);
     assert!(directory.join("shared.bin").exists());
+}
+
+#[tokio::test]
+async fn model_profile_crud_and_duplicate() {
+    let state = test_state().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/model-profiles",
+        Some(serde_json::json!({"name": "custom", "display_name": "Custom", "mode": "automatic"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let id = created["id"].as_str().unwrap().to_owned();
+    let (status, updated) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/model-profiles/{id}"),
+        Some(serde_json::json!({"name": "custom", "display_name": "Updated", "mode": "quality", "required_capabilities": ["reasoning"]})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(updated["display_name"], "Updated");
+    let (status, duplicate) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/model-profiles/{id}/duplicate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_ne!(duplicate["id"], id);
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/model-profiles/{id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
 }

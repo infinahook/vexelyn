@@ -40,3 +40,4 @@ pub struct BranchRecord {
 
 pub use db::Database;
 pub use models::*;
+pub use syntara_domain::agent::ModelProfile;

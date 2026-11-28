@@ -22,6 +22,7 @@ const state = {
   dashboard: null,
   agents: [],
   providers: [],
+  profiles: [],
   tools: [],
   conversations: [],
   teams: [],
@@ -136,7 +137,7 @@ const NAV = [
   { group: 'Ordinateur', items: [['computer', 'Computer', 'monitor'], ['browser', 'Navigateur', 'globe'], ['terminal', 'Terminal', 'terminal'], ['files', 'Fichiers', 'folder']] },
   { group: 'Données', items: [['connectors', 'Connecteurs', 'plug'], ['mcp', 'MCP', 'node'], ['memory', 'Mémoire', 'brain'], ['knowledge', 'Connaissances', 'book']] },
   { group: 'Confiance', items: [['approvals', 'Approbations', 'shield'], ['vault', 'Vault', 'lock'], ['audit', 'Audit', 'receipt'], ['policies', 'Politiques', 'scale']] },
-  { group: 'Système', items: [['providers', 'Providers', 'cpu'], ['plugins', 'Plugins', 'puzzle'], ['marketplace', 'Marketplace', 'store'], ['usage', 'Consommation', 'chart'], ['settings', 'Réglages', 'gear']] },
+  { group: 'Système', items: [['providers', 'Providers', 'cpu'], ['profiles', 'Profils de modèles', 'spark'], ['plugins', 'Plugins', 'puzzle'], ['marketplace', 'Marketplace', 'store'], ['usage', 'Consommation', 'chart'], ['settings', 'Réglages', 'gear']] },
 ];
 
 function icon(name) {
@@ -264,6 +265,7 @@ async function renderPage() {
       case 'mcp': await renderMcp(content); break;
       case 'connectors': await renderConnectors(content); break;
       case 'plugins': await renderPlugins(content); break;
+      case 'profiles': await renderProfiles(content); break;
       case 'providers': await renderProviders(content); break;
       case 'vault': await renderVault(content); break;
       case 'memory': await renderMemory(content); break;
@@ -285,6 +287,7 @@ async function loadDashboard() {
 }
 async function loadAgents() { state.agents = (await api('/agents?include_archived=true')).agents || []; }
 async function loadProviders() { state.providers = (await api('/providers')).providers || []; }
+async function loadProfiles() { state.profiles = (await api("/model-profiles")).profiles || []; }
 async function loadTools() { state.tools = await api('/tools'); }
 async function loadConversations() { state.conversations = (await api('/conversations')).conversations || []; }
 

@@ -12,6 +12,7 @@ pub mod missions;
 pub mod notifications;
 pub mod oauth;
 pub mod plugins;
+pub mod profiles;
 pub mod providers;
 pub mod schedules;
 pub mod teams;
@@ -31,6 +32,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(connectors::router())
         .merge(oauth::router())
         .merge(plugins::router())
+        .merge(profiles::router())
         .merge(notifications::router())
         .merge(marketplace::router())
         .merge(files::router())

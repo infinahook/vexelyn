@@ -146,6 +146,25 @@ pub struct ModelReference {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ModelProfile {
+    pub id: String,
+    pub workspace_id: WorkspaceId,
+    pub name: String,
+    pub display_name: String,
+    pub description: String,
+    pub mode: ModelSelectionMode,
+    pub provider_id: Option<String>,
+    pub model: Option<String>,
+    pub fallback_models: Vec<ModelReference>,
+    pub required_capabilities: Vec<String>,
+    pub min_context: u64,
+    pub prefer_local: bool,
+    pub parameters: Option<ModelParameters>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Agent {
     pub id: AgentId,
     pub workspace_id: WorkspaceId,

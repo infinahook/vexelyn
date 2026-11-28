@@ -574,6 +574,67 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_model_profile(
+        &self,
+        profile: &syntara_domain::agent::ModelProfile,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO model_profiles (id, workspace_id, name, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET name = excluded.name, data = excluded.data, updated_at = excluded.updated_at",
+        )
+        .bind(&profile.id)
+        .bind(profile.workspace_id.as_str())
+        .bind(&profile.name)
+        .bind(serde_json::to_string(profile)?)
+        .bind(time(profile.created_at))
+        .bind(time(profile.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_model_profile(&self, id: &str) -> Result<syntara_domain::agent::ModelProfile> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM model_profiles WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("model profile {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid model profile: {error}")))
+    }
+
+    pub async fn list_model_profiles(
+        &self,
+        workspace_id: &str,
+    ) -> Result<Vec<syntara_domain::agent::ModelProfile>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM model_profiles WHERE workspace_id = ? ORDER BY name ASC",
+        )
+        .bind(workspace_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid model profile: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn delete_model_profile(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM model_profiles WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn create_branch(&self, branch: &crate::BranchRecord) -> Result<()> {
         sqlx::query(
             "INSERT INTO branches (id, conversation_id, parent_branch_id, fork_message_id, archived, created_at, updated_at)

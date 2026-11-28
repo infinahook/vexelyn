@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased] — Model Profiles v2.1
+
+### Added
+
+- Persistent `model_profiles` table and JSON profiles.
+- Profile CRUD, duplicate endpoint and deletion guard when agents reference it.
+- Built-in profiles seeded once per workspace.
+- Runtime profile resolution: mode/provider/model/fallbacks/capabilities are
+  inherited from the profile only when absent on the agent.
+- Execution snapshot includes the profile id.
+- Studio profile page and agent profile selector.
+- API test `model_profile_crud_and_duplicate`; deterministic runtime test now
+  exercises a fixed profile and checks the snapshot.
+
+### Limitations
+
+- Fallback execution still not attempted.
+- Profile generation parameters are not merged into the completion request.
+- No multi-agent mission test or browser E2E.
 ## [Unreleased] — Agent Model Management v2 (partial)
 
 ### Added

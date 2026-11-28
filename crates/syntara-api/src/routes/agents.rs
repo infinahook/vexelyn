@@ -251,7 +251,20 @@ async fn apply(agent: &mut Agent, request: CreateAgentRequest, state: &AppState)
         agent.required_capabilities = capabilities;
     }
     if let Some(profile) = request.model_profile_id {
-        agent.model_profile_id = profile.filter(|value| !value.is_empty());
+        match profile.filter(|value| !value.is_empty()) {
+            Some(id) => {
+                let record = state.db.get_model_profile(&id).await.map_err(|_| {
+                    ApiError::bad_request(
+                        "model_profile_id does not reference a configured profile",
+                    )
+                })?;
+                if record.workspace_id != state.workspace.id {
+                    return Err(ApiError::forbidden("profile belongs to another workspace"));
+                }
+                agent.model_profile_id = Some(id);
+            }
+            None => agent.model_profile_id = None,
+        }
     }
     if let Some(value) = request.parameters {
         agent.parameters = value;

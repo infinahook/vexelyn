@@ -312,10 +312,11 @@ impl AgentRuntime {
                 return self.fail(state, "agent tool-call limit reached").await;
             }
             state.step += 1;
+            let effective_agent = self.effective_agent(agent).await?;
             let route = match self
                 .router
                 .route(&crate::provider::agent_route_requirements(
-                    agent,
+                    &effective_agent,
                     !tool_definitions.is_empty(),
                     state
                         .messages
@@ -332,9 +333,10 @@ impl AgentRuntime {
                 "provider_id": route.provider.id().to_string(),
                 "provider": route.provider_name,
                 "model": route.model,
-                "model_mode": agent.model_mode,
+                "model_mode": effective_agent.model_mode,
                 "profile_id": agent.model_profile_id,
-                "requested_capabilities": agent.required_capabilities,
+                "profile_id_effective": effective_agent.model_profile_id,
+                "requested_capabilities": effective_agent.required_capabilities,
                 "capabilities": route.info.capabilities,
                 "reason": "resolved by ModelRouter at execution start",
                 "resolved_at": Utc::now(),
@@ -737,6 +739,53 @@ impl AgentRuntime {
             execution_id: state.id,
             error: "cancelled by user".to_owned(),
         })
+    }
+
+    async fn effective_agent(&self, agent: &Agent) -> Result<Agent> {
+        let Some(profile_id) = agent.model_profile_id.as_deref() else {
+            return Ok(agent.clone());
+        };
+        let profile = self.db.get_model_profile(profile_id).await?;
+        if profile.workspace_id != self.workspace_id {
+            return Err(SyntaraError::Forbidden(
+                "model profile belongs to another workspace".to_owned(),
+            ));
+        }
+        let mut effective = agent.clone();
+        if effective.model_mode == syntara_domain::agent::ModelSelectionMode::Inherit {
+            effective.model_mode = profile.mode;
+        }
+        if effective.provider_id.is_none() {
+            effective.provider_id = profile.provider_id.clone();
+        }
+        if effective.model.is_none() {
+            effective.model = profile.model.clone();
+        }
+        if effective.fallback_models.is_empty() {
+            effective.fallback_models = profile.fallback_models.clone();
+        }
+        if effective.required_capabilities.is_empty() {
+            effective.required_capabilities = profile.required_capabilities.clone();
+        }
+        if profile.min_context >= 32_768
+            && !effective
+                .required_capabilities
+                .iter()
+                .any(|capability| capability == "long_context")
+        {
+            effective
+                .required_capabilities
+                .push("long_context".to_owned());
+        }
+        if profile.prefer_local
+            && !effective
+                .required_capabilities
+                .iter()
+                .any(|capability| capability == "local")
+        {
+            effective.required_capabilities.push("local".to_owned());
+        }
+        Ok(effective)
     }
 
     async fn fail(&self, state: ExecutionState, error: &str) -> Result<AgentRunOutcome> {

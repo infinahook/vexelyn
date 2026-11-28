@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- agents (forms)
 async function openAgentModal(id = null) {
-  await Promise.all([loadProviders(), loadTools()]);
+  await Promise.all([loadProviders(), loadTools(), loadProfiles()]);
   const agent = id ? state.agents.find((a) => a.id === id) : null;
   const selectedTools = new Set(agent?.tools || ['fs.list', 'fs.read', 'http.fetch', 'memory.search', 'memory.store', 'time.now']);
   const body = `<div class="form-grid">
@@ -8,6 +8,7 @@ async function openAgentModal(id = null) {
     <div class="field"><label>Rôle</label><input class="input" id="agent-role" value="${esc(agent?.role || 'assistant')}" placeholder="assistant"></div>
     <div class="field full"><label>Description</label><input class="input" id="agent-description" value="${esc(agent?.description || '')}" placeholder="Ce que cet agent sait faire"></div>
     <div class="field full"><label>Instructions</label><textarea class="textarea" id="agent-instructions" placeholder="Instructions persistantes, ton, contraintes…">${esc(agent?.instructions || '')}</textarea></div>
+    <div class="field"><label>Profil de modèle</label><select class="select" id="agent-profile"><option value="">Aucun profil</option>${(state.profiles || []).map((p) => `<option value="${esc(p.id)}" ${agent?.model_profile_id === p.id ? 'selected' : ''}>${esc(p.display_name || p.name)} (${esc(p.mode)})</option>`).join('')}</select></div>
     <div class="field"><label>Mode de sélection</label><select class="select" id="agent-mode">${[['inherit','Hériter / routeur'],['fixed','Modèle fixe'],['automatic','Automatique'],['quality','Qualité'],['speed','Vitesse'],['economy','Économie']].map(([value,label]) => `<option value="${value}" ${(agent?.model_mode || 'inherit') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
     <div class="field"><label>Provider</label><select class="select" id="agent-provider" onchange="S.filterAgentModels()"><option value="">Routage automatique</option>${state.providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.kind)})</option>`).join('')}</select></div>
     <div class="field"><label>Modèle</label><select class="select" id="agent-model"><option value="">Routeur / défaut</option>${(state.providers || []).flatMap((p) => (p.models?.length ? p.models : (p.default_model ? [{ id: p.default_model, name: p.default_model }] : [])).map((m) => `<option value="${esc(m.id)}" data-provider="${esc(p.id)}" ${agent?.model === m.id ? 'selected' : ''}>${esc(p.name)} · ${esc(m.name || m.id)}</option>`)).join('')}</select></div>
@@ -43,6 +44,7 @@ async function saveAgent(id) {
     provider_id: $('#agent-provider').value || null,
     model: $('#agent-model').value || null,
     model_mode: $('#agent-mode').value,
+    model_profile_id: $('#agent-profile').value || null,
     fallback_models: [],
     required_capabilities: [],
     tools,
@@ -279,3 +281,33 @@ async function revealVaultItem(id) {
 }
 async function deleteVaultItem(id) { if (!(await ask('Supprimer le secret', 'Les providers qui le référencent cesseront de fonctionner.', 'Supprimer', true))) return; await api(`/vault/items/${id}`, { method: 'DELETE' }); toast('Secret supprimé.'); await renderPage(); }
 async function lockVault() { await api('/vault/lock', { method: 'POST', body: {} }); toast('Vault verrouillé.'); await renderPage(); }
+
+
+async function renderProfiles(root) {
+  await loadProfiles();
+  const profiles = state.profiles || [];
+  root.innerHTML = `<div class="page-head"><div><h2>Profils de modèles</h2><p>Configurations réutilisables appliquées au moment de l’exécution.</p></div><div class="page-actions"><button class="btn primary" onclick="S.openProfileModal()">Créer un profil</button></div></div>
+    <div class="card"><div class="list">${profiles.length ? profiles.map((p) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(p.display_name || p.name)}</div><div class="list-sub">${esc(p.mode)} · ${esc(p.provider_id || 'routeur')} · ${esc(p.model || 'auto')} · ${(p.required_capabilities || []).map(esc).join(', ') || 'aucune capacité requise'}</div></div><div class="list-actions"><button class="btn small" onclick="S.openProfileModal('${p.id}')">Modifier</button><button class="btn small" onclick="S.duplicateProfile('${p.id}')">Dupliquer</button><button class="btn danger small" onclick="S.deleteProfile('${p.id}')">Supprimer</button></div></div>`).join('') : emptyRow('Aucun profil', 'Créez un profil réutilisable.')}</div></div>`;
+}
+async function openProfileModal(id = null) {
+  await loadProviders();
+  const profile = id ? (state.profiles || []).find((p) => p.id === id) : null;
+  const providerOptions = (state.providers || []).map((p) => `<option value="${esc(p.id)}" ${profile?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  openModal({ title: profile ? 'Modifier le profil' : 'Créer un profil', body: `<div class="form-grid">
+    <div class="field"><label>Nom technique</label><input class="input" id="profile-name" value="${esc(profile?.name || '')}"></div>
+    <div class="field"><label>Nom affiché</label><input class="input" id="profile-display" value="${esc(profile?.display_name || '')}"></div>
+    <div class="field"><label>Mode</label><select class="select" id="profile-mode">${['inherit','fixed','automatic','quality','speed','economy'].map((m) => `<option value="${m}" ${(profile?.mode || 'automatic') === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+    <div class="field"><label>Provider</label><select class="select" id="profile-provider"><option value="">Routeur</option>${providerOptions}</select></div>
+    <div class="field"><label>Modèle</label><input class="input" id="profile-model" value="${esc(profile?.model || '')}" placeholder="auto"></div>
+    <div class="field"><label>Capacités requises</label><input class="input" id="profile-caps" value="${esc((profile?.required_capabilities || []).join(','))}" placeholder="vision,tools,long_context"></div>
+    <div class="field full"><label>Description</label><input class="input" id="profile-description" value="${esc(profile?.description || '')}"></div>
+  </div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.saveProfile('${id || ''}')">Enregistrer</button>` });
+}
+async function saveProfile(id) {
+  const payload = { name: $('#profile-name').value.trim(), display_name: $('#profile-display').value.trim(), description: $('#profile-description').value.trim(), mode: $('#profile-mode').value, provider_id: $('#profile-provider').value || null, model: $('#profile-model').value.trim() || null, required_capabilities: $('#profile-caps').value.split(',').map((v) => v.trim()).filter(Boolean), fallback_models: [], min_context: 0, prefer_local: false };
+  if (!payload.name) return toast('Le nom est requis.', 'error');
+  try { if (id) await api(`/model-profiles/${id}`, { method: 'PUT', body: payload }); else await api('/model-profiles', { method: 'POST', body: payload }); closeModal(); toast('Profil enregistré.', 'success'); await loadProfiles(); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function duplicateProfile(id) { try { await api(`/model-profiles/${id}/duplicate`, { method: 'POST', body: {} }); toast('Profil dupliqué.', 'success'); await loadProfiles(); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+async function deleteProfile(id) { if (!(await ask('Supprimer le profil', 'La suppression est refusée si des agents l’utilisent.', 'Supprimer', true))) return; try { await api(`/model-profiles/${id}`, { method: 'DELETE' }); toast('Profil supprimé.', 'success'); await loadProfiles(); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
