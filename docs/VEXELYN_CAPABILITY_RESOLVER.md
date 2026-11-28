@@ -85,3 +85,31 @@ verification with `no functional verifier`, never as verified.
 - no history retention policy or concurrency tests;
 - Studio panel displays declared/verification data and buttons, but no browser
   E2E test was run.
+
+
+## Context resolution API v1.5
+
+`GET /api/v1/agents/{id}/capabilities` resolves every tool declared by the
+agent in its workspace. The response includes:
+
+- `verification_state`: `verified`, `unknown`, `failed`, `expired`,
+  `invalidated`, `unsupported`;
+- `blocking_reasons` and `reason_code`;
+- declared/verified/available/authorized/compatible/executable;
+- fingerprint metadata via the extension capabilities endpoint.
+
+The handler rejects agents outside the active workspace.
+
+`GET /api/v1/ecosystem/extensions/{id}/capabilities` now exposes a computed
+`state` (`unknown`, `verified`, `failed`, `unsupported`).
+
+### Remaining limits
+
+- filesystem/terminal/HTTP probes still execute standalone OS operations rather
+  than the real `ToolExecutor` tool handlers;
+- no symlink/traversal test on the actual filesystem tool;
+- no Git/MCP/connector functional verifiers;
+- no approval/policy evaluation inside the resolver context API;
+- no fallback compatibility tests;
+- no browser E2E test for the Studio page;
+- no concurrency tests or retention policy.

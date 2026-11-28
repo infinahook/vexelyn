@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased] — Capability context API and states
+
+### Added
+
+- Explicit verification states (`unknown`, `verified`, `failed`, `expired`,
+  `invalidated`, `unsupported`) and structured blocking reasons.
+- `GET /api/v1/agents/{id}/capabilities` contextual resolution with workspace
+  enforcement.
+- Extension capability state in diagnostics and Studio.
+- Runtime test asserting the agent capability decision.
+
+### Limits
+
+- Probes do not yet traverse the real ToolExecutor handlers; fallback,
+  concurrency, Git/MCP/connector and browser E2E remain incomplete.
 ## [Unreleased] — GitHub base page
 
 ### Changed

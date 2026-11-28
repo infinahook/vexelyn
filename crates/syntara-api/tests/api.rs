@@ -1872,6 +1872,20 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(history["history"][0]["state"], "verified");
+    let (status, agent_caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/agents/{agent_id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        agent_caps["capabilities"][0]["verification_state"],
+        "verified"
+    );
+    assert_eq!(agent_caps["capabilities"][0]["executable"], true);
     let (status, result) = request(
         &state,
         "POST",

@@ -15,8 +15,12 @@ pub struct CapabilityDecision {
     pub verified: bool,
     pub available: bool,
     pub authorized: bool,
+    pub compatible: bool,
     pub executable: bool,
+    pub verification_state: String,
     pub reason: String,
+    pub reason_code: String,
+    pub blocking_reasons: Vec<String>,
     pub source: String,
 }
 
@@ -141,8 +145,26 @@ impl<'a> CapabilityResolver<'a> {
             verified,
             available,
             authorized: false,
+            compatible: true,
             executable: false,
+            verification_state: if verified {
+                "verified".to_owned()
+            } else if verification_type == "structural" {
+                "unsupported".to_owned()
+            } else {
+                "failed".to_owned()
+            },
             reason: reason.to_owned(),
+            reason_code: if verified {
+                "verified".to_owned()
+            } else {
+                "verification_failed".to_owned()
+            },
+            blocking_reasons: if verified {
+                Vec::new()
+            } else {
+                vec![reason.to_owned()]
+            },
             source: format!("extension:{extension_id}"),
         })
     }
@@ -156,8 +178,12 @@ impl<'a> CapabilityResolver<'a> {
                 verified: false,
                 available: self.tools.get(tool).is_some(),
                 authorized: false,
+                compatible: false,
                 executable: false,
+                verification_state: "unsupported".to_owned(),
                 reason: "no capability mapping for tool".to_owned(),
+                reason_code: "capability_unknown".to_owned(),
+                blocking_reasons: vec!["capability_unknown".to_owned()],
                 source: "agent".to_owned(),
             });
         };
@@ -169,8 +195,12 @@ impl<'a> CapabilityResolver<'a> {
                 verified: false,
                 available: self.tools.get(tool).is_some(),
                 authorized: false,
+                compatible: false,
                 executable: false,
+                verification_state: "unsupported".to_owned(),
                 reason: "agent has no ecosystem extension".to_owned(),
+                reason_code: "extension_missing".to_owned(),
+                blocking_reasons: vec!["extension_missing".to_owned()],
                 source: "agent".to_owned(),
             });
         };
@@ -216,23 +246,50 @@ impl<'a> CapabilityResolver<'a> {
                         .unwrap_or(false)
                 })
         });
+        let mut blocking = Vec::new();
+        if !declared {
+            blocking.push("capability_not_declared".to_owned());
+        }
+        if extension.status != ExtensionStatus::Active {
+            blocking.push("extension_inactive".to_owned());
+        }
+        if !available {
+            blocking.push("tool_unavailable".to_owned());
+        }
+        if !authorized {
+            blocking.push("permission_not_granted".to_owned());
+        }
+        let (verification_state, verification_reason) = match verification.as_ref() {
+            None => ("unknown", "verification_missing"),
+            Some(record) if !record.verified => ("failed", "verification_failed"),
+            Some(record)
+                if record.expires_at.as_deref().is_some_and(|expires| {
+                    chrono::DateTime::parse_from_rfc3339(expires)
+                        .map(|value| value <= chrono::Utc::now())
+                        .unwrap_or(true)
+                }) =>
+            {
+                ("expired", "verification_expired")
+            }
+            Some(record) if record.fingerprint.as_deref() != Some(current_fingerprint.as_str()) => {
+                ("invalidated", "fingerprint_stale")
+            }
+            _ if !verified => ("invalidated", "verification_invalid"),
+            _ => ("verified", "verified"),
+        };
+        if !verified {
+            blocking.push(verification_reason.to_owned());
+        }
         let executable = extension.status == ExtensionStatus::Active
             && declared
             && verified
             && available
             && authorized;
-        let reason = if !declared {
-            "capability is not declared".to_owned()
-        } else if extension.status != ExtensionStatus::Active {
-            "extension is not active".to_owned()
-        } else if !verified {
-            "capability is not verified".to_owned()
-        } else if !available {
-            "runtime tool is unavailable".to_owned()
-        } else if !authorized {
-            "permission is not granted".to_owned()
-        } else {
+        let reason_code = blocking.first().map(String::as_str).unwrap_or("executable");
+        let reason = if blocking.is_empty() {
             "all capability conditions satisfied".to_owned()
+        } else {
+            format!("blocked by {}", blocking.join(", "))
         };
         Ok(CapabilityDecision {
             capability: capability.to_owned(),
@@ -241,8 +298,12 @@ impl<'a> CapabilityResolver<'a> {
             verified,
             available,
             authorized,
+            compatible: true,
             executable,
+            verification_state: verification_state.to_owned(),
             reason,
+            reason_code: reason_code.to_owned(),
+            blocking_reasons: blocking,
             source: format!("extension:{extension_id}"),
         })
     }
@@ -305,8 +366,20 @@ pub fn resolve_model_capabilities(
         verified: true,
         available: true,
         authorized: true,
+        compatible: executable,
         executable,
+        verification_state: "verified".to_owned(),
         reason: reason.to_owned(),
+        reason_code: if executable {
+            "compatible".to_owned()
+        } else {
+            "model_incompatible".to_owned()
+        },
+        blocking_reasons: if executable {
+            Vec::new()
+        } else {
+            vec![reason.to_owned()]
+        },
         source: format!("provider:{}", route.provider_name),
     }
 }

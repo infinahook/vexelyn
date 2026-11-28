@@ -22,6 +22,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/extensions/{id}/activate", post(activate))
         .route("/ecosystem/extensions/{id}/disable", post(disable))
         .route("/ecosystem/capabilities", get(capabilities))
+        .route("/agents/{id}/capabilities", get(agent_capabilities))
         .route(
             "/ecosystem/capabilities/{capability}/providers",
             get(capability_providers),
@@ -582,9 +583,23 @@ async fn extension_capabilities(
             .db
             .capability_verification(state.workspace.id.as_str(), &id, capability)
             .await?;
+        let state = match verification.as_ref() {
+            None => "unknown",
+            Some(record) if record.verified => "verified",
+            Some(record)
+                if record
+                    .error
+                    .as_deref()
+                    .is_some_and(|error| error.contains("no functional verifier")) =>
+            {
+                "unsupported"
+            }
+            Some(_) => "failed",
+        };
         capabilities.push(serde_json::json!({
             "capability": capability,
             "declared": true,
+            "state": state,
             "verification": verification,
             "extension_status": extension.status
         }));
@@ -613,5 +628,29 @@ async fn capability_history(
     Ok(Json(serde_json::json!({
         "capability": capability,
         "history": state.db.list_capability_history(state.workspace.id.as_str(), &id, &capability).await?
+    })))
+}
+
+async fn agent_capabilities(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let agent = state
+        .db
+        .get_agent(&syntara_domain::ids::AgentId::from(id))
+        .await?;
+    let resolver = syntara_runtime::capability::CapabilityResolver::new(
+        &state.db,
+        &state.workspace.id,
+        state.tools.registry(),
+    );
+    let mut decisions = Vec::new();
+    for tool in &agent.tools {
+        decisions.push(resolver.resolve_tool(&agent, tool).await?);
+    }
+    Ok(Json(serde_json::json!({
+        "agent_id": agent.id,
+        "workspace_id": state.workspace.id,
+        "capabilities": decisions
     })))
 }
