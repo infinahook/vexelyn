@@ -5,4 +5,4 @@ rm -f "${HOME}/.local/bin/syntara" "${HOME}/.local/bin/syntara-server" "${HOME}/
 rm -f "${HOME}/.local/share/applications/syntara.desktop"
 rm -f "${HOME}/.local/share/icons/hicolor/scalable/apps/syntara.svg"
 rm -f "${HOME}/.config/systemd/user/syntara.service"
-echo "SYNTARA binaries removed. Your data remains in ~/.local/share/syntara and ~/.config/syntara."
+echo "VEXELYN binaries removed. Your data remains in ~/.local/share/syntara and ~/.config/syntara."

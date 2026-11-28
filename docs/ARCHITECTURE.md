@@ -1,4 +1,4 @@
-# Architecture SYNTARA
+# Architecture VEXELYN
 
 ## Vue d'ensemble
 

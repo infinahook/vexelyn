@@ -1,7 +1,7 @@
 {
   "name": "hello",
   "version": "0.1.0",
-  "description": "Minimal SYNTARA plugin exposing a deterministic echo tool.",
+  "description": "Minimal VEXELYN plugin exposing a deterministic echo tool.",
   "entrypoint": "server.py",
   "args": [],
   "permissions": [],

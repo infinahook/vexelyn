@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
-/// Every fallible SYNTARA operation returns this error type.
+/// Every fallible VEXELYN operation returns this error type.
 #[derive(Debug, thiserror::Error)]
 pub enum SyntaraError {
     #[error("not found: {0}")]

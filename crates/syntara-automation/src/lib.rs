@@ -1,4 +1,4 @@
-//! SYNTARA automation: deterministic workflow execution and scheduling.
+//! VEXELYN automation: deterministic workflow execution and scheduling.
 
 pub mod catalog;
 pub mod scheduler;

@@ -1,4 +1,4 @@
-# SYNTARA v0.39.6 — Branches, E2E et fiabilité
+# VEXELYN v0.39.6 — Branches, E2E et fiabilité
 
 Branche: `feat/v0.39-product-experience`  
 Base: `e56203d`  

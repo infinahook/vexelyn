@@ -180,7 +180,7 @@ async function boot() {
     state.meta = await api('/meta');
     state.dashboard = await api('/dashboard');
   } catch (error) {
-    document.body.innerHTML = `<div class="empty" style="padding-top:18vh"><img src="/assets/logo.svg" width="54" alt=""><h2 style="color:var(--ink);margin:16px 0 6px">SYNTARA</h2><p>${esc(error.message)}</p><p>Ouvrez cette page depuis le serveur local <code>syntara start</code>.</p></div>`;
+    document.body.innerHTML = `<div class="empty" style="padding-top:18vh"><img src="/assets/logo.svg" width="54" alt=""><h2 style="color:var(--ink);margin:16px 0 6px">VEXELYN</h2><p>${esc(error.message)}</p><p>Ouvrez cette page depuis le serveur local <code>syntara start</code>.</p></div>`;
     return;
   }
   const initial = location.hash.replace(/^#\/?/, '');

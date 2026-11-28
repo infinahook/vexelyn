@@ -6,7 +6,7 @@
 **Nature :** application Electron/React/TypeScript, serveur local appelé « harness », agents CLI.
 
 Cet audit décrit le fonctionnement observé dans le code. Il ne reprend aucun code source.
-Les décisions d'architecture SYNTARA qui en découlent sont dans
+Les décisions d'architecture VEXELYN qui en découlent sont dans
 `ARCHITECTURE_DECISIONS.md` et le document `docs/ARCHITECTURE.md`.
 
 ## 1. Ce que le dépôt fait réellement
@@ -51,7 +51,7 @@ Le registre (`server/harness/registry.ts`) :
 **Enseignement :** un agent CLI externe et un fournisseur d'API n'ont pas le même
 contrat. Le CLI possède un binaire, une version, une installation, un processus,
 un PTY et un cycle d'authentification. L'API possède une clé, un endpoint, des
-capacités de streaming et de tool calling. SYNTARA sépare donc
+capacités de streaming et de tool calling. VEXELYN sépare donc
 `AgentDriver` (CLI) et `ModelProvider` (API).
 
 ## 3. Bus d'événements
@@ -74,7 +74,7 @@ Le fan-out SSE (`server/sse-fanout.ts`) :
   durables ;
 - envoie un heartbeat et permet la reprise par `Last-Event-ID`.
 
-**Enseignement :** SYNTARA doit avoir un bus typé, un journal persistant, des
+**Enseignement :** VEXELYN doit avoir un bus typé, un journal persistant, des
 événements SSE rejouables et une politique explicite de backpressure. Un flux
 d'écran ne doit jamais faire perdre un événement d'audit.
 
@@ -109,7 +109,7 @@ Le dépôt distingue :
 - outils d'accessibilité (AT-SPI sous Linux) pour agir sur les fenêtres ;
 - capture d'écran et observation en direct.
 
-**Enseignement :** SYNTARA applique quatre modes (`local`, `container`,
+**Enseignement :** VEXELYN applique quatre modes (`local`, `container`,
 `remote`, `host`), refuse `host` par défaut, et sépare le contrôle du navigateur
 du contrôle du bureau. Le terminal doit être un vrai PTY.
 
@@ -123,14 +123,14 @@ du contrôle du bureau. Le terminal doit être un vrai PTY.
 - Les tests incluent des tests Electron, des tests de serveur packagé et des
   tests E2E.
 
-**Enseignement :** la distribution Linux doit être une priorité, mais SYNTARA
+**Enseignement :** la distribution Linux doit être une priorité, mais VEXELYN
 ne doit pas imposer Electron ni un runtime Node. Le noyau reste Rust ; le
 desktop peut être un shell natif et l'interface Studio une application web
 locale servie par le même binaire.
 
 ## 7. Fonctionnalités intéressantes et limites
 
-| Sujet | Fonctionnement observé | Limite | Décision SYNTARA |
+| Sujet | Fonctionnement observé | Limite | Décision VEXELYN |
 |---|---|---|---|
 | Drivers | Registre de drivers + instances, snapshots, probes | Contrat unique pour CLI et API, complexité | Deux contrats distincts, registre typé |
 | Bus | Bus fan-in/fan-out, NDJSON, SSE | File bornée avec perte d'événements | Bus typé, journal audit séparé, perte interdite pour l'audit |
@@ -141,7 +141,7 @@ locale servie par le même binaire.
 | Tests | Très grande couverture TS | Coût de maintenance | Tests Rust ciblés + E2E |
 | Packaging | Electron multi-plateforme | Electron/Node imposés | Binaire Rust + paquets Linux natifs |
 
-## 8. Ce que SYNTARA ne reprend pas
+## 8. Ce que VEXELYN ne reprend pas
 
 - Aucun code TypeScript, aucun composant React, aucun asset.
 - Aucun nom, logo, texte marketing ou identité visuelle.

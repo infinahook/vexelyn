@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "SYNTARA providers, tools, agent runtime, missions and orchestration"
+description = "VEXELYN providers, tools, agent runtime, missions and orchestration"
 
 [dependencies]
 async-trait.workspace = true

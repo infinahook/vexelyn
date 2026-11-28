@@ -9,7 +9,7 @@ Recommends:     chromium
 Recommends:     python3
 
 %description
-SYNTARA is a local-first AI agent workspace: agents, missions, workflows,
+VEXELYN is a local-first AI agent workspace: agents, missions, workflows,
 scheduler, memory, knowledge, Vault, audit, tools, browser, computer use,
 connectors, MCP and plugins.
 
@@ -37,4 +37,4 @@ install -Dm644 %{_repo}/plugins/hello/plugin.json %{buildroot}/usr/share/syntara
 
 %changelog
 * Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.39.10-1
-- SYNTARA 0.39.10
+- VEXELYN 0.39.10

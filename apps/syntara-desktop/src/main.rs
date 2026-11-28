@@ -25,9 +25,9 @@ fn main() -> anyhow::Result<()> {
                 break;
             }
         }
-        anyhow::ensure!(ready, "SYNTARA server did not become healthy");
+        anyhow::ensure!(ready, "VEXELYN server did not become healthy");
     }
-    anyhow::ensure!(token.exists(), "SYNTARA is not initialized");
+    anyhow::ensure!(token.exists(), "VEXELYN is not initialized");
     let profile = config.storage.data_dir.join("desktop-profile");
     std::fs::create_dir_all(&profile)?;
     for browser in [

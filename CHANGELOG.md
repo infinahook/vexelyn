@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased] — VEXELYN identity
+
+### Changed
+
+- Visible product identity renamed to VEXELYN across Web Studio, Desktop,
+  packaging metadata, README and docs.
+- Brand palette moved to anthracite/graphite/coral/gold.
+- New VEXELYN wordmark and application icon; legacy SYNTARA logo preserved.
+
+### Preserved
+
+- crate and binary names, SQLite identifiers, API paths, `SYNTARA_*` env vars,
+  package/service filenames and installed data compatibility.
+
+### Missing
+
+- supplied cat mascot image was not available; no substitute mascot invented.
 ## [Unreleased] — Runtime fail-closed and cross-workspace proof
 
 ### Added
@@ -516,7 +533,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 
 ### Added
 
-- Durable attachment storage in `attachments/` under the SYNTARA data directory,
+- Durable attachment storage in `attachments/` under the VEXELYN data directory,
   with a SQLite `attachments` table (migration `0005_attachments.sql`).
 - Attachment metadata: original name, sanitized storage name, MIME type, size,
   SHA-256, conversation/message links, extraction status and timestamp.
@@ -620,7 +637,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 
 - Provider tool names are encoded to `[a-zA-Z0-9_-]` at the OpenAI-compatible
   and Anthropic boundaries (`fs.list` → `fs__list`) and decoded from responses.
-  DeepSeek and strict OpenAI-compatible endpoints no longer reject SYNTARA's
+  DeepSeek and strict OpenAI-compatible endpoints no longer reject VEXELYN's
   dotted tool names with HTTP 400.
 - Added regression test for tool-name encoding/decoding.
 
@@ -1180,7 +1197,7 @@ Base: v0.37.0 (`41787ed`)
   safety backup, WAL/SHM cleanup, atomic database replacement.
 - Service-aware restore: stops the active systemd user service or PID-based
   server, restarts it, and verifies `/healthz`.
-- `Database::verify_backup` checks SQLite integrity and the SYNTARA schema
+- `Database::verify_backup` checks SQLite integrity and the VEXELYN schema
   without modifying the backup.
 - Store test for valid/invalid backup validation.
 
@@ -1192,7 +1209,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara mcp serve`: read-only MCP stdio server exposing the local SYNTARA
+- `syntara mcp serve`: read-only MCP stdio server exposing the local VEXELYN
   API to MCP clients.
 - Tools: `syntara_meta`, `syntara_agents`, `syntara_missions`,
   `syntara_workflows`, `syntara_approvals`, `syntara_memory_search`,
@@ -1216,7 +1233,7 @@ Base: v0.37.0 (`41787ed`)
 - `syntara-plugins`: local plugin installer and MCP stdio runtime.
 - Strict `plugin.json` validation: name, version, relative entrypoint, allowed
   permissions, `mcp-stdio` protocol only.
-- Plugin files copied into the SYNTARA data directory, symlinks refused,
+- Plugin files copied into the VEXELYN data directory, symlinks refused,
   SHA-256 checksum verified before every start.
 - Explicit enable/start/stop/disable/uninstall; no auto-run at startup.
 - Plugin Studio, authenticated `/api/v1/plugins/*` API and approval-gated

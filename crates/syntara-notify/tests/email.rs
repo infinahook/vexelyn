@@ -47,7 +47,7 @@ async fn email_channel_delivers_through_smtp() {
                 writer.write_all(b"250 OK\r\n").await.unwrap();
             }
         }
-        assert!(body.contains("SYNTARA"));
+        assert!(body.contains("VEXELYN"));
         assert!(body.contains("notification.test"));
     });
 

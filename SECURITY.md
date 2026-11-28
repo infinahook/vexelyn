@@ -1,6 +1,6 @@
 # Security policy
 
-SYNTARA acts on behalf of its user and stores secrets. Please report
+VEXELYN acts on behalf of its user and stores secrets. Please report
 vulnerabilities privately.
 
 ## Reporting

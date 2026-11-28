@@ -1,4 +1,4 @@
-# SYNTARA v0.38 — Revue technique indépendante
+# VEXELYN v0.38 — Revue technique indépendante
 
 Date: 2026-11-28  
 Branche: `feat/v0.38-production-hardening`  

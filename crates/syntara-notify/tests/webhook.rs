@@ -20,7 +20,7 @@ async fn webhook_channel_delivers_an_event() {
                 .to_ascii_lowercase()
                 .contains("x-syntara-event: notification.test")
         );
-        assert!(request.contains("SYNTARA"));
+        assert!(request.contains("VEXELYN"));
         let body = r#"{"ok":true}"#;
         let response = format!(
             "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",

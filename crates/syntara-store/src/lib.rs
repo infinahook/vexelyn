@@ -1,6 +1,6 @@
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 
-//! SYNTARA persistence layer.
+//! VEXELYN persistence layer.
 
 pub mod agents;
 pub mod db;

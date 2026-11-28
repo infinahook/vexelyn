@@ -46,7 +46,7 @@ pub fn wrap_for_prompt(source: &str, content: &str, max_chars: usize) -> String 
         truncated = true;
     }
     let suffix = if truncated {
-        "\n[content truncated by SYNTARA]"
+        "\n[content truncated by VEXELYN]"
     } else {
         ""
     };

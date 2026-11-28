@@ -1,4 +1,4 @@
-# SYNTARA — Agent Model Management
+# VEXELYN — Agent Model Management
 
 ## Livré
 

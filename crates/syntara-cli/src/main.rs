@@ -10,7 +10,7 @@ mod mcp_server;
 #[command(
     name = "syntara",
     version,
-    about = "SYNTARA — local-first autonomous AI agents"
+    about = "VEXELYN — local-first autonomous AI agents"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -71,7 +71,7 @@ enum Commands {
         #[command(subcommand)]
         command: PluginCommand,
     },
-    /// MCP server mode: expose read-only SYNTARA tools over stdio.
+    /// MCP server mode: expose read-only VEXELYN tools over stdio.
     Mcp {
         #[command(subcommand)]
         command: McpCommand,
@@ -140,7 +140,7 @@ enum MissionCommand {
     List,
     Run {
         objective: String,
-        #[arg(long, default_value = "Mission SYNTARA")]
+        #[arg(long, default_value = "Mission VEXELYN")]
         title: String,
         #[arg(long, default_value = "balanced")]
         mode: String,
@@ -307,7 +307,7 @@ fn server_binary() -> anyhow::Result<PathBuf> {
 async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Result<()> {
     let config = config()?;
     if is_running().await {
-        println!("SYNTARA is already running.");
+        println!("VEXELYN is already running.");
         return Ok(());
     }
     let server = server_binary()?;
@@ -358,7 +358,7 @@ async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Re
             .map(|r| r.status().is_success())
             .unwrap_or(false)
         {
-            println!("SYNTARA started at {url}");
+            println!("VEXELYN started at {url}");
             if no_open {
                 println!("Studio non ouvert (--no-open). Ouvrez {url}.");
             } else {
@@ -367,7 +367,7 @@ async fn start(foreground: bool, port: Option<u16>, no_open: bool) -> anyhow::Re
             return Ok(());
         }
     }
-    bail!("SYNTARA did not become healthy; see {}", log_path.display())
+    bail!("VEXELYN did not become healthy; see {}", log_path.display())
 }
 
 async fn stop() -> anyhow::Result<()> {
@@ -384,14 +384,14 @@ async fn stop() -> anyhow::Result<()> {
                 .args(["--user", "stop", "syntara.service"])
                 .status()?;
             if !status.success() {
-                bail!("could not stop the SYNTARA user service");
+                bail!("could not stop the VEXELYN user service");
             }
-            println!("SYNTARA service stopped.");
+            println!("VEXELYN service stopped.");
             return Ok(());
         }
     }
     let pid = std::fs::read_to_string(&pid_path)
-        .context("SYNTARA is not running (no pid file)")?
+        .context("VEXELYN is not running (no pid file)")?
         .trim()
         .to_owned();
     let status = Command::new("kill")
@@ -405,7 +405,7 @@ async fn stop() -> anyhow::Result<()> {
     tokio::time::sleep(std::time::Duration::from_millis(500)).await;
     let _ = std::fs::remove_file(pid_path);
     let _ = std::fs::remove_file(runtime_file(&config));
-    println!("SYNTARA stopped.");
+    println!("VEXELYN stopped.");
     Ok(())
 }
 
@@ -427,7 +427,7 @@ async fn status() -> anyhow::Result<()> {
     let status = response.status();
     let body: serde_json::Value = response.json().await.unwrap_or_default();
     if status.is_success() {
-        println!("SYNTARA is running at {url}");
+        println!("VEXELYN is running at {url}");
         println!("{}", serde_json::to_string_pretty(&body)?);
         Ok(())
     } else {
@@ -437,7 +437,7 @@ async fn status() -> anyhow::Result<()> {
 
 async fn doctor() -> anyhow::Result<()> {
     let config = config()?;
-    println!("SYNTARA doctor");
+    println!("VEXELYN doctor");
     println!("  config dir : {}", AppConfig::config_dir().display());
     println!("  data dir   : {}", config.storage.data_dir.display());
     println!(
@@ -727,7 +727,7 @@ async fn api(
 ) -> anyhow::Result<serde_json::Value> {
     let config = config()?;
     let token = std::fs::read_to_string(config.storage.data_dir.join("api-token"))
-        .context("SYNTARA is not initialized; run `syntara start` first")?;
+        .context("VEXELYN is not initialized; run `syntara start` first")?;
     let url = format!("{}/api/v1{}", base_url()?, path);
     let client = reqwest::Client::new();
     let request = match method {
@@ -866,7 +866,7 @@ async fn restore(file: PathBuf, yes: bool) -> anyhow::Result<()> {
         for _ in 0..40 {
             tokio::time::sleep(std::time::Duration::from_millis(250)).await;
             if is_running().await {
-                println!("SYNTARA health check: OK");
+                println!("VEXELYN health check: OK");
                 return Ok(());
             }
         }

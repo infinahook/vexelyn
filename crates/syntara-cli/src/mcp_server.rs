@@ -1,4 +1,4 @@
-//! Read-only MCP stdio server exposing the local SYNTARA API to MCP clients.
+//! Read-only MCP stdio server exposing the local VEXELYN API to MCP clients.
 //! It never executes a mutation and uses the normal local API token.
 
 use anyhow::Context;
@@ -68,7 +68,7 @@ pub async fn run() -> anyhow::Result<()> {
                     Err(error) => json!({
                         "jsonrpc": "2.0",
                         "id": id,
-                        "result": { "content": [{ "type": "text", "text": format!("SYNTARA error: {error}") }], "isError": true }
+                        "result": { "content": [{ "type": "text", "text": format!("VEXELYN error: {error}") }], "isError": true }
                     }),
                 }
             }

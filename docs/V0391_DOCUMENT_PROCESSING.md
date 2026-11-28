@@ -1,4 +1,4 @@
-# SYNTARA v0.39.1 — Traitement documentaire
+# VEXELYN v0.39.1 — Traitement documentaire
 
 ## Livré
 

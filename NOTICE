@@ -1,7 +1,7 @@
 # NOTICE
 
-SYNTARA
-Copyright 2026 ArbiGenix and SYNTARA contributors
+VEXELYN
+Copyright 2026 ArbiGenix and VEXELYN contributors
 
 This product is an original, clean-room implementation. It is not derived
 from the source code of OpenMausBot, NOD/n8n, or any other personal agent
@@ -9,7 +9,7 @@ project. The functional behaviour of public open-source projects was studied
 for architecture decisions only; no source file, asset, schema, dataset or
 brand element was copied.
 
-SYNTARA includes the following third-party open-source software. Their
+VEXELYN includes the following third-party open-source software. Their
 licences are compatible with the Apache License 2.0:
 
 - Tokio (MIT)
@@ -30,5 +30,5 @@ licences are compatible with the Apache License 2.0:
 The full dependency tree and exact licences are recorded in `Cargo.lock`.
 No GPL, AGPL or non-free component is part of the core.
 
-The SYNTARA name, logo, colour system and interface are original works.
+The VEXELYN name, logo, colour system and interface are original works.
 Provider names are used nominatively to describe integrations.

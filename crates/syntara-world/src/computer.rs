@@ -332,7 +332,7 @@ impl ComputerManager {
             "container": command_exists("bwrap"),
             "remote": self.config.remote_host.is_some(),
             "host": self.config.allow_host,
-            "note": "Local is an isolated Xvfb display owned by SYNTARA. Container runs Chromium under bubblewrap. Host controls the current DISPLAY only when explicitly enabled."
+            "note": "Local is an isolated Xvfb display owned by VEXELYN. Container runs Chromium under bubblewrap. Host controls the current DISPLAY only when explicitly enabled."
         })
     }
 
@@ -714,7 +714,7 @@ fn command_exists(name: &str) -> bool {
 
 fn welcome_data_url(width: u32, height: u32) -> String {
     let html = format!(
-        "<html><head><title>SYNTARA Computer</title></head><body style=\"margin:0;font-family:sans-serif;background:#0b1020;color:#e8eef9;display:flex;align-items:center;justify-content:center;height:100vh\"><div style=\"text-align:center\"><h1 style=\"margin:0 0 12px\">SYNTARA Computer</h1><p style=\"color:#aab6ca\">Display Xvfb isolé {width}×{height}. Ce bureau est piloté par SYNTARA.</p><p style=\"color:#74839b;font-size:13px\">Utilisez l’API Computer ou le Studio pour les actions.</p></div></body></html>"
+        "<html><head><title>VEXELYN Computer</title></head><body style=\"margin:0;font-family:sans-serif;background:#0b1020;color:#e8eef9;display:flex;align-items:center;justify-content:center;height:100vh\"><div style=\"text-align:center\"><h1 style=\"margin:0 0 12px\">VEXELYN Computer</h1><p style=\"color:#aab6ca\">Display Xvfb isolé {width}×{height}. Ce bureau est piloté par VEXELYN.</p><p style=\"color:#74839b;font-size:13px\">Utilisez l’API Computer ou le Studio pour les actions.</p></div></body></html>"
     );
     format!(
         "data:text/html;charset=utf-8,{}",

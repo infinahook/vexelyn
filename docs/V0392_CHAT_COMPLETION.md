@@ -1,4 +1,4 @@
-# SYNTARA v0.39.2 — État de complétion du chat
+# VEXELYN v0.39.2 — État de complétion du chat
 
 Branche: `feat/v0.39-product-experience`  
 Base: `e56203d`  

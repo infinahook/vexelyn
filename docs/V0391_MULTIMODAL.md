@@ -1,4 +1,4 @@
-# SYNTARA v0.39.1 — Multimodalité
+# VEXELYN v0.39.1 — Multimodalité
 
 ## Livré
 

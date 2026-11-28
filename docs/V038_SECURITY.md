@@ -1,4 +1,4 @@
-# SYNTARA v0.38 — Sécurité
+# VEXELYN v0.38 — Sécurité
 
 ## Changements de durcissement
 

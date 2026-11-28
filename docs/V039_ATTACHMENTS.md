@@ -1,4 +1,4 @@
-# SYNTARA v0.39 — Pièces jointes
+# VEXELYN v0.39 — Pièces jointes
 
 ## Livré
 

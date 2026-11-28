@@ -1,8 +1,8 @@
-# SYNTARA design system
+# VEXELYN design system
 
 ## Identity
 
-- **Name:** SYNTARA — from *synthesis* and *ara* (an altar / a place of focus).
+- **Name:** VEXELYN — from *synthesis* and *ara* (an altar / a place of focus).
 - **Mark:** an original geometric « S » inside a rounded square, with an orbit
   dot. It expresses a controlled orbit around a centre, not a chatbot.
 - **Tone:** calm, premium, technical, low-noise. Long sessions must remain

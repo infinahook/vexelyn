@@ -980,7 +980,7 @@ pub async fn build_pinned_client(
         .connect_timeout(Duration::from_secs(10))
         .timeout(Duration::from_secs(60))
         .resolve(&host, pinned)
-        .user_agent(format!("SYNTARA/{}", syntara_domain::VERSION))
+        .user_agent(format!("VEXELYN/{}", syntara_domain::VERSION))
         .build()
         .map_err(|error| SyntaraError::Internal(format!("http client: {error}")))?;
     Ok((client, parsed))

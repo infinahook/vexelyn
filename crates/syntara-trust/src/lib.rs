@@ -1,4 +1,4 @@
-//! SYNTARA trust boundary: deterministic policy, one-use approvals, an
+//! VEXELYN trust boundary: deterministic policy, one-use approvals, an
 //! encrypted vault and a tamper-evident audit chain.
 
 pub mod approvals;

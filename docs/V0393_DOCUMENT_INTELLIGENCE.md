@@ -1,4 +1,4 @@
-# SYNTARA v0.39.3 — Intelligence documentaire
+# VEXELYN v0.39.3 — Intelligence documentaire
 
 Branche: `feat/v0.39-product-experience`  
 Base: `e56203d`  

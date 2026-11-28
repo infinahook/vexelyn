@@ -67,7 +67,7 @@ async function api(path, options = {}) {
   if (!response.ok) {
     const message = data?.error?.message || data?.message || `HTTP ${response.status}`;
     if (response.status === 401) {
-      document.body.innerHTML = `<div class="empty" style="padding-top:20vh"><h3>Session SYNTARA expirée</h3><p>Rechargez la page depuis le serveur local.</p></div>`;
+      document.body.innerHTML = `<div class="empty" style="padding-top:20vh"><h3>Session VEXELYN expirée</h3><p>Rechargez la page depuis le serveur local.</p></div>`;
     }
     throw new Error(message);
   }
@@ -182,7 +182,7 @@ function renderShell() {
   const pending = state.dashboard?.counts?.approvals_pending || 0;
   document.body.innerHTML = `<div class="app">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><img class="brand-mark" src="/assets/logo.svg" alt=""><div><div class="brand-name">SYNTARA</div><div class="brand-sub">Autonomous workspace</div></div></div>
+      <div class="brand"><img class="brand-mark" src="/assets/logo.svg" alt=""><div><div class="brand-name">VEXELYN</div><div class="brand-sub">Autonomous workspace</div></div></div>
       ${NAV.map((group) => `<div class="nav-group"><div class="nav-label">${group.group}</div>${group.items.map(([id, label, ico]) => `
         <button class="nav-item" data-route="${id}" onclick="S.nav('${id}')">${icon(ico)}<span>${label}</span>${id === 'approvals' && pending ? `<span class="nav-badge">${pending}</span>` : ''}</button>`).join('')}</div>`).join('')}
       <div class="sidebar-footer">
@@ -193,7 +193,7 @@ function renderShell() {
     <div class="main">
       <header class="topbar">
         <button class="btn ghost small" id="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none">☰</button>
-        <div><div class="crumb">SYNTARA / <span id="crumb">${state.route}</span></div><h1 id="page-title">${t('dashboard')}</h1></div>
+        <div><div class="crumb">VEXELYN / <span id="crumb">${state.route}</span></div><h1 id="page-title">${t('dashboard')}</h1></div>
         <div class="topbar-actions">
           <span class="status-pill"><span class="dot" id="top-dot"></span><span id="top-status">local</span></span>
           <button class="btn ghost small" onclick="S.toggleTheme()" title="Thème">${state.theme === 'dark' ? '☾' : '☀'}</button>
@@ -316,7 +316,7 @@ async function renderDashboard(root) {
   const events = d.events || [];
   const providers = d.providers || [];
   root.innerHTML = `
-    <div class="page-head"><div><h2>Bonjour.</h2><p>Votre espace autonome local. Tout ce qui est affiché provient de la base SQLite et des services réels de SYNTARA.</p></div>
+    <div class="page-head"><div><h2>Bonjour.</h2><p>Votre espace autonome local. Tout ce qui est affiché provient de la base SQLite et des services réels de VEXELYN.</p></div>
       <div class="page-actions"><button class="btn" onclick="S.nav('assistant')">Ouvrir l’assistant</button><button class="btn primary" onclick="S.openMissionModal()">Nouvelle mission</button></div></div>
     <div class="grid cols-4">
       <div class="card stat accent"><div class="label">Missions actives</div><div class="value">${c.missions_active ?? 0}</div><div class="meta">${c.missions_completed ?? 0} terminées</div></div>

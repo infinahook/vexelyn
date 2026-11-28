@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "SYNTARA connector registry and safe HTTP execution"
+description = "VEXELYN connector registry and safe HTTP execution"
 
 [dependencies]
 async-trait.workspace = true

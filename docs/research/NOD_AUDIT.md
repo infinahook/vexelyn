@@ -41,7 +41,7 @@ garanties et les limites.
 NOD utilise PostgreSQL côté serveur, y compris en local. Le desktop embarque un
 runtime Node. Les canaux incluent Telegram et WhatsApp ; le dépôt déclare
 `@whiskeysockets/baileys`, une bibliothèque WhatsApp non officielle, ce que
-SYNTARA n'utilisera pas.
+VEXELYN n'utilisera pas.
 
 ## 3. Trust check et approbations — le mécanisme central
 
@@ -68,7 +68,7 @@ l'action exacte sauvegardée. Une action déjà exécutée ne peut pas être rej
 automatiquement sans une nouvelle revue.
 
 **Enseignement :** la sécurité est une propriété du serveur. Le modèle peut
-proposer, jamais autoriser. SYNTARA implémente un `PolicyEngine` déterministe,
+proposer, jamais autoriser. VEXELYN implémente un `PolicyEngine` déterministe,
 des approbations liées à une empreinte d'action, et une vérification
 d'empreinte juste avant l'exécution.
 
@@ -81,7 +81,7 @@ injections : il limite les conséquences par le trust check, le Vault et les
 approbations. La mémoire automatique n'apprend que des messages de
 l'utilisateur, avec citation vérifiée.
 
-**Enseignement :** SYNTARA adopte le même principe de défense en profondeur :
+**Enseignement :** VEXELYN adopte le même principe de défense en profondeur :
 - type `Untrusted<T>` dans le domaine ;
 - enveloppe de prompt non falsifiable ;
 - provenance et niveau de confiance sur chaque souvenir ;
@@ -96,7 +96,7 @@ utilisation est journalisée. Les limites documentées sont explicites : le
 serveur et le navigateur peuvent lire les valeurs, il n'y a pas de HSM, et le
 modèle peut saisir un secret qu'il connaît déjà.
 
-**Enseignement :** SYNTARA utilise un coffre chiffré au repos
+**Enseignement :** VEXELYN utilise un coffre chiffré au repos
 (XChaCha20-Poly1305 + Argon2id), des références opaques, une journalisation
 d'accès, un verrouillage automatique et une API `reveal` séparée et auditée.
 Le modèle ne reçoit jamais la valeur ; les outils reçoivent une référence
@@ -114,7 +114,7 @@ NOD documente :
 - des garde-fous côté serveur pour les applications sensibles (gestionnaires de
   mots de passe, terminaux, réglages système, wallets).
 
-**Enseignement :** SYNTARA refuse le mode hôte par défaut, n'expose que des
+**Enseignement :** VEXELYN refuse le mode hôte par défaut, n'expose que des
 racines explicites, vérifie les chemins canoniques, et sépare le navigateur
 du terminal. Les pages web ne peuvent jamais modifier une politique.
 
@@ -126,7 +126,7 @@ du terminal. Les pages web ne peuvent jamais modifier une politique.
 - MCP côté client, outils traités comme non fiables.
 - Évaluations de capacités dans `evals/`.
 
-**Enseignement :** SYNTARA stocke chaque souvenir avec source, confiance,
+**Enseignement :** VEXELYN stocke chaque souvenir avec source, confiance,
 portée et statut ; la recherche hybride utilise FTS5 et, plus tard, des
 embeddings. Les outils MCP sont enregistrés avec un niveau de confiance
 « externe » et passent par le PolicyEngine.
@@ -143,7 +143,7 @@ embeddings. Les outils MCP sont enregistrés avec un niveau de confiance
   supplémentaire.
 - WhatsApp passe par une bibliothèque non officielle.
 
-## 9. Ce que SYNTARA ne reprend pas
+## 9. Ce que VEXELYN ne reprend pas
 
 - Aucun code TypeScript, aucun schéma PostgreSQL, aucun composant Electron.
 - Aucun nom, logo, texte ou jeu de données.

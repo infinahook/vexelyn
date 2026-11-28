@@ -1,4 +1,4 @@
-# Manifeste d'extension SYNTARA v1
+# Manifeste d'extension VEXELYN v1
 
 ```json
 {

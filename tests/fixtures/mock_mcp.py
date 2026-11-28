@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal MCP stdio server used by SYNTARA tests. No network, no side effects."""
+"""Minimal MCP stdio server used by VEXELYN tests. No network, no side effects."""
 import json
 import sys
 

@@ -325,7 +325,7 @@ async fn generate(
             model: route.model,
             messages: vec![
                 ChatMessage::system(
-                    "You design SYNTARA automation workflows as JSON DAGs. Use only the allowed node kinds and exact config keys from the catalogue. Every graph starts with a trigger. Do not activate the workflow. External writes or messages must be preceded by an Approval node. JSON only.",
+                    "You design VEXELYN automation workflows as JSON DAGs. Use only the allowed node kinds and exact config keys from the catalogue. Every graph starts with a trigger. Do not activate the workflow. External writes or messages must be preceded by an Approval node. JSON only.",
                 ),
                 ChatMessage::user(format!(
                     "Request:\n{}\n\nAllowed node kinds: {}\n\nCatalogue details: {}",

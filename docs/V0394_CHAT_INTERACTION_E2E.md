@@ -1,4 +1,4 @@
-# SYNTARA v0.39.4 — Interactions du chat et limites E2E
+# VEXELYN v0.39.4 — Interactions du chat et limites E2E
 
 Branche: `feat/v0.39-product-experience`  
 Base: `e56203d`  

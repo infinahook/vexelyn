@@ -1,4 +1,4 @@
-//! Stable contracts between SYNTARA components.
+//! Stable contracts between VEXELYN components.
 
 use crate::agent::{Agent, AgentStatus};
 use crate::computer::{

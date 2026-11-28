@@ -1,4 +1,4 @@
-//! SYNTARA domain: business types, contracts and errors.
+//! VEXELYN domain: business types, contracts and errors.
 //!
 //! This crate has no I/O and no runtime. Everything here must remain testable
 //! without a database, a network or a GUI.
@@ -29,6 +29,6 @@ pub use error::{Result, SyntaraError};
 /// Current product version, injected from the workspace manifest.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Product name, used by the CLI, API and desktop shell.
-pub const PRODUCT: &str = "SYNTARA";
+pub const PRODUCT: &str = "VEXELYN";
 /// One-letter-ish mark used by text-only contexts.
 pub const MARK: &str = "S";

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Threaded OpenAI-compatible mock for SYNTARA mission parallelism tests."""
+"""Threaded OpenAI-compatible mock for VEXELYN mission parallelism tests."""
 import json
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

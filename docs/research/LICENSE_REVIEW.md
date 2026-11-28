@@ -1,7 +1,7 @@
-# Revue de licences — références et composants SYNTARA
+# Revue de licences — références et composants VEXELYN
 
 **Date :** 2026-11-27  
-**Périmètre :** OpenMausBot, NOD, dépendances Rust et assets tiers de SYNTARA.
+**Périmètre :** OpenMausBot, NOD, dépendances Rust et assets tiers de VEXELYN.
 
 > Cette revue est une analyse d'ingénierie, pas un avis juridique. Avant une
 > distribution commerciale, faire valider le `NOTICE` et les obligations
@@ -13,13 +13,13 @@
 - **Copyright :** Milind Soni et contributeurs OpenMausBot, 2026.
 - **NOTICE :** mentionne des adaptations de T3 Code (MIT), Cache Tax (MIT),
   hermes-official-plugins (MIT). Ces composants ne sont pas copiés par
-  SYNTARA.
+  VEXELYN.
 - **Conséquence :** Apache-2.0 autorise l'étude, la modification et la
   redistribution, avec conservation de la licence et des notices en cas de
-  copie. SYNTARA n'a copié aucun fichier source, aucun asset et aucun texte.
+  copie. VEXELYN n'a copié aucun fichier source, aucun asset et aucun texte.
   L'audit fonctionnel ne crée pas d'obligation de notice pour OpenMausBot.
 - **Marques :** le nom, le logo et l'identité OpenMausBot/MausBot restent des
-  marques de leurs titulaires. SYNTARA n'en utilise aucun élément.
+  marques de leurs titulaires. VEXELYN n'en utilise aucun élément.
 
 ## 2. NOD
 
@@ -31,13 +31,13 @@
   GPL-3.0-or-later. Le desktop embarque les licences et sources correspondantes.
 - **Autres composants :** schémas Agent Plugins Apache-2.0 ; dépendances
   npm hétérogènes.
-- **Conséquence :** SYNTARA n'utilise ni le composant de synthèse vocale, ni
+- **Conséquence :** VEXELYN n'utilise ni le composant de synthèse vocale, ni
   aucun code NOD. Une reprise du composant GPL contaminerait la distribution
-  Apache-2.0 ; elle est exclue. La synthèse vocale SYNTARA sera soit absente de
+  Apache-2.0 ; elle est exclue. La synthèse vocale VEXELYN sera soit absente de
   la première version, soit implémentée avec un moteur séparé et
   optionnel, clairement licencié.
 - **WhatsApp :** NOD déclare `@whiskeysockets/baileys`, bibliothèque non
-  officielle. SYNTARA n'intègre WhatsApp que via une API officielle, et
+  officielle. VEXELYN n'intègre WhatsApp que via une API officielle, et
   n'inclut aucune bibliothèque non officielle.
 
 ## 3. Dépendances Rust prévues
@@ -70,7 +70,7 @@ cœur.
 
 ## 4. Assets et polices
 
-- Le logo SYNTARA est une création originale (SVG géométrique).
+- Le logo VEXELYN est une création originale (SVG géométrique).
 - L'interface utilise une pile de polices système ; aucune police tierce n'est
   embarquée dans la première version. Si une police est ajoutée, sa licence
   OFL sera incluse dans `NOTICE` et `assets/fonts/LICENSE`.
@@ -90,7 +90,7 @@ cœur.
 
 ## 6. Conclusion
 
-La stratégie SYNTARA est une **réimplémentation propre** des idées
+La stratégie VEXELYN est une **réimplémentation propre** des idées
 fonctionnelles observées, avec sa propre architecture, ses propres types, son
 propre schéma de données et son identité. Aucun code des deux références n'est
 inclus. La distribution peut donc rester sous Apache-2.0, à condition de

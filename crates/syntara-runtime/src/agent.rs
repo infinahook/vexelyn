@@ -646,7 +646,7 @@ impl AgentRuntime {
     async fn system_prompt(&self, agent: &Agent, prompt: &str) -> Result<String> {
         let mut system = String::new();
         system.push_str(&format!(
-            "You are {}, an autonomous agent inside SYNTARA.\n\
+            "You are {}, an autonomous agent inside VEXELYN.\n\
              Role: {}\n\
              Personality: {}\n\
              Instructions:\n{}\n\

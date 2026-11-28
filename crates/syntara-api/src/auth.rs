@@ -116,15 +116,15 @@ pub async fn require_auth(
     }
     if !host_allowed(&state, request.headers()) {
         return ApiError::forbidden(
-            "request Host is not a configured SYNTARA address (possible DNS rebinding)",
+            "request Host is not a configured VEXELYN address (possible DNS rebinding)",
         )
         .into_response();
     }
     let Some((token, from_cookie)) = token_from_headers(request.headers()) else {
-        return ApiError::unauthorized("missing SYNTARA access token").into_response();
+        return ApiError::unauthorized("missing VEXELYN access token").into_response();
     };
     if !constant_time_eq(&token, &state.token) {
-        return ApiError::unauthorized("invalid SYNTARA access token").into_response();
+        return ApiError::unauthorized("invalid VEXELYN access token").into_response();
     }
     let method = request.method();
     if from_cookie

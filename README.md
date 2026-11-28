@@ -1,8 +1,8 @@
-# SYNTARA
+# VEXELYN
 
 **Local-first autonomous AI workspace — agents, missions, workflows and a trust boundary that does not trust the model.**
 
-SYNTARA is a new Rust project: a local server, a CLI, a desktop shell and a
+VEXELYN is a new Rust project: a local server, a CLI, a desktop shell and a
 local Studio. It runs on SQLite, binds to `127.0.0.1` by default, and keeps
 policy, approvals, secrets and audit outside the model.
 
@@ -170,6 +170,8 @@ root, builds from source).
 
 ## Documentation
 
+- [VEXELYN branding and compatibility](docs/VEXELYN_BRANDING.md)
+
 - [Installation](docs/INSTALL.md)
 - [API](docs/API.md)
 - [Plugins](docs/PLUGINS.md)
@@ -188,5 +190,5 @@ root, builds from source).
 
 Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-SYNTARA is an independent project. It is not affiliated with OpenMausBot, NOD,
+VEXELYN is an independent project. It is not affiliated with OpenMausBot, NOD,
 n8n, OpenAI, Anthropic, Ollama or any other provider.

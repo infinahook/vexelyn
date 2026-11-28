@@ -12,7 +12,7 @@ Expected '^[a-zA-Z0-9_-]+$'
 
 ## Cause
 
-Les outils SYNTARA sont nommés avec des points (`fs.list`, `agent.message`,
+Les outils VEXELYN sont nommés avec des points (`fs.list`, `agent.message`,
 `browser.click`, etc.). Les API OpenAI-compatible et Anthropic n'acceptent que
 `[a-zA-Z0-9_-]` pour les noms de fonctions. Le payload envoyait directement ces
 noms.

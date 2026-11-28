@@ -48,7 +48,7 @@ syntara start
 ```
 
 This starts the server on `http://127.0.0.1:8787` and opens the Studio. On the
-first start SYNTARA creates:
+first start VEXELYN creates:
 
 - `~/.local/share/syntara/syntara.db` (SQLite, WAL)
 - `~/.local/share/syntara/api-token` (mode 0600)
@@ -107,7 +107,7 @@ Commands use the same HTTP services as the Studio and the local token file.
 
 ## Desktop entry
 
-`SYNTARA` appears in the application menu after installation. It launches
+`VEXELYN` appears in the application menu after installation. It launches
 `syntara-desktop`, which starts the server if needed and opens Chromium in
 `--app` mode with a dedicated profile. If Chromium is absent it falls back to
 the default browser. Electron is not used.

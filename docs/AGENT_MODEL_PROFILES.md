@@ -1,4 +1,4 @@
-# SYNTARA — Model Profiles (v2.1)
+# VEXELYN — Model Profiles (v2.1)
 
 ## Persistance
 

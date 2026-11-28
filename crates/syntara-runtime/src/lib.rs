@@ -1,4 +1,4 @@
-//! SYNTARA runtime: model providers, tools, agent turns and mission execution.
+//! VEXELYN runtime: model providers, tools, agent turns and mission execution.
 
 pub mod agent;
 pub mod mission;

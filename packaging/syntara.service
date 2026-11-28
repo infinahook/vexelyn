@@ -1,5 +1,5 @@
 [Unit]
-Description=SYNTARA local server
+Description=VEXELYN local server
 After=network.target
 
 [Service]

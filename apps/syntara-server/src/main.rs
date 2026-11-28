@@ -7,7 +7,7 @@ use tracing_subscriber::EnvFilter;
 #[command(
     name = "syntara-server",
     version,
-    about = "SYNTARA local-first AI agent server"
+    about = "VEXELYN local-first AI agent server"
 )]
 struct Args {
     #[arg(long, env = "SYNTARA_CONFIG")]
@@ -39,8 +39,8 @@ async fn main() -> anyhow::Result<()> {
     let address = state.config.bind_address();
     let listener = tokio::net::TcpListener::bind(&address).await?;
     let url = state.config.base_url();
-    tracing::info!(%url, version = syntara_domain::VERSION, "SYNTARA server ready");
-    println!("SYNTARA {} — {}", syntara_domain::VERSION, url);
+    tracing::info!(%url, version = syntara_domain::VERSION, "VEXELYN server ready");
+    println!("VEXELYN {} — {}", syntara_domain::VERSION, url);
     println!(
         "Token: {}",
         state.config.storage.data_dir.join("api-token").display()
@@ -57,7 +57,7 @@ async fn main() -> anyhow::Result<()> {
     state.computer.close_all().await;
     state.mcp.close_all().await;
     state.plugins.close_all().await;
-    tracing::info!("SYNTARA server stopped");
+    tracing::info!("VEXELYN server stopped");
     Ok(())
 }
 

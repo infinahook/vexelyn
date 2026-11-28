@@ -1,4 +1,4 @@
-# SYNTARA — Agent Model Management v2 (état réel)
+# VEXELYN — Agent Model Management v2 (état réel)
 
 Branche: `feat/v0.39-product-experience`  
 Commit de départ: `aedfd21`

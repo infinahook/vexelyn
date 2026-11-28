@@ -1,4 +1,4 @@
-# SYNTARA — Delivery Report
+# VEXELYN — Delivery Report
 
 ## v0.38.0 production-hardening branch (unreleased)
 

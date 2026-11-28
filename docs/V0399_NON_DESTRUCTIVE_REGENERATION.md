@@ -1,4 +1,4 @@
-# SYNTARA v0.39.9 — Régénération non destructive
+# VEXELYN v0.39.9 — Régénération non destructive
 
 ## Modèle
 

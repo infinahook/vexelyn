@@ -1,11 +1,11 @@
-# Matrice fonctionnelle — références → SYNTARA
+# Matrice fonctionnelle — références → VEXELYN
 
 Légende de priorité : **P0** indispensable à la première livraison,
 **P1** première livraison si le socle est stable, **P2** après la 1.0.
-Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
+Légende d'état VEXELYN : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 `IMPLEMENTED`, `INTEGRATED`, `TESTED`, `VERIFIED`, `BLOCKED`.
 
-| # | Fonction | Référence observée | Limite de la référence | Architecture SYNTARA | Techno | Tests | Prio | État |
+| # | Fonction | Référence observée | Limite de la référence | Architecture VEXELYN | Techno | Tests | Prio | État |
 |---|---|---|---|---|---|---|---|---|
 | F01 | Agents persistants | OpenMausBot (bots), NOD (agent) | couplage Electron/CLI ou Node/PG | entité `Agent` versionnée, état explicite, runtime natif | Rust, SQLite | unit + API | P0 | IMPLEMENTING |
 | F02 | Contrats drivers | OpenMausBot `ProviderDriver`/`ProviderInstance` | un seul contrat CLI/API | `AgentDriver` et `ModelProvider` séparés | traits Rust | contrat + mocks | P0 | IMPLEMENTING |

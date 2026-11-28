@@ -1,4 +1,4 @@
-# SYNTARA v0.39 — Spécification chat
+# VEXELYN v0.39 — Spécification chat
 
 ## Priorité de sélection du modèle
 

@@ -1,4 +1,4 @@
-# SYNTARA v0.39.8 — Studio des branches
+# VEXELYN v0.39.8 — Studio des branches
 
 ## Livré
 

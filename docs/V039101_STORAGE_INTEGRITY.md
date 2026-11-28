@@ -1,4 +1,4 @@
-# SYNTARA v0.39.10.1 — Intégrité du stockage
+# VEXELYN v0.39.10.1 — Intégrité du stockage
 
 ## Modèle de propriété
 

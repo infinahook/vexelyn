@@ -1,4 +1,4 @@
-# SYNTARA — Ecosystem Architecture (Tranche A)
+# VEXELYN — Ecosystem Architecture (Tranche A)
 
 ## Composants livrés
 

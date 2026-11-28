@@ -40,7 +40,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         Err(error) => {
             let _ = socket
                 .send(Message::Text(
-                    format!("SYNTARA: cannot open PTY: {error}\r\n").into(),
+                    format!("VEXELYN: cannot open PTY: {error}\r\n").into(),
                 ))
                 .await;
             return;
@@ -70,7 +70,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         Err(error) => {
             let _ = socket
                 .send(Message::Text(
-                    format!("SYNTARA: cannot start shell: {error}\r\n").into(),
+                    format!("VEXELYN: cannot start shell: {error}\r\n").into(),
                 ))
                 .await;
             return;
@@ -83,7 +83,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         Err(error) => {
             let _ = socket
                 .send(Message::Text(
-                    format!("SYNTARA: cannot read PTY: {error}\r\n").into(),
+                    format!("VEXELYN: cannot read PTY: {error}\r\n").into(),
                 ))
                 .await;
             return;
@@ -94,7 +94,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         Err(error) => {
             let _ = socket
                 .send(Message::Text(
-                    format!("SYNTARA: cannot write PTY: {error}\r\n").into(),
+                    format!("VEXELYN: cannot write PTY: {error}\r\n").into(),
                 ))
                 .await;
             return;
@@ -120,7 +120,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
     let _ = socket
         .send(Message::Text(
             format!(
-                "SYNTARA terminal — PTY réel ({shell}). Les commandes s'exécutent sur cette machine sous votre compte.\r\n"
+                "VEXELYN terminal — PTY réel ({shell}). Les commandes s'exécutent sur cette machine sous votre compte.\r\n"
             )
             .into(),
         ))

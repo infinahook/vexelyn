@@ -147,7 +147,7 @@ pub fn validate_manifest(manifest: &ExtensionManifest) -> Result<(), String> {
         let current = parse_version(crate::VERSION).unwrap_or((0, 0, 0));
         if current < min {
             return Err(format!(
-                "extension requires SYNTARA >= {} (current {})",
+                "extension requires VEXELYN >= {} (current {})",
                 manifest.compatibility.syntara_min.as_deref().unwrap_or(""),
                 crate::VERSION
             ));

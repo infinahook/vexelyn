@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "SYNTARA HTTP API, SSE, authentication and Studio hosting"
+description = "VEXELYN HTTP API, SSE, authentication and Studio hosting"
 
 [dependencies]
 async-stream = "0.3"

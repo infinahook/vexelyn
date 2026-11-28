@@ -197,7 +197,7 @@ pub fn catalog() -> Vec<NodeDescriptor> {
             kind: AiAgent,
             name: "Agent IA",
             category: "ai",
-            description: "Confie une tâche à un agent SYNTARA et retourne sa réponse.",
+            description: "Confie une tâche à un agent VEXELYN et retourne sa réponse.",
             config_schema: object(
                 serde_json::json!({"agent_id":{"type":"string"},"prompt":{"type":"string"}}),
                 &["agent_id", "prompt"],

@@ -1,4 +1,4 @@
-# SYNTARA v0.38 — Architecture de durcissement
+# VEXELYN v0.38 — Architecture de durcissement
 
 ## Couches existantes
 

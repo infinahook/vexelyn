@@ -1,4 +1,4 @@
-# SYNTARA v0.39.10 — Cycle de vie des branches
+# VEXELYN v0.39.10 — Cycle de vie des branches
 
 ## Modèle de propriété
 

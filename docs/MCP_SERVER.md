@@ -1,13 +1,13 @@
 # MCP server mode
 
-SYNTARA can expose a read-only set of tools to any MCP client over stdio.
+VEXELYN can expose a read-only set of tools to any MCP client over stdio.
 
 ```bash
 syntara mcp serve
 ```
 
 It reads `~/.local/share/syntara/api-token` and calls the local API at
-`http://127.0.0.1:8787/api/v1`. The SYNTARA server must be running.
+`http://127.0.0.1:8787/api/v1`. The VEXELYN server must be running.
 
 ## Client configuration
 

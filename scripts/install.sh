@@ -22,7 +22,7 @@ if [ "${1:-}" = "--enable-service" ]; then
   systemctl --user enable --now syntara.service
 fi
 echo
-echo "SYNTARA installed."
+echo "VEXELYN installed."
 echo "  binaries : $BIN_DIR/syntara, syntara-server, syntara-desktop"
 echo "  desktop  : $APP_DIR/syntara.desktop"
 echo "  service  : $UNIT_DIR/syntara.service"

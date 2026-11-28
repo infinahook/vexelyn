@@ -1,4 +1,4 @@
-# SYNTARA v0.39.7 — Noyau des branches conversationnelles
+# VEXELYN v0.39.7 — Noyau des branches conversationnelles
 
 Branche: `feat/v0.39-product-experience`  
 Base: `e56203d`  

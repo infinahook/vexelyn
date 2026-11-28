@@ -1,4 +1,4 @@
-# SYNTARA v0.39 — Complétude Studio
+# VEXELYN v0.39 — Complétude Studio
 
 ## Chat/Assistant
 

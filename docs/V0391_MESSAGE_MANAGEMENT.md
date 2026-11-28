@@ -1,4 +1,4 @@
-# SYNTARA v0.39.1 — Gestion des messages
+# VEXELYN v0.39.1 — Gestion des messages
 
 ## Livré
 

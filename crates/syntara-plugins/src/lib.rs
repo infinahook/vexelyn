@@ -1,4 +1,4 @@
-//! SYNTARA plugins. A plugin is a local directory with a manifest and an MCP
+//! VEXELYN plugins. A plugin is a local directory with a manifest and an MCP
 //! stdio server. Installation is explicit, checksummed, and never auto-runs.
 
 pub mod manager;

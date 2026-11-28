@@ -1,4 +1,4 @@
-# SYNTARA v0.39 — Audit fonctionnel produit
+# VEXELYN v0.39 — Audit fonctionnel produit
 
 Base: v0.38.2 (`e56203d`). Branche: `feat/v0.39-product-experience`.
 

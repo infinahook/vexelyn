@@ -1,4 +1,4 @@
-# SYNTARA v0.39.1 — Validation E2E
+# VEXELYN v0.39.1 — Validation E2E
 
 ## Exécuté
 

@@ -1,4 +1,4 @@
-# SYNTARA — Ecosystem Foundation Audit
+# VEXELYN — Ecosystem Foundation Audit
 
 ## Existant réutilisé
 

@@ -1,4 +1,4 @@
-# SYNTARA — Model Fallback (état réel)
+# VEXELYN — Model Fallback (état réel)
 
 ## Implémenté
 

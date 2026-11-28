@@ -228,7 +228,7 @@ impl MissionExecutor {
             .collect::<Vec<_>>()
             .join("\n");
         let system = format!(
-            "You are the SYNTARA mission orchestrator. Produce an execution plan as JSON.\n\
+            "You are the VEXELYN mission orchestrator. Produce an execution plan as JSON.\n\
              Mode: {:?}. {}\n\
              Rules: create the smallest useful DAG (1-12 tasks). Each task must be executable by exactly one agent.\n\
              Dependencies are zero-based indexes into the tasks array and must point backwards only.\n\

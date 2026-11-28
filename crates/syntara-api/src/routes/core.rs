@@ -225,7 +225,7 @@ async fn openapi() -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "openapi": "3.1.0",
         "info": {
-            "title": "SYNTARA API",
+            "title": "VEXELYN API",
             "version": syntara_domain::VERSION,
             "description": "Local-first autonomous agent platform. Almost every route requires the local access token (Bearer or same-site cookie)."
         },

@@ -185,7 +185,7 @@ impl Database {
     }
 
     /// Validate a backup without modifying it. Opens read-only/immutable,
-    /// checks SQLite integrity and verifies that the SYNTARA schema exists.
+    /// checks SQLite integrity and verifies that the VEXELYN schema exists.
     pub async fn verify_backup(path: &Path) -> Result<()> {
         if !path.exists() {
             return Err(SyntaraError::NotFound(format!(
@@ -221,7 +221,7 @@ impl Database {
         if tables < 4 {
             pool.close().await;
             return Err(SyntaraError::Validation(
-                "backup does not contain the SYNTARA schema".to_owned(),
+                "backup does not contain the VEXELYN schema".to_owned(),
             ));
         }
         pool.close().await;

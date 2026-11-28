@@ -1,4 +1,4 @@
-# SYNTARA v0.39.5 — Runtime du chat
+# VEXELYN v0.39.5 — Runtime du chat
 
 ## Livré
 

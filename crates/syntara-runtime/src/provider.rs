@@ -20,7 +20,7 @@ fn client() -> Result<reqwest::Client> {
     reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(300))
-        .user_agent(format!("SYNTARA/{}", syntara_domain::VERSION))
+        .user_agent(format!("VEXELYN/{}", syntara_domain::VERSION))
         .build()
         .map_err(|error| SyntaraError::Internal(format!("http client: {error}")))
 }
@@ -439,7 +439,7 @@ struct PartialToolCall {
 }
 
 /// OpenAI-compatible providers and Anthropic restrict function names to
-/// `[a-zA-Z0-9_-]`; SYNTARA's public tool names contain dots. Encode only at
+/// `[a-zA-Z0-9_-]`; VEXELYN's public tool names contain dots. Encode only at
 /// the provider boundary and decode in responses so the internal registry and
 /// approval fingerprints stay unchanged.
 fn provider_tool_name(name: &str) -> String {

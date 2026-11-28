@@ -214,7 +214,7 @@ impl NotificationManager {
         let event = EventEnvelope::new(
             self.workspace_id.clone(),
             "notification.test",
-            serde_json::json!({ "message": "SYNTARA notification test" }),
+            serde_json::json!({ "message": "VEXELYN notification test" }),
         );
         self.send(&config, &event).await
     }
@@ -375,7 +375,7 @@ impl NotificationManager {
             .post(url)
             .header("X-Syntara-Event", &event.kind)
             .json(&serde_json::json!({
-                "product": "SYNTARA",
+                "product": "VEXELYN",
                 "event": event,
             }));
         if let Some(reference) = &config.token_ref {
@@ -430,7 +430,7 @@ impl NotificationManager {
                 (
                     "text",
                     &format!(
-                        "SYNTARA\n{} · {}\n{}",
+                        "VEXELYN\n{} · {}\n{}",
                         event.kind,
                         event.timestamp.format("%Y-%m-%d %H:%M:%S UTC"),
                         serde_json::to_string(&event.payload).unwrap_or_default()
@@ -471,7 +471,7 @@ impl NotificationManager {
             .parse()
             .map_err(|_| SyntaraError::Validation("invalid mail_to address".to_owned()))?;
         let body = format!(
-            "SYNTARA\n\nEvent: {}\nTime: {}\nPayload:\n{}\n",
+            "VEXELYN\n\nEvent: {}\nTime: {}\nPayload:\n{}\n",
             event.kind,
             event.timestamp.to_rfc3339(),
             serde_json::to_string_pretty(&event.payload).unwrap_or_default()
@@ -479,7 +479,7 @@ impl NotificationManager {
         let email = Message::builder()
             .from(from)
             .to(to)
-            .subject(format!("SYNTARA · {}", event.kind))
+            .subject(format!("VEXELYN · {}", event.kind))
             .header(ContentType::TEXT_PLAIN)
             .body(body)
             .map_err(|error| SyntaraError::Tool(format!("cannot build email: {error}")))?;

@@ -70,7 +70,7 @@ async fn health(State(state): State<Arc<AppState>>) -> impl IntoResponse {
 async fn index(State(state): State<Arc<AppState>>) -> Response {
     let html = WebAssets::get("index.html")
         .map(|file| String::from_utf8_lossy(&file.data).to_string())
-        .unwrap_or_else(|| "<h1>SYNTARA</h1><p>Studio assets are missing.</p>".to_owned())
+        .unwrap_or_else(|| "<h1>VEXELYN</h1><p>Studio assets are missing.</p>".to_owned())
         .replace("__SYNTARA_VERSION__", syntara_domain::VERSION);
     let mut response = Html(html).into_response();
     if let Ok(cookie) = HeaderValue::from_str(&format!(

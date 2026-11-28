@@ -1,4 +1,4 @@
-# SYNTARA v0.39.1 — Stockage des pièces jointes
+# VEXELYN v0.39.1 — Stockage des pièces jointes
 
 ## État réel (v0.39.2)
 

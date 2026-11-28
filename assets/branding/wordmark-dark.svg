@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160">
+  <rect width="720" height="160" rx="28" fill="#12151a"/>
+  <path d="M48 42h34l22 70 22-70h34l-38 96h-34z" fill="#ff6b5e"/>
+  <text x="150" y="112" font-family="Inter,Segoe UI,sans-serif" font-size="82" font-weight="700" letter-spacing="4" fill="#f2f4f7">VEXELYN</text>
+</svg>

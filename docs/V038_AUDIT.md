@@ -1,4 +1,4 @@
-# SYNTARA v0.38 — Audit de la base v0.37.0
+# VEXELYN v0.38 — Audit de la base v0.37.0
 
 Date: 2026-11-28  
 Branche: `feat/v0.38-production-hardening`  

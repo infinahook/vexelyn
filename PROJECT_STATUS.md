@@ -1,6 +1,6 @@
 # PROJECT STATUS
 
-**Product:** SYNTARA  
+**Product:** VEXELYN  
 **Version:** 0.39.10  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/syntara`  

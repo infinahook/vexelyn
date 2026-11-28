@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example SYNTARA plugin: a deterministic MCP stdio server."""
+"""Example VEXELYN plugin: a deterministic MCP stdio server."""
 import json
 import os
 import sys

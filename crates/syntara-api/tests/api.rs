@@ -65,7 +65,7 @@ async fn health_is_public_and_api_requires_auth() {
 
     let (status, body) = request(&state, "GET", "/api/v1/meta", None, true).await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(body["product"], "SYNTARA");
+    assert_eq!(body["product"], "VEXELYN");
 }
 
 #[tokio::test]

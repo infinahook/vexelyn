@@ -876,12 +876,12 @@ mod tests {
         });
         let session = manager
             .launch(Some(
-                "data:text/html,<title>SYNTARA Test</title><h1>hello</h1>",
+                "data:text/html,<title>VEXELYN Test</title><h1>hello</h1>",
             ))
             .await
             .unwrap();
         let observation = session.observe().await.unwrap();
-        assert_eq!(observation.title, "SYNTARA Test");
+        assert_eq!(observation.title, "VEXELYN Test");
         assert!(observation.text.unwrap_or_default().contains("hello"));
         let screenshot = session.screenshot().await.unwrap();
         assert!(screenshot.starts_with(b"\x89PNG"));

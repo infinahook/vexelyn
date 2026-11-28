@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "SYNTARA local plugin installer and isolated MCP plugin runtime"
+description = "VEXELYN local plugin installer and isolated MCP plugin runtime"
 
 [dependencies]
 async-trait.workspace = true

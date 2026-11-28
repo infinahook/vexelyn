@@ -1,4 +1,4 @@
-//! SYNTARA connectors: explicit registry entries and safe HTTP execution.
+//! VEXELYN connectors: explicit registry entries and safe HTTP execution.
 
 pub mod manager;
 pub mod tools;

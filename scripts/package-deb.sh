@@ -26,7 +26,7 @@ Architecture: $ARCH
 Maintainer: ArbiGenix <arbigenix@users.noreply.github.com>
 Depends: libc6, libssl3 | libssl3t64, libsqlite3-0, bubblewrap
 Recommends: chromium | chromium-browser, xvfb, openbox, xdotool, imagemagick, xterm
-Description: SYNTARA local-first autonomous AI agent workspace
+Description: VEXELYN local-first autonomous AI agent workspace
  Rust server, CLI and desktop shell for agents, missions, workflows,
  policy, approvals, encrypted Vault and audit.
 EOF

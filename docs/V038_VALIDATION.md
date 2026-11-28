@@ -1,4 +1,4 @@
-# SYNTARA v0.38 — Validation
+# VEXELYN v0.38 — Validation
 
 ## Commandes
 
