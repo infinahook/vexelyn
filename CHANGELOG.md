@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — Terminal and live agent execution console
+## [0.41.0] — 2026-11-28
 
 ### Added
 

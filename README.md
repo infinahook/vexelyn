@@ -13,13 +13,26 @@ evidence ledger.
 </p>
 
 <p align="center">
-  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.40.3-6e56cf"></a>
+  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.41.0-6e56cf"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-000000">
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-2f81f7">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-2ea043">
 </p>
 
 ---
+
+## v0.41 — Terminal and live agent execution
+
+- **Real xterm.js PTY** — ANSI colours, Unicode, selection, cursor, 8k
+  scrollback, copy/paste and dynamic resize.
+- **Binary PTY transport** — output is no longer lossy per-chunk UTF-8.
+- **Session lifecycle** — reconnect, new session, clear, close and full
+  process-tree cleanup, including background jobs.
+- **Agent activity console** — live SSE tool events plus persisted executions,
+  with agent, mission, task, command, stdout/stderr, exit code and result.
+- **Strict separation** — the user shell stays a user shell; agent commands
+  remain on AgentRuntime/PolicyEngine/ToolExecutor and are never injected into
+  the interactive PTY.
 
 ## v0.40 — Autonomous orchestration
 
