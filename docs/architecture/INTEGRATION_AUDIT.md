@@ -1,0 +1,85 @@
+# VEXELYN integration audit
+
+- Branch: `feat/v0.40-autonomous-orchestration`
+- Base: `main` at `13fff8a`
+- Audit scope: real execution paths, not endpoint presence.
+- The installed `vexelyn.service` and its data were not touched.
+
+## Observed architecture
+
+```text
+Studio / CLI / API
+        |
+   Conversation or Mission
+        |
+   MissionExecutor (planner, task DAG, report)
+   AgentRuntime (tool loop, approvals, resume)
+        |
+ CapabilityResolver -> PolicyEngine -> ToolExecutor
+        |
+ ModelRouter -> providers
+ Native tools / MCP / connectors / plugins / browser / research
+        |
+ SQLite: missions, tasks, executions, messages, audit, events
+```
+
+Reused foundations:
+
+- `vexelyn-domain` contracts and migration-compatible SQLite models;
+- `vexelyn-runtime::AgentRuntime` as the only agent/tool execution loop;
+- `MissionExecutor` for planning, dependencies and task reports;
+- `ModelRouter` for capability-filtered provider/model selection;
+- `ToolExecutor`, approvals, audit and workspace isolation;
+- Chat/Research, document extraction/RAG, data, media and delegation tools;
+- Studio SPA and SSE event stream.
+
+## Capability matrix
+
+| Capability | Status | Evidence / gap |
+|---|---|---|
+| AgentRuntime tool loop | OPERATIONAL | Existing tests and Chat E2E |
+| CapabilityResolver / Policy / approvals | OPERATIONAL | Existing security and approval tests |
+| ModelRouter capability filtering | OPERATIONAL | Runtime router tests |
+| Chat web search + citations | OPERATIONAL | `chat_web_search_end_to_end_persists_sources` |
+| Deep Research | OPERATIONAL | `deep_research_end_to_end_persists_report_and_plan` |
+| Document extraction / chunk RAG | OPERATIONAL | Extraction and Office tests |
+| Folder RAG + `path:line` citations | OPERATIONAL | `documents.search` tests |
+| Data tools / Python sandbox | OPERATIONAL | Math, CSV, sandbox tests |
+| Media adapters | PARTIAL | Real adapters exist; external provider required |
+| Agent delegation | PARTIAL | `agent.delegate` added; concurrency guard added; nested E2E absent |
+| Mission planner + task DAG | OPERATIONAL (new proof) | `mission_planner_executes_dependency_graph_end_to_end` |
+| Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
+| Mission resume after interruption | UNVERIFIED | Resume path exists; no crash/restart E2E |
+| Task explicit capability/model fields | PARTIAL | Task stores agent + expected output; effective capabilities come from the assigned agent |
+| Studio mission graph | UNVERIFIED | Routes/data exist; no browser assertion in this audit |
+| Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
+| Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
+| Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
+| E2E central multi-component scenario | PARTIAL | Mission and research are proven separately, not yet one end-to-end scenario |
+
+## Breakages corrected in this phase
+
+1. The mission planner/task graph had no integration proof. Added a deterministic
+   provider test that creates a two-task DAG, plans it through MissionExecutor,
+   starts it, verifies dependency order/persistence and two execution records.
+2. Agent delegation had no concurrency ceiling. Added a four-active-delegation
+   guard to prevent runaway fan-out.
+
+## Remaining risks
+
+- A resumed mission must not replay a non-idempotent external action; no
+  restart/resume E2E currently proves this.
+- Tasks do not persist an explicit required-capability list; permissions are
+  resolved through the assigned agent, which is safe but less observable.
+- Studio mission views are not asserted through Chromium in this phase.
+- Cross-agent contradiction detection is prompt-driven, not a deterministic
+  verifier.
+- External providers, audio and image generation still require configuration.
+
+## Next priorities
+
+1. Deterministic central scenario spanning Chat -> Mission -> agents -> tools ->
+   approval -> verification -> report.
+2. Crash/restart mission resume test with idempotency assertions.
+3. Studio mission/task graph browser test.
+4. Explicit task capability/model provenance fields.
