@@ -8,6 +8,7 @@ use syntara_mcp::client::{McpServerConfig, McpTransport};
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
+use syntara_trust::AuditService;
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
@@ -145,9 +146,31 @@ async fn call(
     };
     match state.policy.evaluate_detailed(&action).await? {
         PolicyDecision::Deny { reason } => {
+            AuditService::new(state.db.clone())
+                .record(
+                    &state.workspace.id,
+                    "mcp.call_denied",
+                    "agent",
+                    "mcp.call",
+                    Some(&id),
+                    Some("denied"),
+                    serde_json::json!({"tool": request.tool, "reason": reason}),
+                )
+                .await?;
             return Err(ApiError::forbidden(reason));
         }
         PolicyDecision::RequireApproval { reason, .. } => {
+            AuditService::new(state.db.clone())
+                .record(
+                    &state.workspace.id,
+                    "mcp.approval_required",
+                    "agent",
+                    "mcp.call",
+                    Some(&id),
+                    Some("approval_required"),
+                    serde_json::json!({"tool": request.tool, "reason": reason}),
+                )
+                .await?;
             return Err(ApiError::new(
                 axum::http::StatusCode::CONFLICT,
                 "approval_required",
