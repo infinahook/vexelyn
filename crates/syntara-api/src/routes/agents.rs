@@ -246,6 +246,11 @@ async fn send_message(
     let from = request.from_agent_id.unwrap_or_else(|| "user".to_owned());
     if from != "user" {
         state.db.get_agent(&AgentId::from(from.clone())).await?;
+        if !state.db.agents_share_team(&from, &id).await? {
+            return Err(ApiError::forbidden(
+                "agents must share a team to message each other",
+            ));
+        }
     }
     let message_id = MessageId::new();
     state

@@ -1066,6 +1066,23 @@ impl Tool for AgentMessageTool {
                 duration_ms: started.elapsed().as_millis() as u64,
             });
         }
+        match self.db.agents_share_team(&from, &to).await {
+            Ok(true) => {}
+            Ok(false) => {
+                return Ok(ToolOutcome::Failure {
+                    error: "agents must share a team to message each other".to_owned(),
+                    retryable: false,
+                    duration_ms: started.elapsed().as_millis() as u64,
+                });
+            }
+            Err(error) => {
+                return Ok(ToolOutcome::Failure {
+                    error: error.to_string(),
+                    retryable: false,
+                    duration_ms: started.elapsed().as_millis() as u64,
+                });
+            }
+        }
         let message_id = syntara_domain::ids::MessageId::new();
         match self
             .db

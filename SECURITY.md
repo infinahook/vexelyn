@@ -89,6 +89,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   publisher keys are skipped and their installed plugins cannot start; revoked
   artifact checksums are refused at install and start. Unsigned plugins are
   marked as such.
+- Agent-to-agent messages require shared team membership; user messages do
+  not.
 - Agent messages are untrusted content, labelled as such in prompts. The
   `agent.message` sender id comes from the execution context, not from tool
   arguments.

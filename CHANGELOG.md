@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.33.0] — 2026-11-28
+
+### Added
+
+- Agent-to-agent messaging requires both agents to share a team.
+- User messages remain allowed without team membership.
+- API 403 and tool failure for cross-team messages.
+- API test for allowed/denied messaging.
+
+### Limitations
+
+- Team membership is flat; no per-direction or per-topic rules.
+- Team deletion does not remove historical messages.
+
+### Tests
+
+- 86 tests total: 82 run by default, 4 ignored live tests.
+
 ## [0.32.0] — 2026-11-28
 
 ### Added

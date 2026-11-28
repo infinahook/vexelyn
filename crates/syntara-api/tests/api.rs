@@ -209,3 +209,55 @@ async fn agent_message_inbox_round_trip() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(read["read"], 1);
 }
+
+#[tokio::test]
+async fn agent_messages_require_shared_team() {
+    let state = test_state().await;
+    let mut ids = Vec::new();
+    for name in ["One", "Two", "Three"] {
+        let (status, agent) = request(
+            &state,
+            "POST",
+            "/api/v1/agents",
+            Some(serde_json::json!({"name": name, "role": "tester", "tools": ["time.now"]})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        ids.push(agent["id"].as_str().unwrap().to_owned());
+    }
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/teams",
+        Some(serde_json::json!({
+            "name": "Pair",
+            "orchestrator_id": ids[0],
+            "member_ids": [ids[1]],
+            "description": "",
+            "rules": "",
+            "shared_memory": false
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{}/messages", ids[1]),
+        Some(serde_json::json!({"from_agent_id": ids[0], "body": "hello teammate"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{}/messages", ids[2]),
+        Some(serde_json::json!({"from_agent_id": ids[0], "body": "not allowed"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+}

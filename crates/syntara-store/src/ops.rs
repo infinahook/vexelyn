@@ -489,6 +489,19 @@ impl Database {
             .collect())
     }
 
+    pub async fn agents_share_team(&self, first: &str, second: &str) -> Result<bool> {
+        for team in self.list_teams().await? {
+            let first_member = team.orchestrator_id.as_str() == first
+                || team.member_ids.iter().any(|id| id.as_str() == first);
+            let second_member = team.orchestrator_id.as_str() == second
+                || team.member_ids.iter().any(|id| id.as_str() == second);
+            if first_member && second_member {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     pub async fn save_agent_message(
         &self,
         id: &str,
