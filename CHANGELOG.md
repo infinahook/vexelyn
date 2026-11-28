@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — Studio navigation via CDP
+
+### Added
+
+- Chromium CDP test navigating the real Studio to the Capabilities page.
 ## [Unreleased] — Studio root response test
 
 ### Added

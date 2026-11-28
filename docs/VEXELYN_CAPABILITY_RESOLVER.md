@@ -325,3 +325,9 @@ UI; it proves the browser/backend path.
 Chromium from a local static server and asserts VEXELYN renders. It does not
 exercise authenticated Studio navigation; the separate Chromium API test covers
 the real backend fetch.
+
+
+`studio_navigation_works_via_chromium_cdp` drives Chromium through CDP: loads
+the authenticated Studio root, waits for the VEXELYN shell, invokes
+`S.nav('capabilities')`, and asserts the Capabilities page renders. It does not
+click verification/history controls.
