@@ -5218,3 +5218,156 @@ async fn workflow_runs_an_agent_node_end_to_end() {
     assert_eq!(run["status"], "completed", "{run}");
     assert_eq!(run["output"]["content"], "workflow agent result");
 }
+
+#[tokio::test]
+async fn workflow_waits_for_approval_and_resumes_after_approval() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"workflow changed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"workflow-marker.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-workflow-shell"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Workflow approval".to_owned(),
+            description: "shell requires approval".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["shell.exec".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Workflow approval HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Workflow approval agent", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["shell.exec"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, workflow) = request(&state, "POST", "/api/v1/workflows", Some(serde_json::json!({
+        "name": "Workflow approval",
+        "nodes": [
+            {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+            {"id": "agent", "kind": "ai_agent", "name": "Agent", "config": {"agent_id": agent_id, "prompt": "change"}}
+        ],
+        "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "agent", "target_port": "main"}],
+        "activate": true
+    })), true).await;
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/workflows/{workflow_id}/run"),
+        Some(serde_json::json!({"input": {}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "waiting_approval", "{run}");
+    let approval_id = run["approval"]["id"].as_str().unwrap().to_owned();
+    let run_id = run["run"]["id"].as_str().unwrap().to_owned();
+    assert!(!dir.path().join("workflow-marker.txt").exists());
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert!(
+        dir.path().join("workflow-marker.txt").exists(),
+        "{approved}"
+    );
+    let (_, detail) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/workflows/runs/{run_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(detail["run"]["status"], "completed", "{detail}");
+}
