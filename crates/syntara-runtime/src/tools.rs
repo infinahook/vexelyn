@@ -190,6 +190,81 @@ fn open_secure_absolute(
         "path is outside the allowed roots".to_owned(),
     ))
 }
+
+#[cfg(target_os = "linux")]
+fn secure_unlink(roots: &[PathBuf], path: &Path) -> Result<()> {
+    use std::ffi::CString;
+    use std::os::unix::ffi::OsStrExt;
+    use std::os::unix::io::AsRawFd;
+    let parent = path
+        .parent()
+        .ok_or_else(|| SyntaraError::Validation("path has no parent".to_owned()))?;
+    let name = path
+        .file_name()
+        .ok_or_else(|| SyntaraError::Validation("path has no file name".to_owned()))?;
+    let directory = if parent.canonicalize().ok().as_deref()
+        == roots
+            .first()
+            .and_then(|root| root.canonicalize().ok())
+            .as_deref()
+    {
+        std::fs::File::open(parent).map_err(|error| SyntaraError::Forbidden(error.to_string()))?
+    } else {
+        open_secure_absolute(roots, parent, libc::O_RDONLY | libc::O_DIRECTORY, 0)?
+    };
+    let name = CString::new(name.as_bytes())
+        .map_err(|_| SyntaraError::Validation("path contains a NUL byte".to_owned()))?;
+    let mut metadata: libc::stat = unsafe { std::mem::zeroed() };
+    let status = unsafe {
+        libc::fstatat(
+            directory.as_raw_fd(),
+            name.as_ptr(),
+            &mut metadata,
+            libc::AT_SYMLINK_NOFOLLOW,
+        )
+    };
+    if status != 0 {
+        return Err(SyntaraError::Forbidden(format!(
+            "cannot stat path: {}",
+            std::io::Error::last_os_error()
+        )));
+    }
+    let flags = if metadata.st_mode & libc::S_IFMT == libc::S_IFDIR {
+        libc::AT_REMOVEDIR
+    } else {
+        0
+    };
+    let status = unsafe { libc::unlinkat(directory.as_raw_fd(), name.as_ptr(), flags) };
+    if status != 0 {
+        return Err(SyntaraError::Forbidden(format!(
+            "cannot delete path: {}",
+            std::io::Error::last_os_error()
+        )));
+    }
+    Ok(())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn secure_unlink(_roots: &[PathBuf], path: &Path) -> Result<()> {
+    std::fs::remove_file(path).map_err(|error| SyntaraError::Forbidden(error.to_string()))
+}
+
+#[cfg(target_os = "linux")]
+fn secure_read_dir(roots: &[PathBuf], path: &Path) -> Result<Vec<std::fs::DirEntry>> {
+    use std::os::unix::io::AsRawFd;
+    let directory = open_secure_absolute(roots, path, libc::O_RDONLY | libc::O_DIRECTORY, 0)
+        .map_err(|error| SyntaraError::Forbidden(error.to_string()))?;
+    let reader = std::fs::read_dir(format!("/proc/self/fd/{}", directory.as_raw_fd()))
+        .map_err(|error| SyntaraError::Forbidden(error.to_string()))?;
+    Ok(reader.filter_map(std::result::Result::ok).collect())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn secure_read_dir(_roots: &[PathBuf], path: &Path) -> Result<Vec<std::fs::DirEntry>> {
+    let reader =
+        std::fs::read_dir(path).map_err(|error| SyntaraError::Forbidden(error.to_string()))?;
+    Ok(reader.filter_map(std::result::Result::ok).collect())
+}
 pub struct GitTool {
     roots: Arc<Vec<PathBuf>>,
     operation: &'static str,
@@ -686,18 +761,19 @@ impl Tool for FsListTool {
             Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
         let mut entries = Vec::new();
-        let mut reader = match tokio::fs::read_dir(&resolved).await {
+        let reader = match secure_read_dir(&self.roots, &resolved) {
             Ok(reader) => reader,
             Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
-        while let Ok(Some(entry)) = reader.next_entry().await {
+        for entry in reader {
             if entries.len() >= self.max_entries {
                 break;
             }
-            let metadata = entry.metadata().await.ok();
+            let path = resolved.join(entry.file_name());
+            let metadata = std::fs::symlink_metadata(&path).ok();
             entries.push(serde_json::json!({
                 "name": entry.file_name().to_string_lossy(),
-                "path": entry.path().to_string_lossy(),
+                "path": path.to_string_lossy(),
                 "is_dir": metadata.as_ref().map(|m| m.is_dir()).unwrap_or(false),
                 "size": metadata.as_ref().map(|m| m.len()).unwrap_or(0),
             }));
@@ -916,16 +992,7 @@ impl Tool for FsDeleteTool {
             Ok(path) => path,
             Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
-        let metadata = match tokio::fs::symlink_metadata(&resolved).await {
-            Ok(metadata) => metadata,
-            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
-        };
-        let result = if metadata.is_dir() {
-            tokio::fs::remove_dir(&resolved).await
-        } else {
-            tokio::fs::remove_file(&resolved).await
-        };
-        match result {
+        match secure_unlink(&self.roots, &resolved) {
             Ok(()) => Ok(tool_success(
                 serde_json::json!({ "deleted": resolved }),
                 started,

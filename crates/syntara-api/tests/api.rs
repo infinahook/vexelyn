@@ -2584,6 +2584,29 @@ async fn filesystem_tool_blocks_traversal_and_symlink_escape() {
         }
     }
     let _ = std::fs::remove_file(&link);
+    let victim = dir
+        .path()
+        .parent()
+        .unwrap()
+        .join(format!("vexelyn-victim-{}.txt", std::process::id()));
+    std::fs::write(&victim, "keep").unwrap();
+    let delete_link = dir.path().join("delete-link");
+    let _ = std::fs::remove_file(&delete_link);
+    std::os::unix::fs::symlink(&victim, &delete_link).unwrap();
+    let delete_tool = registry.get("fs.delete").unwrap();
+    let deleted = delete_tool
+        .invoke(serde_json::json!({"path": delete_link.to_string_lossy()}))
+        .await
+        .unwrap();
+    assert!(matches!(
+        deleted,
+        syntara_domain::tool::ToolOutcome::Failure { .. }
+    ));
+    assert!(
+        victim.exists(),
+        "fs.delete followed the symlink outside the root"
+    );
+    let _ = std::fs::remove_file(&victim);
     let _ = std::fs::remove_file(&outside);
 }
 

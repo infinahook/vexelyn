@@ -244,7 +244,7 @@ request is blocked pending approval, then executes with the approved
 
 ## Linux openat2 confinement v1.21
 
-`fs.read` and `fs.write` now open files with `openat2` using
-`RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS`, closing the
-validate-then-open race for those operations. `fs.list` and `fs.delete` still
-use path-based resolution and are not yet atomic; this limitation is explicit.
+`fs.read`, `fs.write`, `fs.list` and `fs.delete` now use `openat2` with
+`RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS` (directory
+handles for listing and `unlinkat` for deletion), closing the validate-then-open
+race for the filesystem tools on Linux.
