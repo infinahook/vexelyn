@@ -42,3 +42,11 @@ clickable links.
 The API validates the mode and injects a runtime directive into the agent
 prompt. The existing conversation, branch, attachment, edit/regenerate and
 streaming paths are unchanged.
+
+
+## Deterministic calculation
+
+`math.calculate` evaluates arithmetic, powers and basic functions without a
+language model. `data.csv_summary` reads a CSV inside the allowed roots and
+returns row counts and per-column numeric statistics. Both are read-only tools
+and use the existing ToolExecutor policy path.

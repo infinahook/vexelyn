@@ -572,6 +572,11 @@ pub fn native_registry(
         risk: RiskLevel::ExternalCommunication,
         idempotent: false,
     }));
+    registry.register(Arc::new(MathTool));
+    registry.register(Arc::new(CsvSummaryTool {
+        roots: config.allowed_roots.clone().into(),
+        max_bytes: config.max_read_bytes,
+    }));
     registry.register(Arc::new(WebSearchTool {
         db: db.clone(),
         vault,
@@ -1177,6 +1182,454 @@ impl Tool for ShellTool {
             started,
             truncated,
         ))
+    }
+}
+
+pub struct MathTool;
+
+#[async_trait]
+impl Tool for MathTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-math-calculate"))
+    }
+    fn name(&self) -> &str {
+        "math.calculate"
+    }
+    fn description(&self) -> &str {
+        "Evaluate a deterministic arithmetic expression with parentheses, powers and basic functions."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({"expression": {"type": "string"}}),
+            vec!["expression"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let expression = match absolute_arg(&arguments, "expression") {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        match evaluate_math(&expression) {
+            Ok(value) => Ok(tool_success(
+                serde_json::json!({"expression": expression, "value": value}),
+                started,
+                false,
+            )),
+            Err(error) => Ok(tool_failure(error, false, started)),
+        }
+    }
+}
+
+pub struct CsvSummaryTool {
+    roots: Arc<Vec<PathBuf>>,
+    max_bytes: usize,
+}
+
+#[async_trait]
+impl Tool for CsvSummaryTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-data-csv-summary"))
+    }
+    fn name(&self) -> &str {
+        "data.csv_summary"
+    }
+    fn description(&self) -> &str {
+        "Read a CSV file inside the allowed roots and return row/column counts and numeric statistics."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "path": {"type": "string"},
+                "delimiter": {"type": "string"},
+            }),
+            vec!["path"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let path = match absolute_arg(&arguments, "path") {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let delimiter = arguments
+            .get("delimiter")
+            .and_then(|value| value.as_str())
+            .and_then(|value| value.chars().next())
+            .unwrap_or(',');
+        let safe = match safe_path(&self.roots, &path) {
+            Ok(path) => path,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let metadata = match std::fs::metadata(&safe) {
+            Ok(metadata) => metadata,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("cannot read CSV: {error}"),
+                    false,
+                    started,
+                ));
+            }
+        };
+        if metadata.len() > self.max_bytes as u64 {
+            return Ok(tool_failure("CSV exceeds the size limit", false, started));
+        }
+        let content = match std::fs::read_to_string(&safe) {
+            Ok(content) => content,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("cannot read CSV: {error}"),
+                    false,
+                    started,
+                ));
+            }
+        };
+        match summarize_csv(&content, delimiter) {
+            Ok(summary) => Ok(tool_success(summary, started, false)),
+            Err(error) => Ok(tool_failure(error, false, started)),
+        }
+    }
+}
+
+fn summarize_csv(content: &str, delimiter: char) -> std::result::Result<serde_json::Value, String> {
+    let mut lines = content.lines().filter(|line| !line.trim().is_empty());
+    let header = lines.next().ok_or_else(|| "CSV is empty".to_owned())?;
+    let headers = parse_csv_line(header, delimiter);
+    if headers.is_empty() {
+        return Err("CSV header is empty".to_owned());
+    }
+    let mut rows = 0usize;
+    let mut numeric: Vec<Vec<f64>> = vec![Vec::new(); headers.len()];
+    for line in lines {
+        let fields = parse_csv_line(line, delimiter);
+        if fields.len() != headers.len() {
+            return Err(format!(
+                "row {} has {} fields, expected {}",
+                rows + 2,
+                fields.len(),
+                headers.len()
+            ));
+        }
+        for (index, field) in fields.iter().enumerate() {
+            if let Ok(value) = field.trim().parse::<f64>() {
+                if value.is_finite() {
+                    numeric[index].push(value);
+                }
+            }
+        }
+        rows += 1;
+    }
+    let columns = headers
+        .iter()
+        .enumerate()
+        .map(|(index, name)| {
+            let values = &numeric[index];
+            if values.is_empty() {
+                serde_json::json!({"name": name, "kind": "text"})
+            } else {
+                let sum: f64 = values.iter().sum();
+                let mean = sum / values.len() as f64;
+                let min = values.iter().copied().fold(f64::INFINITY, f64::min);
+                let max = values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+                serde_json::json!({
+                    "name": name,
+                    "kind": "numeric",
+                    "count": values.len(),
+                    "sum": sum,
+                    "mean": mean,
+                    "min": min,
+                    "max": max,
+                })
+            }
+        })
+        .collect::<Vec<_>>();
+    Ok(serde_json::json!({"rows": rows, "columns": columns}))
+}
+
+fn parse_csv_line(line: &str, delimiter: char) -> Vec<String> {
+    let mut fields = Vec::new();
+    let mut current = String::new();
+    let mut quoted = false;
+    let mut chars = line.chars().peekable();
+    while let Some(character) = chars.next() {
+        if quoted {
+            if character == '"' {
+                if chars.peek() == Some(&'"') {
+                    current.push('"');
+                    chars.next();
+                } else {
+                    quoted = false;
+                }
+            } else {
+                current.push(character);
+            }
+        } else if character == '"' {
+            quoted = true;
+        } else if character == delimiter {
+            fields.push(current.trim().to_owned());
+            current.clear();
+        } else {
+            current.push(character);
+        }
+    }
+    fields.push(current.trim().to_owned());
+    fields
+}
+
+fn evaluate_math(input: &str) -> std::result::Result<f64, String> {
+    let tokens = tokenize_math(input)?;
+    let mut parser = MathParser {
+        tokens,
+        position: 0,
+    };
+    let value = parser.expression()?;
+    if parser.position != parser.tokens.len() {
+        return Err("unexpected token".to_owned());
+    }
+    if !value.is_finite() {
+        return Err("result is not finite".to_owned());
+    }
+    Ok(value)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum MathToken {
+    Number(f64),
+    Name(String),
+    Plus,
+    Minus,
+    Star,
+    Slash,
+    Percent,
+    Caret,
+    Open,
+    Close,
+    Comma,
+}
+
+fn tokenize_math(input: &str) -> std::result::Result<Vec<MathToken>, String> {
+    let mut tokens = Vec::new();
+    let mut chars = input.chars().peekable();
+    while let Some(character) = chars.peek().copied() {
+        if character.is_whitespace() {
+            chars.next();
+            continue;
+        }
+        let token = match character {
+            '+' => {
+                chars.next();
+                MathToken::Plus
+            }
+            '-' => {
+                chars.next();
+                MathToken::Minus
+            }
+            '*' => {
+                chars.next();
+                MathToken::Star
+            }
+            '/' => {
+                chars.next();
+                MathToken::Slash
+            }
+            '%' => {
+                chars.next();
+                MathToken::Percent
+            }
+            '^' => {
+                chars.next();
+                MathToken::Caret
+            }
+            '(' => {
+                chars.next();
+                MathToken::Open
+            }
+            ')' => {
+                chars.next();
+                MathToken::Close
+            }
+            ',' => {
+                chars.next();
+                MathToken::Comma
+            }
+            '0'..='9' | '.' => {
+                let mut text = String::new();
+                while let Some(next) = chars.peek().copied() {
+                    if next.is_ascii_digit() || next == '.' {
+                        text.push(next);
+                        chars.next();
+                    } else {
+                        break;
+                    }
+                }
+                MathToken::Number(text.parse().map_err(|_| "invalid number".to_owned())?)
+            }
+            c if c.is_ascii_alphabetic() || c == '_' => {
+                let mut text = String::new();
+                while let Some(next) = chars.peek().copied() {
+                    if next.is_ascii_alphanumeric() || next == '_' {
+                        text.push(next);
+                        chars.next();
+                    } else {
+                        break;
+                    }
+                }
+                MathToken::Name(text)
+            }
+            other => return Err(format!("unexpected character '{other}'")),
+        };
+        tokens.push(token);
+    }
+    Ok(tokens)
+}
+
+struct MathParser {
+    tokens: Vec<MathToken>,
+    position: usize,
+}
+
+impl MathParser {
+    fn peek(&self) -> Option<&MathToken> {
+        self.tokens.get(self.position)
+    }
+    fn next(&mut self) -> Option<MathToken> {
+        let token = self.tokens.get(self.position).cloned();
+        if token.is_some() {
+            self.position += 1;
+        }
+        token
+    }
+    fn expression(&mut self) -> std::result::Result<f64, String> {
+        let mut value = self.term()?;
+        loop {
+            match self.peek() {
+                Some(MathToken::Plus) => {
+                    self.next();
+                    value += self.term()?;
+                }
+                Some(MathToken::Minus) => {
+                    self.next();
+                    value -= self.term()?;
+                }
+                _ => return Ok(value),
+            }
+        }
+    }
+    fn term(&mut self) -> std::result::Result<f64, String> {
+        let mut value = self.unary()?;
+        loop {
+            match self.peek() {
+                Some(MathToken::Star) => {
+                    self.next();
+                    value *= self.unary()?;
+                }
+                Some(MathToken::Slash) => {
+                    self.next();
+                    let divisor = self.unary()?;
+                    if divisor == 0.0 {
+                        return Err("division by zero".to_owned());
+                    }
+                    value /= divisor;
+                }
+                Some(MathToken::Percent) => {
+                    self.next();
+                    let divisor = self.unary()?;
+                    if divisor == 0.0 {
+                        return Err("division by zero".to_owned());
+                    }
+                    value %= divisor;
+                }
+                _ => return Ok(value),
+            }
+        }
+    }
+    fn unary(&mut self) -> std::result::Result<f64, String> {
+        match self.peek() {
+            Some(MathToken::Plus) => {
+                self.next();
+                self.unary()
+            }
+            Some(MathToken::Minus) => {
+                self.next();
+                Ok(-self.unary()?)
+            }
+            _ => self.power(),
+        }
+    }
+    fn power(&mut self) -> std::result::Result<f64, String> {
+        let value = self.primary()?;
+        if matches!(self.peek(), Some(MathToken::Caret)) {
+            self.next();
+            return Ok(value.powf(self.unary()?));
+        }
+        Ok(value)
+    }
+    fn primary(&mut self) -> std::result::Result<f64, String> {
+        match self.next() {
+            Some(MathToken::Number(value)) => Ok(value),
+            Some(MathToken::Name(name)) => {
+                if matches!(self.peek(), Some(MathToken::Open)) {
+                    self.next();
+                    let mut args = Vec::new();
+                    if !matches!(self.peek(), Some(MathToken::Close)) {
+                        loop {
+                            args.push(self.expression()?);
+                            if matches!(self.peek(), Some(MathToken::Comma)) {
+                                self.next();
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    match self.next() {
+                        Some(MathToken::Close) => {}
+                        _ => return Err("expected ')'".to_owned()),
+                    }
+                    match (name.as_str(), args.as_slice()) {
+                        ("sqrt", [value]) if *value >= 0.0 => Ok(value.sqrt()),
+                        ("abs", [value]) => Ok(value.abs()),
+                        ("min", values) if !values.is_empty() => {
+                            Ok(values.iter().copied().fold(f64::INFINITY, f64::min))
+                        }
+                        ("max", values) if !values.is_empty() => {
+                            Ok(values.iter().copied().fold(f64::NEG_INFINITY, f64::max))
+                        }
+                        ("round", [value]) => Ok(value.round()),
+                        ("floor", [value]) => Ok(value.floor()),
+                        ("ceil", [value]) => Ok(value.ceil()),
+                        _ => Err(format!("unsupported function '{name}'")),
+                    }
+                } else {
+                    match name.as_str() {
+                        "pi" => Ok(std::f64::consts::PI),
+                        "e" => Ok(std::f64::consts::E),
+                        _ => Err(format!("unknown name '{name}'")),
+                    }
+                }
+            }
+            Some(MathToken::Open) => {
+                let value = self.expression()?;
+                match self.next() {
+                    Some(MathToken::Close) => Ok(value),
+                    _ => Err("expected ')'".to_owned()),
+                }
+            }
+            _ => Err("expected a number".to_owned()),
+        }
     }
 }
 
@@ -2602,5 +3055,22 @@ mod tests {
         assert_eq!(results.len(), 1);
         assert_eq!(results[0]["title"], "Result");
         assert_eq!(results[0]["snippet"], "Snippet");
+    }
+
+    #[test]
+    fn evaluates_math_expressions_deterministically() {
+        assert_eq!(evaluate_math("2 + 3 * 4").unwrap(), 14.0);
+        assert!((evaluate_math("sqrt(9) + 2^3").unwrap() - 11.0).abs() < 1e-9);
+        assert!(evaluate_math("1/0").is_err());
+        assert!(evaluate_math("unknown(1)").is_err());
+    }
+
+    #[test]
+    fn summarizes_numeric_csv_columns() {
+        let summary = summarize_csv("name,amount\na,10\nb,30\n", ',').unwrap();
+        assert_eq!(summary["rows"], 2);
+        assert_eq!(summary["columns"][1]["count"], 2);
+        assert_eq!(summary["columns"][1]["sum"], 40.0);
+        assert_eq!(summary["columns"][1]["max"], 30.0);
     }
 }
