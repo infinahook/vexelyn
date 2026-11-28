@@ -70,7 +70,7 @@ async function renderComputer(root) {
     state.computer.current = state.computer.sessions[0]?.id || null;
   }
   const current = state.computer.sessions.find((s) => s.id === state.computer.current);
-  root.innerHTML = `<div class="page-head"><div><h2>Computer</h2><p>Bureau Xvfb isolé, propriété de SYNTARA. Le bureau hôte n’est jamais touché. Les actions souris/clavier passent par xdotool dans ce display uniquement.</p></div><div class="page-actions"><button class="btn" onclick="S.launchComputer()">Nouvelle session</button>${current ? `<button class="btn danger" onclick="S.closeComputer()">Fermer</button>` : ''}</div></div>
+  root.innerHTML = `<div class="page-head"><div><h2>Computer</h2><p>Bureau Xvfb isolé, propriété de SYNTARA. Le bureau hôte n’est jamais touché. Chromium peut être lancé sous bubblewrap (container) ; les actions passent par xdotool dans ce display uniquement.</p></div><div class="page-actions"><button class="btn" onclick="S.launchComputer()">Nouvelle session</button>${current ? `<button class="btn danger" onclick="S.closeComputer()">Fermer</button>` : ''}</div></div>
     <div class="grid" style="grid-template-columns:260px minmax(0,1fr)">
       <div class="card"><div class="card-header"><h3>Sessions</h3><span class="sub">${state.computer.sessions.length}</span></div><div class="list">${state.computer.sessions.length ? state.computer.sessions.map((s) => `<div class="list-row pointer ${s.id === state.computer.current ? 'active' : ''}" onclick="S.selectComputer('${s.id}')"><div class="list-main"><div class="list-title mono small">${esc(s.display)}</div><div class="list-sub">${s.width}×${s.height} · ${shortId(s.id)}</div></div></div>`).join('') : `<div class="empty"><p>Aucune session.</p><button class="btn primary small mt" onclick="S.launchComputer()">Lancer Xvfb</button></div>`}</div></div>
       <div class="card">${current ? `<div class="card-header" style="gap:8px;flex-wrap:wrap"><span class="badge success">Xvfb ${esc(current.display)}</span><span class="badge mono">${shortId(current.id)}</span><div class="spacer"></div><button class="btn small" onclick="S.computerShot()">Rafraîchir</button></div>
@@ -85,7 +85,8 @@ async function renderComputer(root) {
 async function launchComputer() {
   const url = prompt('URL à ouvrir dans le bureau (vide = page SYNTARA)', '');
   if (url === null) return;
-  try { const data = await api('/computer/sessions', { method: 'POST', body: { url: url || null } }); state.computer.current = data.session.id; toast('Bureau isolé lancé.', 'success'); await renderPage(); }
+  const mode = confirm('Utiliser le mode container bubblewrap pour Chromium ?\nOK = container, Annuler = local') ? 'container' : 'local';
+  try { const data = await api('/computer/sessions', { method: 'POST', body: { url: url || null, mode } }); state.computer.current = data.session.id; toast('Bureau isolé lancé.', 'success'); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }
 }
 async function selectComputer(id) { state.computer.current = id; await renderPage(); }

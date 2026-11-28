@@ -36,6 +36,8 @@ async fn modes(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
 struct LaunchRequest {
     #[serde(default)]
     url: Option<String>,
+    #[serde(default)]
+    mode: Option<ComputerMode>,
 }
 
 async fn launch(
@@ -44,7 +46,10 @@ async fn launch(
 ) -> ApiResult<Json<serde_json::Value>> {
     let session = state
         .computer
-        .launch(ComputerMode::Local, request.url.as_deref())
+        .launch(
+            request.mode.unwrap_or(ComputerMode::Local),
+            request.url.as_deref(),
+        )
         .await?;
     Ok(Json(serde_json::json!({ "session": session.view() })))
 }

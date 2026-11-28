@@ -63,4 +63,4 @@
 ## Screens
 
 Current screenshots live in `docs/assets/`:
-`dashboard.png`, `agents.png`, `browser.png`, `computer.png`, `mcp.png`, `connectors.png`, `plugins.png`, `marketplace.png`, `terminal.png`.
+`dashboard.png`, `agents.png`, `browser.png`, `computer.png`, `computer-container.png`, `mcp.png`, `connectors.png`, `plugins.png`, `marketplace.png`, `terminal.png`.

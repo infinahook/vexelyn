@@ -130,6 +130,12 @@ All errors use:
 Plugins are copied into the data directory and checksummed; install, enable and
 start are separate explicit actions.
 
+## Computer modes
+
+`POST /computer/sessions` accepts `{url, mode}` where mode is `local` or
+`container`. Container runs Chromium under bubblewrap; the Xvfb desktop and
+input tools remain local.
+
 ## Connectors
 
 | Method | Path | Description |

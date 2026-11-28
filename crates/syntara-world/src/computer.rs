@@ -37,6 +37,7 @@ pub struct ComputerSession {
     pub display: String,
     pub width: u32,
     pub height: u32,
+    pub mode: ComputerMode,
     pub profile: PathBuf,
     pub url: String,
     pub created_at: DateTime<Utc>,
@@ -52,7 +53,7 @@ impl ComputerSession {
             display: self.display.clone(),
             width: self.width,
             height: self.height,
-            mode: ComputerMode::Local,
+            mode: self.mode,
             created_at: self.created_at,
             url: self.url.clone(),
         }
@@ -226,10 +227,10 @@ impl ComputerManager {
     pub fn supported_modes(&self) -> serde_json::Value {
         serde_json::json!({
             "local": true,
-            "container": false,
+            "container": command_exists("bwrap"),
             "remote": false,
             "host": false,
-            "note": "Local is an isolated Xvfb display owned by SYNTARA. Host desktop control remains disabled."
+            "note": "Local is an isolated Xvfb display owned by SYNTARA. Container runs Chromium under bubblewrap; host desktop control remains disabled."
         })
     }
 
@@ -238,10 +239,15 @@ impl ComputerManager {
         mode: ComputerMode,
         initial_url: Option<&str>,
     ) -> Result<Arc<ComputerSession>> {
-        if mode != ComputerMode::Local {
+        if !matches!(mode, ComputerMode::Local | ComputerMode::Container) {
             return Err(SyntaraError::Unsupported(format!(
-                "computer mode {mode:?} is not available; only the isolated local Xvfb display is implemented"
+                "computer mode {mode:?} is not available; use local or container"
             )));
+        }
+        if mode == ComputerMode::Container && !command_exists("bwrap") {
+            return Err(SyntaraError::Unsupported(
+                "container mode requires bubblewrap (bwrap)".to_owned(),
+            ));
         }
         if self.sessions.read().await.len() >= self.config.max_sessions.max(1) {
             return Err(SyntaraError::Conflict(
@@ -310,11 +316,55 @@ impl ComputerManager {
             initial_url.unwrap_or_else(|| welcome_data_url(self.config.width, self.config.height));
         let log3 = std::fs::File::create(profile.join("chromium.log"))?;
         let log3_err = log3.try_clone()?;
-        let chromium = Command::new("chromium")
+        let profile_path = profile.to_string_lossy().to_string();
+        let mut chromium_command = if mode == ComputerMode::Container {
+            let mut command = Command::new("bwrap");
+            command
+                .arg("--ro-bind")
+                .arg("/usr")
+                .arg("/usr")
+                .arg("--ro-bind")
+                .arg("/etc")
+                .arg("/etc")
+                .arg("--proc")
+                .arg("/proc")
+                .arg("--dev")
+                .arg("/dev")
+                .arg("--tmpfs")
+                .arg("/tmp")
+                .arg("--dir")
+                .arg("/tmp/.X11-unix")
+                .arg("--bind")
+                .arg("/tmp/.X11-unix")
+                .arg("/tmp/.X11-unix")
+                .arg("--bind")
+                .arg(&profile_path)
+                .arg(&profile_path)
+                .arg("--unshare-all")
+                .arg("--share-net")
+                .arg("--die-with-parent")
+                .arg("--new-session")
+                .arg("--chdir")
+                .arg(&profile_path)
+                .arg("--setenv")
+                .arg("PATH")
+                .arg("/usr/local/bin:/usr/bin:/bin");
+            for path in ["/lib", "/lib64", "/bin", "/run"] {
+                if std::path::Path::new(path).exists() {
+                    command.arg("--ro-bind").arg(path).arg(path);
+                }
+            }
+            command.arg("chromium").arg("--no-sandbox");
+            command
+        } else {
+            Command::new("chromium")
+        };
+        let chromium = chromium_command
             .env("DISPLAY", &display)
             .env("WAYLAND_DISPLAY", "")
             .env("XDG_SESSION_TYPE", "x11")
             .arg("--disable-gpu")
+            .arg("--disable-dev-shm-usage")
             .arg("--ozone-platform=x11")
             .arg(format!(
                 "--user-data-dir={}",
@@ -338,6 +388,7 @@ impl ComputerManager {
             display,
             width: self.config.width,
             height: self.config.height,
+            mode,
             profile,
             url,
             created_at: Utc::now(),
@@ -776,6 +827,30 @@ mod tests {
         let url = welcome_data_url(1280, 800);
         assert!(url.starts_with("data:text/html;charset=utf-8,"));
         assert!(!url.contains(' '));
+    }
+
+    #[tokio::test]
+    #[ignore = "requires Xvfb, openbox, chromium, xdotool, ImageMagick and bubblewrap"]
+    async fn live_container_session() {
+        for tool in ["Xvfb", "openbox", "chromium", "xdotool", "import", "bwrap"] {
+            if !command_exists(tool) {
+                return;
+            }
+        }
+        let dir =
+            std::env::temp_dir().join(format!("syntara-container-test-{}", uuid::Uuid::now_v7()));
+        let manager = ComputerManager::new(ComputerConfig {
+            data_dir: dir.clone(),
+            width: 1024,
+            height: 700,
+            max_sessions: 1,
+        });
+        let session = manager.launch(ComputerMode::Container, None).await.unwrap();
+        assert_eq!(session.view().mode, ComputerMode::Container);
+        let shot = session.screenshot().await.unwrap();
+        assert!(shot.starts_with(b"\x89PNG"));
+        manager.close(&session.id).await.unwrap();
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     #[tokio::test]

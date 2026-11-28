@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.14.0  
+**Version:** 0.15.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -36,7 +36,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Files explorer | TESTED | API confinement test + Studio |
 | Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
-| Computer (Xvfb desktop) | INTEGRATED/TESTED | isolated Xvfb + Openbox + Chromium, screenshot, click, type, key, close; live test |
+| Computer (Xvfb desktop) | INTEGRATED/TESTED | local Xvfb + Openbox + Chromium; container mode wraps Chromium in bubblewrap; screenshot/click/type/close; live tests |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
 | MCP server mode | INTEGRATED | `syntara mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
 | Backup & restore | INTEGRATED/TESTED | `syntara backup`, read-only integrity validation, pre-restore safety copy, atomic replace, service restart and health check |
@@ -63,7 +63,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 
 ## Not available in v0.4.0
 
-- Computer container/remote/host modes (host stays disabled by default).
+- Computer remote/host modes (host stays disabled by default); container is bubblewrap Chromium, not a full VM.
 - Persistent browser/computer profiles and per-agent ownership.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
@@ -86,15 +86,16 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 72 tests (70 run by default, 2 live browser/computer tests ignored in CI).
+last run. Current suite: 73 tests (70 run by default, 3 live browser/computer/container tests ignored in CI).
 
 ## Known operational constraints
 
 - No AI provider is bundled. Configure Ollama or an API endpoint.
 - The browser runs a host Chromium process with a dedicated profile; it is not
   a container-isolated desktop.
-- Computer Use runs Xvfb/Openbox/Chromium on the host with an isolated display;
-  it is not a container or VM boundary.
+- Computer container mode wraps Chromium in bubblewrap but keeps Xvfb/Openbox
+  and input tools local; it is not a full Docker/VM boundary. Remote and host
+  desktop modes remain unavailable.
 - A provider key requires an initialized/unlocked Vault.
 - The Studio is served by the Rust server; it is not a standalone static site.
 - The desktop shell opens Chromium in `--app` mode; if Chromium is absent it

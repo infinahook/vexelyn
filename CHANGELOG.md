@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.15.0] — 2026-11-28
+
+### Added
+
+- `computer` container mode: Chromium runs under bubblewrap with a writable
+  profile bind, read-only system directories, no home, tmpfs `/tmp`, and the
+  X11 socket shared explicitly.
+- API launch accepts `mode: "local" | "container"`; Studio offers the choice.
+- Session view reports the actual mode.
+- Ignored live container test validates the screenshot path.
+
+### Limitations
+
+- Container mode is a bubblewrap Chromium sandbox, not a full Docker/VM desktop;
+  remote and host modes remain unavailable.
+
+### Tests
+
+- 73 tests total: 70 run by default, 3 ignored live tests.
+
 ## [0.14.0] — 2026-11-28
 
 ### Added

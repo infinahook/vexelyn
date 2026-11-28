@@ -12,6 +12,8 @@ policy, approvals, secrets and audit outside the model.
 
 ![Computer](docs/assets/computer.png)
 
+![Computer container](docs/assets/computer-container.png)
+
 ![MCP](docs/assets/mcp.png)
 
 ![Connectors](docs/assets/connectors.png)
@@ -22,12 +24,12 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.14.0 — local marketplace release.** The core vertical slice works and is tested:
+**v0.15.0 — container computer release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
-chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, and an explicit
-MCP client are available. Container, remote and host desktop
-modes are not shipped. See See
+chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
+Chromium container mode, and an explicit MCP client are available. Remote and
+host desktop modes are not shipped. See
 [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
 [`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
 simulated.
@@ -68,9 +70,9 @@ simulated.
 - **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
   Vault-backed auth, SSRF-safe requests, OAuth 2.0 + PKCE authorization and
   callback, token refresh, test and request API/Studio.
-- **Files, terminal, browser & computer** — confined file explorer, a real PTY
-  WebSocket, isolated Chromium sessions driven over CDP, and an isolated Xvfb
-  desktop with screenshot, click, type and key actions.
+- **Files, terminal, browser & computer** — confined file explorer, real PTY,
+  Chromium CDP, isolated Xvfb desktop, bubblewrap Chromium container mode, and
+  screenshot/click/type/key actions.
 - **Studio** — 24-section navigation, dark/light, French/English labels,
   responsive.
 
@@ -145,8 +147,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.14.0_amd64.deb`
-- `syntara-0.14.0-linux-x86_64.tar.gz`
+- `syntara_0.15.0_amd64.deb`
+- `syntara-0.15.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>
