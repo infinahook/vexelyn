@@ -12,7 +12,7 @@
 | Outil réel autorisé / refusé avant effet de bord | même test | PASS | `fs.write` réel, fichier autorisé écrit, fichier refusé absent |
 | Extension désactivée pendant exécution | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, extension désactivée, fichier absent |
 | Audit de refus runtime | même test | PASS | événement `permission.check_failed` avec agent, execution_id, outil, permission, raison |
-| Multi-workspace | non testé | NON EXÉCUTÉ | — |
+| Multi-workspace API isolation | `ecosystem_multi_workspace_isolation_prevents_cross_workspace_access` | PASS | A/B states same SQLite ; B ne voit ni extension ni permissions A, rattachement refusé, révocation A sans effet sur B |
 | Erreur de stockage → refus | non testé | NON EXÉCUTÉ | — |
 
 Le test d'approbation a révélé et fait corriger un défaut réel :
@@ -46,3 +46,14 @@ La même exécution est refusée et le fichier cible reste absent : le statut
 
 Le test runtime vérifie un événement réel `permission.check_failed` dans
 `/api/v1/audit`, avec `decision=denied`, agent, execution_id, outil et raison.
+
+
+## Multi-workspace
+
+`ecosystem_multi_workspace_isolation_prevents_cross_workspace_access` utilise
+deux workspaces dans la même base et deux `AppState` construits par
+`build_state_with_workspace`. Il vérifie : consultation A depuis B → 404,
+rattachement de l'agent B à l'extension A → 400, permissions A invisibles,
+révocation A sans effet sur la permission B.
+
+L'exécution runtime croisée et le fail-closed SQLite restent **NON EXÉCUTÉS**.

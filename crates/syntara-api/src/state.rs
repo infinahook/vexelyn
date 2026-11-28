@@ -70,10 +70,20 @@ impl AppState {
 }
 
 pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
+    build_state_with_workspace(config, None).await
+}
+
+pub async fn build_state_with_workspace(
+    config: AppConfig,
+    selected_workspace: Option<Workspace>,
+) -> Result<Arc<AppState>> {
     config.validate()?;
     config.ensure_directories()?;
     let db = Database::connect(&config.storage.database_path).await?;
-    let workspace = db.ensure_workspace("Personal").await?;
+    let workspace = match selected_workspace {
+        Some(workspace) => workspace,
+        None => db.ensure_workspace("Personal").await?,
+    };
     let policy = Arc::new(PolicyEngineService::new(
         db.clone(),
         config.security.approval_mode,

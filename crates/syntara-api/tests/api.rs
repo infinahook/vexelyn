@@ -1989,3 +1989,133 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
         "{audit}"
     );
 }
+
+#[tokio::test]
+async fn ecosystem_multi_workspace_isolation_prevents_cross_workspace_access() {
+    use syntara_api::build_state_with_workspace;
+    use syntara_store::Database;
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    let db = Database::connect(&config.storage.database_path)
+        .await
+        .unwrap();
+    let workspace_a = db.create_workspace("Workspace A").await.unwrap();
+    let workspace_b = db.create_workspace("Workspace B").await.unwrap();
+    drop(db);
+    let state_a = build_state_with_workspace(config.clone(), Some(workspace_a))
+        .await
+        .unwrap();
+    let state_b = build_state_with_workspace(config, Some(workspace_b))
+        .await
+        .unwrap();
+    for (state, id) in [
+        (&state_a, "com.example.workspace-a"),
+        (&state_b, "com.example.workspace-b"),
+    ] {
+        let (status, _) = request(
+            state,
+            "POST",
+            "/api/v1/ecosystem/extensions",
+            Some(serde_json::json!({
+                "manifest_version": "1", "id": id, "name": id, "version": "1.0.0",
+                "type": "tool", "capabilities": ["tool.files.write"], "permissions": ["files.write"]
+            })),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        let (status, _) = request(
+            state,
+            "POST",
+            &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+            Some(serde_json::json!({})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+    }
+    let (status, _) = request(
+        &state_a,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.workspace-a/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state_b,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.workspace-a",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = request(
+        &state_b,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.workspace-a/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = request(
+        &state_b,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Cross agent", "role": "tester", "tools": [],
+            "ecosystem_extension_id": "com.example.workspace-a"
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = request(
+        &state_b,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.workspace-b/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, a_permissions) = request(
+        &state_a,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.workspace-a/permissions",
+        None,
+        true,
+    )
+    .await;
+    let a_permission_id = a_permissions["permissions"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let (status, _) = request(
+        &state_a,
+        "POST",
+        &format!("/api/v1/ecosystem/permissions/{a_permission_id}/revoke"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, b_permissions) = request(
+        &state_b,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.workspace-b/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(b_permissions["permissions"][0]["status"], "granted");
+}

@@ -5,7 +5,7 @@ pub mod extract;
 pub mod routes;
 pub mod state;
 
-pub use state::{AppState, build_state};
+pub use state::{AppState, build_state, build_state_with_workspace};
 
 use axum::extract::{Path, State};
 use axum::http::{HeaderValue, StatusCode, header};

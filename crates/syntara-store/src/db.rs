@@ -108,6 +108,21 @@ impl Database {
         Ok(workspace)
     }
 
+    pub async fn create_workspace(&self, name: &str) -> Result<Workspace> {
+        let workspace = Workspace::new(name);
+        sqlx::query(
+            "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)",
+        )
+        .bind(workspace.id.as_str())
+        .bind(&workspace.name)
+        .bind(time(workspace.created_at))
+        .bind(time(workspace.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(workspace)
+    }
+
     pub async fn first_workspace(&self) -> Result<Option<Workspace>> {
         let row: Option<(String, String, String, String)> = sqlx::query_as(
             "SELECT id, name, created_at, updated_at FROM workspaces ORDER BY created_at LIMIT 1",

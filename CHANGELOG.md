@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Multi-workspace isolation proof
+
+### Added
+
+- `build_state_with_workspace` and `Database::create_workspace` for isolated
+  builds sharing one SQLite database.
+- API isolation test across two workspaces: cross-extension lookup, cross-agent
+  attachment, permission visibility and independent revocation.
+
+### Not verified
+
+- Cross-workspace runtime execution, SQLite read failure fail-closed, approval
+  cross-workspace, full lifecycle in one test.
 ## [Unreleased] — Runtime refusal audit
 
 ### Added
