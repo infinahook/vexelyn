@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.2 installed. v0.39.3 local branch adds durable attachments, real PDF text/page extraction, SHA-256 verification and persisted document/image re-injection. DOCX/XLSX/PPTX/OCR, message actions, cancellation and browser E2E remain pending.
+Status: v0.38.2 installed. v0.39.4 local branch adds message edit/delete and regeneration APIs plus document/image persistence. Real provider cancellation and browser E2E remain pending.
 
 Changes in this branch:
 

@@ -40,6 +40,12 @@ pub fn router() -> Router<Arc<AppState>> {
                 .delete(delete_conversation),
         )
         .route("/conversations/{id}/messages", get(conversation_messages))
+        .route("/conversations/{id}/regenerate", post(regenerate_response))
+        .route(
+            "/messages/{id}",
+            axum::routing::put(edit_message).delete(delete_message),
+        )
+        .route("/executions/{id}/cancel", post(cancel_execution))
         .route(
             "/conversations/{id}/attachments",
             get(conversation_attachments),
@@ -928,4 +934,253 @@ async fn delete_attachment(
     let _ = tokio::fs::remove_file(path).await;
     state.db.delete_attachment(&id).await?;
     Ok(Json(serde_json::json!({ "deleted": true, "id": id })))
+}
+
+#[derive(Debug, Deserialize)]
+struct EditMessageRequest {
+    content: String,
+}
+
+async fn edit_message(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<EditMessageRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let content = request.content.trim();
+    if content.is_empty() || content.len() > 20_000 {
+        return Err(ApiError::bad_request("message must be 1..20000 characters"));
+    }
+    let mut message = state.db.get_message(&MessageId::from(id.clone())).await?;
+    if message.role != MessageRole::User {
+        return Err(ApiError::bad_request("only user messages can be edited"));
+    }
+    let conversation = state.db.get_conversation(&message.conversation_id).await?;
+    if conversation.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden("message belongs to another workspace"));
+    }
+    let mut later: Vec<_> = state
+        .db
+        .list_messages(&conversation.id, 500)
+        .await?
+        .into_iter()
+        .filter(|candidate| candidate.created_at > message.created_at)
+        .collect();
+    later.sort_by_key(|candidate| candidate.created_at);
+    message.content = content.to_owned();
+    message.metadata = serde_json::json!({
+        "edited_at": Utc::now(),
+        "superseded": true,
+    });
+    state.db.update_message(&message).await?;
+    for candidate in &later {
+        state.db.delete_message(&candidate.id).await?;
+    }
+    cleanup_message_attachments(
+        &state,
+        later.iter().map(|message| message.id.to_string()).collect(),
+    )
+    .await?;
+    refresh_message_count(&state, &conversation.id).await?;
+    Ok(Json(
+        serde_json::json!({ "message": message, "removed_after": later.len() }),
+    ))
+}
+
+async fn delete_message(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let message = state.db.get_message(&MessageId::from(id.clone())).await?;
+    let conversation = state.db.get_conversation(&message.conversation_id).await?;
+    if conversation.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden("message belongs to another workspace"));
+    }
+    let later: Vec<_> = state
+        .db
+        .list_messages(&conversation.id, 500)
+        .await?
+        .into_iter()
+        .filter(|candidate| candidate.created_at >= message.created_at)
+        .collect();
+    for candidate in &later {
+        state.db.delete_message(&candidate.id).await?;
+    }
+    cleanup_message_attachments(
+        &state,
+        later.iter().map(|message| message.id.to_string()).collect(),
+    )
+    .await?;
+    refresh_message_count(&state, &conversation.id).await?;
+    Ok(Json(
+        serde_json::json!({ "deleted": true, "removed": later.len() }),
+    ))
+}
+
+async fn regenerate_response(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let conversation = state
+        .db
+        .get_conversation(&ConversationId::from(id.clone()))
+        .await?;
+    if conversation.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden(
+            "conversation belongs to another workspace",
+        ));
+    }
+    let messages = state.db.list_messages(&conversation.id, 500).await?;
+    let Some(assistant_index) = messages
+        .iter()
+        .rposition(|message| message.role == MessageRole::Assistant)
+    else {
+        return Err(ApiError::bad_request(
+            "conversation has no assistant response",
+        ));
+    };
+    let Some(user_index) = messages[..assistant_index]
+        .iter()
+        .rposition(|message| message.role == MessageRole::User)
+    else {
+        return Err(ApiError::bad_request(
+            "assistant response has no user message",
+        ));
+    };
+    let user_message = messages[user_index].clone();
+    for message in &messages[assistant_index..] {
+        state.db.delete_message(&message.id).await?;
+    }
+    cleanup_message_attachments(&state, vec![user_message.id.to_string()]).await?;
+    let history: Vec<ChatMessage> = messages[..user_index]
+        .iter()
+        .filter_map(|message| match message.role {
+            MessageRole::User => Some(ChatMessage::user(message.content.clone())),
+            MessageRole::Assistant => Some(ChatMessage::assistant(message.content.clone())),
+            _ => None,
+        })
+        .collect();
+    let outcome = state
+        .agents
+        .start_with_context(
+            &conversation.agent_id,
+            &user_message.content,
+            None,
+            None,
+            history,
+            conversation.provider_id.clone(),
+            conversation.model.clone(),
+            Vec::new(),
+        )
+        .await?;
+    let (status, content, execution_id) = match outcome {
+        syntara_runtime::agent::AgentRunOutcome::Completed {
+            execution_id,
+            content,
+            ..
+        } => ("completed", content, execution_id.to_string()),
+        syntara_runtime::agent::AgentRunOutcome::WaitingApproval {
+            execution_id,
+            partial,
+            ..
+        } => ("waiting_approval", partial, execution_id.to_string()),
+        syntara_runtime::agent::AgentRunOutcome::Failed {
+            execution_id,
+            error,
+        } => {
+            refresh_message_count(&state, &conversation.id).await?;
+            return Ok(Json(serde_json::json!({
+                "status": "failed",
+                "conversation_id": conversation.id,
+                "execution_id": execution_id,
+                "error": error,
+            })));
+        }
+    };
+    state
+        .db
+        .insert_message(&ConversationMessage {
+            id: MessageId::new(),
+            conversation_id: conversation.id.clone(),
+            role: MessageRole::Assistant,
+            content: content.clone(),
+            metadata: serde_json::json!({
+                "execution_id": execution_id,
+                "regenerated": true,
+                "provider_id": conversation.provider_id,
+                "model": conversation.model,
+            }),
+            created_at: Utc::now(),
+        })
+        .await?;
+    refresh_message_count(&state, &conversation.id).await?;
+    Ok(Json(serde_json::json!({
+        "status": status,
+        "conversation_id": conversation.id,
+        "execution_id": execution_id,
+        "content": content,
+    })))
+}
+
+#[derive(Debug, Deserialize)]
+struct CancelRequest {
+    #[serde(default)]
+    reason: Option<String>,
+}
+
+async fn cancel_execution(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<CancelRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state
+        .agents
+        .cancel(
+            &syntara_domain::ids::ExecutionId::from(id.clone()),
+            request.reason.as_deref().unwrap_or("cancelled by user"),
+        )
+        .await?;
+    Ok(Json(
+        serde_json::json!({ "cancelled": true, "execution_id": id }),
+    ))
+}
+
+async fn cleanup_message_attachments(state: &AppState, message_ids: Vec<String>) -> ApiResult<()> {
+    if message_ids.is_empty() {
+        return Ok(());
+    }
+    let conversations = state.db.list_conversations().await?;
+    for conversation in conversations {
+        for attachment in state
+            .db
+            .list_attachments_for_conversation(conversation.id.as_str())
+            .await?
+        {
+            if attachment
+                .message_id
+                .as_ref()
+                .is_some_and(|id| message_ids.contains(id))
+            {
+                let path = state
+                    .config
+                    .storage
+                    .data_dir
+                    .join("attachments")
+                    .join(&attachment.storage_name);
+                let _ = tokio::fs::remove_file(path).await;
+                state.db.delete_attachment(&attachment.id).await?;
+            }
+        }
+    }
+    Ok(())
+}
+
+async fn refresh_message_count(
+    state: &AppState,
+    conversation_id: &ConversationId,
+) -> ApiResult<()> {
+    let mut conversation = state.db.get_conversation(conversation_id).await?;
+    conversation.message_count = state.db.list_messages(conversation_id, 1000).await?.len() as u32;
+    conversation.updated_at = Utc::now();
+    state.db.update_conversation(&conversation).await?;
+    Ok(())
 }

@@ -585,3 +585,73 @@ async fn pdf_attachment_is_extracted_with_page_text() {
             .contains("Hello PDF clause")
     );
 }
+
+#[tokio::test]
+async fn user_message_can_be_edited_and_deleted() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Edit agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "original", "conversation_id": conversation_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result["status"], "failed");
+    let (_, messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/messages"),
+        None,
+        true,
+    )
+    .await;
+    let message_id = messages["messages"][0]["id"].as_str().unwrap().to_owned();
+    let (status, edited) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/messages/{message_id}"),
+        Some(serde_json::json!({"content": "edited"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(edited["message"]["content"], "edited");
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/messages/{message_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert!(messages["messages"].as_array().unwrap().is_empty());
+}

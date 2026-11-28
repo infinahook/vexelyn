@@ -561,6 +561,46 @@ impl Database {
         Ok(())
     }
 
+    pub async fn get_message(
+        &self,
+        id: &syntara_domain::ids::MessageId,
+    ) -> Result<syntara_domain::conversation::ConversationMessage> {
+        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM messages WHERE id = ?")
+            .bind(id.as_str())
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("message {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid message row: {error}")))
+    }
+
+    pub async fn update_message(
+        &self,
+        message: &syntara_domain::conversation::ConversationMessage,
+    ) -> Result<()> {
+        let result = sqlx::query("UPDATE messages SET content = ?, data = ? WHERE id = ?")
+            .bind(&message.content)
+            .bind(serde_json::to_string(message)?)
+            .bind(message.id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        if result.rows_affected() == 0 {
+            return Err(SyntaraError::NotFound(format!("message {}", message.id)));
+        }
+        Ok(())
+    }
+
+    pub async fn delete_message(&self, id: &syntara_domain::ids::MessageId) -> Result<()> {
+        sqlx::query("DELETE FROM messages WHERE id = ?")
+            .bind(id.as_str())
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn insert_message(
         &self,
         message: &syntara_domain::conversation::ConversationMessage,

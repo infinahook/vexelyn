@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.39.4] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- `PUT /api/v1/messages/{id}` edits a user message, persists the new content
+  and removes later messages to keep the branch coherent.
+- `DELETE /api/v1/messages/{id}` removes the target and later messages, and
+  cleans their attachments.
+- `POST /api/v1/conversations/{id}/regenerate` removes the last assistant
+  response and regenerates it from the preceding user message.
+- `POST /api/v1/executions/{id}/cancel` records cancellation through the
+  existing AgentRuntime.
+- Studio actions: Modifier, Supprimer, Régénérer.
+- API regression test for edit/delete.
+
+### Limitations
+
+- Cancellation is persisted at execution state level but does not physically
+  abort an in-flight provider HTTP request; no stop button is shown in Studio
+  because no execution id exists before the synchronous run returns.
+- Regeneration does not rebuild previous image/document payloads.
+- No browser E2E suite and no isolated service-restart test.
+- DOCX/XLSX/PPTX/OCR remain absent.
+- DeepSeek 401 remains an external credential problem.
+
+### Tests
+
+- 98 tests total: 94 run by default, 4 ignored live tests.
 ## [0.39.3] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

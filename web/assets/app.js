@@ -34,7 +34,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, providerId: null, model: null, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, executionId: null, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', connected: false },
@@ -401,7 +401,7 @@ function renderMessages() {
   if (!messages.length && !state.chat.live) {
     return `<div class="empty"><div class="icon">✦</div><h3>Commencez par un objectif</h3><p>« Analyse ce dossier et prépare un plan d’action » ou « Résume mes notes récentes ».</p></div>`;
   }
-  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button></div></div></div>`).join('') +
+  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
     (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
 }
 
@@ -419,6 +419,27 @@ async function copyMessage(id) {
   if (!message) return;
   try { await navigator.clipboard.writeText(message.content || ''); toast('Message copié.', 'success'); }
   catch { toast('Copie impossible dans ce navigateur.', 'error'); }
+}
+async function editMessage(id) {
+  const message = (state.chat.messages || []).find((m) => m.id === id);
+  if (!message) return;
+  const content = prompt('Modifier le message', message.content || '');
+  if (content === null || !content.trim()) return;
+  try {
+    await api(`/messages/${id}`, { method: 'PUT', body: { content } });
+    toast('Message modifié ; les réponses suivantes ont été retirées.', 'success');
+    await renderPage();
+  } catch (error) { toast(error.message, 'error'); }
+}
+async function deleteMessage(id) {
+  if (!(await ask('Supprimer le message', 'Ce message et les suivants seront supprimés.', 'Supprimer', true))) return;
+  try { await api(`/messages/${id}`, { method: 'DELETE' }); toast('Message supprimé.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function regenerateMessage(id) {
+  if (!state.chat.conversationId) return;
+  try { toast('Régénération…'); await api(`/conversations/${state.chat.conversationId}/regenerate`, { method: 'POST', body: {} }); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
 }
 function scrollChat() { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; }
 
@@ -516,11 +537,13 @@ async function sendChat() {
     if (state.chat.images.length) payload.images = state.chat.images.map((a) => ({ media_type: a.media_type, data_base64: a.data_base64 }));
     const result = await api(`/agents/${state.chat.agentId}/run`, { method: 'POST', body: payload });
     state.chat.conversationId = result.conversation_id || state.chat.conversationId;
+    if (result.execution_id) state.chat.executionId = result.execution_id;
     if (result.status === 'completed') { state.chat.attachments = []; state.chat.images = []; }
     if (result.provider_id) state.chat.providerId = result.provider_id;
     if (result.model) state.chat.model = result.model;
     state.chat.live = '';
     state.chat.sending = false;
+    state.chat.executionId = null;
     if (result.status === 'waiting_approval') {
       toast('Action en attente d’approbation. Consultez le centre d’approbation.', 'error');
       state.chat.messages.push({ role: 'assistant', content: `${result.content || ''}\n\n⏸ Action en attente d’approbation (${result.approval?.action || result.approval?.tool || 'action'}).`, created_at: new Date().toISOString() });
