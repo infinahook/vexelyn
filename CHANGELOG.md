@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.39.2] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Durable attachment storage in `attachments/` under the SYNTARA data directory,
+  with a SQLite `attachments` table (migration `0005_attachments.sql`).
+- Attachment metadata: original name, sanitized storage name, MIME type, size,
+  SHA-256, conversation/message links, extraction status and timestamp.
+- Authenticated endpoints:
+  - `GET /api/v1/conversations/{id}/attachments`
+  - `GET /api/v1/attachments/{id}`
+  - `DELETE /api/v1/attachments/{id}`
+- Conversation deletion removes associated attachment rows and files.
+- Chat displays durable attachments with download links after reload.
+- API test covering storage, sanitized name, download content and linking.
+
+### Limitations
+
+- PDF and office document extraction remain unimplemented.
+- Previous images are not re-injected from persisted attachments into later
+  turns.
+- Message editing, regeneration, deletion, generation cancellation and browser
+  E2E tests remain unimplemented.
+- No real multimodal/provider call was validated (DeepSeek key returns 401).
+
+### Tests
+
+- 96 tests total: 92 run by default, 4 ignored live tests.
 ## [0.39.1] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

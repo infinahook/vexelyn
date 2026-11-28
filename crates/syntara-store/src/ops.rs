@@ -417,6 +417,128 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_attachment(&self, attachment: &crate::AttachmentRecord) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO attachments (id, workspace_id, conversation_id, message_id, original_name,
+             media_type, size, sha256, storage_name, extracted_text, extraction_status, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(&attachment.id)
+        .bind(&attachment.workspace_id)
+        .bind(&attachment.conversation_id)
+        .bind(&attachment.message_id)
+        .bind(&attachment.original_name)
+        .bind(&attachment.media_type)
+        .bind(attachment.size)
+        .bind(&attachment.sha256)
+        .bind(&attachment.storage_name)
+        .bind(&attachment.extracted_text)
+        .bind(&attachment.extraction_status)
+        .bind(time(attachment.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_attachment(&self, id: &str) -> Result<crate::AttachmentRecord> {
+        let row: Option<(
+            String,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+            i64,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+        )> = sqlx::query_as(
+            "SELECT id, workspace_id, conversation_id, message_id, original_name, media_type,
+             size, sha256, storage_name, extracted_text, extraction_status, created_at
+             FROM attachments WHERE id = ?",
+        )
+        .bind(id)
+        .fetch_optional(&self.pool)
+        .await
+        .map_err(db_err)?;
+        row.map(|row| crate::AttachmentRecord {
+            id: row.0,
+            workspace_id: row.1,
+            conversation_id: row.2,
+            message_id: row.3,
+            original_name: row.4,
+            media_type: row.5,
+            size: row.6,
+            sha256: row.7,
+            storage_name: row.8,
+            extracted_text: row.9,
+            extraction_status: row.10,
+            created_at: chrono::DateTime::parse_from_rfc3339(&row.11)
+                .map(|value| value.with_timezone(&chrono::Utc))
+                .unwrap_or_else(|_| chrono::Utc::now()),
+        })
+        .ok_or_else(|| SyntaraError::NotFound(format!("attachment {id}")))
+    }
+
+    pub async fn list_attachments_for_conversation(
+        &self,
+        conversation_id: &str,
+    ) -> Result<Vec<crate::AttachmentRecord>> {
+        let rows: Vec<(
+            String,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+            i64,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+        )> = sqlx::query_as(
+            "SELECT id, workspace_id, conversation_id, message_id, original_name, media_type,
+             size, sha256, storage_name, extracted_text, extraction_status, created_at
+             FROM attachments WHERE conversation_id = ? ORDER BY created_at ASC",
+        )
+        .bind(conversation_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .map(|row| crate::AttachmentRecord {
+                id: row.0,
+                workspace_id: row.1,
+                conversation_id: row.2,
+                message_id: row.3,
+                original_name: row.4,
+                media_type: row.5,
+                size: row.6,
+                sha256: row.7,
+                storage_name: row.8,
+                extracted_text: row.9,
+                extraction_status: row.10,
+                created_at: chrono::DateTime::parse_from_rfc3339(&row.11)
+                    .map(|value| value.with_timezone(&chrono::Utc))
+                    .unwrap_or_else(|_| chrono::Utc::now()),
+            })
+            .collect())
+    }
+
+    pub async fn delete_attachment(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM attachments WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn delete_conversation(
         &self,
         id: &syntara_domain::ids::ConversationId,

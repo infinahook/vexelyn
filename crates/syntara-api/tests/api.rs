@@ -441,3 +441,69 @@ async fn chat_rejects_image_with_invalid_signature() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 }
+
+#[tokio::test]
+async fn chat_attachment_is_persisted_and_downloadable() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Storage agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({
+            "prompt": "summarize",
+            "conversation_id": conversation_id,
+            "attachments": [{
+                "name": "../../notes.txt",
+                "media_type": "text/plain",
+                "content": "durable content"
+            }]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result["status"], "failed");
+    let (_, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/attachments"),
+        None,
+        true,
+    )
+    .await;
+    let items = listed["attachments"].as_array().unwrap();
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["original_name"], "notes.txt");
+    let attachment_id = items[0]["id"].as_str().unwrap().to_owned();
+    let response = router(state.clone())
+        .oneshot(
+            Request::builder()
+                .uri(format!("/api/v1/attachments/{attachment_id}"))
+                .header(header::AUTHORIZATION, format!("Bearer {}", state.token))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let bytes = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    assert_eq!(bytes.as_ref(), b"durable content");
+}

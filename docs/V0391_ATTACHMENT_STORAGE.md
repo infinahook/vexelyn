@@ -1,11 +1,13 @@
 # SYNTARA v0.39.1 — Stockage des pièces jointes
 
-## État réel
+## État réel (v0.39.2)
 
-- les contenus texte et images sont envoyés dans la requête de chat ;
-- les métadonnées (nom, type, taille) sont enregistrées dans le message ;
-- il n'existe **pas** de table dédiée, de fichier durable, d'identifiant stable,
-  de SHA256, de endpoint de téléchargement ni de nettoyage des orphelins.
+- les contenus sont stockés dans `attachments/` et une table SQLite dédiée ;
+- identifiant stable, SHA256, nom assaini, MIME, taille, conversation et message ;
+- endpoints de liste, téléchargement et suppression ;
+- nettoyage lors de la suppression de conversation.
+
+Les limites restantes sont détaillées dans `docs/V0392_CHAT_COMPLETION.md`.
 
 ## Conséquence
 

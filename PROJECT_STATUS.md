@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.39.1  
+**Version:** 0.39.2  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 95 tests (91 run by default, 4 live browser/computer/container/remote tests ignored in CI).
+last run. Current suite: 96 tests (92 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 

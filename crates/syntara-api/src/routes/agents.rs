@@ -1,9 +1,13 @@
+use axum::body::Body;
 use axum::extract::{Path, Query, State};
+use axum::http::{StatusCode, header};
+use axum::response::Response;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use base64::Engine;
 use chrono::Utc;
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use std::sync::Arc;
 use syntara_domain::agent::{Agent, AgentLimits, AgentStatus, ModelParameters};
 use syntara_domain::conversation::{Conversation, ConversationMessage, MessageRole};
@@ -36,6 +40,14 @@ pub fn router() -> Router<Arc<AppState>> {
                 .delete(delete_conversation),
         )
         .route("/conversations/{id}/messages", get(conversation_messages))
+        .route(
+            "/conversations/{id}/attachments",
+            get(conversation_attachments),
+        )
+        .route(
+            "/attachments/{id}",
+            get(download_attachment).delete(delete_attachment),
+        )
 }
 
 #[derive(Debug, Deserialize)]
@@ -519,6 +531,37 @@ async fn run(
         created_at: Utc::now(),
     };
     state.db.insert_message(&user_message).await?;
+    let attachment_dir = state.config.storage.data_dir.join("attachments");
+    tokio::fs::create_dir_all(&attachment_dir).await?;
+    for attachment in &request.attachments {
+        persist_attachment(
+            &state,
+            &attachment_dir,
+            &conversation.id,
+            &user_message.id,
+            &attachment.name,
+            &attachment.media_type,
+            attachment.content.as_bytes(),
+            Some(attachment.content.clone()),
+        )
+        .await?;
+    }
+    for image in &request.images {
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(&image.data_base64)
+            .map_err(|_| ApiError::bad_request("invalid base64 image"))?;
+        persist_attachment(
+            &state,
+            &attachment_dir,
+            &conversation.id,
+            &user_message.id,
+            "image",
+            &image.media_type,
+            &bytes,
+            None,
+        )
+        .await?;
+    }
     let mut conversation = conversation;
     conversation.provider_id = selected_provider
         .as_ref()
@@ -687,6 +730,17 @@ async fn delete_conversation(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,
 ) -> ApiResult<Json<serde_json::Value>> {
+    let attachments = state.db.list_attachments_for_conversation(&id).await?;
+    for attachment in &attachments {
+        let path = state
+            .config
+            .storage
+            .data_dir
+            .join("attachments")
+            .join(&attachment.storage_name);
+        let _ = tokio::fs::remove_file(path).await;
+        state.db.delete_attachment(&attachment.id).await?;
+    }
     state
         .db
         .delete_conversation(&ConversationId::from(id.clone()))
@@ -703,4 +757,136 @@ async fn conversation_messages(
         .list_messages(&ConversationId::from(id), 500)
         .await?;
     Ok(Json(serde_json::json!({ "messages": messages })))
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn persist_attachment(
+    state: &AppState,
+    directory: &std::path::Path,
+    conversation_id: &ConversationId,
+    message_id: &MessageId,
+    original_name: &str,
+    media_type: &str,
+    bytes: &[u8],
+    extracted_text: Option<String>,
+) -> ApiResult<()> {
+    let id = uuid::Uuid::now_v7().to_string();
+    let extension = match media_type {
+        "image/png" => "png",
+        "image/jpeg" => "jpg",
+        "image/webp" => "webp",
+        "application/json" => "json",
+        "text/markdown" => "md",
+        _ => "txt",
+    };
+    let storage_name = format!("{id}.{extension}");
+    let path = directory.join(&storage_name);
+    tokio::fs::write(&path, bytes).await?;
+    let sha256 = format!("{:x}", Sha256::digest(bytes));
+    state
+        .db
+        .save_attachment(&syntara_store::AttachmentRecord {
+            id,
+            workspace_id: state.workspace.id.to_string(),
+            conversation_id: conversation_id.to_string(),
+            message_id: Some(message_id.to_string()),
+            original_name: original_name
+                .rsplit(['/', '\\'])
+                .next()
+                .unwrap_or("attachment")
+                .chars()
+                .filter(|character| !character.is_control())
+                .take(255)
+                .collect(),
+            media_type: media_type
+                .chars()
+                .filter(|character| !character.is_control())
+                .collect(),
+            size: bytes.len() as i64,
+            sha256,
+            storage_name,
+            extracted_text,
+            extraction_status: "ready".to_owned(),
+            created_at: Utc::now(),
+        })
+        .await?;
+    Ok(())
+}
+
+async fn conversation_attachments(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let conversation = state
+        .db
+        .get_conversation(&ConversationId::from(id.clone()))
+        .await?;
+    if conversation.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden(
+            "attachment does not belong to this workspace",
+        ));
+    }
+    let attachments = state.db.list_attachments_for_conversation(&id).await?;
+    Ok(Json(serde_json::json!({ "attachments": attachments })))
+}
+
+async fn download_attachment(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Response> {
+    let attachment = state.db.get_attachment(&id).await?;
+    if attachment.workspace_id != state.workspace.id.to_string() {
+        return Err(ApiError::forbidden(
+            "attachment does not belong to this workspace",
+        ));
+    }
+    if attachment.storage_name.contains('/') || attachment.storage_name.contains('\\') {
+        return Err(ApiError::forbidden("invalid attachment storage name"));
+    }
+    let path = state
+        .config
+        .storage
+        .data_dir
+        .join("attachments")
+        .join(&attachment.storage_name);
+    let bytes = tokio::fs::read(&path).await?;
+    Response::builder()
+        .status(StatusCode::OK)
+        .header(header::CONTENT_TYPE, attachment.media_type)
+        .header(
+            header::CONTENT_DISPOSITION,
+            format!(
+                "attachment; filename=\"{}\"",
+                attachment.original_name.replace('"', "")
+            ),
+        )
+        .body(Body::from(bytes))
+        .map_err(|error| {
+            ApiError::new(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "internal_error",
+                error.to_string(),
+            )
+        })
+}
+
+async fn delete_attachment(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let attachment = state.db.get_attachment(&id).await?;
+    if attachment.workspace_id != state.workspace.id.to_string() {
+        return Err(ApiError::forbidden(
+            "attachment does not belong to this workspace",
+        ));
+    }
+    let path = state
+        .config
+        .storage
+        .data_dir
+        .join("attachments")
+        .join(&attachment.storage_name);
+    let _ = tokio::fs::remove_file(path).await;
+    state.db.delete_attachment(&id).await?;
+    Ok(Json(serde_json::json!({ "deleted": true, "id": id })))
 }
