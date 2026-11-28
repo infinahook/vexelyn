@@ -8,7 +8,7 @@ use vexelyn_domain::events::{EventEnvelope, EventLevel, kind};
 use vexelyn_domain::ids::{AgentId, ExecutionId, MissionId, TaskId};
 use vexelyn_domain::mission::{
     Mission, MissionReport, MissionStatus, Task, TaskPriority, TaskReport, TaskStatus,
-    validate_task_graph,
+    TaskVerification, VerificationState, validate_task_graph,
 };
 use vexelyn_domain::provider::{ChatMessage, CompletionRequest, Usage};
 use vexelyn_domain::untrusted::wrap_for_prompt;
@@ -881,6 +881,39 @@ impl MissionExecutor {
             output_tokens: 0,
             cost_usd: tasks.iter().map(|task| task.budget_used_usd).sum(),
         };
+        let verification = tasks
+            .iter()
+            .map(|task| {
+                let content = task
+                    .output
+                    .as_ref()
+                    .and_then(|output| output.get("content"))
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let (state, reason) = match task.status {
+                    TaskStatus::Completed if !content.trim().is_empty() => {
+                        (VerificationState::Verified, "non-empty persisted result")
+                    }
+                    TaskStatus::Completed => (
+                        VerificationState::Unverified,
+                        "completed with an empty result",
+                    ),
+                    TaskStatus::Failed => (VerificationState::Failed, "task failed"),
+                    _ => (VerificationState::Unverified, "task is not completed"),
+                };
+                TaskVerification {
+                    task_id: task.id.clone(),
+                    state,
+                    reason: reason.to_owned(),
+                }
+            })
+            .collect::<Vec<_>>();
+        let mut warnings = Vec::new();
+        for item in &verification {
+            if item.state != VerificationState::Verified {
+                warnings.push(format!("task {}: {}", item.task_id, item.reason));
+            }
+        }
         Ok(MissionReport {
             summary,
             outputs: tasks
@@ -893,7 +926,8 @@ impl MissionExecutor {
                     error: task.error.clone(),
                 })
                 .collect(),
-            warnings: Vec::new(),
+            warnings,
+            verification,
             usage,
             completed_at: Utc::now(),
         })

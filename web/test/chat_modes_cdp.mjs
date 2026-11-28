@@ -27,7 +27,7 @@ const result = await call('Runtime.evaluate', {
   returnByValue: true,
 });
 const value = JSON.parse(result.result?.result?.value || '{}');
-const expected = ['auto', 'direct', 'web', 'research', 'documents', 'analysis', 'agent'];
+const expected = ['auto', 'direct', 'web', 'research', 'documents', 'analysis', 'agent', 'mission'];
 if (!value.exists || expected.some((mode) => !value.options.includes(mode))) {
   throw new Error('chat modes missing: ' + JSON.stringify(value));
 }

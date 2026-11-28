@@ -229,11 +229,28 @@ pub struct MissionPlan {
     pub estimated_cost_usd: f64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VerificationState {
+    Verified,
+    Unverified,
+    Failed,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaskVerification {
+    pub task_id: TaskId,
+    pub state: VerificationState,
+    pub reason: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MissionReport {
     pub summary: String,
     pub outputs: Vec<TaskReport>,
     pub warnings: Vec<String>,
+    #[serde(default)]
+    pub verification: Vec<TaskVerification>,
     pub usage: crate::provider::Usage,
     pub completed_at: DateTime<Utc>,
 }

@@ -385,7 +385,7 @@ async function renderAssistant(root) {
           ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="row"><div class="title">${esc(c.title)}</div><div class="spacer"></div><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">×</button></div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
         </div>
         <div class="chat-main">
-          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-mode" style="max-width:190px" onchange="S.setChatMode(this.value)"><option value="auto" ${state.chat.mode === 'auto' ? 'selected' : ''}>Auto</option><option value="direct" ${state.chat.mode === 'direct' ? 'selected' : ''}>Réponse directe</option><option value="web" ${state.chat.mode === 'web' ? 'selected' : ''}>Recherche Web</option><option value="research" ${state.chat.mode === 'research' ? 'selected' : ''}>Recherche approfondie</option><option value="documents" ${state.chat.mode === 'documents' ? 'selected' : ''}>Documents</option><option value="analysis" ${state.chat.mode === 'analysis' ? 'selected' : ''}>Analyse de données</option><option value="agent" ${state.chat.mode === 'agent' ? 'selected' : ''}>Agent</option></select><select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
+          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-mode" style="max-width:190px" onchange="S.setChatMode(this.value)"><option value="auto" ${state.chat.mode === 'auto' ? 'selected' : ''}>Auto</option><option value="direct" ${state.chat.mode === 'direct' ? 'selected' : ''}>Réponse directe</option><option value="web" ${state.chat.mode === 'web' ? 'selected' : ''}>Recherche Web</option><option value="research" ${state.chat.mode === 'research' ? 'selected' : ''}>Recherche approfondie</option><option value="documents" ${state.chat.mode === 'documents' ? 'selected' : ''}>Documents</option><option value="analysis" ${state.chat.mode === 'analysis' ? 'selected' : ''}>Analyse de données</option><option value="agent" ${state.chat.mode === 'agent' ? 'selected' : ''}>Agent</option><option value="mission" ${state.chat.mode === 'mission' ? 'selected' : ''}>Mission</option></select><select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
           ${state.chat.activity.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.activity.slice(0, 4).map((item) => `<span class="badge ${item.error ? 'danger' : ''}">${esc(item.label)}</span>`).join('')}</div>` : ''}<div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
@@ -688,6 +688,24 @@ async function sendChat() {
   const input = $('#chat-input');
   const prompt = input?.value?.trim();
   if (!prompt || !state.chat.agentId || state.chat.sending) return;
+  if (state.chat.mode === 'mission') {
+    state.chat.sending = true;
+    try {
+      const created = await api('/missions', { method: 'POST', body: {
+        title: prompt.slice(0, 80), objective: prompt, mode: 'balanced',
+        agent_ids: [state.chat.agentId], plan: true,
+      } });
+      state.chat.sending = false;
+      toast('Mission planifiée depuis le Chat.', 'success');
+      if (input) input.value = '';
+      await renderPage();
+      if (created.mission?.id) await S.openMission(created.mission.id);
+    } catch (error) {
+      state.chat.sending = false;
+      toast(error.message, 'error');
+    }
+    return;
+  }
   state.chat.sending = true;
   state.chat.executionId = crypto.randomUUID();
   state.chat.live = '';

@@ -4944,4 +4944,13 @@ async fn central_scenario_web_change_approval_and_verification() {
     assert_eq!(content("Change"), "change applied");
     assert_eq!(content("Verify"), "verification passed");
     assert_eq!(inspected["executions"].as_array().unwrap().len(), 3);
+    assert_eq!(
+        inspected["mission"]["report"]["verification"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|item| item["state"] == "verified")
+            .count(),
+        3
+    );
 }
