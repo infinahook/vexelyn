@@ -394,7 +394,7 @@ async fn functional_probe(
         "tool.files.read" => probe_real_filesystem(tool, registry, "read").await,
         "tool.files.list" => probe_real_filesystem(tool, registry, "list").await,
         "tool.files.delete" => probe_real_filesystem(tool, registry, "delete").await,
-        "tool.terminal.exec" => probe_terminal().await,
+        "tool.terminal.exec" => probe_real_terminal(tool, registry).await,
         "tool.network.access" => probe_http().await,
         _ => return None,
     };
@@ -466,21 +466,50 @@ async fn probe_real_filesystem(
     }
 }
 
-async fn probe_terminal() -> std::result::Result<(), String> {
-    let output = tokio::time::timeout(
-        std::time::Duration::from_secs(5),
-        tokio::process::Command::new("sh")
-            .arg("-c")
-            .arg("printf vexelyn-probe")
-            .output(),
-    )
-    .await
-    .map_err(|_| "terminal probe timed out".to_owned())?
-    .map_err(|error| error.to_string())?;
-    if output.status.success() && output.stdout == b"vexelyn-probe" {
-        Ok(())
-    } else {
-        Err("terminal probe returned unexpected output".to_owned())
+async fn probe_real_terminal(
+    tool_name: &str,
+    registry: &ToolRegistry,
+) -> std::result::Result<(), String> {
+    let tool = registry
+        .get(tool_name)
+        .ok_or_else(|| "tool is not registered".to_owned())?;
+    let root = registry
+        .allowed_roots()
+        .first()
+        .ok_or_else(|| "no allowed root configured".to_owned())?;
+    let cwd = root.to_string_lossy().to_string();
+    let output = tool
+        .invoke(serde_json::json!({
+            "program": "/usr/bin/printf",
+            "args": ["vexelyn-probe"],
+            "cwd": cwd
+        }))
+        .await
+        .map_err(|error| error.to_string())?;
+    let positive = match output {
+        syntara_domain::tool::ToolOutcome::Success { output, .. } => {
+            output.to_string().contains("vexelyn-probe")
+        }
+        syntara_domain::tool::ToolOutcome::Failure { error, .. } => {
+            return Err(format!("terminal probe failed: {error}"));
+        }
+    };
+    if !positive {
+        return Err("terminal probe returned unexpected output".to_owned());
+    }
+    let blocked = tool
+        .invoke(serde_json::json!({
+            "program": "sh",
+            "args": ["-c", "printf should-not-run"],
+            "cwd": cwd
+        }))
+        .await
+        .map_err(|error| error.to_string())?;
+    match blocked {
+        syntara_domain::tool::ToolOutcome::Failure { .. } => Ok(()),
+        syntara_domain::tool::ToolOutcome::Success { .. } => {
+            Err("shell interpreter was not refused".to_owned())
+        }
     }
 }
 

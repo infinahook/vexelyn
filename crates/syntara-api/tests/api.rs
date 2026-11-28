@@ -2451,3 +2451,51 @@ async fn ecosystem_runtime_prevents_cross_workspace_extension_and_permission_use
     assert_eq!(result_b["status"], "failed", "{result_b}");
     assert!(!std::path::Path::new(&target_b).exists());
 }
+
+#[tokio::test]
+async fn ecosystem_terminal_capability_uses_real_tool_probe() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let id = "com.example.terminal-probe";
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "Terminal Probe", "version": "1.0.0",
+            "type": "tool", "capabilities": ["tool.terminal.exec"], "permissions": ["terminal.exec"]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/permissions/request"),
+        Some(serde_json::json!({"permission": "terminal.exec"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.terminal.exec/verify"),
+        Some(serde_json::json!({"tool": "shell.exec"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["verification_state"], "verified");
+    assert_eq!(verified["decision"]["reason"], "functional probe succeeded");
+}

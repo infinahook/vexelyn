@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Real terminal certification
+
+### Added
+
+- `terminal.exec` verification now drives the registered shell tool, checks
+  output and confirms interpreter refusal.
+- Integration test `ecosystem_terminal_capability_uses_real_tool_probe`.
 ## [Unreleased] — Real filesystem certification
 
 ### Changed
