@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.35.0] — 2026-11-28
+
+### Added
+
+- Unread team messages are checked before every agent model step, so messages
+  arriving during a long execution are injected without waiting for a restart.
+
+### Limitations
+
+- A message consumed during a step is not repeated in the same execution.
+- Inbox bodies still count toward prompt size without a separate budget.
+
+### Tests
+
+- 86 tests total: 82 run by default, 4 ignored live tests.
+
 ## [0.34.0] — 2026-11-28
 
 ### Added

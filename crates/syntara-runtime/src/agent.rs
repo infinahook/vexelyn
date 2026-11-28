@@ -259,6 +259,11 @@ impl AgentRuntime {
     async fn drive(&self, agent: &Agent, mut state: ExecutionState) -> Result<AgentRunOutcome> {
         let tool_definitions = self.tool_definitions(agent);
         loop {
+            if let Some(note) = self.take_inbox(agent.id.as_str()).await? {
+                state.messages.push(ChatMessage::user(note));
+                state.updated_at = Utc::now();
+                self.persist(&state).await?;
+            }
             if state.step >= agent.limits.max_steps {
                 return self.fail(state, "agent step limit reached").await;
             }
