@@ -5,6 +5,8 @@ use serde_json::Value;
 use std::sync::Arc;
 use syntara_api::{AppState, build_state, router};
 use syntara_domain::config::AppConfig;
+use syntara_domain::conversation::{ConversationMessage, MessageRole};
+use syntara_domain::ids::{ConversationId, MessageId};
 use tower::ServiceExt;
 
 async fn test_state() -> Arc<AppState> {
@@ -1047,4 +1049,100 @@ async fn orphan_attachment_gc_is_idempotent() {
     let (status, second) = request(&state, "POST", "/api/v1/storage/gc", None, true).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(second["removed"], 0);
+}
+
+#[tokio::test]
+async fn shared_attachment_survives_branch_deletion() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Shared storage agent", "role": "tester", "tools": []})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let initial = format!("initial-{conversation_id}");
+    let second = format!("branch-{}", uuid::Uuid::now_v7());
+    state
+        .db
+        .create_branch(&syntara_store::BranchRecord {
+            id: second.clone(),
+            conversation_id: conversation_id.clone(),
+            parent_branch_id: Some(initial.clone()),
+            fork_message_id: None,
+            archived: false,
+            created_at: chrono::Utc::now(),
+            updated_at: chrono::Utc::now(),
+        })
+        .await
+        .unwrap();
+    let directory = state.config.storage.data_dir.join("attachments");
+    std::fs::create_dir_all(&directory).unwrap();
+    std::fs::write(directory.join("shared.bin"), b"shared bytes").unwrap();
+    let mut attachment_ids = Vec::new();
+    for (index, branch_id) in [&initial, &second].iter().enumerate() {
+        let message_id = MessageId::new();
+        state
+            .db
+            .insert_message(&ConversationMessage {
+                id: message_id.clone(),
+                conversation_id: ConversationId::from(conversation_id.clone()),
+                role: MessageRole::User,
+                content: format!("message {index}"),
+                metadata: serde_json::json!(null),
+                branch_id: Some((*branch_id).clone()),
+                parent_message_id: None,
+                version_of_message_id: None,
+                created_at: chrono::Utc::now(),
+            })
+            .await
+            .unwrap();
+        let attachment_id = format!("attachment-{index}");
+        state
+            .db
+            .save_attachment(&syntara_store::AttachmentRecord {
+                id: attachment_id.clone(),
+                workspace_id: state.workspace.id.to_string(),
+                conversation_id: conversation_id.clone(),
+                message_id: Some(message_id.to_string()),
+                original_name: "shared.bin".to_owned(),
+                media_type: "application/octet-stream".to_owned(),
+                size: 12,
+                sha256: "0".repeat(64),
+                storage_name: "shared.bin".to_owned(),
+                extracted_text: None,
+                extraction_status: "ready".to_owned(),
+                created_at: chrono::Utc::now(),
+            })
+            .await
+            .unwrap();
+        attachment_ids.push(attachment_id);
+    }
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{second}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(state.db.get_attachment(&attachment_ids[0]).await.is_ok());
+    assert!(state.db.get_attachment(&attachment_ids[1]).await.is_err());
+    assert!(directory.join("shared.bin").exists());
+    let (status, gc) = request(&state, "POST", "/api/v1/storage/gc", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(gc["removed"], 0);
+    assert!(directory.join("shared.bin").exists());
 }

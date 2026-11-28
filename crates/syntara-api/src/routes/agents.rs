@@ -884,6 +884,17 @@ async fn conversation_messages(
 }
 
 #[allow(clippy::too_many_arguments)]
+fn safe_storage_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= 128
+        && !name.contains(['/', '\\', '\0'])
+        && !name.contains("..")
+        && name.chars().all(|character| {
+            character.is_ascii_alphanumeric() || matches!(character, '.' | '_' | '-')
+        })
+}
+
+#[allow(clippy::too_many_arguments)]
 async fn persist_attachment(
     state: &AppState,
     directory: &std::path::Path,
@@ -965,7 +976,7 @@ async fn download_attachment(
             "attachment does not belong to this workspace",
         ));
     }
-    if attachment.storage_name.contains('/') || attachment.storage_name.contains('\\') {
+    if !safe_storage_name(&attachment.storage_name) {
         return Err(ApiError::forbidden("invalid attachment storage name"));
     }
     let path = state
@@ -1010,6 +1021,9 @@ async fn delete_attachment(
         return Err(ApiError::forbidden(
             "attachment does not belong to this workspace",
         ));
+    }
+    if !safe_storage_name(&attachment.storage_name) {
+        return Err(ApiError::forbidden("invalid attachment storage name"));
     }
     let path = state
         .config
@@ -1568,29 +1582,43 @@ async fn gc_attachments(State(state): State<Arc<AppState>>) -> ApiResult<Json<se
         .collect();
     let mut removed = 0usize;
     let mut missing = 0usize;
+    let mut failed = 0usize;
+    let mut invalid = 0usize;
     let mut entries = match tokio::fs::read_dir(&directory).await {
         Ok(entries) => entries,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            return Ok(Json(serde_json::json!({ "removed": 0, "missing": 0 })));
+            return Ok(Json(
+                serde_json::json!({ "removed": 0, "missing": 0, "failed": 0, "invalid": 0 }),
+            ));
         }
         Err(error) => return Err(error.into()),
     };
     while let Some(entry) = entries.next_entry().await? {
         let name = entry.file_name().to_string_lossy().to_string();
-        if !known.contains(&name) {
-            let path = entry.path();
-            if path.is_file() {
-                tokio::fs::remove_file(path).await?;
-                removed += 1;
-            }
+        if !safe_storage_name(&name) {
+            invalid += 1;
+            continue;
+        }
+        if known.contains(&name) {
+            continue;
+        }
+        let file_type = entry.file_type().await?;
+        if !file_type.is_file() || file_type.is_symlink() {
+            continue;
+        }
+        match tokio::fs::remove_file(entry.path()).await {
+            Ok(()) => removed += 1,
+            Err(_) => failed += 1,
         }
     }
     for name in known {
-        if !directory.join(&name).exists() {
+        if !safe_storage_name(&name) {
+            invalid += 1;
+        } else if !directory.join(&name).exists() {
             missing += 1;
         }
     }
-    Ok(Json(
-        serde_json::json!({ "removed": removed, "missing": missing }),
-    ))
+    Ok(Json(serde_json::json!({
+        "removed": removed, "missing": missing, "failed": failed, "invalid": invalid
+    })))
 }

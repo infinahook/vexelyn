@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.39.10.1] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- `0007_attachment_shared_storage.sql`: removes the `storage_name` UNIQUE
+  constraint so multiple attachment rows can reference one physical file.
+- Shared-file branch deletion test: deleting one branch removes only its
+  reference; the sibling reference and physical file survive; GC removes zero.
+- GC hardening: storage-name allowlist, symlink/non-file skip, invalid and
+  failed counters, filesystem deletion errors no longer abort the scan.
+
+### Limitations
+
+- No test for hash mismatch/empty/truncated/large file policy.
+- No filesystem failure injection or rollback simulation.
+- GC remains orphan-scan based; no quarantine table.
+- No browser E2E.
+
+### Tests
+
+- 104 tests total: 100 run by default, 4 ignored live tests.
 ## [0.39.10] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
