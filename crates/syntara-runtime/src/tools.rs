@@ -1,4 +1,5 @@
 use async_trait::async_trait;
+use base64::Engine;
 use chrono::Utc;
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
@@ -599,6 +600,19 @@ pub fn native_registry(
         idempotent: false,
     }));
     registry.register(Arc::new(MathTool));
+    registry.register(Arc::new(MediaTranscribeTool {
+        db: db.clone(),
+        vault: config_vault.clone(),
+        roots: config.allowed_roots.clone().into(),
+        allow_private: config.allow_private_http,
+        max_bytes: config.max_read_bytes,
+    }));
+    registry.register(Arc::new(MediaImageTool {
+        db: db.clone(),
+        vault: config_vault.clone(),
+        roots: config.allowed_roots.clone().into(),
+        allow_private: config.allow_private_http,
+    }));
     registry.register(Arc::new(ChartTool {
         roots: config.allowed_roots.clone().into(),
     }));
@@ -1220,6 +1234,319 @@ impl Tool for ShellTool {
             truncated,
         ))
     }
+}
+
+pub struct MediaTranscribeTool {
+    db: Database,
+    vault: Option<Arc<VaultService>>,
+    roots: Arc<Vec<PathBuf>>,
+    allow_private: bool,
+    max_bytes: usize,
+}
+
+#[async_trait]
+impl Tool for MediaTranscribeTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-media-transcribe"))
+    }
+    fn name(&self) -> &str {
+        "media.transcribe"
+    }
+    fn description(&self) -> &str {
+        "Transcribe an audio file through a configured provider that advertises audio transcription."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "path": {"type": "string"},
+                "language": {"type": "string"},
+            }),
+            vec!["path"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::ExternalCommunication
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let path = match absolute_arg(&arguments, "path") {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let safe = match safe_path(&self.roots, &path) {
+            Ok(path) => path,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let bytes = match std::fs::read(&safe) {
+            Ok(bytes) if bytes.len() <= self.max_bytes => bytes,
+            Ok(_) => return Ok(tool_failure("audio file exceeds the limit", false, started)),
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("cannot read audio: {error}"),
+                    false,
+                    started,
+                ));
+            }
+        };
+        let (base, key) = match media_provider(&self.db, self.vault.as_deref(), true).await {
+            Some(value) => value,
+            None => {
+                return Ok(tool_failure(
+                    "no provider advertises audio transcription",
+                    false,
+                    started,
+                ));
+            }
+        };
+        let url = format!("{base}/audio/transcriptions");
+        let (client, parsed) = match build_pinned_client(&url, self.allow_private).await {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let boundary = format!("vexelyn-{}", uuid::Uuid::now_v7());
+        let extension = safe
+            .extension()
+            .and_then(|value| value.to_str())
+            .unwrap_or("wav");
+        let filename = format!("audio.{extension}");
+        let mut body = Vec::new();
+        body.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"model\"\r\n\r\nwhisper-1\r\n").as_bytes());
+        if let Some(language) = arguments.get("language").and_then(|value| value.as_str()) {
+            body.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n{language}\r\n").as_bytes());
+        }
+        body.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{filename}\"\r\nContent-Type: application/octet-stream\r\n\r\n").as_bytes());
+        body.extend_from_slice(&bytes);
+        body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+        let mut request = client
+            .post(parsed)
+            .header(
+                "Content-Type",
+                format!("multipart/form-data; boundary={boundary}"),
+            )
+            .body(body);
+        if let Some(key) = key {
+            request = request.bearer_auth(key);
+        }
+        let response = match request.send().await {
+            Ok(response) => response,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("transcription request failed: {error}"),
+                    true,
+                    started,
+                ));
+            }
+        };
+        if !response.status().is_success() {
+            return Ok(tool_failure(
+                format!("provider returned HTTP {}", response.status()),
+                true,
+                started,
+            ));
+        }
+        let value: serde_json::Value = match response.json().await {
+            Ok(value) => value,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("invalid transcription response: {error}"),
+                    true,
+                    started,
+                ));
+            }
+        };
+        Ok(tool_success(
+            serde_json::json!({
+                "path": path,
+                "text": value.get("text").and_then(|value| value.as_str()).unwrap_or(""),
+                "provider_response": value,
+            }),
+            started,
+            false,
+        ))
+    }
+}
+
+pub struct MediaImageTool {
+    db: Database,
+    vault: Option<Arc<VaultService>>,
+    roots: Arc<Vec<PathBuf>>,
+    allow_private: bool,
+}
+
+#[async_trait]
+impl Tool for MediaImageTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-media-image"))
+    }
+    fn name(&self) -> &str {
+        "media.generate_image"
+    }
+    fn description(&self) -> &str {
+        "Generate an image through a configured provider that advertises image generation."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "prompt": {"type": "string"},
+                "size": {"type": "string"},
+            }),
+            vec!["prompt"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::ExternalCommunication
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let prompt = match absolute_arg(&arguments, "prompt") {
+            Ok(value) if !value.trim().is_empty() => value,
+            _ => return Ok(tool_failure("prompt must not be empty", false, started)),
+        };
+        let size = arguments
+            .get("size")
+            .and_then(|value| value.as_str())
+            .unwrap_or("1024x1024");
+        let (base, key) = match media_provider(&self.db, self.vault.as_deref(), false).await {
+            Some(value) => value,
+            None => {
+                return Ok(tool_failure(
+                    "no provider advertises image generation",
+                    false,
+                    started,
+                ));
+            }
+        };
+        let url = format!("{base}/images/generations");
+        let (client, parsed) = match build_pinned_client(&url, self.allow_private).await {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let mut request = client.post(parsed).json(&serde_json::json!({
+            "model": "dall-e-3",
+            "prompt": prompt,
+            "size": size,
+            "response_format": "b64_json",
+        }));
+        if let Some(key) = key {
+            request = request.bearer_auth(key);
+        }
+        let response = match request.send().await {
+            Ok(response) => response,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("image request failed: {error}"),
+                    true,
+                    started,
+                ));
+            }
+        };
+        if !response.status().is_success() {
+            return Ok(tool_failure(
+                format!("provider returned HTTP {}", response.status()),
+                true,
+                started,
+            ));
+        }
+        let value: serde_json::Value = match response.json().await {
+            Ok(value) => value,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("invalid image response: {error}"),
+                    true,
+                    started,
+                ));
+            }
+        };
+        let Some(data) = value
+            .get("data")
+            .and_then(|value| value.as_array())
+            .and_then(|data| data.first())
+            .and_then(|item| item.get("b64_json"))
+            .and_then(|value| value.as_str())
+        else {
+            return Ok(tool_failure(
+                "provider did not return b64_json image data",
+                false,
+                started,
+            ));
+        };
+        let bytes = match base64::engine::general_purpose::STANDARD.decode(data) {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("invalid image base64: {error}"),
+                    false,
+                    started,
+                ));
+            }
+        };
+        let Some(root) = self.roots.first() else {
+            return Ok(tool_failure("no writable workspace root", false, started));
+        };
+        let directory = root.join("generated");
+        if let Err(error) = std::fs::create_dir_all(&directory) {
+            return Ok(tool_failure(
+                format!("cannot create generated directory: {error}"),
+                false,
+                started,
+            ));
+        }
+        let path = directory.join(format!("{}.png", uuid::Uuid::now_v7()));
+        if let Err(error) = std::fs::write(&path, &bytes) {
+            return Ok(tool_failure(
+                format!("cannot write image: {error}"),
+                false,
+                started,
+            ));
+        }
+        Ok(tool_success(
+            serde_json::json!({"path": path.display().to_string(), "bytes": bytes.len()}),
+            started,
+            false,
+        ))
+    }
+}
+
+async fn media_provider(
+    db: &Database,
+    vault: Option<&VaultService>,
+    audio: bool,
+) -> Option<(String, Option<String>)> {
+    let records = db.list_providers().await.ok()?;
+    for record in records {
+        let advertised = if audio {
+            record.capabilities.audio
+        } else {
+            record.capabilities.image_generation
+        };
+        if !record.enabled || !advertised {
+            continue;
+        }
+        let key = if let (Some(reference), Some(vault)) = (record.api_key_ref.as_deref(), vault) {
+            let id = reference.trim_start_matches("vault://");
+            vault
+                .reveal(
+                    &syntara_domain::ids::VaultItemId::from(id),
+                    "media",
+                    "media provider",
+                )
+                .await
+                .ok()
+                .map(|value| value.to_string())
+        } else {
+            None
+        };
+        return Some((record.base_url.trim_end_matches('/').to_owned(), key));
+    }
+    None
 }
 
 pub struct ChartTool {
@@ -4055,5 +4382,136 @@ mod tests {
             other => panic!("chart failed: {other:?}"),
         }
         let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[tokio::test]
+    async fn media_image_generation_writes_file() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut request = [0u8; 8192];
+            let _ = socket.read(&mut request).await;
+            let body = r#"{"data":[{"b64_json":"iVBORw0KGgo="}]}"#;
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                body.len()
+            );
+            let _ = socket.write_all(response.as_bytes()).await;
+        });
+        let db_path =
+            std::env::temp_dir().join(format!("syntara-media-{}.db", uuid::Uuid::now_v7()));
+        let db = Database::connect(&db_path).await.unwrap();
+        let root =
+            std::env::temp_dir().join(format!("syntara-media-files-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(&root).unwrap();
+        let now = chrono::Utc::now();
+        let workspace = db.create_workspace("media-test").await.unwrap();
+        let record = syntara_domain::provider::ProviderRecord {
+            id: syntara_domain::ids::ProviderId::new(),
+            workspace_id: workspace.id.clone(),
+            name: "Media mock".to_owned(),
+            kind: ProviderKind::Ollama,
+            base_url: format!("http://{address}"),
+            api_key_ref: None,
+            default_model: Some("dall-e-3".to_owned()),
+            models: Vec::new(),
+            capabilities: syntara_domain::provider::ProviderCapabilities {
+                image_generation: true,
+                ..Default::default()
+            },
+            status: syntara_domain::provider::ProviderStatus::Ready,
+            enabled: true,
+            last_checked_at: None,
+            last_error: None,
+            created_at: now,
+            updated_at: now,
+        };
+        db.upsert_provider(&record).await.unwrap();
+        let tool = MediaImageTool {
+            db,
+            vault: None,
+            roots: Arc::new(vec![root.clone()]),
+            allow_private: true,
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"prompt": "a test image"}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                let path = output["path"].as_str().unwrap();
+                assert!(std::path::Path::new(path).exists());
+            }
+            other => panic!("image generation failed: {other:?}"),
+        }
+        let _ = std::fs::remove_dir_all(root);
+        let _ = std::fs::remove_file(db_path);
+    }
+
+    #[tokio::test]
+    async fn media_transcription_returns_provider_text() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut request = [0u8; 8192];
+            let _ = socket.read(&mut request).await;
+            let body = r#"{"text":"hello audio"}"#;
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                body.len()
+            );
+            let _ = socket.write_all(response.as_bytes()).await;
+        });
+        let db_path =
+            std::env::temp_dir().join(format!("syntara-audio-{}.db", uuid::Uuid::now_v7()));
+        let db = Database::connect(&db_path).await.unwrap();
+        let workspace = db.create_workspace("audio-test").await.unwrap();
+        let root =
+            std::env::temp_dir().join(format!("syntara-audio-files-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("sample.wav"), b"RIFFaudio").unwrap();
+        let now = chrono::Utc::now();
+        let record = syntara_domain::provider::ProviderRecord {
+            id: syntara_domain::ids::ProviderId::new(),
+            workspace_id: workspace.id.clone(),
+            name: "Audio mock".to_owned(),
+            kind: ProviderKind::Ollama,
+            base_url: format!("http://{address}"),
+            api_key_ref: None,
+            default_model: Some("whisper-1".to_owned()),
+            models: Vec::new(),
+            capabilities: syntara_domain::provider::ProviderCapabilities {
+                audio: true,
+                ..Default::default()
+            },
+            status: syntara_domain::provider::ProviderStatus::Ready,
+            enabled: true,
+            last_checked_at: None,
+            last_error: None,
+            created_at: now,
+            updated_at: now,
+        };
+        db.upsert_provider(&record).await.unwrap();
+        let tool = MediaTranscribeTool {
+            db,
+            vault: None,
+            roots: Arc::new(vec![root.clone()]),
+            allow_private: true,
+            max_bytes: 100_000,
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"path": root.join("sample.wav")}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => assert_eq!(output["text"], "hello audio"),
+            other => panic!("transcription failed: {other:?}"),
+        }
+        let _ = std::fs::remove_dir_all(root);
+        let _ = std::fs::remove_file(db_path);
     }
 }

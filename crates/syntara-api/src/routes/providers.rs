@@ -120,6 +120,8 @@ fn default_capabilities(kind: ProviderKind) -> ProviderCapabilities {
         streaming: true,
         tool_calling: !matches!(kind, ProviderKind::Anthropic),
         vision: false,
+        audio: false,
+        image_generation: false,
         structured_output: !matches!(kind, ProviderKind::Ollama),
         embeddings: false,
         json_mode: true,

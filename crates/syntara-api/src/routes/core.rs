@@ -194,15 +194,27 @@ async fn media_capabilities(State(state): State<Arc<AppState>>) -> Json<serde_js
             })
         })
         .collect::<Vec<_>>();
+    let audio = models
+        .iter()
+        .filter(|model| model.enabled && model.capabilities.audio)
+        .map(|model| serde_json::json!({"provider_id": model.provider_id, "model": model.id}))
+        .collect::<Vec<_>>();
+    let images = models
+        .iter()
+        .filter(|model| model.enabled && model.capabilities.image_generation)
+        .map(|model| serde_json::json!({"provider_id": model.provider_id, "model": model.id}))
+        .collect::<Vec<_>>();
     Json(serde_json::json!({
         "vision": {"available": !vision.is_empty(), "models": vision},
         "audio_transcription": {
-            "available": false,
-            "reason": "no configured provider advertises an audio transcription adapter"
+            "available": !audio.is_empty(),
+            "models": audio,
+            "reason": if audio.is_empty() { "no configured provider advertises audio transcription" } else { "" }
         },
         "image_generation": {
-            "available": false,
-            "reason": "no configured provider advertises an image generation adapter"
+            "available": !images.is_empty(),
+            "models": images,
+            "reason": if images.is_empty() { "no configured provider advertises image generation" } else { "" }
         },
         "tts": {
             "available": false,

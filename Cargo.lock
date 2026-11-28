@@ -3190,6 +3190,7 @@ version = "0.39.10"
 dependencies = [
  "async-stream",
  "async-trait",
+ "base64 0.22.1",
  "chrono",
  "futures",
  "hex",

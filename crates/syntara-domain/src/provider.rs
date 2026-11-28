@@ -67,6 +67,10 @@ pub struct ProviderCapabilities {
     pub streaming: bool,
     pub tool_calling: bool,
     pub vision: bool,
+    #[serde(default)]
+    pub audio: bool,
+    #[serde(default)]
+    pub image_generation: bool,
     pub structured_output: bool,
     pub embeddings: bool,
     pub json_mode: bool,
@@ -79,6 +83,8 @@ impl Default for ProviderCapabilities {
             streaming: true,
             tool_calling: false,
             vision: false,
+            audio: false,
+            image_generation: false,
             structured_output: false,
             embeddings: false,
             json_mode: false,

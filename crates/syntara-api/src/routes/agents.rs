@@ -485,6 +485,8 @@ fn default_tools() -> Vec<String> {
         "data.python".to_owned(),
         "documents.search".to_owned(),
         "data.chart".to_owned(),
+        "media.transcribe".to_owned(),
+        "media.generate_image".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),

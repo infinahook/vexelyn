@@ -68,6 +68,15 @@ Studio research panel.
 `data.chart` renders a bounded bar/line SVG chart under `<workspace>/charts` and
 returns its path. It is a write-risk tool and does not execute arbitrary code.
 
+## Media
+
+Providers can advertise `audio` and `image_generation` capabilities. When one is
+configured, `media.transcribe` sends an audio file to the provider's
+`/audio/transcriptions` endpoint and `media.generate_image` uses
+`/images/generations`, saving the decoded PNG under `<workspace>/generated`.
+Without such a provider the tools and `/media/capabilities` return an explicit
+unavailable state; no media button is fabricated.
+
 ## Python sandbox
 
 `data.python` runs a bounded script in bubblewrap: all namespaces unshared, no
