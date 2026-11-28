@@ -1,6 +1,7 @@
 use axum::extract::{Path, Query, State};
 use axum::routing::{get, post};
 use axum::{Json, Router};
+use base64::Engine;
 use chrono::Utc;
 use serde::Deserialize;
 use std::sync::Arc;
@@ -345,6 +346,14 @@ pub struct RunAgentRequest {
     pub model: Option<String>,
     #[serde(default)]
     pub attachments: Vec<AttachmentInput>,
+    #[serde(default)]
+    pub images: Vec<ImageInput>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ImageInput {
+    pub media_type: String,
+    pub data_base64: String,
 }
 
 async fn run(
@@ -440,6 +449,63 @@ async fn run(
             "size": attachment.content.len(),
         }));
     }
+    if request.images.len() > 3 {
+        return Err(ApiError::bad_request("at most 3 images per message"));
+    }
+    let mut images = Vec::new();
+    for image in &request.images {
+        if !matches!(
+            image.media_type.as_str(),
+            "image/png" | "image/jpeg" | "image/webp"
+        ) {
+            return Err(ApiError::bad_request("images must be PNG, JPEG or WebP"));
+        }
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(&image.data_base64)
+            .map_err(|_| ApiError::bad_request("invalid base64 image"))?;
+        if bytes.len() > 4_000_000 {
+            return Err(ApiError::bad_request("image is too large"));
+        }
+        let valid = match image.media_type.as_str() {
+            "image/png" => bytes.starts_with(b"\x89PNG\r\n\x1a\n"),
+            "image/jpeg" => bytes.starts_with(b"\xff\xd8\xff"),
+            _ => bytes.starts_with(b"RIFF") && bytes.len() > 12 && &bytes[8..12] == b"WEBP",
+        };
+        if !valid {
+            return Err(ApiError::bad_request(
+                "image content does not match its media type",
+            ));
+        }
+        images.push(syntara_domain::provider::ImagePart {
+            media_type: image.media_type.clone(),
+            data_base64: image.data_base64.clone(),
+        });
+    }
+    if !images.is_empty() {
+        if let Some(provider_id) = selected_provider.as_ref().or(agent.provider_id.as_ref()) {
+            if let Ok(provider) = state
+                .db
+                .get_provider(&ProviderId::from(provider_id.clone()))
+                .await
+            {
+                let capabilities = selected_model
+                    .as_ref()
+                    .and_then(|model| {
+                        provider
+                            .models
+                            .iter()
+                            .find(|info| &info.id == model)
+                            .map(|info| info.capabilities.clone())
+                    })
+                    .unwrap_or_else(|| provider.capabilities.clone());
+                if !capabilities.vision {
+                    return Err(ApiError::bad_request(
+                        "the selected model does not support images; choose a vision-capable model",
+                    ));
+                }
+            }
+        }
+    }
     let user_message = ConversationMessage {
         id: MessageId::new(),
         conversation_id: conversation.id.clone(),
@@ -470,6 +536,7 @@ async fn run(
                 .as_ref()
                 .map(|id| ProviderId::from(id.clone())),
             selected_model.clone(),
+            images,
         )
         .await?;
     conversation.message_count += 1;

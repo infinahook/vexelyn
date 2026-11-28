@@ -170,9 +170,17 @@ pub struct ToolCall {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ImagePart {
+    pub media_type: String,
+    pub data_base64: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChatMessage {
     pub role: Role,
     pub content: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub images: Vec<ImagePart>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -186,6 +194,7 @@ impl ChatMessage {
         Self {
             role: Role::System,
             content: content.into(),
+            images: Vec::new(),
             name: None,
             tool_call_id: None,
             tool_calls: Vec::new(),
@@ -196,6 +205,7 @@ impl ChatMessage {
         Self {
             role: Role::User,
             content: content.into(),
+            images: Vec::new(),
             name: None,
             tool_call_id: None,
             tool_calls: Vec::new(),
@@ -206,6 +216,7 @@ impl ChatMessage {
         Self {
             role: Role::Assistant,
             content: content.into(),
+            images: Vec::new(),
             name: None,
             tool_call_id: None,
             tool_calls: Vec::new(),
@@ -216,6 +227,7 @@ impl ChatMessage {
         Self {
             role: Role::Tool,
             content: content.into(),
+            images: Vec::new(),
             name: None,
             tool_call_id: Some(call_id.into()),
             tool_calls: Vec::new(),

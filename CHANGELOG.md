@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.39.1] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- PNG/JPEG/WebP image input, preview, multi-image support and clipboard-compatible
+  file selection.
+- Real image validation: MIME allowlist, size limit, base64 decoding and magic
+  byte checks.
+- OpenAI-compatible multimodal `image_url` content parts and Anthropic image
+  source blocks.
+- Vision-aware routing (`needs_vision`) and a backend check that refuses images
+  for a text-only selected model.
+- Tests for multimodal payload construction and invalid image signatures.
+
+### Limitations
+
+- Attachments (text and images) are still not durably stored as files; only
+  message metadata is persisted.
+- PDF/DOCX/XLSX/PPTX extraction is not implemented.
+- Message editing, regeneration, deletion, generation cancellation and browser
+  E2E tests remain absent.
+- No real multimodal provider call was validated because the configured
+  DeepSeek key returns HTTP 401.
+
+### Tests
+
+- 95 tests total: 91 run by default, 4 ignored live tests.
 ## [0.39.0] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

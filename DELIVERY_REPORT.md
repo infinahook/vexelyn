@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.2 installed. v0.39.0 product-experience branch is local and unreleased: chat model selector, conversation history, text attachments and message copy. Images/PDF and browser E2E remain pending.
+Status: v0.38.2 installed. v0.39.1 local branch adds validated PNG/JPEG/WebP multimodal payloads and vision-aware routing. Durable attachments, PDF extraction, message editing/regeneration/deletion, cancellation and browser E2E remain pending.
 
 Changes in this branch:
 

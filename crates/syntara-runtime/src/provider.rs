@@ -88,9 +88,26 @@ impl OpenAiCompatibleProvider {
                     Role::Assistant => "assistant",
                     Role::Tool => "tool",
                 };
+                let content = if message.images.is_empty() {
+                    serde_json::json!(message.content)
+                } else {
+                    let mut parts = vec![serde_json::json!({
+                        "type": "text",
+                        "text": message.content,
+                    })];
+                    for image in &message.images {
+                        parts.push(serde_json::json!({
+                            "type": "image_url",
+                            "image_url": {
+                                "url": format!("data:{};base64,{}", image.media_type, image.data_base64)
+                            }
+                        }));
+                    }
+                    serde_json::json!(parts)
+                };
                 let mut value = serde_json::json!({
                     "role": role,
-                    "content": message.content,
+                    "content": content,
                 });
                 if let Some(name) = &message.name {
                     value["name"] = serde_json::json!(name);
@@ -546,10 +563,20 @@ impl ModelProvider for AnthropicProvider {
                             "content": message.content,
                         }]
                     })
-                } else if !message.tool_calls.is_empty() {
+                } else if !message.tool_calls.is_empty() || !message.images.is_empty() {
                     let mut blocks: Vec<serde_json::Value> = Vec::new();
                     if !message.content.is_empty() {
                         blocks.push(serde_json::json!({"type": "text", "text": message.content}));
+                    }
+                    for image in &message.images {
+                        blocks.push(serde_json::json!({
+                            "type": "image",
+                            "source": {
+                                "type": "base64",
+                                "media_type": image.media_type,
+                                "data": image.data_base64,
+                            }
+                        }));
                     }
                     for call in &message.tool_calls {
                         blocks.push(serde_json::json!({
@@ -1046,5 +1073,22 @@ mod tests {
             parameters: serde_json::json!({"type": "object"}),
         }]);
         assert_eq!(tools[0]["function"]["name"], "fs__list");
+    }
+    #[test]
+    fn openai_image_messages_use_multimodal_parts() {
+        let mut message = ChatMessage::user("describe");
+        message.images.push(syntara_domain::provider::ImagePart {
+            media_type: "image/png".to_owned(),
+            data_base64: "aGVsbG8=".to_owned(),
+        });
+        let payload = OpenAiCompatibleProvider::openai_messages(&[message]);
+        assert!(payload[0]["content"].is_array());
+        assert_eq!(payload[0]["content"][1]["type"], "image_url");
+        assert!(
+            payload[0]["content"][1]["image_url"]["url"]
+                .as_str()
+                .unwrap()
+                .starts_with("data:image/png;base64,")
+        );
     }
 }

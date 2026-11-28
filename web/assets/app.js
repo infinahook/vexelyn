@@ -34,7 +34,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, providerId: null, model: null, messages: [], attachments: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, messages: [], attachments: [], images: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', connected: false },
@@ -383,7 +383,7 @@ async function renderAssistant(root) {
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
-            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
             <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
           </div>
         </div>
@@ -432,7 +432,7 @@ function chatModelOptions() {
     for (const model of models) {
       const value = `${provider.id}|${model.id}`;
       const disabled = model.enabled === false;
-      html += `<option value="${esc(value)}" ${selected === value ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${esc(provider.name)} · ${esc(model.name || model.id)}${disabled ? ' (indisponible)' : ''}</option>`;
+      html += `<option value="${esc(value)}" ${selected === value ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${esc(provider.name)} · ${esc(model.name || model.id)}${model.capabilities?.vision ? ' · vision' : ''}${disabled ? ' (indisponible)' : ''}</option>`;
     }
   }
   return html;
@@ -451,8 +451,15 @@ async function addChatFiles(files) {
     if (state.chat.attachments.length >= 5) { toast('Maximum 5 pièces jointes.', 'error'); break; }
     if (file.size > 1_000_000) { toast(`${file.name} dépasse 1 Mo.`, 'error'); continue; }
     const type = file.type || '';
+    if (type === 'image/png' || type === 'image/jpeg' || type === 'image/webp') {
+      if (file.size > 4_000_000) { toast(`${file.name} dépasse 4 Mo.`, 'error'); continue; }
+      if (state.chat.images.length >= 3) { toast('Maximum 3 images.', 'error'); break; }
+      const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+      state.chat.images.push({ name: file.name, media_type: type, size: file.size, data_base64: String(dataUrl).split(',')[1] || '', preview: dataUrl });
+      continue;
+    }
     const supported = type.startsWith('text/') || ['application/json', 'application/xml', 'application/x-yaml', 'application/javascript', 'application/typescript', 'application/x-rust', 'application/sql', 'application/csv'].includes(type);
-    if (!supported) { toast(`${file.name} : type non pris en charge (texte, code, JSON, CSV, Markdown uniquement).`, 'error'); continue; }
+    if (!supported) { toast(`${file.name} : type non pris en charge (texte, code, JSON, CSV, Markdown, images PNG/JPEG/WebP).`, 'error'); continue; }
     try {
       const content = await file.text();
       if (content.includes('\u0000')) { toast(`${file.name} semble binaire.`, 'error'); continue; }
@@ -463,9 +470,12 @@ async function addChatFiles(files) {
 }
 function renderChatAttachments() {
   const el = $('#chat-attachments'); if (!el) return;
-  el.innerHTML = state.chat.attachments.map((a, i) => `<span class="badge">${esc(a.name)} · ${Math.ceil(a.size / 1024)} Ko <button class="btn small" style="padding:0 4px;margin-left:4px" onclick="S.removeChatAttachment(${i})">×</button></span>`).join('');
+  const text = state.chat.attachments.map((a, i) => `<span class="badge">${esc(a.name)} · ${Math.ceil(a.size / 1024)} Ko <button class="btn small" style="padding:0 4px;margin-left:4px" onclick="S.removeChatAttachment(${i})">×</button></span>`).join('');
+  const images = state.chat.images.map((a, i) => `<span class="badge" style="display:flex;gap:6px;align-items:center;padding:3px 6px"><img src="${a.preview}" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:4px">${esc(a.name)} <button class="btn small" style="padding:0 4px" onclick="S.removeChatImage(${i})">×</button></span>`).join('');
+  el.innerHTML = text + images;
 }
 function removeChatAttachment(index) { state.chat.attachments.splice(index, 1); renderChatAttachments(); }
+function removeChatImage(index) { state.chat.images.splice(index, 1); renderChatAttachments(); }
 function dropChatFiles(event) { event.preventDefault(); S.addChatFiles(event.dataTransfer?.files); }
 
 async function selectChatAgent(id) {
@@ -474,7 +484,7 @@ async function selectChatAgent(id) {
   state.chat.messages = [];
   await renderPage();
 }
-async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.attachments = []; state.chat.live = ''; await renderPage(); }
+async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.attachments = []; state.chat.images = []; state.chat.live = ''; await renderPage(); }
 async function openConversation(id) {
   state.chat.conversationId = id;
   await renderPage();
@@ -496,9 +506,10 @@ async function sendChat() {
     if (state.chat.providerId) payload.provider_id = state.chat.providerId;
     if (state.chat.model) payload.model = state.chat.model;
     if (state.chat.attachments.length) payload.attachments = state.chat.attachments.map((a) => ({ name: a.name, media_type: a.media_type, content: a.content }));
+    if (state.chat.images.length) payload.images = state.chat.images.map((a) => ({ media_type: a.media_type, data_base64: a.data_base64 }));
     const result = await api(`/agents/${state.chat.agentId}/run`, { method: 'POST', body: payload });
     state.chat.conversationId = result.conversation_id || state.chat.conversationId;
-    if (result.status === 'completed') state.chat.attachments = [];
+    if (result.status === 'completed') { state.chat.attachments = []; state.chat.images = []; }
     if (result.provider_id) state.chat.providerId = result.provider_id;
     if (result.model) state.chat.model = result.model;
     state.chat.live = '';

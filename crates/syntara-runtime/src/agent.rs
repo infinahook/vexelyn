@@ -125,6 +125,7 @@ impl AgentRuntime {
             Vec::new(),
             None,
             None,
+            Vec::new(),
         )
         .await
     }
@@ -139,6 +140,7 @@ impl AgentRuntime {
         history: Vec<ChatMessage>,
         provider_id: Option<ProviderId>,
         model: Option<String>,
+        images: Vec<syntara_domain::provider::ImagePart>,
     ) -> Result<AgentRunOutcome> {
         if prompt.trim().is_empty() {
             return Err(SyntaraError::Validation("prompt is empty".to_owned()));
@@ -171,7 +173,9 @@ impl AgentRuntime {
         let system = self.system_prompt(&agent, prompt).await?;
         let mut messages = vec![ChatMessage::system(system)];
         messages.extend(history);
-        messages.push(ChatMessage::user(user_prompt));
+        let mut user_message = ChatMessage::user(user_prompt);
+        user_message.images = images;
+        messages.push(user_message);
         let state = ExecutionState {
             id: execution_id.clone(),
             workspace_id: self.workspace_id.clone(),
@@ -296,7 +300,10 @@ impl AgentRuntime {
                         .map(|id| syntara_domain::ids::ProviderId::from(id.as_str())),
                     model: agent.model.clone(),
                     needs_tools: !tool_definitions.is_empty(),
-                    needs_vision: false,
+                    needs_vision: state
+                        .messages
+                        .iter()
+                        .any(|message| !message.images.is_empty()),
                     min_context: 0,
                     prefer_local: false,
                     max_cost_per_mtok: None,
@@ -423,6 +430,7 @@ impl AgentRuntime {
             state.messages.push(ChatMessage {
                 role: syntara_domain::provider::Role::Assistant,
                 content: response.content.clone(),
+                images: Vec::new(),
                 name: None,
                 tool_call_id: None,
                 tool_calls: response.tool_calls.clone(),
