@@ -4147,3 +4147,249 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_SOURCES_OK"));
 }
+
+#[tokio::test]
+async fn mission_planner_executes_dependency_graph_end_to_end() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"two dependent tasks\",\"tasks\":[{\"title\":\"Gather\",\"description\":\"collect evidence\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Synthesize\",\"description\":\"use the evidence\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"report\",\"idempotent\":true,\"priority\":\"normal\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"task output"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Mission HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": true, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Mission worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Dependent mission", "objective": "gather then synthesize",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let tasks = created["tasks"].as_array().unwrap();
+    assert_eq!(tasks.len(), 2);
+    assert_eq!(tasks[1]["dependencies"][0], tasks[0]["id"]);
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "completed", "{started}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    assert!(
+        inspected["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|task| task["status"] == "completed")
+    );
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 2);
+}
+
+#[tokio::test]
+async fn studio_mission_graph_renders_via_chromium_cdp() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let mission = vexelyn_domain::mission::Mission::new(
+        state.workspace.id.clone(),
+        "Studio mission",
+        "prove the task graph",
+        vexelyn_domain::mission::MissionMode::Balanced,
+    );
+    state.db.upsert_mission(&mission).await.unwrap();
+    let now = chrono::Utc::now();
+    let first = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Gather evidence".to_owned(),
+        description: "collect".to_owned(),
+        status: vexelyn_domain::mission::TaskStatus::Completed,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: Vec::new(),
+        inputs: serde_json::Value::Null,
+        expected_output: "evidence".to_owned(),
+        output: None,
+        attempts: 1,
+        max_attempts: 2,
+        idempotent: true,
+        timeout_seconds: 60,
+        created_at: now,
+        started_at: None,
+        completed_at: Some(now),
+        error: None,
+    };
+    let second = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Synthesize".to_owned(),
+        description: "report".to_owned(),
+        status: vexelyn_domain::mission::TaskStatus::Pending,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: vec![first.id.clone()],
+        inputs: serde_json::Value::Null,
+        expected_output: "report".to_owned(),
+        output: None,
+        attempts: 0,
+        max_attempts: 2,
+        idempotent: true,
+        timeout_seconds: 60,
+        created_at: now,
+        started_at: None,
+        completed_at: None,
+        error: None,
+    };
+    state
+        .db
+        .replace_tasks(&mission.id, &[first, second])
+        .await
+        .unwrap();
+    let app = vexelyn_api::router(state);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/mission_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .arg(mission.id.to_string())
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "mission CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_MISSION_OK"));
+}

@@ -51,7 +51,7 @@ Reused foundations:
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
 | Mission resume after interruption | UNVERIFIED | Resume path exists; no crash/restart E2E |
 | Task explicit capability/model fields | PARTIAL | Task stores agent + expected output; effective capabilities come from the assigned agent |
-| Studio mission graph | UNVERIFIED | Routes/data exist; no browser assertion in this audit |
+| Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
 | Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
