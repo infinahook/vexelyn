@@ -502,6 +502,7 @@ impl MissionExecutor {
                     Ok(TaskExecution::Completed {
                         content,
                         execution_id,
+                        usage,
                     }) => {
                         let mut task = self.db.get_task(&task.id).await?;
                         task.status = TaskStatus::Completed;
@@ -509,7 +510,9 @@ impl MissionExecutor {
                         task.output = Some(serde_json::json!({
                             "content": content,
                             "execution_id": execution_id,
+                            "usage": usage,
                         }));
+                        task.budget_used_usd += usage.cost_usd;
                         task.attempts += 1;
                         self.db.upsert_task(&task).await?;
                         self.emit(
@@ -653,10 +656,12 @@ impl MissionExecutor {
             AgentRunOutcome::Completed {
                 execution_id,
                 content,
+                usage,
                 ..
             } => TaskExecution::Completed {
                 content,
                 execution_id,
+                usage,
             },
             AgentRunOutcome::WaitingApproval {
                 execution_id,
@@ -696,14 +701,16 @@ impl MissionExecutor {
             .cloned()
             .ok_or_else(|| VexelynError::NotFound("task for execution".to_owned()))?;
         match outcome {
-            AgentRunOutcome::Completed { content, .. } => {
+            AgentRunOutcome::Completed { content, usage, .. } => {
                 let mut task = task;
                 task.status = TaskStatus::Completed;
                 task.completed_at = Some(Utc::now());
                 task.output = Some(serde_json::json!({
                     "content": content,
                     "execution_id": execution_id,
+                    "usage": usage,
                 }));
+                task.budget_used_usd += usage.cost_usd;
                 task.attempts += 1;
                 self.db.upsert_task(&task).await?;
                 mission.status = MissionStatus::Running;
@@ -776,7 +783,7 @@ impl MissionExecutor {
         let usage = Usage {
             input_tokens: 0,
             output_tokens: 0,
-            cost_usd: 0.0,
+            cost_usd: tasks.iter().map(|task| task.budget_used_usd).sum(),
         };
         Ok(MissionReport {
             summary,
@@ -864,6 +871,7 @@ enum TaskExecution {
     Completed {
         content: String,
         execution_id: ExecutionId,
+        usage: Usage,
     },
     WaitingApproval {
         execution_id: ExecutionId,

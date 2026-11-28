@@ -49,6 +49,7 @@ Reused foundations:
 | Agent delegation | PARTIAL | `agent.delegate` added; concurrency guard added; nested E2E absent |
 | Mission planner + task DAG | OPERATIONAL (new proof) | `mission_planner_executes_dependency_graph_end_to_end` |
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
+| Task budget accounting | OPERATIONAL (new) | Completed task usage is persisted and summed into the report |
 | Mission approval + resume | OPERATIONAL (new proof) | `mission_waits_for_approval_and_resumes_after_approval` |
 | Mission restart after process crash | UNVERIFIED | Approval resume is proven; crash/restart is not |
 | Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
