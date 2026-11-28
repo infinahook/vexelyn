@@ -269,6 +269,8 @@ impl Approval {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::WorkspaceId;
+    use chrono::Duration;
 
     fn action() -> ActionRequest {
         ActionRequest {
@@ -291,6 +293,53 @@ mod tests {
         let mut b = action();
         b.params = serde_json::json!({"to": "b@example.com", "body": "hello"});
         assert_ne!(a.fingerprint(), b.fingerprint());
+    }
+
+    fn approval_for(action: &ActionRequest) -> Approval {
+        let now = Utc::now();
+        Approval {
+            id: ApprovalId::new(),
+            workspace_id: WorkspaceId::new(),
+            mission_id: None,
+            task_id: None,
+            agent_id: None,
+            action: action.action.clone(),
+            tool: action.tool.clone(),
+            params: action.params.clone(),
+            target: action.target.clone(),
+            risk: action.risk,
+            reason: "test".to_owned(),
+            fingerprint: action.fingerprint(),
+            status: ApprovalStatus::Approved,
+            single_use: true,
+            requested_at: now,
+            expires_at: now + Duration::minutes(30),
+            decided_at: Some(now),
+            decided_by: Some("test".to_owned()),
+            executed_at: None,
+            result: None,
+            note: None,
+        }
+    }
+
+    #[test]
+    fn approval_rejects_changed_parameters() {
+        let a = action();
+        let approval = approval_for(&a);
+        let mut changed = a.clone();
+        changed.params = serde_json::json!({"to": "other@example.com", "body": "hello"});
+        assert!(approval.validate_for(&changed).is_err());
+    }
+
+    #[test]
+    fn approval_rejects_expired_or_consumed() {
+        let a = action();
+        let mut expired = approval_for(&a);
+        expired.expires_at = Utc::now() - Duration::minutes(1);
+        assert!(expired.validate_for(&a).is_err());
+        let mut consumed = approval_for(&a);
+        consumed.status = ApprovalStatus::Executed;
+        assert!(consumed.validate_for(&a).is_err());
     }
 
     #[test]

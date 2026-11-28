@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Approval invariant tests
+
+### Added
+
+- Domain tests rejecting changed parameters, expired approvals and consumed
+  approvals.
 ## [Unreleased] — openat2 for filesystem read/write
 
 ### Added
