@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.15.0 — container computer release.** The core vertical slice works and is tested:
+**v0.16.0 — email notifications release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -54,7 +54,7 @@ simulated.
 - **Memory & knowledge** — provenance and trust levels, FTS5 search, text
   ingestion and chunking.
 - **Operations** — scheduler (cron/once/interval), local notifications plus
-  external webhook/Telegram channels, usage,
+  external webhook/Telegram/email channels, usage,
   SSE event stream, API token/cookie auth, rate-safe request limits, CLI.
 - **Backup & restore** — integrity-checked SQLite backups, pre-restore safety
   copy, atomic replacement, service stop/restart and health verification.
@@ -147,8 +147,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.15.0_amd64.deb`
-- `syntara-0.15.0-linux-x86_64.tar.gz`
+- `syntara_0.16.0_amd64.deb`
+- `syntara-0.16.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

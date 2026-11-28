@@ -12,6 +12,7 @@ use syntara_trust::VaultService;
 pub enum ChannelKind {
     Webhook,
     Telegram,
+    Email,
 }
 
 impl ChannelKind {
@@ -19,6 +20,7 @@ impl ChannelKind {
         match self {
             Self::Webhook => "webhook",
             Self::Telegram => "telegram",
+            Self::Email => "email",
         }
     }
 }
@@ -35,6 +37,20 @@ pub struct ChannelConfig {
     #[serde(default)]
     pub chat_id: Option<String>,
     #[serde(default)]
+    pub smtp_host: Option<String>,
+    #[serde(default)]
+    pub smtp_port: Option<u16>,
+    #[serde(default)]
+    pub smtp_username: Option<String>,
+    #[serde(default)]
+    pub smtp_password_ref: Option<String>,
+    #[serde(default)]
+    pub mail_from: Option<String>,
+    #[serde(default)]
+    pub mail_to: Option<String>,
+    #[serde(default)]
+    pub starttls: bool,
+    #[serde(default)]
     pub events: Vec<String>,
     #[serde(default)]
     pub enabled: bool,
@@ -48,6 +64,11 @@ pub struct ChannelView {
     pub url: String,
     pub auth_configured: bool,
     pub chat_id: Option<String>,
+    pub smtp_host: Option<String>,
+    pub smtp_port: Option<u16>,
+    pub mail_from: Option<String>,
+    pub mail_to: Option<String>,
+    pub starttls: bool,
     pub events: Vec<String>,
     pub enabled: bool,
 }
@@ -61,6 +82,11 @@ impl ChannelView {
             url: config.url.clone(),
             auth_configured: config.token_ref.is_some(),
             chat_id: config.chat_id.clone(),
+            smtp_host: config.smtp_host.clone(),
+            smtp_port: config.smtp_port,
+            mail_from: config.mail_from.clone(),
+            mail_to: config.mail_to.clone(),
+            starttls: config.starttls,
             events: config.events.clone(),
             enabled: config.enabled,
         }
@@ -130,6 +156,16 @@ impl NotificationManager {
                     ));
                 }
             }
+            ChannelKind::Email => {
+                if config.smtp_host.as_deref().unwrap_or_default().is_empty()
+                    || config.mail_from.as_deref().unwrap_or_default().is_empty()
+                    || config.mail_to.as_deref().unwrap_or_default().is_empty()
+                {
+                    return Err(SyntaraError::Validation(
+                        "email requires smtp_host, mail_from and mail_to".to_owned(),
+                    ));
+                }
+            }
         }
         self.save(&config).await?;
         Ok(ChannelView::from_config(&config))
@@ -193,6 +229,7 @@ impl NotificationManager {
         match config.kind {
             ChannelKind::Webhook => self.send_webhook(config, event).await,
             ChannelKind::Telegram => self.send_telegram(config, event).await,
+            ChannelKind::Email => self.send_email(config, event).await,
         }
     }
 
@@ -274,6 +311,72 @@ impl NotificationManager {
             )));
         }
         Ok(response.status().as_u16())
+    }
+
+    async fn send_email(&self, config: &ChannelConfig, event: &EventEnvelope) -> Result<u16> {
+        use lettre::message::header::ContentType;
+        use lettre::transport::smtp::authentication::Credentials;
+        use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
+
+        let host = config
+            .smtp_host
+            .as_deref()
+            .ok_or_else(|| SyntaraError::Validation("email channel has no smtp_host".to_owned()))?;
+        let from = config
+            .mail_from
+            .as_deref()
+            .ok_or_else(|| SyntaraError::Validation("email channel has no mail_from".to_owned()))?
+            .parse()
+            .map_err(|_| SyntaraError::Validation("invalid mail_from address".to_owned()))?;
+        let to = config
+            .mail_to
+            .as_deref()
+            .ok_or_else(|| SyntaraError::Validation("email channel has no mail_to".to_owned()))?
+            .parse()
+            .map_err(|_| SyntaraError::Validation("invalid mail_to address".to_owned()))?;
+        let body = format!(
+            "SYNTARA\n\nEvent: {}\nTime: {}\nPayload:\n{}\n",
+            event.kind,
+            event.timestamp.to_rfc3339(),
+            serde_json::to_string_pretty(&event.payload).unwrap_or_default()
+        );
+        let email = Message::builder()
+            .from(from)
+            .to(to)
+            .subject(format!("SYNTARA · {}", event.kind))
+            .header(ContentType::TEXT_PLAIN)
+            .body(body)
+            .map_err(|error| SyntaraError::Tool(format!("cannot build email: {error}")))?;
+        let port = config.smtp_port.unwrap_or(587);
+        let mut builder = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(host).port(port);
+        if config.starttls {
+            builder = builder.tls(lettre::transport::smtp::client::Tls::Required(
+                lettre::transport::smtp::client::TlsParameters::new(host.to_owned()).map_err(
+                    |error| SyntaraError::Tool(format!("SMTP TLS setup failed: {error}")),
+                )?,
+            ));
+        }
+        if let Some(username) = &config.smtp_username {
+            let password = match &config.smtp_password_ref {
+                Some(reference) => self
+                    .vault
+                    .reveal(
+                        &VaultItemId::from(reference.trim_start_matches("vault://")),
+                        "notifier",
+                        "SMTP password",
+                    )
+                    .await?
+                    .to_string(),
+                None => String::new(),
+            };
+            builder = builder.credentials(Credentials::new(username.clone(), password));
+        }
+        let transport = builder.build();
+        transport
+            .send(email)
+            .await
+            .map_err(|error| SyntaraError::Tool(format!("SMTP delivery failed: {error}")))?;
+        Ok(250)
     }
 }
 

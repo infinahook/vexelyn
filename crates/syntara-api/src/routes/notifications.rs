@@ -32,6 +32,20 @@ struct CreateChannel {
     #[serde(default)]
     chat_id: Option<String>,
     #[serde(default)]
+    smtp_host: Option<String>,
+    #[serde(default)]
+    smtp_port: Option<u16>,
+    #[serde(default)]
+    smtp_username: Option<String>,
+    #[serde(default)]
+    smtp_password_ref: Option<String>,
+    #[serde(default)]
+    mail_from: Option<String>,
+    #[serde(default)]
+    mail_to: Option<String>,
+    #[serde(default)]
+    starttls: bool,
+    #[serde(default)]
     events: Vec<String>,
     #[serde(default = "default_enabled")]
     enabled: bool,
@@ -54,6 +68,13 @@ async fn create(
             url: request.url,
             token_ref: request.token_ref,
             chat_id: request.chat_id,
+            smtp_host: request.smtp_host,
+            smtp_port: request.smtp_port,
+            smtp_username: request.smtp_username,
+            smtp_password_ref: request.smtp_password_ref,
+            mail_from: request.mail_from,
+            mail_to: request.mail_to,
+            starttls: request.starttls,
             events: request.events,
             enabled: request.enabled,
         })

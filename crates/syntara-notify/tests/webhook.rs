@@ -40,6 +40,13 @@ async fn webhook_channel_delivers_an_event() {
             url: format!("http://127.0.0.1:{port}/hook"),
             token_ref: None,
             chat_id: None,
+            smtp_host: None,
+            smtp_port: None,
+            smtp_username: None,
+            smtp_password_ref: None,
+            mail_from: None,
+            mail_to: None,
+            starttls: false,
             events: vec!["*".to_owned()],
             enabled: true,
         })

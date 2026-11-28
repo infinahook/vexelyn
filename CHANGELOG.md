@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.16.0] — 2026-11-28
+
+### Added
+
+- SMTP email notification channel with STARTTLS, optional username/password in
+  Vault, From/To validation and async delivery.
+- Local mock SMTP server test asserting the delivered body.
+- Email fields in the Studio channel form and channel cards.
+
+### Limitations
+
+- No notification retry queue/backoff; SMTP delivery failures are logged.
+
+### Tests
+
+- 74 tests total: 71 run by default, 3 ignored live tests.
+
 ## [0.15.0] — 2026-11-28
 
 ### Added

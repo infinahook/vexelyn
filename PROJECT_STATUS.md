@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.15.0  
+**Version:** 0.16.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -59,7 +59,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Teams | CRUD and mission membership; inter-agent communication protocol is not implemented. |
 | Providers | Catalog UI and capabilities; live testing requires user credentials. No AWS Bedrock/Vertex SDK integration yet. |
 | Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
-| Notifications | Local center + external webhook/Telegram channels, async dispatch, Vault tokens, test action; email SMTP not implemented. |
+| Notifications | Local center + webhook/Telegram/email SMTP channels, async dispatch, Vault tokens, STARTTLS, test action |
 
 ## Not available in v0.4.0
 
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 73 tests (70 run by default, 3 live browser/computer/container tests ignored in CI).
+last run. Current suite: 74 tests (71 run by default, 3 live browser/computer/container tests ignored in CI).
 
 ## Known operational constraints
 
