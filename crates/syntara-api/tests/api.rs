@@ -3717,3 +3717,70 @@ async fn terminal_clear_resets_display_via_chromium_cdp() {
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_TERMINAL_OK"));
 }
+
+#[tokio::test]
+async fn studio_chat_modes_render_via_chromium_cdp() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.security.require_auth = false;
+    config.ui.open_browser = false;
+    let state = syntara_api::build_state(config).await.unwrap();
+    let app = syntara_api::router(state);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/chat_modes_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "chat CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_CHAT_MODES_OK"));
+}
