@@ -91,6 +91,7 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   marked as such.
 - Agent-to-agent messages require shared team membership; user messages do
   not.
+- Message bodies are not included in the live event payload by default.
 - Agent messages are untrusted content, labelled as such in prompts. The
   `agent.message` sender id comes from the execution context, not from tool
   arguments.

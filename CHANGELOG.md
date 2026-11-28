@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.34.0] — 2026-11-28
+
+### Added
+
+- Unread team messages are also injected when an approved execution is
+  resumed.
+- `agent.message` emits a live `agent.message` event; Studio toasts it.
+- Inbox helper centralizes read/mark-read semantics.
+
+### Limitations
+
+- Messages are still one-shot per start/resume.
+- Live event payload exposes agent ids, not message bodies.
+
+### Tests
+
+- 86 tests total: 82 run by default, 4 ignored live tests.
+
 ## [0.33.0] — 2026-11-28
 
 ### Added

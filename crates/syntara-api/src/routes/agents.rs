@@ -6,6 +6,7 @@ use serde::Deserialize;
 use std::sync::Arc;
 use syntara_domain::agent::{Agent, AgentLimits, AgentStatus, ModelParameters};
 use syntara_domain::conversation::{Conversation, ConversationMessage, MessageRole};
+use syntara_domain::events::EventEnvelope;
 use syntara_domain::ids::{AgentId, ConversationId, MessageId, ProviderId};
 use syntara_domain::tool::ToolDescriptor;
 
@@ -262,6 +263,20 @@ async fn send_message(
             &id,
             request.mission_id.as_deref(),
             request.body.trim(),
+        )
+        .await?;
+    state
+        .emit(
+            EventEnvelope::new(
+                state.workspace.id.clone(),
+                "agent.message",
+                serde_json::json!({
+                    "message_id": message_id,
+                    "from_agent_id": from,
+                    "to_agent_id": id,
+                }),
+            )
+            .with_agent(AgentId::from(id.clone())),
         )
         .await?;
     Ok(Json(serde_json::json!({

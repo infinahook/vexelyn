@@ -145,6 +145,7 @@ function handleEvent(type, event) {
     toast('Nouvelle approbation requise.', 'error');
     refreshBadges();
   }
+  if (type === 'agent.message') { toast(`Message pour ${event.payload?.to_agent_id ? shortId(event.payload.to_agent_id) : 'un agent'}`, 'info'); }
   if (type === 'notification.created') { toast(event.payload?.notification?.title || 'Notification', 'info'); refreshBadges(); }
   if (type === 'security.alert') { toast('Alerte de sécurité : ' + (event.payload?.reason || 'action refusée'), 'error'); }
   if (type === 'mission.completed' || type === 'mission.failed' || type === 'workflow.completed') {
