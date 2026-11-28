@@ -283,3 +283,69 @@ async fn agent_messages_require_shared_team() {
     .await;
     assert_eq!(status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn conversation_can_be_deleted_with_its_messages() {
+    let state = test_state().await;
+    let (status, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Conversation agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id, "title": "To delete"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({
+            "prompt": "hello",
+            "conversation_id": conversation_id
+        })),
+        true,
+    )
+    .await;
+    assert!(
+        status == StatusCode::OK
+            || status == StatusCode::CONFLICT
+            || status == StatusCode::BAD_GATEWAY
+    );
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/conversations/{conversation_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (_, conversations) = request(&state, "GET", "/api/v1/conversations", None, true).await;
+    assert!(
+        conversations["conversations"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+}

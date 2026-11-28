@@ -417,6 +417,28 @@ impl Database {
         Ok(())
     }
 
+    pub async fn delete_conversation(
+        &self,
+        id: &syntara_domain::ids::ConversationId,
+    ) -> Result<()> {
+        let mut tx = self.pool.begin().await.map_err(db_err)?;
+        sqlx::query("DELETE FROM messages WHERE conversation_id = ?")
+            .bind(id.as_str())
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        let result = sqlx::query("DELETE FROM conversations WHERE id = ?")
+            .bind(id.as_str())
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        if result.rows_affected() == 0 {
+            return Err(SyntaraError::NotFound(format!("conversation {id}")));
+        }
+        tx.commit().await.map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn insert_message(
         &self,
         message: &syntara_domain::conversation::ConversationMessage,

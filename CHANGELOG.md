@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.38.2] — 2026-11-28
+
+### Added
+
+- `DELETE /api/v1/conversations/{id}` deletes a conversation and its messages
+  transactionally.
+- Studio Assistant and Conversations pages expose a delete action with
+  confirmation; deleting the active conversation clears the chat view.
+- API regression test for deletion and subsequent 404.
+
+### Tests
+
+- 92 tests total: 88 run by default, 4 ignored live tests.
 ## [0.38.1] — 2026-11-28
 
 ### Fixed

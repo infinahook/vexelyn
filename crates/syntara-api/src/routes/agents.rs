@@ -27,7 +27,10 @@ pub fn router() -> Router<Arc<AppState>> {
             "/conversations",
             get(list_conversations).post(create_conversation),
         )
-        .route("/conversations/{id}", get(inspect_conversation))
+        .route(
+            "/conversations/{id}",
+            get(inspect_conversation).delete(delete_conversation),
+        )
         .route("/conversations/{id}/messages", get(conversation_messages))
 }
 
@@ -488,6 +491,17 @@ async fn inspect_conversation(
         "conversation": conversation,
         "messages": messages,
     })))
+}
+
+async fn delete_conversation(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state
+        .db
+        .delete_conversation(&ConversationId::from(id.clone()))
+        .await?;
+    Ok(Json(serde_json::json!({ "deleted": true, "id": id })))
 }
 
 async fn conversation_messages(

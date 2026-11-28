@@ -369,7 +369,7 @@ async function renderAssistant(root) {
       <div class="chat">
         <div class="chat-list">
           <div class="row small muted" style="padding:0 8px 8px">Conversations</div>
-          ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="title">${esc(c.title)}</div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
+          ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="row"><div class="title">${esc(c.title)}</div><div class="spacer"></div><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">×</button></div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
         </div>
         <div class="chat-main">
           <div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}</div>
@@ -455,9 +455,18 @@ async function sendChat() {
 async function renderConversations(root) {
   await loadConversations();
   root.innerHTML = `<div class="page-head"><div><h2>Conversations</h2><p>Historique persistant des échanges avec vos agents.</p></div><div class="page-actions"><button class="btn primary" onclick="S.nav('assistant')">Nouvelle conversation</button></div></div>
-    <div class="card"><div class="list">${state.conversations.length ? state.conversations.map((c) => `<div class="list-row pointer" onclick="S.openConversationFromList('${c.id}')"><div class="list-main"><div class="list-title">${esc(c.title)}</div><div class="list-sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div><div class="list-actions"><span class="badge mono">${shortId(c.id)}</span><span class="badge">${esc(c.agent_id?.slice(0, 8) || 'agent')}</span></div></div>`).join('') : emptyRow('Aucune conversation', 'Lancez une conversation depuis l’assistant.')}</div></div>`;
+    <div class="card"><div class="list">${state.conversations.length ? state.conversations.map((c) => `<div class="list-row pointer" onclick="S.openConversationFromList('${c.id}')"><div class="list-main"><div class="list-title">${esc(c.title)}</div><div class="list-sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div><div class="list-actions"><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">Supprimer</button><span class="badge mono">${shortId(c.id)}</span><span class="badge">${esc(c.agent_id?.slice(0, 8) || 'agent')}</span></div></div>`).join('') : emptyRow('Aucune conversation', 'Lancez une conversation depuis l’assistant.')}</div></div>`;
 }
 async function openConversationFromList(id) { state.chat.conversationId = id; state.route = 'assistant'; location.hash = '#assistant'; updateActiveNav(); await renderPage(); }
+async function deleteConversation(id) {
+  if (!(await ask('Supprimer la conversation', 'Les messages de cette conversation seront supprimés définitivement.', 'Supprimer', true))) return;
+  try {
+    await api(`/conversations/${id}`, { method: 'DELETE' });
+    if (state.chat.conversationId === id) { state.chat.conversationId = null; state.chat.messages = []; }
+    toast('Conversation supprimée.');
+    await renderPage();
+  } catch (error) { toast(error.message, 'error'); }
+}
 
 // ---------------------------------------------------------------- agents
 async function renderAgents(root) {

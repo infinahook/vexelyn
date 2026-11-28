@@ -197,7 +197,7 @@ Object.assign(S, {
   openAgentModal, saveAgent, openAgentDetail, activateAgent, openAgentRun, runAgentTest,
   openMissionModal, createMission, openMission, openTaskOutput, planMission, startMission, resumeMission, cancelMission,
   openTeamModal, saveTeam, deleteTeam, openAgentMessage, sendAgentMessage,
-  selectChatAgent, newChat, openConversation, openConversationFromList, sendChat,
+  selectChatAgent, newChat, openConversation, openConversationFromList, deleteConversation, sendChat,
   openWorkflowStudio, createBlankWorkflow, openGenerateWorkflow, generateWorkflow, deleteWorkflow,
   addWorkflowNode, commitWorkflowNode, addWorkflowEdge, commitWorkflowEdge, removeNode, applyNode, applyWorkflowMeta, saveWorkflow, toggleWorkflowActive, runWorkflow, openWorkflowRun, inspectStep,
   decideApproval,
