@@ -3215,3 +3215,93 @@ async fn mcp_reconnect_detects_schema_change() {
         "{connected}"
     );
 }
+
+#[tokio::test]
+async fn mcp_tool_verification_records_functional_proof() {
+    if std::process::Command::new("python3")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/mock_mcp.py")
+        .to_string_lossy()
+        .to_string();
+    let (_, server) = request(
+        &state,
+        "POST",
+        "/api/v1/mcp/servers",
+        Some(serde_json::json!({
+            "name": "Verify MCP", "transport": "stdio", "command": "python3", "args": [fixture]
+        })),
+        true,
+    )
+    .await;
+    let id = server["server"]["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{id}/connect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let verify = format!("/api/v1/mcp/servers/{id}/capabilities/echo/verify");
+    let (status, blocked) = request(
+        &state,
+        "POST",
+        &verify,
+        Some(serde_json::json!({"arguments": {"text": "probe"}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "{blocked}");
+    let (_, pending) = request(
+        &state,
+        "GET",
+        "/api/v1/approvals?status=pending",
+        None,
+        true,
+    )
+    .await;
+    let approval_id = pending["approvals"][0]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &verify,
+        Some(serde_json::json!({"arguments": {"text": "probe"}, "approval_id": approval_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["verified"], true);
+    let (_, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/mcp/servers/{id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    let echo = caps["capabilities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|cap| cap["tool"] == "echo")
+        .unwrap();
+    assert_eq!(echo["verified"], true);
+    assert_eq!(echo["state"], "verified");
+    assert_eq!(echo["executable"], false);
+}

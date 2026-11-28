@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP functional verification
+
+### Added
+
+- MCP per-tool verification via a real policy/approval-gated call, with
+  fingerprint-bound 24h proof history and verified-state reporting.
 ## [Unreleased] — MCP agent gateway
 
 ### Added

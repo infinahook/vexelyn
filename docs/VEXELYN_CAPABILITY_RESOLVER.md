@@ -274,3 +274,12 @@ does not use production credentials.
 Agents reach MCP only through ToolExecutor policy/approval; the gateway accepts
 `server`, `tool` and `arguments`. Extension-linked agents still require
 `tool.mcp.execute` verification, which remains unsupported (honest negative).
+
+
+## MCP functional proof v1.32
+
+`POST /mcp/servers/{id}/capabilities/{tool}/verify` performs a real MCP call
+under PolicyEngine/approval, then records a 24h functional proof bound to the
+tool schema fingerprint. The capabilities endpoint reports `verified=true` only
+while fingerprint/expiry match; `executable` stays false because execution
+still requires policy/approval.
