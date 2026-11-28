@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.38.0 — production hardening branch.** The core vertical slice works and is tested:
+**v0.38.0 — production hardening release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap

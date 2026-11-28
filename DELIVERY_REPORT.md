@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: validated locally, **not pushed and not released**.
+Status: reviewed, published and installed as v0.38.0 on 2026-11-28 after explicit user authorization.
 
 Changes in this branch:
 

@@ -149,4 +149,10 @@ La branche est cohérente, les tests passent et les défauts ÉLEVÉ identifiés
 4. validation des intégrations Telegram/SMTP réelles ;
 5. revue humaine de la politique host/remote Computer.
 
-Aucun push, release, PR, installation ou publication n'a été effectué.
+## Décision humaine
+
+Après cette revue, l'utilisateur a explicitement autorisé la publication et
+l'installation. La release v0.38.0 et l'installation système ont été réalisées
+sur cette base. Le verdict de revue reste « approuvé sous réserve » : les
+validations réelles (SSH, provider, Telegram, SMTP) restent à effectuer par
+l'exploitant.
