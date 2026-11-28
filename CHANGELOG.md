@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Studio inheritance and snapshot/payload
+
+### Added
+
+- Studio per-field "Personnaliser" controls; inherited fields are no longer
+  serialized as explicit agent parameters.
+- `parameters_explicit=false` permits returning an agent to profile inheritance.
+- Snapshot/payload parameter comparison in the HTTP capture test.
+
+### Limitations
+
+- No HTTP test for agent-level overrides yet.
+- No provider compatibility matrix.
 ## [Unreleased] — Profile → provider payload proof
 
 ### Added

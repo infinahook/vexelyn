@@ -62,7 +62,8 @@ l'exécution et lu par `GET /executions/{id}`.
 
 - `profile_parameters_reach_the_http_provider_payload` : serveur HTTP local réel,
   capture du corps OpenAI-compatible, vérification de `temperature`, `top_p`,
-  `max_tokens`, `frequency_penalty`, `presence_penalty` et `reasoning_effort`.
+  `max_tokens`, `frequency_penalty`, `presence_penalty`, `reasoning_effort`, et
+  comparaison des paramètres du snapshot avec le payload.
 - `model_profile_crud_and_duplicate` ;
 - `deterministic_provider_regeneration_preserves_two_branches` crée un profil
   fixe, l'affecte à un agent sans provider/modèle, exécute le runtime et vérifie
@@ -79,3 +80,11 @@ l'exécution et lu par `GET /executions/{id}`.
 - pas de test inter-workspace multi-base ;
 - pas d'E2E navigateur ;
 - suppression non transactionnelle avec réaffectation automatique (refusée).
+
+
+## Studio — héritage explicite
+
+Chaque paramètre possède une case Personnaliser. Seuls les champs cochés sont
+envoyés dans `parameter_overrides` et `parameters`. Les autres restent hérités
+du profil. `parameters_explicit=false` est envoyé lorsqu'aucun champ n'est
+personnalisé, ce qui permet de revenir à l'héritage.

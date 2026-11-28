@@ -1355,4 +1355,24 @@ async fn profile_parameters_reach_the_http_provider_payload() {
     assert!((payload["frequency_penalty"].as_f64().unwrap() - 0.15).abs() < 0.0001);
     assert!((payload["presence_penalty"].as_f64().unwrap() - 0.25).abs() < 0.0001);
     assert_eq!(payload["reasoning_effort"], "low");
+    let execution_id = result["execution_id"].as_str().unwrap();
+    let (status, snapshot) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/executions/{execution_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let effective = &snapshot["model_snapshot"]["parameters"];
+    assert!(
+        (effective["temperature"].as_f64().unwrap() - payload["temperature"].as_f64().unwrap())
+            .abs()
+            < 0.0001
+    );
+    assert!(
+        (effective["top_p"].as_f64().unwrap() - payload["top_p"].as_f64().unwrap()).abs() < 0.0001
+    );
+    assert_eq!(effective["max_tokens"], payload["max_tokens"]);
 }

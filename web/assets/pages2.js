@@ -1,4 +1,13 @@
 // ---------------------------------------------------------------- agents (forms)
+function agentParameterField(name, label, step, min, max, agent) {
+  const profile = (state.profiles || []).find((p) => p.id === agent?.model_profile_id);
+  const inherited = profile?.parameters?.[name];
+  const legacyExplicit = agent?.parameters_explicit && !(agent?.parameter_overrides || []).length;
+  const explicit = legacyExplicit || (agent?.parameter_overrides || []).includes(name);
+  const value = explicit ? (agent?.parameters?.[name] ?? '') : '';
+  return `<div class="field"><label>${label}</label><label class="check small"><input type="checkbox" class="agent-param-override" data-param="${name}" ${explicit ? 'checked' : ''} onchange="S.toggleAgentParam(this)"> Personnaliser</label><input class="input agent-param" data-param="${name}" type="number" step="${step}" min="${min}" max="${max}" value="${esc(value)}" placeholder="${inherited !== undefined && inherited !== null ? `hérité: ${esc(String(inherited))}` : 'hérité du profil'}"></div>`;
+}
+
 async function openAgentModal(id = null) {
   await Promise.all([loadProviders(), loadTools(), loadProfiles()]);
   const agent = id ? state.agents.find((a) => a.id === id) : null;
@@ -12,7 +21,12 @@ async function openAgentModal(id = null) {
     <div class="field"><label>Mode de sélection</label><select class="select" id="agent-mode">${[['inherit','Hériter / routeur'],['fixed','Modèle fixe'],['automatic','Automatique'],['quality','Qualité'],['speed','Vitesse'],['economy','Économie']].map(([value,label]) => `<option value="${value}" ${(agent?.model_mode || 'inherit') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
     <div class="field"><label>Provider</label><select class="select" id="agent-provider" onchange="S.filterAgentModels()"><option value="">Routage automatique</option>${state.providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.kind)})</option>`).join('')}</select></div>
     <div class="field"><label>Modèle</label><select class="select" id="agent-model"><option value="">Routeur / défaut</option>${(state.providers || []).flatMap((p) => (p.models?.length ? p.models : (p.default_model ? [{ id: p.default_model, name: p.default_model }] : [])).map((m) => `<option value="${esc(m.id)}" data-provider="${esc(p.id)}" ${agent?.model === m.id ? 'selected' : ''}>${esc(p.name)} · ${esc(m.name || m.id)}</option>`)).join('')}</select></div>
-    <div class="field"><label>Température</label><input class="input" id="agent-temperature" type="number" step="0.05" min="0" max="2" value="${agent?.parameters?.temperature ?? 0.3}"></div>
+    ${agentParameterField('temperature', 'Température', '0.05', '0', '2', agent)}
+    ${agentParameterField('top_p', 'Top P', '0.05', '0', '1', agent)}
+    ${agentParameterField('max_tokens', 'Max tokens', '1', '1', '200000', agent)}
+    ${agentParameterField('frequency_penalty', 'Fréquence', '0.05', '-2', '2', agent)}
+    ${agentParameterField('presence_penalty', 'Présence', '0.05', '-2', '2', agent)}
+    <div class="field"><label>Reasoning effort</label><label class="check small"><input type="checkbox" class="agent-param-override" data-param="reasoning_effort" ${(agent?.parameter_overrides || []).includes('reasoning_effort') ? 'checked' : ''} onchange="S.toggleAgentParam(this)"> Personnaliser</label><select class="select agent-param" data-param="reasoning_effort"><option value="">hérité</option><option value="low" ${agent?.parameters?.reasoning_effort === 'low' ? 'selected' : ''}>low</option><option value="medium" ${agent?.parameters?.reasoning_effort === 'medium' ? 'selected' : ''}>medium</option><option value="high" ${agent?.parameters?.reasoning_effort === 'high' ? 'selected' : ''}>high</option></select></div>
     <div class="field"><label>Étapes max.</label><input class="input" id="agent-steps" type="number" min="1" max="500" value="${agent?.limits?.max_steps ?? 24}"></div>
     <div class="field full"><label>Outils autorisés</label><div class="checks">${state.tools.map((tool) => `<label class="check"><input type="checkbox" class="agent-tool" value="${esc(tool.name)}" ${selectedTools.has(tool.name) ? 'checked' : ''}>${esc(tool.name)}</label>`).join('')}</div><div class="hint">Un agent ne peut utiliser que les outils cochés. Les risques restent évalués par le PolicyEngine.</div></div>
   </div>`;
@@ -23,6 +37,24 @@ async function openAgentModal(id = null) {
   });
 }
 
+function toggleAgentParam(checkbox) {
+  const input = document.querySelector(`.agent-param[data-param="${checkbox.dataset.param}"]`);
+  if (input) input.disabled = !checkbox.checked;
+}
+function agentOverrides() {
+  return $$('.agent-param-override:checked').map((node) => node.dataset.param);
+}
+function agentParameters() {
+  const agent = state.agents.find((a) => a.id === ($('#agent-profile') ? window.__editingAgentId : null));
+  const fallback = (state.profiles || []).find((p) => p.id === ($('#agent-profile')?.value || ''))?.parameters || {};
+  const result = { temperature: Number(fallback.temperature ?? 0.3), top_p: Number(fallback.top_p ?? 1), max_tokens: Number(fallback.max_tokens ?? 4096), frequency_penalty: Number(fallback.frequency_penalty ?? 0), presence_penalty: Number(fallback.presence_penalty ?? 0), reasoning_effort: fallback.reasoning_effort ?? null };
+  for (const input of $$('.agent-param')) {
+    if (!input.disabled) {
+      result[input.dataset.param] = input.dataset.param.endsWith('_tokens') || input.dataset.param.endsWith('_penalty') ? Number(input.value) : (input.dataset.param === 'reasoning_effort' ? (input.value || null) : Number(input.value));
+    }
+  }
+  return result;
+}
 function filterAgentModels() {
   const provider = $('#agent-provider')?.value || '';
   const select = $('#agent-model'); if (!select) return;
@@ -48,9 +80,12 @@ async function saveAgent(id) {
     fallback_models: [],
     required_capabilities: [],
     tools,
-    parameters: { temperature: Number($('#agent-temperature').value), top_p: 1, max_tokens: 4096, frequency_penalty: 0, presence_penalty: 0 },
+    parameter_overrides: agentOverrides(),
+    parameters_explicit: agentOverrides().length > 0,
     limits: { max_steps: Number($('#agent-steps').value) || 24, max_tool_calls: 40, max_tokens: 200000, max_cost_usd: 2, timeout_seconds: 900, autonomy: 'balanced' },
   };
+  if (agentOverrides().length) payload.parameters = agentParameters();
+  else delete payload.parameters;
   if (!payload.name) return toast('Le nom est requis.', 'error');
   try {
     if (id) await api(`/agents/${id}`, { method: 'PUT', body: payload });
@@ -308,6 +343,8 @@ async function openProfileModal(id = null) {
 }
 async function saveProfile(id) {
   const payload = { name: $('#profile-name').value.trim(), display_name: $('#profile-display').value.trim(), description: $('#profile-description').value.trim(), mode: $('#profile-mode').value, provider_id: $('#profile-provider').value || null, model: $('#profile-model').value.trim() || null, required_capabilities: $('#profile-caps').value.split(',').map((v) => v.trim()).filter(Boolean), fallback_models: [], min_context: 0, prefer_local: false, parameters: $('#profile-temperature').value || $('#profile-top-p').value || $('#profile-max-tokens').value ? { temperature: Number($('#profile-temperature').value || 0.3), top_p: Number($('#profile-top-p').value || 1), max_tokens: Number($('#profile-max-tokens').value || 4096), frequency_penalty: 0, presence_penalty: 0 } : null };
+  if (agentOverrides().length) payload.parameters = agentParameters();
+  else delete payload.parameters;
   if (!payload.name) return toast('Le nom est requis.', 'error');
   try { if (id) await api(`/model-profiles/${id}`, { method: 'PUT', body: payload }); else await api('/model-profiles', { method: 'POST', body: payload }); closeModal(); toast('Profil enregistré.', 'success'); await loadProfiles(); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }

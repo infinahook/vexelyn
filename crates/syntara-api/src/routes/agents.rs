@@ -132,6 +132,8 @@ pub struct CreateAgentRequest {
     #[serde(default)]
     pub parameter_overrides: Option<Vec<String>>,
     #[serde(default)]
+    pub parameters_explicit: Option<bool>,
+    #[serde(default)]
     pub tools: Option<Vec<String>>,
     #[serde(default)]
     pub connectors: Option<Vec<String>>,
@@ -271,8 +273,14 @@ async fn apply(agent: &mut Agent, request: CreateAgentRequest, state: &AppState)
     if let Some(value) = request.parameters {
         agent.parameters = value;
         agent.parameters_explicit = true;
-        if let Some(overrides) = request.parameter_overrides {
-            agent.parameter_overrides = overrides;
+    }
+    if let Some(overrides) = request.parameter_overrides {
+        agent.parameter_overrides = overrides;
+    }
+    if let Some(explicit) = request.parameters_explicit {
+        agent.parameters_explicit = explicit;
+        if !explicit {
+            agent.parameter_overrides.clear();
         }
     }
     if let Some(value) = request.tools {
