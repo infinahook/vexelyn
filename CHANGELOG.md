@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Real filesystem certification
+
+### Changed
+
+- Filesystem capability probes now invoke the real registered tools inside the
+  configured allowed root, with cleanup.
+- Removed the independent temporary-directory filesystem probe.
 ## [Unreleased] — Capability context API and states
 
 ### Added

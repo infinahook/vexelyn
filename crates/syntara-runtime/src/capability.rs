@@ -84,7 +84,7 @@ impl<'a> CapabilityResolver<'a> {
         let mut verification_type = "structural";
         let reason: String;
         if declared && active && available {
-            match functional_probe(capability, tool).await {
+            match functional_probe(capability, tool, self.tools).await {
                 Some(Ok(())) => {
                     verified = true;
                     verification_type = "functional";
@@ -386,13 +386,14 @@ pub fn resolve_model_capabilities(
 
 async fn functional_probe(
     capability: &str,
-    _tool: &str,
+    tool: &str,
+    registry: &ToolRegistry,
 ) -> Option<std::result::Result<(), String>> {
     let result = match capability {
-        "tool.files.write" => probe_filesystem("write").await,
-        "tool.files.read" => probe_filesystem("read").await,
-        "tool.files.list" => probe_filesystem("list").await,
-        "tool.files.delete" => probe_filesystem("delete").await,
+        "tool.files.write" => probe_real_filesystem(tool, registry, "write").await,
+        "tool.files.read" => probe_real_filesystem(tool, registry, "read").await,
+        "tool.files.list" => probe_real_filesystem(tool, registry, "list").await,
+        "tool.files.delete" => probe_real_filesystem(tool, registry, "delete").await,
         "tool.terminal.exec" => probe_terminal().await,
         "tool.network.access" => probe_http().await,
         _ => return None,
@@ -400,30 +401,68 @@ async fn functional_probe(
     Some(result)
 }
 
-async fn probe_filesystem(operation: &str) -> std::result::Result<(), String> {
-    let root = std::env::temp_dir().join(format!("vexelyn-cap-{}", uuid::Uuid::now_v7()));
-    std::fs::create_dir_all(&root).map_err(|error| error.to_string())?;
-    let file = root.join("probe.txt");
+async fn probe_real_filesystem(
+    tool_name: &str,
+    registry: &ToolRegistry,
+    operation: &str,
+) -> std::result::Result<(), String> {
+    let tool = registry
+        .get(tool_name)
+        .ok_or_else(|| "tool is not registered".to_owned())?;
+    let root = registry
+        .allowed_roots()
+        .first()
+        .ok_or_else(|| "no allowed root configured".to_owned())?;
+    let dir = root.join(format!(".vexelyn-probe-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let path = dir.join("probe.txt");
+    let path_string = path.to_string_lossy().to_string();
+    let dir_string = dir.to_string_lossy().to_string();
     let result = match operation {
-        "write" => std::fs::write(&file, b"vexelyn-probe")
-            .and_then(|_| std::fs::read(&file))
-            .map(|bytes| bytes == b"vexelyn-probe"),
-        "read" => std::fs::write(&file, b"vexelyn-probe")
-            .and_then(|_| std::fs::read(&file))
-            .map(|bytes| bytes == b"vexelyn-probe"),
-        "list" => std::fs::write(&file, b"x")
-            .and_then(|_| std::fs::read_dir(&root))
-            .map(|mut entries| entries.next().is_some()),
-        "delete" => std::fs::write(&file, b"x")
-            .and_then(|_| std::fs::remove_file(&file))
-            .map(|_| !file.exists()),
+        "write" => {
+            let write = tool
+                .invoke(serde_json::json!({"path": path_string, "content": "vexelyn-probe"}))
+                .await;
+            match write {
+                Ok(syntara_domain::tool::ToolOutcome::Success { .. }) => {
+                    std::fs::read_to_string(&path)
+                        .map(|value| value == "vexelyn-probe")
+                        .map_err(|error| error.to_string())
+                }
+                Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
+                Err(error) => Err(error.to_string()),
+            }
+        }
+        "read" => {
+            std::fs::write(&path, "vexelyn-probe").map_err(|error| error.to_string())?;
+            match tool.invoke(serde_json::json!({"path": path_string})).await {
+                Ok(syntara_domain::tool::ToolOutcome::Success { output, .. }) => {
+                    Ok(output.to_string().contains("vexelyn-probe"))
+                }
+                Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
+                Err(error) => Err(error.to_string()),
+            }
+        }
+        "list" => match tool.invoke(serde_json::json!({"path": dir_string})).await {
+            Ok(syntara_domain::tool::ToolOutcome::Success { .. }) => Ok(true),
+            Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
+            Err(error) => Err(error.to_string()),
+        },
+        "delete" => {
+            std::fs::write(&path, "x").map_err(|error| error.to_string())?;
+            match tool.invoke(serde_json::json!({"path": path_string})).await {
+                Ok(syntara_domain::tool::ToolOutcome::Success { .. }) => Ok(!path.exists()),
+                Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
+                Err(error) => Err(error.to_string()),
+            }
+        }
         _ => Ok(false),
     };
-    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&dir);
     match result {
         Ok(true) => Ok(()),
         Ok(false) => Err("unexpected filesystem probe result".to_owned()),
-        Err(error) => Err(error.to_string()),
+        Err(error) => Err(error),
     }
 }
 

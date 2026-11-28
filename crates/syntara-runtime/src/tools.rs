@@ -28,12 +28,14 @@ fn schema(properties: serde_json::Value, required: Vec<&str>) -> serde_json::Val
 
 pub struct ToolRegistry {
     tools: HashMap<String, Arc<dyn Tool>>,
+    allowed_roots: Vec<PathBuf>,
 }
 
 impl ToolRegistry {
     pub fn new() -> Self {
         Self {
             tools: HashMap::new(),
+            allowed_roots: Vec::new(),
         }
     }
 
@@ -43,6 +45,10 @@ impl ToolRegistry {
 
     pub fn get(&self, name: &str) -> Option<Arc<dyn Tool>> {
         self.tools.get(name).cloned()
+    }
+
+    pub fn allowed_roots(&self) -> &[PathBuf] {
+        &self.allowed_roots
     }
 
     pub fn descriptors(&self) -> Vec<ToolDescriptor> {
@@ -113,6 +119,7 @@ fn dirs_home() -> PathBuf {
 /// Build the native tool registry available to agents.
 pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
     let mut registry = ToolRegistry::new();
+    registry.allowed_roots = config.allowed_roots.clone();
     let roots = Arc::new(config.allowed_roots.clone());
     registry.register(Arc::new(FsListTool {
         roots: roots.clone(),

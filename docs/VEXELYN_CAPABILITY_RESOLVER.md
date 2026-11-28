@@ -113,3 +113,20 @@ The handler rejects agents outside the active workspace.
 - no fallback compatibility tests;
 - no browser E2E test for the Studio page;
 - no concurrency tests or retention policy.
+
+
+## Real-handler certification v1.6
+
+Filesystem certification now invokes the actual registered `fs.read`,
+`fs.write`, `fs.list` and `fs.delete` tools through `ToolRegistry`, inside a
+temporary directory under the registry's configured allowed root. The probe is
+cleaned up afterwards. It therefore exercises the real path confinement and
+tool handlers, not an independent OS write.
+
+Terminal and HTTP probes still use isolated OS/local-loopback operations rather
+than the registered shell/HTTP tools. Git, MCP and connectors have no functional
+verifier and remain non-verified.
+
+Permission, PolicyEngine and approval decisions are still enforced by
+`ToolExecutor`/AgentRuntime after the resolver; they are not yet folded into the
+capability decision response.
