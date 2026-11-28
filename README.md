@@ -66,7 +66,8 @@ authorized and executable — each a separate state. Filesystem, terminal, HTTP,
 Git, MCP and connector proofs now run through their real handlers, with
 fingerprint-bound 24h validity, explicit expiration and fail-closed behavior.
 Studio exposes verification, history and diagnostics; Chromium CDP tests cover
-navigation and the verify/history controls.
+navigation and the verify/history controls. Agents also get `web.search`
+(DuckDuckGo Lite) alongside `http.fetch` and the browser tools.
 
 See [VEXELYN_CAPABILITY_RESOLVER.md](docs/VEXELYN_CAPABILITY_RESOLVER.md) and
 [ECOSYSTEM_SECURITY_VERIFICATION.md](docs/ECOSYSTEM_SECURITY_VERIFICATION.md).

@@ -2198,4 +2198,27 @@ mod tests {
         assert_eq!(results[0]["url"], "https://example.com/docs");
         assert_eq!(results[0]["snippet"], "A short snippet.");
     }
+
+    #[tokio::test]
+    #[ignore = "live network"]
+    async fn live_web_search_returns_results() {
+        let tool = WebSearchTool {
+            allow_private: false,
+            max_bytes: 1_000_000,
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"query": "OpenAI API pricing", "limit": 3}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                assert!(
+                    output["results"]
+                        .as_array()
+                        .is_some_and(|rows| !rows.is_empty())
+                );
+            }
+            other => panic!("search failed: {other:?}"),
+        }
+    }
 }
