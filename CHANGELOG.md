@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Real Chromium API E2E
+
+### Added
+
+- Headless Chromium test loading a page from the real axum server and rendering
+  an authenticated capability API response.
 ## [Unreleased] — Connector functional proof
 
 ### Added

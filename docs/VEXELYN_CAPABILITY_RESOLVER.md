@@ -311,3 +311,11 @@ certification of every discovered MCP tool.
 policy/approval, records a fingerprint-bound 24h proof, and the diagnostics
 endpoint reports `verified=true` only while the fingerprint/expiry match.
 Disabled/consent states still take precedence; `executable` remains false.
+
+
+## Browser E2E v1.37
+
+`real_chromium_renders_capability_api_response` starts a real axum server, loads
+a page in headless Chromium, performs an authenticated same-origin capability
+API fetch, and asserts the DOM result. It does not click through the full Studio
+UI; it proves the browser/backend path.

@@ -3427,3 +3427,66 @@ async fn mcp_gateway_capability_is_certified_for_extensions() {
     assert_eq!(verified["decision"]["verified"], true);
     assert_eq!(verified["decision"]["verification_state"], "verified");
 }
+
+#[tokio::test]
+async fn real_chromium_renders_capability_api_response() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    let state = syntara_api::build_state(config).await.unwrap();
+    let token = state.token.clone();
+    let page = format!(
+        r#"<!doctype html><body>WAIT<script>
+fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}}}})
+ .then(r=>r.json()).then(d=>{{document.body.textContent='OK:'+d.extensions.length}})
+ .catch(e=>{{document.body.textContent='ERR:'+e}});
+</script></body>"#
+    );
+    let app = syntara_api::router(state).route(
+        "/e2e",
+        axum::routing::get(move || {
+            let page = page.clone();
+            async move { axum::response::Html(page) }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let dom_path = dir.path().join("dom.html");
+    let stdout = std::fs::File::create(&dom_path).unwrap();
+    let mut child = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--virtual-time-budget=4000",
+            "--dump-dom",
+            &format!("http://{address}/e2e"),
+        ])
+        .stdout(stdout)
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    let _ = tokio::time::timeout(std::time::Duration::from_secs(10), child.wait()).await;
+    let _ = child.kill().await;
+    let dom = std::fs::read_to_string(&dom_path).unwrap_or_default();
+    assert!(
+        dom.contains("OK:0"),
+        "browser did not render API result: {dom}"
+    );
+}
