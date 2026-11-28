@@ -3304,4 +3304,25 @@ async fn mcp_tool_verification_records_functional_proof() {
     assert_eq!(echo["verified"], true);
     assert_eq!(echo["state"], "verified");
     assert_eq!(echo["executable"], false);
+    sqlx::query("UPDATE ecosystem_capability_history SET expires_at = '2000-01-01T00:00:00Z' WHERE capability = ?")
+        .bind(format!("mcp.{id}.echo"))
+        .execute(state.db.pool())
+        .await
+        .unwrap();
+    let (_, expired) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/mcp/servers/{id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    let echo = expired["capabilities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|cap| cap["tool"] == "echo")
+        .unwrap();
+    assert_eq!(echo["verified"], false);
+    assert_eq!(echo["state"], "expired");
 }

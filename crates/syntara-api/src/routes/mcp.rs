@@ -323,25 +323,30 @@ async fn capabilities(
                 &capability,
             )
             .await?;
-        let verified = history.first().is_some_and(|entry| {
-            entry["state"] == "verified"
-                && entry["fingerprint"] == fingerprint
-                && entry["expires_at"]
+        let matching = history.first().is_some_and(|entry| {
+            entry["state"] == "verified" && entry["fingerprint"] == fingerprint
+        });
+        let proof_expired = matching
+            && !history.first().is_some_and(|entry| {
+                entry["expires_at"]
                     .as_str()
                     .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
                     .is_some_and(|value| value > chrono::Utc::now())
-        });
+            });
+        let verified = matching && !proof_expired;
         tools.push(serde_json::json!({
             "tool": tool.name,
             "capability": capability,
             "discovered": true,
             "schema_fingerprint": fingerprint,
             "verified": verified,
-            "state": if verified { "verified" } else if connected { "unknown" } else { "requires_user_action" },
+            "state": if verified { "verified" } else if proof_expired { "expired" } else if connected { "unknown" } else { "requires_user_action" },
             "executable": false,
             "history_entries": history.len(),
             "reason": if verified {
                 "functional MCP probe succeeded; policy/approval still required"
+            } else if proof_expired {
+                "functional MCP proof expired; re-verification required"
             } else if connected {
                 "discovered MCP tool is not functionally certified"
             } else {

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — Expired MCP proof reporting
+
+### Added
+
+- MCP capability diagnostics report expired functional proofs distinctly.
 ## [Unreleased] — MCP functional verification
 
 ### Added

@@ -283,3 +283,7 @@ under PolicyEngine/approval, then records a 24h functional proof bound to the
 tool schema fingerprint. The capabilities endpoint reports `verified=true` only
 while fingerprint/expiry match; `executable` stays false because execution
 still requires policy/approval.
+
+
+Expired MCP proofs are reported as `state=expired`, `verified=false`, with a
+re-verification reason; test coverage extends the functional-proof test.
