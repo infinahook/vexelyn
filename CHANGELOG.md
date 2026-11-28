@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP success audit
+
+### Added
+
+- Successful MCP calls emit an `mcp.call_completed` audit event without
+  arguments or secrets.
 ## [Unreleased] — MCP schema-change test
 
 ### Added

@@ -205,6 +205,17 @@ async fn call(
         };
     }
     let result = result?;
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "mcp.call_completed",
+            "agent",
+            "mcp.call",
+            Some(&id),
+            Some("completed"),
+            serde_json::json!({"tool": request.tool}),
+        )
+        .await?;
     Ok(Json(serde_json::json!({ "result": result })))
 }
 
