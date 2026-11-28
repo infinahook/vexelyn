@@ -516,6 +516,7 @@ pub fn native_registry(
     let mut registry = ToolRegistry::new();
     registry.allowed_roots = config.allowed_roots.clone();
     let roots = Arc::new(config.allowed_roots.clone());
+    let config_vault = vault.clone();
     for operation in [
         "status",
         "diff",
@@ -551,6 +552,13 @@ pub fn native_registry(
         roots,
         timeout: config.shell_timeout,
         max_bytes: config.max_read_bytes,
+    }));
+    registry.register(Arc::new(ResearchGatherTool {
+        db: db.clone(),
+        vault: config_vault.clone(),
+        searxng_url: config.searxng_url.clone(),
+        allow_private: config.allow_private_http,
+        max_bytes: config.max_http_bytes,
     }));
     registry.register(Arc::new(WebOpenTool {
         allow_private: config.allow_private_http,
@@ -1680,13 +1688,6 @@ impl Tool for WebSearchTool {
             .and_then(|value| value.as_u64())
             .unwrap_or(5)
             .clamp(1, 10) as usize;
-        let Some(vault) = &self.vault else {
-            return Ok(tool_failure(
-                "DeepSeek search is unavailable: Vault is not configured",
-                false,
-                started,
-            ));
-        };
         if let Some(searxng) = &self.searxng_url {
             match search_searxng(searxng, &query, limit, self.allow_private, self.max_bytes).await {
                 Ok(results) => {
@@ -1703,6 +1704,13 @@ impl Tool for WebSearchTool {
                 Err(error) => tracing::warn!(%error, "SearXNG search failed; trying DeepSeek"),
             }
         }
+        let Some(vault) = &self.vault else {
+            return Ok(tool_failure(
+                "DeepSeek search is unavailable: Vault is not configured",
+                false,
+                started,
+            ));
+        };
         let Some((base, key)) = deepseek_search_credentials(&self.db, vault).await else {
             return Ok(tool_failure(
                 "DeepSeek Search API key unavailable; unlock the Vault and configure a DeepSeek provider",
@@ -1881,6 +1889,141 @@ async fn deepseek_search_credentials(
         return Some((format!("{}://{host}{port}/v1/tools", parsed.scheme()), key));
     }
     None
+}
+
+pub struct ResearchGatherTool {
+    db: Database,
+    vault: Option<Arc<VaultService>>,
+    searxng_url: Option<String>,
+    allow_private: bool,
+    max_bytes: usize,
+}
+
+#[async_trait]
+impl Tool for ResearchGatherTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-research-gather"))
+    }
+    fn name(&self) -> &str {
+        "research.gather"
+    }
+    fn description(&self) -> &str {
+        "Run a bounded multi-query web search, deduplicate sources and read the top pages for deep-research evidence."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "queries": {"type": "array", "items": {"type": "string"}},
+                "open_pages": {"type": "integer"},
+                "limit": {"type": "integer"},
+            }),
+            vec!["queries"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let Some(queries) = arguments.get("queries").and_then(|value| value.as_array()) else {
+            return Ok(tool_failure("queries must be an array", false, started));
+        };
+        let queries = queries
+            .iter()
+            .filter_map(|value| value.as_str())
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .take(5)
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+        if queries.is_empty() {
+            return Ok(tool_failure(
+                "at least one query is required",
+                false,
+                started,
+            ));
+        }
+        let limit = arguments
+            .get("limit")
+            .and_then(|value| value.as_u64())
+            .unwrap_or(5)
+            .clamp(1, 10) as usize;
+        let open_pages = arguments
+            .get("open_pages")
+            .and_then(|value| value.as_u64())
+            .unwrap_or(3)
+            .clamp(0, 5) as usize;
+        let mut sources: Vec<serde_json::Value> = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        let mut failures: Vec<String> = Vec::new();
+        for query in &queries {
+            let tool = WebSearchTool {
+                db: self.db.clone(),
+                vault: self.vault.clone(),
+                searxng_url: self.searxng_url.clone(),
+                allow_private: self.allow_private,
+                max_bytes: self.max_bytes,
+            };
+            match tool
+                .invoke(serde_json::json!({"query": query, "limit": limit}))
+                .await
+            {
+                Ok(ToolOutcome::Success { output, .. }) => {
+                    if let Some(results) = output.get("results").and_then(|value| value.as_array())
+                    {
+                        for result in results {
+                            let Some(url) = result.get("url").and_then(|value| value.as_str())
+                            else {
+                                continue;
+                            };
+                            if !seen.insert(url.to_owned()) {
+                                continue;
+                            }
+                            let mut source = result.clone();
+                            source["query"] = serde_json::json!(query);
+                            sources.push(source);
+                        }
+                    }
+                }
+                Ok(ToolOutcome::Failure { error, .. }) => {
+                    failures.push(format!("{query}: {error}"))
+                }
+                _ => failures.push(format!("{query}: search failed")),
+            }
+        }
+        sources.truncate(20);
+        for source in sources.iter_mut().take(open_pages) {
+            let Some(url) = source.get("url").and_then(|value| value.as_str()) else {
+                continue;
+            };
+            if let Ok(page) = fetch_readable_page(url, self.allow_private, self.max_bytes).await {
+                source["text"] =
+                    serde_json::json!(page.text.chars().take(2_000).collect::<String>());
+                source["page_status"] = serde_json::json!(page.status);
+            }
+        }
+        if sources.is_empty() {
+            return Ok(tool_failure(
+                format!("no sources found: {}", failures.join("; ")),
+                true,
+                started,
+            ));
+        }
+        Ok(tool_success(
+            serde_json::json!({
+                "queries": queries,
+                "sources": sources,
+                "failures": failures,
+                "opened_pages": open_pages,
+            }),
+            started,
+            false,
+        ))
+    }
 }
 
 pub struct WebOpenTool {
@@ -3072,5 +3215,65 @@ mod tests {
         assert_eq!(summary["columns"][1]["count"], 2);
         assert_eq!(summary["columns"][1]["sum"], 40.0);
         assert_eq!(summary["columns"][1]["max"], 30.0);
+    }
+
+    #[tokio::test]
+    async fn research_gather_searches_and_reads_sources() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            for _ in 0..2 {
+                let (mut socket, _) = listener.accept().await.unwrap();
+                let mut request = [0u8; 4096];
+                let size = socket.read(&mut request).await.unwrap();
+                let request = String::from_utf8_lossy(&request[..size]);
+                let (content_type, body) = if request.contains("/search") {
+                    (
+                        "application/json",
+                        format!(
+                            r#"{{"results":[{{"title":"Page","url":"http://{address}/page","content":"Snippet"}}]}}"#
+                        ),
+                    )
+                } else {
+                    (
+                        "text/html",
+                        "<html><title>Page</title><body>Evidence text</body></html>".to_owned(),
+                    )
+                };
+                let response = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = socket.write_all(response.as_bytes()).await;
+            }
+        });
+        let db_path =
+            std::env::temp_dir().join(format!("syntara-research-{}.db", uuid::Uuid::now_v7()));
+        let db = Database::connect(&db_path).await.unwrap();
+        let tool = ResearchGatherTool {
+            db,
+            vault: None,
+            searxng_url: Some(format!("http://{address}")),
+            allow_private: true,
+            max_bytes: 100_000,
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"queries":["needle"],"open_pages":1}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                assert_eq!(output["sources"][0]["title"], "Page");
+                assert!(
+                    output["sources"][0]["text"]
+                        .as_str()
+                        .unwrap()
+                        .contains("Evidence text")
+                );
+            }
+            other => panic!("research failed: {other:?}"),
+        }
+        let _ = std::fs::remove_file(db_path);
     }
 }

@@ -44,6 +44,15 @@ prompt. The existing conversation, branch, attachment, edit/regenerate and
 streaming paths are unchanged.
 
 
+## Deep research gathering
+
+`research.gather` accepts up to five complementary queries, runs them through the
+same search providers, deduplicates by URL, and reads the top pages with the
+SSRF-safe extractor. The research chat mode instructs the model to use it, compare
+sources, report contradictions and cite only consulted URLs. The execution state
+(including this tool's sources) is exposed through `GET /research/{id}` and the
+Studio research panel.
+
 ## Deterministic calculation
 
 `math.calculate` evaluates arithmetic, powers and basic functions without a

@@ -477,6 +477,7 @@ fn default_tools() -> Vec<String> {
         "web.find".to_owned(),
         "math.calculate".to_owned(),
         "data.csv_summary".to_owned(),
+        "research.gather".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),
