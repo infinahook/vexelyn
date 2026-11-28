@@ -411,9 +411,10 @@ function renderBranchBar() {
   if (!state.chat.conversationId || !branches.length) return '';
   const options = branches.map((b) => `<option value="${esc(b.id)}" ${b.id === state.chat.branchId ? 'selected' : ''}>${b.parent_branch_id ? 'Bifurcation' : 'Initiale'} · ${shortId(b.id)}${b.archived ? ' (archivée)' : ''}</option>`).join('');
   const active = branches.find((b) => b.id === state.chat.branchId);
+  const variantCount = active?.fork_message_id ? branches.filter((b) => b.fork_message_id === active.fork_message_id).length : 0;
   return `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border);gap:8px">
     <span class="badge">Branche</span><select class="select" id="chat-branch" style="max-width:300px" onchange="S.changeBranch(this.value)" ${state.chat.branchBusy ? 'disabled' : ''}>${options}</select>
-    <span class="small muted">${branches.length} branche(s)${active?.parent_branch_id ? ' · dérivée de ' + shortId(active.parent_branch_id) : ''}</span>
+    <span class="small muted">${branches.length} branche(s)${variantCount > 1 ? ` · ${variantCount} variantes` : ''}${active?.parent_branch_id ? ' · dérivée de ' + shortId(active.parent_branch_id) : ''}</span>
     <div class="spacer"></div>
     ${active && !active.archived ? `<button class="btn small" onclick="S.archiveBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Archiver</button>` : ''}
     ${active?.archived ? `<button class="btn small" onclick="S.restoreBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Restaurer</button>` : ''}

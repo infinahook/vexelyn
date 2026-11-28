@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.2 installed. v0.39.8 local branch adds a Studio branch bar, switching, archive/restore and fork comparison. Response variants, deletion cleanup, E2E and restart tests remain pending.
+Status: v0.39.7 installed (prior explicit request). v0.39.9 local branch makes regeneration fork a new branch and preserves prior responses. Provider-backed variant tests, multimodal regeneration, deletion cleanup and E2E remain pending.
 
 Changes in this branch:
 

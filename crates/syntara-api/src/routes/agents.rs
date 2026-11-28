@@ -1149,7 +1149,14 @@ async fn regenerate_response(
             "conversation belongs to another workspace",
         ));
     }
-    let messages = state.db.list_messages(&conversation.id, 500).await?;
+    let active_branch_id = conversation
+        .active_branch_id
+        .clone()
+        .ok_or_else(|| ApiError::conflict("conversation has no active branch"))?;
+    let messages = state
+        .db
+        .list_messages_for_branch(conversation.id.as_str(), &active_branch_id)
+        .await?;
     let Some(assistant_index) = messages
         .iter()
         .rposition(|message| message.role == MessageRole::Assistant)
@@ -1167,10 +1174,31 @@ async fn regenerate_response(
         ));
     };
     let user_message = messages[user_index].clone();
-    for message in &messages[assistant_index..] {
-        state.db.delete_message(&message.id).await?;
+    let new_branch_id = format!("branch-{}", uuid::Uuid::now_v7());
+    state
+        .db
+        .create_branch(&syntara_store::BranchRecord {
+            id: new_branch_id.clone(),
+            conversation_id: conversation.id.to_string(),
+            parent_branch_id: Some(active_branch_id.clone()),
+            fork_message_id: Some(user_message.id.to_string()),
+            archived: false,
+            created_at: Utc::now(),
+            updated_at: Utc::now(),
+        })
+        .await?;
+    for prior in &messages[..=user_index] {
+        let mut copy = prior.clone();
+        copy.id = MessageId::new();
+        copy.branch_id = Some(new_branch_id.clone());
+        copy.parent_message_id = Some(prior.id.to_string());
+        copy.created_at = Utc::now();
+        state.db.insert_message(&copy).await?;
     }
-    cleanup_message_attachments(&state, vec![user_message.id.to_string()]).await?;
+    state
+        .db
+        .set_active_branch(conversation.id.as_str(), &new_branch_id)
+        .await?;
     let history: Vec<ChatMessage> = messages[..user_index]
         .iter()
         .filter_map(|message| match message.role {
@@ -1212,6 +1240,7 @@ async fn regenerate_response(
             return Ok(Json(serde_json::json!({
                 "status": "failed",
                 "conversation_id": conversation.id,
+                "branch_id": new_branch_id,
                 "execution_id": execution_id,
                 "error": error,
             })));
@@ -1227,12 +1256,13 @@ async fn regenerate_response(
             metadata: serde_json::json!({
                 "execution_id": execution_id,
                 "regenerated": true,
+                "variant": true,
                 "provider_id": conversation.provider_id,
                 "model": conversation.model,
             }),
-            branch_id: conversation.active_branch_id.clone(),
-            parent_message_id: None,
-            version_of_message_id: None,
+            branch_id: Some(new_branch_id.clone()),
+            parent_message_id: Some(user_message.id.to_string()),
+            version_of_message_id: Some(user_message.id.to_string()),
             created_at: Utc::now(),
         })
         .await?;
@@ -1240,6 +1270,7 @@ async fn regenerate_response(
     Ok(Json(serde_json::json!({
         "status": status,
         "conversation_id": conversation.id,
+        "branch_id": new_branch_id,
         "execution_id": execution_id,
         "content": content,
     })))

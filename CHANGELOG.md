@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.39.9] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Regeneration no longer deletes the previous assistant response.
+- A regeneration creates a new branch forked at the originating user message,
+  copies the prior branch history and inserts the new response into that branch.
+- The previous branch and its response remain accessible through the branch bar.
+- Studio shows a variant count when multiple branches share a fork message.
+- Continuation uses the active branch, so selecting an earlier variant changes
+  the context used by subsequent messages.
+
+### Limitations
+
+- No deterministic provider-backed test of two completed regenerated variants;
+  without a provider, regeneration creates the branch but no assistant message.
+- Regeneration does not reconstruct image/document payloads.
+- No pre-0006 migration test or browser E2E.
+- Branch deletion still leaves messages.
+- DOCX/XLSX/PPTX/OCR absent.
 ## [0.39.8] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
