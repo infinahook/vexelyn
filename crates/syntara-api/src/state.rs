@@ -163,7 +163,8 @@ pub async fn build_state_with_workspace(
             .worker_loop(std::time::Duration::from_secs(10))
             .await;
     });
-    let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
+    let mut tool_registry: ToolRegistry =
+        native_registry(tool_config, db.clone(), Some(vault.clone()));
     for tool in syntara_world::browser::tools(browser.clone()) {
         tool_registry.register(tool);
     }

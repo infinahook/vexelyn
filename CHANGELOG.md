@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — DeepSeek web search
+
+### Changed
+
+- `web.search` now uses the DeepSeek Search API and the Vault-backed DeepSeek
+  provider key; the DuckDuckGo implementation was removed.
+
 ## [Unreleased] — Studio verify click E2E
 
 ### Fixed

@@ -12,9 +12,10 @@ use syntara_domain::memory::{
     Memory, MemoryKind, MemoryQuery, MemoryStatus, Provenance, TrustLevel,
 };
 use syntara_domain::policy::{ActionRequest, Approval, PolicyDecision, RiskLevel};
+use syntara_domain::provider::ProviderKind;
 use syntara_domain::tool::{ToolDescriptor, ToolOutcome, ToolSource};
 use syntara_store::Database;
-use syntara_trust::{ApprovalService, AuditService, PolicyEngineService};
+use syntara_trust::{ApprovalService, AuditService, PolicyEngineService, VaultService};
 use tokio::io::AsyncReadExt;
 
 fn schema(properties: serde_json::Value, required: Vec<&str>) -> serde_json::Value {
@@ -505,7 +506,11 @@ fn git_paths(arguments: &serde_json::Value, roots: &[PathBuf]) -> Result<Vec<Str
     Ok(paths)
 }
 
-pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
+pub fn native_registry(
+    config: NativeToolConfig,
+    db: Database,
+    vault: Option<Arc<VaultService>>,
+) -> ToolRegistry {
     let mut registry = ToolRegistry::new();
     registry.allowed_roots = config.allowed_roots.clone();
     let roots = Arc::new(config.allowed_roots.clone());
@@ -558,7 +563,8 @@ pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
         idempotent: false,
     }));
     registry.register(Arc::new(WebSearchTool {
-        allow_private: config.allow_private_http,
+        db: db.clone(),
+        vault,
         max_bytes: config.max_http_bytes,
     }));
     registry.register(Arc::new(AgentMessageTool {
@@ -1163,7 +1169,8 @@ impl Tool for ShellTool {
 }
 
 pub struct WebSearchTool {
-    allow_private: bool,
+    db: Database,
+    vault: Option<Arc<VaultService>>,
     max_bytes: usize,
 }
 
@@ -1177,7 +1184,7 @@ impl Tool for WebSearchTool {
         "web.search"
     }
     fn description(&self) -> &str {
-        "Search the public web through DuckDuckGo Lite and return titles, URLs and snippets."
+        "Search the public web through the DeepSeek Search API and return titles, URLs and summaries."
     }
     fn parameters(&self) -> serde_json::Value {
         schema(
@@ -1206,20 +1213,36 @@ impl Tool for WebSearchTool {
             .and_then(|value| value.as_u64())
             .unwrap_or(5)
             .clamp(1, 10) as usize;
-        let url = {
-            let mut form = url::form_urlencoded::Serializer::new(String::new());
-            form.append_pair("q", query.trim());
-            format!("https://lite.duckduckgo.com/lite/?{}", form.finish())
+        let Some(vault) = &self.vault else {
+            return Ok(tool_failure(
+                "DeepSeek search is unavailable: Vault is not configured",
+                false,
+                started,
+            ));
         };
-        let (client, parsed) = match build_pinned_client(&url, self.allow_private).await {
+        let Some((base, key)) = deepseek_search_credentials(&self.db, vault).await else {
+            return Ok(tool_failure(
+                "DeepSeek Search API key unavailable; unlock the Vault and configure a DeepSeek provider",
+                false,
+                started,
+            ));
+        };
+        let url = format!("{base}/search");
+        let (client, parsed) = match build_pinned_client(&url, false).await {
             Ok(value) => value,
             Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
-        let request = client
-            .get(parsed)
-            .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) VEXELYN/0.39")
-            .header("Accept-Language", "en-US,en;q=0.8");
-        let response = match request.send().await {
+        let response = match client
+            .post(parsed)
+            .bearer_auth(&key)
+            .json(&serde_json::json!({
+                "query": query,
+                "count": limit,
+                "need_content": false,
+            }))
+            .send()
+            .await
+        {
             Ok(response) => response,
             Err(error) => {
                 return Ok(tool_failure(
@@ -1230,138 +1253,95 @@ impl Tool for WebSearchTool {
             }
         };
         if !response.status().is_success() {
+            let status = response.status();
+            let body = response.text().await.unwrap_or_default();
+            let snippet: String = body.chars().take(300).collect();
             return Ok(tool_failure(
-                format!("search provider returned HTTP {}", response.status()),
-                true,
+                format!("DeepSeek Search API returned HTTP {status}: {snippet}"),
+                status.is_server_error() || status.as_u16() == 429,
                 started,
             ));
         }
-        let mut bytes = Vec::new();
-        let mut stream = response.bytes_stream();
-        use futures::StreamExt;
-        let mut truncated = false;
-        while let Some(chunk) = stream.next().await {
-            let chunk = match chunk {
-                Ok(chunk) => chunk,
-                Err(error) => return Ok(tool_failure(error.to_string(), true, started)),
-            };
-            if bytes.len() + chunk.len() > self.max_bytes {
-                let room = self.max_bytes.saturating_sub(bytes.len());
-                bytes.extend_from_slice(&chunk[..room]);
-                truncated = true;
-                break;
+        let bytes = match response.bytes().await {
+            Ok(bytes) => bytes,
+            Err(error) => return Ok(tool_failure(error.to_string(), true, started)),
+        };
+        if bytes.len() > self.max_bytes {
+            return Ok(tool_failure("search response too large", false, started));
+        }
+        let value: serde_json::Value = match serde_json::from_slice(&bytes) {
+            Ok(value) => value,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("invalid search response: {error}"),
+                    true,
+                    started,
+                ));
             }
-            bytes.extend_from_slice(&chunk);
-        }
-        let html = String::from_utf8_lossy(&bytes);
-        let results = parse_ddg_lite(&html, limit);
-        if results.is_empty() {
-            return Ok(tool_failure("no search results returned", true, started));
-        }
+        };
+        let results = value
+            .get("results")
+            .and_then(|results| results.as_array())
+            .map(|results| {
+                results
+                    .iter()
+                    .take(limit)
+                    .filter_map(|row| {
+                        let url = row.get("url")?.as_str()?;
+                        Some(serde_json::json!({
+                            "title": row.get("title").and_then(|v| v.as_str()).unwrap_or(url),
+                            "url": url,
+                            "snippet": row.get("snippet").and_then(|v| v.as_str()),
+                            "summary": row.get("summary").and_then(|v| v.as_str()),
+                            "date": row.get("date").and_then(|v| v.as_str()),
+                        }))
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
         Ok(tool_success(
             serde_json::json!({
                 "query": query,
-                "source": "duckduckgo-lite",
+                "source": "deepseek-search-api",
                 "results": results,
             }),
             started,
-            truncated,
+            false,
         ))
     }
 }
 
-fn parse_ddg_lite(html: &str, limit: usize) -> Vec<serde_json::Value> {
-    let marker = "class='result-link'";
-    let snippet_marker = "class='result-snippet'";
-    let mut offset = 0;
-    let mut results = Vec::new();
-    while results.len() < limit {
-        let Some(found) = html[offset..].find(marker) else {
-            break;
-        };
-        let anchor = offset + found;
-        let Some(href_start) = html[..anchor].rfind("href=\"") else {
-            break;
-        };
-        let href_start = href_start + 6;
-        let Some(href_len) = html[href_start..].find('"') else {
-            break;
-        };
-        let href = &html[href_start..href_start + href_len];
-        let Some(title_open) = html[anchor..].find('>') else {
-            break;
-        };
-        let title_start = anchor + title_open + 1;
-        let Some(title_len) = html[title_start..].find("</a>") else {
-            break;
-        };
-        let title = strip_html(&html[title_start..title_start + title_len]);
-        let after = title_start + title_len + 4;
-        let snippet = if let Some(found) = html[after..].find(snippet_marker) {
-            let start = after + found;
-            if let Some(open) = html[start..].find('>') {
-                let body = start + open + 1;
-                if let Some(end) = html[body..].find("</td>") {
-                    strip_html(&html[body..body + end])
-                } else {
-                    String::new()
-                }
-            } else {
-                String::new()
-            }
-        } else {
-            String::new()
-        };
-        if !title.is_empty() {
-            results.push(serde_json::json!({
-                "title": title,
-                "url": decode_ddg_href(href),
-                "snippet": snippet,
-            }));
+async fn deepseek_search_credentials(
+    db: &Database,
+    vault: &VaultService,
+) -> Option<(String, String)> {
+    let records = db.list_providers().await.ok()?;
+    for record in records {
+        if !record.enabled || record.kind != ProviderKind::DeepSeek {
+            continue;
         }
-        offset = after;
+        let Some(reference) = record.api_key_ref.as_deref() else {
+            continue;
+        };
+        let id = reference.trim_start_matches("vault://");
+        let key = vault
+            .reveal(
+                &syntara_domain::ids::VaultItemId::from(id),
+                "web-search",
+                "DeepSeek web search",
+            )
+            .await
+            .ok()?
+            .to_string();
+        let parsed = url::Url::parse(&record.base_url).ok()?;
+        let host = parsed.host_str()?;
+        let port = parsed
+            .port()
+            .map(|port| format!(":{port}"))
+            .unwrap_or_default();
+        return Some((format!("{}://{host}{port}/v1/tools", parsed.scheme()), key));
     }
-    results
-}
-
-fn decode_ddg_href(href: &str) -> String {
-    let absolute = if href.starts_with("//") {
-        format!("https:{href}")
-    } else {
-        href.to_owned()
-    };
-    let Ok(url) = url::Url::parse(&absolute) else {
-        return absolute;
-    };
-    for (key, value) in url.query_pairs() {
-        if key == "uddg" {
-            return value.into_owned();
-        }
-    }
-    absolute
-}
-
-fn strip_html(input: &str) -> String {
-    let mut output = String::new();
-    let mut in_tag = false;
-    for character in input.chars() {
-        match character {
-            '<' => in_tag = true,
-            '>' => in_tag = false,
-            _ if !in_tag => output.push(character),
-            _ => {}
-        }
-    }
-    output
-        .replace("&amp;", "&")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"")
-        .replace("&#x27;", "'")
-        .replace("&#39;", "'")
-        .replace("&nbsp;", " ")
-        .trim()
-        .to_owned()
+    None
 }
 
 pub struct HttpFetchTool {
@@ -2184,41 +2164,5 @@ mod tests {
         let result = safe_path(std::slice::from_ref(&root), ".ssh/id_ed25519");
         assert!(result.is_err());
         let _ = std::fs::remove_dir_all(root);
-    }
-
-    #[test]
-    fn parses_duckduckgo_lite_results() {
-        let html = r#"
-        <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2Fdocs&amp;rut=x" class='result-link'>Example docs</a>
-        <td class='result-snippet'>A short <b>snippet</b>.</td>
-        "#;
-        let results = parse_ddg_lite(html, 5);
-        assert_eq!(results.len(), 1);
-        assert_eq!(results[0]["title"], "Example docs");
-        assert_eq!(results[0]["url"], "https://example.com/docs");
-        assert_eq!(results[0]["snippet"], "A short snippet.");
-    }
-
-    #[tokio::test]
-    #[ignore = "live network"]
-    async fn live_web_search_returns_results() {
-        let tool = WebSearchTool {
-            allow_private: false,
-            max_bytes: 1_000_000,
-        };
-        let outcome = tool
-            .invoke(serde_json::json!({"query": "OpenAI API pricing", "limit": 3}))
-            .await
-            .unwrap();
-        match outcome {
-            ToolOutcome::Success { output, .. } => {
-                assert!(
-                    output["results"]
-                        .as_array()
-                        .is_some_and(|rows| !rows.is_empty())
-                );
-            }
-            other => panic!("search failed: {other:?}"),
-        }
     }
 }
