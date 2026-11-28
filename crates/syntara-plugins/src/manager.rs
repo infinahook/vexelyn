@@ -215,7 +215,11 @@ impl PluginManager {
         Ok(())
     }
 
-    async fn verify_signature(&self, checksum: &str, encoded: &str) -> Result<String> {
+    pub async fn verify_external(&self, message: &[u8], encoded: &str) -> Result<String> {
+        self.verify_detached(message, encoded).await
+    }
+
+    async fn verify_detached(&self, message: &[u8], encoded: &str) -> Result<String> {
         let raw = base64::engine::general_purpose::STANDARD
             .decode(encoded)
             .map_err(|_| SyntaraError::Validation("plugin.sig is not valid base64".to_owned()))?;
@@ -235,7 +239,7 @@ impl PluginManager {
                 .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
             let verifying = VerifyingKey::from_bytes(&array)
                 .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
-            if verifying.verify(checksum.as_bytes(), &signature).is_ok() {
+            if verifying.verify(message, &signature).is_ok() {
                 return Ok(key.clone());
             }
         }
@@ -273,7 +277,9 @@ impl PluginManager {
         let signature_path = source.join("plugin.sig");
         let (signed, signer) = if signature_path.exists() {
             let signature = std::fs::read_to_string(&signature_path)?;
-            let signer = self.verify_signature(&checksum, signature.trim()).await?;
+            let signer = self
+                .verify_detached(checksum.as_bytes(), signature.trim())
+                .await?;
             (true, Some(signer))
         } else {
             (false, None)

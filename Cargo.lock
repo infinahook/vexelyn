@@ -2756,7 +2756,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-api"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -2796,7 +2796,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-automation"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2817,7 +2817,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-cli"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2840,7 +2840,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-connectors"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2864,7 +2864,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-desktop"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "syntara-domain",
@@ -2872,7 +2872,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-domain"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2891,7 +2891,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-mcp"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2910,7 +2910,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-notify"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "chrono",
  "lettre",
@@ -2928,7 +2928,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-plugins"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2955,7 +2955,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-runtime"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -2979,7 +2979,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-server"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -2993,7 +2993,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-store"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "chrono",
  "hex",
@@ -3011,7 +3011,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-trust"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "argon2",
  "async-trait",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "syntara-world"
-version = "0.18.0"
+version = "0.19.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",

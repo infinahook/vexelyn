@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.18.0  
+**Version:** 0.19.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -42,7 +42,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Backup & restore | INTEGRATED/TESTED | `syntara backup`, read-only integrity validation, pre-restore safety copy, atomic replace, service restart and health check |
 | Connectors | INTEGRATED/TESTED | explicit HTTP registry, Vault auth, SSRF-safe request/test, OAuth 2.0/PKCE callback, token refresh; mock OAuth test |
 | Plugins | INTEGRATED/TESTED | local manifest, checksum, copied files, Ed25519 signatures + trusted keys, bubblewrap sandbox, MCP stdio, enable/start/call |
-| Marketplace | INTEGRATED/TESTED | local + remote catalogue, SHA-256 archive check, bounded extraction, signature/trust required |
+| Marketplace | INTEGRATED/TESTED | local + remote catalogue, mandatory Ed25519 catalog header, SHA-256 archive check, bounded extraction, plugin trust |
 | Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
 
 ## Partial
@@ -68,7 +68,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
 - MCP resources/prompts and mutating MCP tools (server is read-only).
-- Marketplace revocation lists and a signed catalog index.
+- Marketplace revocation lists (catalog signing is implemented).
 - Voice.
 - Bounded parallel mission scheduler and automatic rollback.
 - AppImage/RPM packages and Windows/macOS builds.
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 74 tests (71 run by default, 3 live browser/computer/container tests ignored in CI).
+last run. Current suite: 76 tests (73 run by default, 3 live browser/computer/container tests ignored in CI).
 
 ## Known operational constraints
 

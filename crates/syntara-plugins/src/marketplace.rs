@@ -156,6 +156,16 @@ impl MarketplaceManager {
                 response.status()
             )));
         }
+        let signature = response
+            .headers()
+            .get("x-syntara-signature")
+            .and_then(|value| value.to_str().ok())
+            .map(str::to_owned)
+            .ok_or_else(|| {
+                SyntaraError::Forbidden(
+                    "remote catalog requires an X-Syntara-Signature header".to_owned(),
+                )
+            })?;
         let bytes = response
             .bytes()
             .await
@@ -163,6 +173,12 @@ impl MarketplaceManager {
         if bytes.len() > MAX_CATALOG_BYTES {
             return Err(SyntaraError::Validation("catalog exceeds 1 MiB".to_owned()));
         }
+        self.plugins
+            .verify_external(&bytes, signature.trim())
+            .await
+            .map_err(|error| {
+                SyntaraError::Forbidden(format!("catalog signature rejected: {error}"))
+            })?;
         let value: serde_json::Value = serde_json::from_slice(&bytes)
             .map_err(|error| SyntaraError::Validation(format!("invalid catalog JSON: {error}")))?;
         let raw_entries = value

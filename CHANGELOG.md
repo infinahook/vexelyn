@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.19.0] — 2026-11-28
+
+### Added
+
+- Remote catalog signature requirement: raw catalog bytes must carry
+  `X-Syntara-Signature`, an Ed25519 signature by a trusted plugin key.
+- Catalog signature verification before JSON parsing or installation.
+- Tests for trusted signed catalog and missing-signature rejection.
+
+### Limitations
+
+- No catalog revocation list or key rotation.
+- Signature header is transport metadata; TLS is still required for privacy.
+
+### Tests
+
+- 76 tests total: 73 run by default, 3 ignored live tests.
+
 ## [0.18.0] — 2026-11-28
 
 ### Added

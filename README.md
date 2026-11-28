@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.18.0 — remote marketplace release.** The core vertical slice works and is tested:
+**v0.19.0 — signed catalog release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -64,8 +64,9 @@ simulated.
   declared permissions, **bubblewrap sandbox** (no network unless granted,
   filesystem read-only unless granted), explicit enable/start and
   approval-gated `plugin.call`, Ed25519 signatures, trusted publisher keys and
-  a local and remote signed marketplace catalogue with archive checksum,
-  extraction limits and plugin-signature verification.
+  a local and remote marketplace catalogue; remote catalogs require an Ed25519
+  signature header, archives are checksummed/bounded and plugin signatures are
+  verified.
 - **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
   Vault-backed auth, SSRF-safe requests, OAuth 2.0 + PKCE authorization and
   callback, token refresh, test and request API/Studio.
@@ -146,8 +147,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.18.0_amd64.deb`
-- `syntara-0.18.0-linux-x86_64.tar.gz`
+- `syntara_0.19.0_amd64.deb`
+- `syntara-0.19.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>
