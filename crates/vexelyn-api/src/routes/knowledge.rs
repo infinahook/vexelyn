@@ -112,6 +112,7 @@ async fn memory_search(
     let hits = state
         .db
         .search_memories(&MemoryQuery {
+            workspace_id: state.workspace.id.clone(),
             text: query.q,
             kinds: Vec::new(),
             tags: Vec::new(),

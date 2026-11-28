@@ -3838,6 +3838,7 @@ impl Tool for MemorySearchTool {
         let hits = self
             .db
             .search_memories(&MemoryQuery {
+                workspace_id: self.workspace_id.clone(),
                 text,
                 kinds: vec![],
                 tags: vec![],

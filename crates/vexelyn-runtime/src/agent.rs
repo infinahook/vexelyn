@@ -700,6 +700,7 @@ impl AgentRuntime {
         let hits = self
             .db
             .search_memories(&vexelyn_domain::memory::MemoryQuery {
+                workspace_id: self.workspace_id.clone(),
                 text: prompt.to_owned(),
                 kinds: vec![],
                 tags: vec![],

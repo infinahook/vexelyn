@@ -130,8 +130,9 @@ impl Database {
         let rows: Vec<(String, String, String, String, String, String, f64)> = if fts.is_empty() {
             sqlx::query_as(
                 "SELECT id, content, summary, tags, trust, created_at, 1.0 FROM memories \
-                 WHERE status = 'active' ORDER BY updated_at DESC LIMIT ?",
+                 WHERE status = 'active' AND workspace_id = ? ORDER BY updated_at DESC LIMIT ?",
             )
+            .bind(query.workspace_id.as_str())
             .bind(limit)
             .fetch_all(&self.pool)
             .await
@@ -140,9 +141,10 @@ impl Database {
             sqlx::query_as(
                 "SELECT m.id, m.content, m.summary, m.tags, m.trust, m.created_at, bm25(memories_fts) \
                  FROM memories_fts JOIN memories m ON m.id = memories_fts.id \
-                 WHERE memories_fts MATCH ? AND m.status = 'active' ORDER BY bm25(memories_fts) LIMIT ?",
+                 WHERE memories_fts MATCH ? AND m.status = 'active' AND m.workspace_id = ? ORDER BY bm25(memories_fts) LIMIT ?",
             )
             .bind(fts)
+            .bind(query.workspace_id.as_str())
             .bind(limit)
             .fetch_all(&self.pool)
             .await
@@ -402,6 +404,7 @@ mod tests {
         .unwrap();
         let results = db
             .search_memories(&MemoryQuery {
+                workspace_id: workspace.id.clone(),
                 text: "invoices euros".to_owned(),
                 kinds: vec![],
                 tags: vec![],
@@ -411,5 +414,31 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(results.len(), 1);
+    }
+
+    #[tokio::test]
+    async fn memory_search_is_workspace_isolated() {
+        let db = Database::connect_memory().await.unwrap();
+        let first = db.ensure_workspace("First").await.unwrap();
+        let second = db.create_workspace("Second").await.unwrap();
+        db.upsert_memory(&memory(&first.id, "alpha belongs to first"))
+            .await
+            .unwrap();
+        db.upsert_memory(&memory(&second.id, "alpha belongs to second"))
+            .await
+            .unwrap();
+        let results = db
+            .search_memories(&MemoryQuery {
+                workspace_id: first.id.clone(),
+                text: "alpha".to_owned(),
+                kinds: vec![],
+                tags: vec![],
+                limit: 10,
+                min_trust: None,
+            })
+            .await
+            .unwrap();
+        assert_eq!(results.len(), 1);
+        assert!((results[0].title.contains("first") || results[0].snippet.contains("first")));
     }
 }

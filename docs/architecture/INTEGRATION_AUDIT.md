@@ -55,7 +55,7 @@ Reused foundations:
 | Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
-| Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
+| Memory / workspace isolation | OPERATIONAL (new fix) | Search now filters by workspace; isolation test added |
 | Result verification | PARTIAL | Report records verified/unverified/failed per task; independent cross-check still absent |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
 | E2E multi-component mission | OPERATIONAL (new proof) | `mission_uses_web_and_documents_then_reports` |
