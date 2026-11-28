@@ -183,6 +183,14 @@ pub struct Task {
     pub agent_id: Option<AgentId>,
     pub title: String,
     pub description: String,
+    #[serde(default)]
+    pub required_capabilities: Vec<String>,
+    #[serde(default)]
+    pub model: Option<String>,
+    #[serde(default)]
+    pub permissions: Vec<String>,
+    #[serde(default)]
+    pub budget_used_usd: f64,
     pub status: TaskStatus,
     pub priority: TaskPriority,
     pub dependencies: Vec<TaskId>,
@@ -382,6 +390,10 @@ mod tests {
             agent_id: None,
             title: name.to_owned(),
             description: String::new(),
+            required_capabilities: Vec::new(),
+            model: None,
+            permissions: Vec::new(),
+            budget_used_usd: 0.0,
             status: TaskStatus::Pending,
             priority: TaskPriority::Normal,
             dependencies: deps,

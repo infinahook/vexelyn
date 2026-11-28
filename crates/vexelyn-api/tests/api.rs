@@ -4247,6 +4247,7 @@ async fn mission_planner_executes_dependency_graph_end_to_end() {
     let tasks = created["tasks"].as_array().unwrap();
     assert_eq!(tasks.len(), 2);
     assert_eq!(tasks[1]["dependencies"][0], tasks[0]["id"]);
+    assert_eq!(tasks[0]["model"], "http-model");
     let (status, started) = request(
         &state,
         "POST",
@@ -4306,6 +4307,10 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
         agent_id: None,
         title: "Gather evidence".to_owned(),
         description: "collect".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
         status: vexelyn_domain::mission::TaskStatus::Completed,
         priority: vexelyn_domain::mission::TaskPriority::Normal,
         dependencies: Vec::new(),
@@ -4329,6 +4334,10 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
         agent_id: None,
         title: "Synthesize".to_owned(),
         description: "report".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
         status: vexelyn_domain::mission::TaskStatus::Pending,
         priority: vexelyn_domain::mission::TaskPriority::Normal,
         dependencies: vec![first.id.clone()],

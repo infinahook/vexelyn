@@ -51,7 +51,7 @@ Reused foundations:
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
 | Mission approval + resume | OPERATIONAL (new proof) | `mission_waits_for_approval_and_resumes_after_approval` |
 | Mission restart after process crash | UNVERIFIED | Approval resume is proven; crash/restart is not |
-| Task explicit capability/model fields | PARTIAL | Task stores agent + expected output; effective capabilities come from the assigned agent |
+| Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
 | Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
@@ -74,8 +74,9 @@ Reused foundations:
 
 - A resumed mission must not replay a non-idempotent external action; no
   restart/resume E2E currently proves this.
-- Tasks do not persist an explicit required-capability list; permissions are
-  resolved through the assigned agent, which is safe but less observable.
+- Tasks now persist required capabilities, model and permission lists; runtime
+  enforcement still uses the assigned agent, so audit visibility is improved
+  without weakening the authorization source of truth.
 - Studio mission views are not asserted through Chromium in this phase.
 - Cross-agent contradiction detection is prompt-driven, not a deterministic
   verifier.
