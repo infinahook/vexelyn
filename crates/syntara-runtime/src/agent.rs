@@ -5,7 +5,9 @@ use std::sync::Arc;
 use syntara_domain::agent::Agent;
 use syntara_domain::error::{Result, SyntaraError};
 use syntara_domain::events::{EventEnvelope, EventLevel, kind};
-use syntara_domain::ids::{AgentId, ApprovalId, ExecutionId, MissionId, TaskId, WorkspaceId};
+use syntara_domain::ids::{
+    AgentId, ApprovalId, ExecutionId, MissionId, ProviderId, TaskId, WorkspaceId,
+};
 use syntara_domain::policy::{ActionRequest, Approval, RiskLevel};
 use syntara_domain::provider::{
     ChatMessage, CompletionRequest, CompletionStreamEvent, ToolCall, ToolDefinition, Usage,
@@ -115,10 +117,39 @@ impl AgentRuntime {
         mission_id: Option<MissionId>,
         task_id: Option<TaskId>,
     ) -> Result<AgentRunOutcome> {
+        self.start_with_context(
+            agent_id,
+            prompt,
+            mission_id,
+            task_id,
+            Vec::new(),
+            None,
+            None,
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub async fn start_with_context(
+        &self,
+        agent_id: &AgentId,
+        prompt: &str,
+        mission_id: Option<MissionId>,
+        task_id: Option<TaskId>,
+        history: Vec<ChatMessage>,
+        provider_id: Option<ProviderId>,
+        model: Option<String>,
+    ) -> Result<AgentRunOutcome> {
         if prompt.trim().is_empty() {
             return Err(SyntaraError::Validation("prompt is empty".to_owned()));
         }
-        let agent = self.db.get_agent(agent_id).await?;
+        let mut agent = self.db.get_agent(agent_id).await?;
+        if let Some(provider_id) = provider_id {
+            agent.provider_id = Some(provider_id.to_string());
+        }
+        if let Some(model) = model {
+            agent.model = Some(model);
+        }
         if !agent.status.can_accept_work()
             && !matches!(
                 agent.status,
@@ -138,7 +169,9 @@ impl AgentRuntime {
             user_prompt.push_str(&note);
         }
         let system = self.system_prompt(&agent, prompt).await?;
-        let messages = vec![ChatMessage::system(system), ChatMessage::user(user_prompt)];
+        let mut messages = vec![ChatMessage::system(system)];
+        messages.extend(history);
+        messages.push(ChatMessage::user(user_prompt));
         let state = ExecutionState {
             id: execution_id.clone(),
             workspace_id: self.workspace_id.clone(),

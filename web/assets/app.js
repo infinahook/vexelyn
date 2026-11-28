@@ -34,7 +34,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, messages: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, messages: [], attachments: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', connected: false },
@@ -352,7 +352,7 @@ function emptyRow(title, text) {
 // ---------------------------------------------------------------- assistant
 async function renderAssistant(root) {
   if (!state.agents.length) await loadAgents();
-  await loadConversations();
+  await Promise.all([loadConversations(), loadProviders()]);
   if (!state.chat.agentId && state.agents.length) state.chat.agentId = state.agents[0].id;
   const conversations = state.conversations;
   if (state.chat.conversationId) {
@@ -360,9 +360,16 @@ async function renderAssistant(root) {
       const data = await api(`/conversations/${state.chat.conversationId}`);
       state.chat.messages = data.messages || [];
       state.chat.agentId = data.conversation?.agent_id || state.chat.agentId;
+      state.chat.providerId = data.conversation?.provider_id || null;
+      state.chat.model = data.conversation?.model || null;
     } catch { state.chat.conversationId = null; }
   }
   const agent = state.agents.find((a) => a.id === state.chat.agentId);
+  if (!state.chat.providerId && agent) {
+    state.chat.providerId = agent.provider_id || null;
+    state.chat.model = agent.model || null;
+  }
+  const modelOptions = chatModelOptions();
   root.innerHTML = `<div class="page-head"><div><h2>Assistant</h2><p>Parlez à un agent. Les actions sensibles s’arrêtent au centre d’approbation ; rien n’est exécuté sans décision.</p></div>
     <div class="page-actions"><select class="select" id="chat-agent" style="width:220px" onchange="S.selectChatAgent(this.value)">${state.agents.map((a) => `<option value="${esc(a.id)}" ${a.id === state.chat.agentId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select><button class="btn" onclick="S.newChat()">Nouvelle conversation</button></div></div>
     <div class="card" style="overflow:hidden">
@@ -372,10 +379,11 @@ async function renderAssistant(root) {
           ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="row"><div class="title">${esc(c.title)}</div><div class="spacer"></div><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">×</button></div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
         </div>
         <div class="chat-main">
-          <div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}</div>
+          <div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
-          <div class="composer">
-            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
+          <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
+            <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
             <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
           </div>
         </div>
@@ -383,6 +391,7 @@ async function renderAssistant(root) {
     </div>`;
   const input = $('#chat-input');
   if (input) input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); S.sendChat(); } });
+  renderChatAttachments();
   scrollChat();
 }
 
@@ -391,7 +400,7 @@ function renderMessages() {
   if (!messages.length && !state.chat.live) {
     return `<div class="empty"><div class="icon">✦</div><h3>Commencez par un objectif</h3><p>« Analyse ce dossier et prépare un plan d’action » ou « Résume mes notes récentes ».</p></div>`;
   }
-  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div><div class="meta">${m.role === 'user' ? 'vous' : 'agent'} · ${fmtDate(m.created_at)}</div></div></div>`).join('') +
+  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button></div></div></div>`).join('') +
     (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
 }
 
@@ -404,7 +413,60 @@ function formatMessage(text) {
   return safe;
 }
 
+async function copyMessage(id) {
+  const message = (state.chat.messages || []).find((m) => m.id === id);
+  if (!message) return;
+  try { await navigator.clipboard.writeText(message.content || ''); toast('Message copié.', 'success'); }
+  catch { toast('Copie impossible dans ce navigateur.', 'error'); }
+}
 function scrollChat() { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; }
+
+function chatModelOptions() {
+  const providers = (state.providers || []).filter((p) => p.enabled !== false);
+  const selected = `${state.chat.providerId || ''}|${state.chat.model || ''}`;
+  let html = `<option value="|" ${selected === '|' ? 'selected' : ''}>Routage automatique</option>`;
+  for (const provider of providers) {
+    const models = provider.models && provider.models.length
+      ? provider.models
+      : (provider.default_model ? [{ id: provider.default_model, name: provider.default_model, enabled: true }] : []);
+    for (const model of models) {
+      const value = `${provider.id}|${model.id}`;
+      const disabled = model.enabled === false;
+      html += `<option value="${esc(value)}" ${selected === value ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${esc(provider.name)} · ${esc(model.name || model.id)}${disabled ? ' (indisponible)' : ''}</option>`;
+    }
+  }
+  return html;
+}
+
+async function changeChatModel(value) {
+  if (value === '|') { state.chat.providerId = null; state.chat.model = null; toast('Routage automatique.'); return; }
+  const [providerId, model] = value.split('|');
+  state.chat.providerId = providerId;
+  state.chat.model = model;
+  toast(`Modèle sélectionné : ${model}`, 'success');
+}
+
+async function addChatFiles(files) {
+  for (const file of Array.from(files || [])) {
+    if (state.chat.attachments.length >= 5) { toast('Maximum 5 pièces jointes.', 'error'); break; }
+    if (file.size > 1_000_000) { toast(`${file.name} dépasse 1 Mo.`, 'error'); continue; }
+    const type = file.type || '';
+    const supported = type.startsWith('text/') || ['application/json', 'application/xml', 'application/x-yaml', 'application/javascript', 'application/typescript', 'application/x-rust', 'application/sql', 'application/csv'].includes(type);
+    if (!supported) { toast(`${file.name} : type non pris en charge (texte, code, JSON, CSV, Markdown uniquement).`, 'error'); continue; }
+    try {
+      const content = await file.text();
+      if (content.includes('\u0000')) { toast(`${file.name} semble binaire.`, 'error'); continue; }
+      state.chat.attachments.push({ name: file.name, media_type: type || 'text/plain', size: file.size, content });
+    } catch (error) { toast(`${file.name} : lecture impossible.`, 'error'); }
+  }
+  renderChatAttachments();
+}
+function renderChatAttachments() {
+  const el = $('#chat-attachments'); if (!el) return;
+  el.innerHTML = state.chat.attachments.map((a, i) => `<span class="badge">${esc(a.name)} · ${Math.ceil(a.size / 1024)} Ko <button class="btn small" style="padding:0 4px;margin-left:4px" onclick="S.removeChatAttachment(${i})">×</button></span>`).join('');
+}
+function removeChatAttachment(index) { state.chat.attachments.splice(index, 1); renderChatAttachments(); }
+function dropChatFiles(event) { event.preventDefault(); S.addChatFiles(event.dataTransfer?.files); }
 
 async function selectChatAgent(id) {
   state.chat.agentId = id;
@@ -412,7 +474,7 @@ async function selectChatAgent(id) {
   state.chat.messages = [];
   await renderPage();
 }
-async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.live = ''; await renderPage(); }
+async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.attachments = []; state.chat.live = ''; await renderPage(); }
 async function openConversation(id) {
   state.chat.conversationId = id;
   await renderPage();
@@ -431,8 +493,14 @@ async function sendChat() {
   try {
     const payload = { prompt };
     if (state.chat.conversationId) payload.conversation_id = state.chat.conversationId;
+    if (state.chat.providerId) payload.provider_id = state.chat.providerId;
+    if (state.chat.model) payload.model = state.chat.model;
+    if (state.chat.attachments.length) payload.attachments = state.chat.attachments.map((a) => ({ name: a.name, media_type: a.media_type, content: a.content }));
     const result = await api(`/agents/${state.chat.agentId}/run`, { method: 'POST', body: payload });
     state.chat.conversationId = result.conversation_id || state.chat.conversationId;
+    if (result.status === 'completed') state.chat.attachments = [];
+    if (result.provider_id) state.chat.providerId = result.provider_id;
+    if (result.model) state.chat.model = result.model;
     state.chat.live = '';
     state.chat.sending = false;
     if (result.status === 'waiting_approval') {

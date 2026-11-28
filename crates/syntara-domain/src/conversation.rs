@@ -1,4 +1,4 @@
-use crate::ids::{AgentId, ConversationId, MessageId, WorkspaceId};
+use crate::ids::{AgentId, ConversationId, MessageId, ProviderId, WorkspaceId};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
@@ -22,6 +22,10 @@ pub struct Conversation {
     pub updated_at: DateTime<Utc>,
     #[serde(default)]
     pub message_count: u32,
+    #[serde(default)]
+    pub provider_id: Option<ProviderId>,
+    #[serde(default)]
+    pub model: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

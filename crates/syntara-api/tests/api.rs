@@ -349,3 +349,49 @@ async fn conversation_can_be_deleted_with_its_messages() {
             .is_empty()
     );
 }
+
+#[tokio::test]
+async fn chat_rejects_unsupported_attachment_types() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Attachment agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id, "title": "Attachment test"})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, body) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({
+            "prompt": "read this",
+            "conversation_id": conversation_id,
+            "attachments": [{
+                "name": "image.png",
+                "media_type": "image/png",
+                "content": "not-an-image"
+            }]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(
+        body["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("unsupported")
+    );
+}

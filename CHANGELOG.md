@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.39.0] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Chat conversation history is now sent to the agent (last 40 user/assistant
+  messages), instead of only the current prompt.
+- Per-conversation provider/model selection, overridable per request and
+  persisted in the conversation.
+- Model selector in the Assistant composer backed by configured providers and
+  models; unavailable models are disabled.
+- Text/code/JSON/CSV/Markdown attachments: client-side selection, drag/drop,
+  size/type limits, preview chips, backend validation and prompt inclusion.
+- Message copy action; assistant messages display the selected model.
+- Attachment metadata displayed on conversation messages.
+- API test for unsupported attachment rejection.
+
+### Limitations
+
+- Images and PDFs are rejected by the backend in this branch; multimodal image
+  payloads and PDF extraction are not delivered.
+- Regeneration, message editing/deletion and conversation rename/search are not
+  delivered.
+- No browser E2E test suite.
+- Attachments are not persisted as files or linked as durable entities; they
+  are sent as message content and only metadata is stored.
+
+### Tests
+
+- 93 tests total: 89 run by default, 4 ignored live tests.
 ## [0.38.2] — 2026-11-28
 
 ### Added

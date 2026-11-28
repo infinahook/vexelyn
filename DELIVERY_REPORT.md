@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.0 published and installed; v0.38.1 fixes provider tool-name encoding for DeepSeek/strict OpenAI-compatible endpoints.
+Status: v0.38.2 installed. v0.39.0 product-experience branch is local and unreleased: chat model selector, conversation history, text attachments and message copy. Images/PDF and browser E2E remain pending.
 
 Changes in this branch:
 

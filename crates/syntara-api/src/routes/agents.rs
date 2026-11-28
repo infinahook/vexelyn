@@ -8,6 +8,7 @@ use syntara_domain::agent::{Agent, AgentLimits, AgentStatus, ModelParameters};
 use syntara_domain::conversation::{Conversation, ConversationMessage, MessageRole};
 use syntara_domain::events::EventEnvelope;
 use syntara_domain::ids::{AgentId, ConversationId, MessageId, ProviderId};
+use syntara_domain::provider::ChatMessage;
 use syntara_domain::tool::ToolDescriptor;
 
 use crate::error::{ApiError, ApiResult};
@@ -324,10 +325,24 @@ fn default_tools() -> Vec<String> {
 }
 
 #[derive(Debug, Deserialize)]
+pub struct AttachmentInput {
+    pub name: String,
+    #[serde(default)]
+    pub media_type: String,
+    pub content: String,
+}
+
+#[derive(Debug, Deserialize)]
 pub struct RunAgentRequest {
     pub prompt: String,
     #[serde(default)]
     pub conversation_id: Option<String>,
+    #[serde(default)]
+    pub provider_id: Option<String>,
+    #[serde(default)]
+    pub model: Option<String>,
+    #[serde(default)]
+    pub attachments: Vec<AttachmentInput>,
 }
 
 async fn run(
@@ -357,25 +372,104 @@ async fn run(
                 created_at: Utc::now(),
                 updated_at: Utc::now(),
                 message_count: 0,
+                provider_id: None,
+                model: None,
             };
             state.db.create_conversation(&conversation).await?;
             conversation
         }
     };
+    let previous = state.db.list_messages(&conversation.id, 40).await?;
+    let history: Vec<ChatMessage> = previous
+        .iter()
+        .filter_map(|message| match message.role {
+            MessageRole::User => Some(ChatMessage::user(message.content.clone())),
+            MessageRole::Assistant => Some(ChatMessage::assistant(message.content.clone())),
+            _ => None,
+        })
+        .collect();
+    let selected_provider = request
+        .provider_id
+        .clone()
+        .or_else(|| conversation.provider_id.as_ref().map(|id| id.to_string()));
+    let selected_model = request.model.clone().or_else(|| conversation.model.clone());
+    if request.attachments.len() > 5 {
+        return Err(ApiError::bad_request("at most 5 attachments per message"));
+    }
+    let mut attachment_context = String::new();
+    let mut attachment_metadata = Vec::new();
+    let mut total = 0usize;
+    for attachment in &request.attachments {
+        let name = attachment.name.trim();
+        if name.is_empty() || name.len() > 255 {
+            return Err(ApiError::bad_request("invalid attachment name"));
+        }
+        if attachment.content.contains('\0') {
+            return Err(ApiError::bad_request("binary attachment is not supported"));
+        }
+        total = total.saturating_add(attachment.content.len());
+        if attachment.content.len() > 1_000_000 || total > 4_000_000 {
+            return Err(ApiError::bad_request("attachment is too large"));
+        }
+        let supported = attachment.media_type.starts_with("text/")
+            || matches!(
+                attachment.media_type.as_str(),
+                "application/json"
+                    | "application/xml"
+                    | "application/x-yaml"
+                    | "application/javascript"
+                    | "application/typescript"
+                    | "application/x-rust"
+                    | "application/sql"
+            );
+        if !supported {
+            return Err(ApiError::bad_request(format!(
+                "unsupported attachment type '{}'; text, code, JSON, CSV and Markdown are accepted",
+                attachment.media_type
+            )));
+        }
+        attachment_context.push_str(&format!(
+            "\n\n[Attached file: {} ({})]\n{}",
+            name, attachment.media_type, attachment.content
+        ));
+        attachment_metadata.push(serde_json::json!({
+            "name": name,
+            "media_type": attachment.media_type,
+            "size": attachment.content.len(),
+        }));
+    }
     let user_message = ConversationMessage {
         id: MessageId::new(),
         conversation_id: conversation.id.clone(),
         role: MessageRole::User,
         content: request.prompt.clone(),
-        metadata: serde_json::Value::Null,
+        metadata: if attachment_metadata.is_empty() {
+            serde_json::Value::Null
+        } else {
+            serde_json::json!({ "attachments": attachment_metadata })
+        },
         created_at: Utc::now(),
     };
     state.db.insert_message(&user_message).await?;
+    let mut conversation = conversation;
+    conversation.provider_id = selected_provider
+        .as_ref()
+        .map(|id| ProviderId::from(id.clone()));
+    conversation.model = selected_model.clone();
     let outcome = state
         .agents
-        .start(&agent.id, &request.prompt, None, None)
+        .start_with_context(
+            &agent.id,
+            &request.prompt,
+            None,
+            None,
+            history,
+            selected_provider
+                .as_ref()
+                .map(|id| ProviderId::from(id.clone())),
+            selected_model.clone(),
+        )
         .await?;
-    let mut conversation = conversation;
     conversation.message_count += 1;
     conversation.updated_at = Utc::now();
     let (status, content, execution_id, approval) = match &outcome {
@@ -423,6 +517,8 @@ async fn run(
             metadata: serde_json::json!({
                 "execution_id": execution_id,
                 "approval": approval,
+                "provider_id": selected_provider,
+                "model": selected_model,
             }),
             created_at: Utc::now(),
         };
@@ -436,6 +532,8 @@ async fn run(
         "execution_id": execution_id,
         "content": content,
         "approval": approval,
+        "provider_id": selected_provider,
+        "model": selected_model,
     })))
 }
 
@@ -470,6 +568,8 @@ async fn create_conversation(
         created_at: Utc::now(),
         updated_at: Utc::now(),
         message_count: 0,
+        provider_id: None,
+        model: None,
     };
     state.db.create_conversation(&conversation).await?;
     Ok(Json(conversation))
