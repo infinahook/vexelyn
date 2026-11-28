@@ -3508,7 +3508,8 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
             "--headless=new",
             "--no-sandbox",
             "--disable-gpu",
-            "--virtual-time-budget=4000",
+            "--disable-dev-shm-usage",
+            "--virtual-time-budget=10000",
             &format!(
                 "--user-data-dir={}",
                 dir.path().join("chromium-profile").display()
@@ -3521,7 +3522,7 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    let _ = tokio::time::timeout(std::time::Duration::from_secs(10), child.wait()).await;
+    let _ = tokio::time::timeout(std::time::Duration::from_secs(20), child.wait()).await;
     let _ = child.kill().await;
     let dom = std::fs::read_to_string(&dom_path).unwrap_or_default();
     assert!(
@@ -3571,7 +3572,7 @@ async fn studio_assets_render_in_headless_chromium() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
-            "--virtual-time-budget=3000",
+            "--virtual-time-budget=10000",
             &format!(
                 "--user-data-dir={}",
                 dir.path().join("chromium-profile").display()
@@ -3584,7 +3585,7 @@ async fn studio_assets_render_in_headless_chromium() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    let _ = tokio::time::timeout(std::time::Duration::from_secs(10), child.wait()).await;
+    let _ = tokio::time::timeout(std::time::Duration::from_secs(20), child.wait()).await;
     let _ = child.kill().await;
     let _ = server.kill();
     let _ = server.wait();

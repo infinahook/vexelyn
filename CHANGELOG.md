@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.41.1] — 2026-11-29
+
+### Fixed
+
+- Headless Chromium dump-DOM tests now use `--disable-dev-shm-usage`, a
+  10-second virtual-time budget and a 20-second process timeout, avoiding
+  empty DOM results on resource-constrained CI runners.
+
 ## [0.41.0] — 2026-11-28
 
 ### Added
