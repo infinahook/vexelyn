@@ -8,8 +8,9 @@ async function openAgentModal(id = null) {
     <div class="field"><label>Rôle</label><input class="input" id="agent-role" value="${esc(agent?.role || 'assistant')}" placeholder="assistant"></div>
     <div class="field full"><label>Description</label><input class="input" id="agent-description" value="${esc(agent?.description || '')}" placeholder="Ce que cet agent sait faire"></div>
     <div class="field full"><label>Instructions</label><textarea class="textarea" id="agent-instructions" placeholder="Instructions persistantes, ton, contraintes…">${esc(agent?.instructions || '')}</textarea></div>
-    <div class="field"><label>Provider</label><select class="select" id="agent-provider"><option value="">Routage automatique</option>${state.providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.kind)})</option>`).join('')}</select></div>
-    <div class="field"><label>Modèle</label><input class="input" id="agent-model" value="${esc(agent?.model || '')}" placeholder="laisser vide = routeur"></div>
+    <div class="field"><label>Mode de sélection</label><select class="select" id="agent-mode">${[['inherit','Hériter / routeur'],['fixed','Modèle fixe'],['automatic','Automatique'],['quality','Qualité'],['speed','Vitesse'],['economy','Économie']].map(([value,label]) => `<option value="${value}" ${(agent?.model_mode || 'inherit') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+    <div class="field"><label>Provider</label><select class="select" id="agent-provider" onchange="S.filterAgentModels()"><option value="">Routage automatique</option>${state.providers.map((p) => `<option value="${esc(p.id)}" ${agent?.provider_id === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.kind)})</option>`).join('')}</select></div>
+    <div class="field"><label>Modèle</label><select class="select" id="agent-model"><option value="">Routeur / défaut</option>${(state.providers || []).flatMap((p) => (p.models?.length ? p.models : (p.default_model ? [{ id: p.default_model, name: p.default_model }] : [])).map((m) => `<option value="${esc(m.id)}" data-provider="${esc(p.id)}" ${agent?.model === m.id ? 'selected' : ''}>${esc(p.name)} · ${esc(m.name || m.id)}</option>`)).join('')}</select></div>
     <div class="field"><label>Température</label><input class="input" id="agent-temperature" type="number" step="0.05" min="0" max="2" value="${agent?.parameters?.temperature ?? 0.3}"></div>
     <div class="field"><label>Étapes max.</label><input class="input" id="agent-steps" type="number" min="1" max="500" value="${agent?.limits?.max_steps ?? 24}"></div>
     <div class="field full"><label>Outils autorisés</label><div class="checks">${state.tools.map((tool) => `<label class="check"><input type="checkbox" class="agent-tool" value="${esc(tool.name)}" ${selectedTools.has(tool.name) ? 'checked' : ''}>${esc(tool.name)}</label>`).join('')}</div><div class="hint">Un agent ne peut utiliser que les outils cochés. Les risques restent évalués par le PolicyEngine.</div></div>
@@ -21,6 +22,17 @@ async function openAgentModal(id = null) {
   });
 }
 
+function filterAgentModels() {
+  const provider = $('#agent-provider')?.value || '';
+  const select = $('#agent-model'); if (!select) return;
+  for (const option of select.options) {
+    if (!option.value) continue;
+    const visible = !provider || option.dataset.provider === provider;
+    option.hidden = !visible;
+    option.disabled = !visible;
+  }
+  if (select.selectedOptions[0]?.disabled) select.value = '';
+}
 async function saveAgent(id) {
   const tools = $$('.agent-tool:checked').map((node) => node.value);
   const payload = {
@@ -29,7 +41,10 @@ async function saveAgent(id) {
     description: $('#agent-description').value.trim(),
     instructions: $('#agent-instructions').value,
     provider_id: $('#agent-provider').value || null,
-    model: $('#agent-model').value.trim() || null,
+    model: $('#agent-model').value || null,
+    model_mode: $('#agent-mode').value,
+    fallback_models: [],
+    required_capabilities: [],
     tools,
     parameters: { temperature: Number($('#agent-temperature').value), top_p: 1, max_tokens: 4096, frequency_penalty: 0, presence_penalty: 0 },
     limits: { max_steps: Number($('#agent-steps').value) || 24, max_tool_calls: 40, max_tokens: 200000, max_cost_usd: 2, timeout_seconds: 900, autonomy: 'balanced' },

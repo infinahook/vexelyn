@@ -9,7 +9,9 @@ use chrono::Utc;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
-use syntara_domain::agent::{Agent, AgentLimits, AgentStatus, ModelParameters};
+use syntara_domain::agent::{
+    Agent, AgentLimits, AgentStatus, ModelParameters, ModelReference, ModelSelectionMode,
+};
 use syntara_domain::conversation::{Conversation, ConversationMessage, MessageRole};
 use syntara_domain::events::EventEnvelope;
 use syntara_domain::ids::{AgentId, ConversationId, MessageId, ProviderId};
@@ -117,6 +119,14 @@ pub struct CreateAgentRequest {
     #[serde(default)]
     pub model: Option<String>,
     #[serde(default)]
+    pub model_mode: Option<ModelSelectionMode>,
+    #[serde(default)]
+    pub fallback_models: Option<Vec<ModelReference>>,
+    #[serde(default)]
+    pub required_capabilities: Option<Vec<String>>,
+    #[serde(default)]
+    pub model_profile_id: Option<Option<String>>,
+    #[serde(default)]
     pub parameters: Option<ModelParameters>,
     #[serde(default)]
     pub tools: Option<Vec<String>>,
@@ -191,6 +201,56 @@ async fn apply(agent: &mut Agent, request: CreateAgentRequest, state: &AppState)
     }
     if let Some(value) = request.model {
         agent.model = if value.is_empty() { None } else { Some(value) };
+    }
+    if let Some(mode) = request.model_mode {
+        if mode == ModelSelectionMode::Fixed
+            && (agent.provider_id.is_none() || agent.model.is_none())
+        {
+            return Err(ApiError::bad_request(
+                "fixed model mode requires a provider and a model",
+            ));
+        }
+        agent.model_mode = mode;
+    }
+    if let Some(fallbacks) = request.fallback_models {
+        for fallback in &fallbacks {
+            state
+                .db
+                .get_provider(&ProviderId::from(fallback.provider_id.clone()))
+                .await
+                .map_err(|_| {
+                    ApiError::bad_request(
+                        "fallback provider_id does not reference a configured provider",
+                    )
+                })?;
+        }
+        agent.fallback_models = fallbacks;
+    }
+    if let Some(capabilities) = request.required_capabilities {
+        let allowed = [
+            "text",
+            "reasoning",
+            "code",
+            "tools",
+            "tool_calling",
+            "vision",
+            "image_input",
+            "structured_output",
+            "long_context",
+            "local",
+        ];
+        if let Some(invalid) = capabilities
+            .iter()
+            .find(|capability| !allowed.contains(&capability.as_str()))
+        {
+            return Err(ApiError::bad_request(format!(
+                "unknown required capability '{invalid}'"
+            )));
+        }
+        agent.required_capabilities = capabilities;
+    }
+    if let Some(profile) = request.model_profile_id {
+        agent.model_profile_id = profile.filter(|value| !value.is_empty());
     }
     if let Some(value) = request.parameters {
         agent.parameters = value;

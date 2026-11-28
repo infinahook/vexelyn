@@ -127,6 +127,24 @@ pub struct AgentStats {
 
 /// A persistent agent definition. Runtime state is derived from executions and
 /// is never trusted as the sole source of truth after a restart.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ModelSelectionMode {
+    #[default]
+    Inherit,
+    Fixed,
+    Automatic,
+    Quality,
+    Speed,
+    Economy,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ModelReference {
+    pub provider_id: String,
+    pub model: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Agent {
     pub id: AgentId,
@@ -144,6 +162,14 @@ pub struct Agent {
     pub provider_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
+    #[serde(default)]
+    pub model_mode: ModelSelectionMode,
+    #[serde(default)]
+    pub fallback_models: Vec<ModelReference>,
+    #[serde(default)]
+    pub required_capabilities: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_profile_id: Option<String>,
     pub parameters: ModelParameters,
     pub tools: Vec<String>,
     pub connectors: Vec<String>,
@@ -177,6 +203,10 @@ impl Agent {
             skills: Vec::new(),
             provider_id: None,
             model: None,
+            model_mode: ModelSelectionMode::Inherit,
+            fallback_models: Vec::new(),
+            required_capabilities: Vec::new(),
+            model_profile_id: None,
             parameters: ModelParameters::default(),
             tools: Vec::new(),
             connectors: Vec::new(),

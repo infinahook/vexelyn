@@ -900,6 +900,7 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
             "role": "tester",
             "provider_id": provider_id,
             "model": "deterministic",
+            "model_mode": "fixed",
             "tools": []
         })),
         true,

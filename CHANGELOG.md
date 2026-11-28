@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased] — Agent Model Management
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Per-agent `model_mode`: inherit, fixed, automatic, quality, speed, economy.
+- Per-agent `required_capabilities`, `fallback_models` storage and validation.
+- Central resolver `agent_route_requirements`: fixed/inherit retain provider/model,
+  automatic clears them, vision/tools/long_context/local constrain routing.
+- Runtime now routes every agent execution through the resolver.
+- Studio agent form: selection mode, provider, real model selector filtered by
+  provider.
+- Unit test for resolver behavior and fixed-mode deterministic execution.
+
+### Limitations
+
+- Profiles are not persisted or exposed; no profile CRUD.
+- Fallbacks are stored/validated but not yet attempted by the runtime.
+- Quality/Speed/Economy currently map to automatic routing; no latency/cost
+  telemetry-based ranking.
+- No per-execution immutable resolution snapshot beyond existing message
+  metadata.
+- No browser E2E.
 ## [0.39.10.1] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

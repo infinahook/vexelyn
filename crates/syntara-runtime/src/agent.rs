@@ -19,7 +19,7 @@ use syntara_store::Database;
 use syntara_trust::ApprovalService;
 use tokio::sync::broadcast;
 
-use crate::provider::{ModelRouter, RouteRequirements};
+use crate::provider::ModelRouter;
 use crate::tools::{ToolExecution, ToolExecutor};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -311,21 +311,15 @@ impl AgentRuntime {
             state.step += 1;
             let route = match self
                 .router
-                .route(&RouteRequirements {
-                    provider_id: agent
-                        .provider_id
-                        .as_ref()
-                        .map(|id| syntara_domain::ids::ProviderId::from(id.as_str())),
-                    model: agent.model.clone(),
-                    needs_tools: !tool_definitions.is_empty(),
-                    needs_vision: state
+                .route(&crate::provider::agent_route_requirements(
+                    agent,
+                    !tool_definitions.is_empty(),
+                    state
                         .messages
                         .iter()
                         .any(|message| !message.images.is_empty()),
-                    min_context: 0,
-                    prefer_local: false,
-                    max_cost_per_mtok: None,
-                })
+                    0,
+                ))
                 .await
             {
                 Ok(route) => route,

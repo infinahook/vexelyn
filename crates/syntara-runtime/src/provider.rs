@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
+use syntara_domain::agent::{Agent, ModelSelectionMode};
 use syntara_domain::contracts::ModelProvider;
 use syntara_domain::error::{Result, SyntaraError};
 use syntara_domain::ids::ProviderId;
@@ -927,6 +928,43 @@ impl Default for ProviderRegistry {
     }
 }
 
+pub fn agent_route_requirements(
+    agent: &Agent,
+    needs_tools: bool,
+    needs_vision: bool,
+    min_context: u64,
+) -> RouteRequirements {
+    let fixed = matches!(
+        agent.model_mode,
+        ModelSelectionMode::Inherit | ModelSelectionMode::Fixed
+    );
+    let mut requirements = RouteRequirements {
+        provider_id: fixed
+            .then_some(agent.provider_id.as_ref())
+            .flatten()
+            .map(|id| ProviderId::from(id.as_str())),
+        model: fixed.then(|| agent.model.clone()).flatten(),
+        needs_tools,
+        needs_vision,
+        min_context,
+        prefer_local: agent
+            .required_capabilities
+            .iter()
+            .any(|capability| capability == "local"),
+        max_cost_per_mtok: None,
+    };
+    for capability in &agent.required_capabilities {
+        match capability.as_str() {
+            "vision" | "image_input" => requirements.needs_vision = true,
+            "tools" | "tool_calling" => requirements.needs_tools = true,
+            "long_context" => requirements.min_context = requirements.min_context.max(32_768),
+            "local" => requirements.prefer_local = true,
+            _ => {}
+        }
+    }
+    requirements
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct RouteRequirements {
     pub provider_id: Option<ProviderId>,
@@ -1188,5 +1226,23 @@ mod tests {
                 .unwrap()
                 .starts_with("data:image/png;base64,")
         );
+    }
+    #[test]
+    fn agent_resolver_keeps_fixed_and_drops_model_for_automatic() {
+        let mut agent = Agent::new(WorkspaceId::new(), "Resolver");
+        agent.provider_id = Some(ProviderId::new().to_string());
+        agent.model = Some("specific".to_owned());
+        agent.model_mode = ModelSelectionMode::Fixed;
+        let fixed = agent_route_requirements(&agent, false, false, 0);
+        assert!(fixed.provider_id.is_some());
+        assert_eq!(fixed.model.as_deref(), Some("specific"));
+        agent.model_mode = ModelSelectionMode::Automatic;
+        let automatic = agent_route_requirements(&agent, false, false, 0);
+        assert!(automatic.provider_id.is_none());
+        assert!(automatic.model.is_none());
+        agent.required_capabilities = vec!["vision".to_owned(), "long_context".to_owned()];
+        let constrained = agent_route_requirements(&agent, false, false, 0);
+        assert!(constrained.needs_vision);
+        assert_eq!(constrained.min_context, 32_768);
     }
 }
