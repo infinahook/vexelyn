@@ -4,10 +4,12 @@
 
 <h1 align="center">VEXELYN</h1>
 
-<p align="center"><strong>One ecosystem. One intelligence core. Autonomous execution.</strong></p>
+<p align="center"><strong>Local-first research. Real tools. Evidence you can inspect.</strong></p>
 
 <p align="center">
-Local-first agentic workspace for Linux — agents, missions, workflows, tools and a security boundary that never trusts the model.
+VEXELYN is an agentic research workspace for Linux: web search, deep research,
+document RAG, data analysis and autonomous work behind a security boundary that
+never trusts the model.
 </p>
 
 ---
@@ -46,11 +48,34 @@ its status is tracked factually in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 | **Trust** | Server-side PolicyEngine, risk levels, one-use approvals bound to canonical action fingerprints, encrypted Vault, hash-chained audit |
 | **Ecosystem** | Extension registry/lifecycle, permissions, approval-backed grants, runtime enforcement, capability verification with fingerprints and TTL |
 | **Tools** | Confined filesystem, shell, Git, HTTP, browser, MCP, plugins and connectors behind typed descriptors |
+| **Chat & Research** | Web search providers, page extraction, Deep Research, source citations and evidence panels |
+| **Documents** | PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV, Markdown; page-aware retrieval and folder search |
+| **Data** | Deterministic math, CSV statistics, SVG charts, bubblewrap Python sandbox |
+| **Media** | Vision, audio transcription and image generation when a provider advertises the capability |
 | **Terminal** | Real PTY sessions over WebSocket |
 | **Browser / Computer** | Chromium CDP, isolated Xvfb desktop, opt-in host control |
 | **Memory** | Provenance, trust levels, FTS5 search, document ingestion |
 | **Operations** | Scheduler, notifications, backups, restore verification, usage, SSE |
 | **Interfaces** | Studio, CLI, versioned HTTP API, native Linux desktop shell |
+
+### Chat & Research
+
+The Chat is a research runtime, not a prompt wrapper. A message can select a mode
+(Auto, Direct, Web, Deep Research, Documents, Analysis, Agent) and the existing
+AgentRuntime decides which tools to invoke through the Capability Engine,
+PolicyEngine and ToolExecutor.
+
+- real SearXNG and DeepSeek Search providers, with explicit unavailable states;
+- `web.open` / `web.find` page extraction with SSRF and redirect protection;
+- `research.gather` for bounded multi-query Deep Research;
+- persisted plans, reports, sources and resumable research executions;
+- citation links rendered from persisted assistant metadata;
+- attachment and folder RAG with page and `path:line` provenance;
+- deterministic calculations, CSV summaries, SVG charts and an isolated Python
+  sandbox (bubblewrap, no network);
+- live tool activity in the Chat over SSE.
+
+See [CHAT_RESEARCH.md](docs/CHAT_RESEARCH.md).
 
 ### Capability Engine
 
@@ -127,7 +152,7 @@ an HttpOnly cookie; API clients use a Bearer token.
 2. Unlock the Vault and store the provider key.
 3. Test the provider connection.
 4. Create an agent under **Agents**.
-5. Run it from **Assistant** or create a **Mission**.
+5. Run it from **Assistant**, choose a research mode, or create a **Mission**.
 
 ### Optional Vault auto-unlock
 
@@ -203,6 +228,7 @@ cargo run -p syntara-cli -- doctor
 - [Installation](docs/INSTALL.md)
 - [API](docs/API.md)
 - [Security](SECURITY.md)
+- [Chat & Research](docs/CHAT_RESEARCH.md)
 - [Capability Engine](docs/VEXELYN_CAPABILITY_RESOLVER.md)
 - [Ecosystem security verification](docs/ECOSYSTEM_SECURITY_VERIFICATION.md)
 - [Providers and models](docs/PROVIDERS.md)
@@ -222,7 +248,9 @@ VEXELYN is not finished. The current base does **not** claim:
 
 The Capability Engine closes with local deterministic proofs: filesystem,
 terminal, HTTP, Git, MCP and connectors are verified through real handlers, and
-the Studio verify/history path is covered by a real Chromium CDP test.
+the Studio verify/history path is covered by a real Chromium CDP test. Chat
+research, Deep Research and persisted source rendering are also covered by
+end-to-end tests. External providers and credentials remain deployment-specific.
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) and
 [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) for the factual list.
