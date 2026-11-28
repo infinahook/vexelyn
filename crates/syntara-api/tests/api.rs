@@ -1892,6 +1892,41 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(invalidated["status"], "failed", "{invalidated}");
     assert!(!std::path::Path::new(&target).exists());
+    let (status, reverified) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/capabilities/tool.files.write/verify",
+        Some(serde_json::json!({"tool": "fs.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{reverified}");
+    let (status, after_reverify) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write after re-verify"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(after_reverify["status"], "completed", "{after_reverify}");
+    sqlx::query("UPDATE ecosystem_capabilities SET expires_at = '2000-01-01T00:00:00Z' WHERE extension_id = 'com.example.writer-tool' AND capability = 'tool.files.write'")
+        .execute(state.db.pool())
+        .await
+        .unwrap();
+    std::fs::remove_file(&target).unwrap();
+    let (status, expired) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write after expiry"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(expired["status"], "failed", "{expired}");
+    assert!(!std::path::Path::new(&target).exists());
     let (_, permissions) = request(
         &state,
         "GET",

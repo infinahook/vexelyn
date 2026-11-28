@@ -55,4 +55,10 @@ l'exécution est refusée avant effet de bord.
 ## API diagnostic
 
 `GET /api/v1/ecosystem/extensions/{id}/capabilities` retourne les capacités
-déclarées et leurs métadonnées de vérification.
+déclarées et leurs métadonnées de vérification. Aucune interface Studio n'est
+encore branchée.
+
+## Tests TTL
+
+Le test runtime force `expires_at` dans le passé après une vérification
+positive, supprime le fichier cible et prouve que le même agent est refusé.

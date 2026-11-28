@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — Capability TTL and diagnostics
+
+### Added
+
+- Direct TTL-expiry runtime test: expired verification blocks fs.write.
+- Capability diagnostics endpoint metadata (verified/fingerprint/expiry).
+- ModelRouter pre-filters performance is covered by a direct test.
+
+### Not delivered
+
+- Functional per-category verifiers (filesystem/terminal/HTTP/Git/MCP).
+- Studio capability panel, resolution API, fallback-compatibility tests.
 ## [Unreleased] — Capability verification invalidation
 
 ### Added
