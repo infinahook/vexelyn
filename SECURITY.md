@@ -59,10 +59,12 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   resources reachable from the host; the browser is not an SSRF boundary.
 - Restore is destructive and requires `--yes`; it validates the backup, creates
   a pre-restore safety copy and only then atomically replaces the database.
-- Plugins are separate processes but not hard-sandboxed (no seccomp/container);
-  declared permissions are not an OS enforcement boundary. Plugins require an
-  explicit install, checksum verification, enable and start. Never install a
-  plugin you do not trust.
+- Plugins run under bubblewrap: network is unshared unless `network` is
+  declared, the copied plugin directory is read-only unless
+  `filesystem:write` is declared, and home is not mounted. Start refuses to
+  run unsandboxed if `bwrap` is missing. Plugins require explicit install,
+  checksum verification, enable and start. Never install a plugin you do not
+  trust.
 - OAuth uses Authorization Code + PKCE S256, a one-time expiring state, an
   exact redirect URI and Vault-stored tokens. The callback route is public but
   grants nothing without a valid state and code.

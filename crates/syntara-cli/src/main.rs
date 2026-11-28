@@ -414,6 +414,14 @@ async fn doctor() -> anyhow::Result<()> {
             .unwrap_or_else(|| "absent".to_owned())
     );
     println!(
+        "  bubblewrap : {}",
+        find_binary(&["bwrap"]).unwrap_or_else(|| "absent (plugins disabled)".to_owned())
+    );
+    println!(
+        "  python3    : {}",
+        find_binary(&["python3"]).unwrap_or_else(|| "absent (sample plugin only)".to_owned())
+    );
+    println!(
         "  provider   : {}",
         if config.server.public_url.is_some() {
             "public URL configured"

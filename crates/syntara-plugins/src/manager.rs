@@ -106,6 +106,7 @@ pub struct PluginView {
     pub last_error: Option<String>,
     pub installed_at: DateTime<Utc>,
     pub checksum: String,
+    pub sandbox: String,
 }
 
 impl PluginView {
@@ -128,6 +129,11 @@ impl PluginView {
             last_error: record.last_error.clone(),
             installed_at: record.installed_at,
             checksum: record.checksum.clone(),
+            sandbox: if sandbox_available() {
+                "bubblewrap".to_owned()
+            } else {
+                "unavailable".to_owned()
+            },
         }
     }
 }
@@ -270,18 +276,20 @@ impl PluginManager {
             ));
         }
         verify_checksum(&record)?;
+        if !sandbox_available() {
+            return Err(SyntaraError::Unsupported(
+                "bubblewrap (bwrap) is required to start plugins; refusing to run one unsandboxed"
+                    .to_owned(),
+            ));
+        }
+        let (command, args) = sandbox_command(&record)?;
         let config = McpServerConfig {
             id: record.id.clone(),
             name: record.manifest.name.clone(),
             transport: McpTransport::Stdio,
-            command: Some(
-                record
-                    .install_dir
-                    .join(&record.manifest.entrypoint)
-                    .to_string_lossy()
-                    .to_string(),
-            ),
-            args: record.manifest.args.clone(),
+            command: Some(command),
+            args,
+            cwd: Some(record.install_dir.to_string_lossy().to_string()),
             env: Default::default(),
             endpoint: None,
             enabled: true,
@@ -366,6 +374,74 @@ impl PluginManager {
             let _ = client.close().await;
         }
     }
+}
+
+fn sandbox_available() -> bool {
+    std::process::Command::new("bwrap")
+        .arg("--version")
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false)
+}
+
+fn sandbox_command(record: &PluginRecord) -> Result<(String, Vec<String>)> {
+    let dir = record.install_dir.to_string_lossy().to_string();
+    let entry = record
+        .install_dir
+        .join(&record.manifest.entrypoint)
+        .to_string_lossy()
+        .to_string();
+    let mut args = vec![
+        "--ro-bind".to_owned(),
+        "/usr".to_owned(),
+        "/usr".to_owned(),
+        "--ro-bind".to_owned(),
+        "/etc".to_owned(),
+        "/etc".to_owned(),
+        "--proc".to_owned(),
+        "/proc".to_owned(),
+        "--dev".to_owned(),
+        "/dev".to_owned(),
+        "--tmpfs".to_owned(),
+        "/tmp".to_owned(),
+        "--die-with-parent".to_owned(),
+        "--new-session".to_owned(),
+        "--unshare-all".to_owned(),
+        "--chdir".to_owned(),
+        dir.clone(),
+        "--setenv".to_owned(),
+        "PATH".to_owned(),
+        "/usr/local/bin:/usr/bin:/bin".to_owned(),
+    ];
+    for path in ["/lib", "/lib64", "/bin"] {
+        if std::path::Path::new(path).exists() {
+            args.push("--ro-bind".to_owned());
+            args.push(path.to_owned());
+            args.push(path.to_owned());
+        }
+    }
+    if record.manifest.permissions.iter().any(|p| p == "network") {
+        args.push("--share-net".to_owned());
+    }
+    if record
+        .manifest
+        .permissions
+        .iter()
+        .any(|p| p == "filesystem:write")
+    {
+        args.push("--bind".to_owned());
+        args.push(dir);
+        args.push(record.install_dir.to_string_lossy().to_string());
+    } else {
+        args.push("--ro-bind".to_owned());
+        args.push(dir);
+        args.push(record.install_dir.to_string_lossy().to_string());
+    }
+    args.push(entry);
+    args.extend(record.manifest.args.clone());
+    Ok(("bwrap".to_owned(), args))
 }
 
 fn checksum(manifest: &Path, entry: &Path) -> Result<String> {

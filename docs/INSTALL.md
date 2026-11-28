@@ -31,7 +31,7 @@ Optional service (starts the server at login):
 ### Build dependencies (Debian/Ubuntu)
 
 ```bash
-sudo apt install build-essential pkg-config libssl-dev libsqlite3-dev \
+sudo apt install build-essential pkg-config libssl-dev bubblewrap libsqlite3-dev \
   libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev \
   libxi-dev libgl1-mesa-dev libegl1-mesa-dev libfontconfig1-dev \
   libdbus-1-dev libsecret-1-dev curl ca-certificates chromium

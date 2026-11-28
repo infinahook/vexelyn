@@ -42,6 +42,6 @@ TESTED · VERIFIED · BLOCKED.
 | 35 | Backup | INTEGRATED/TESTED | `syntara backup`, read-only integrity check |
 | 36 | Restore | INTEGRATED/TESTED | `syntara restore --yes`, pre-restore safety backup, atomic replace, service restart, health check |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
-| 38 | Tests | 67 | unit + API integration; 2 live browser/computer tests ignored by default |
+| 38 | Tests | 68 | unit + API integration; 2 live browser/computer tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

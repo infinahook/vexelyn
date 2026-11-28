@@ -20,7 +20,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.10.0 — backup/restore release.** The core vertical slice works and is tested:
+**v0.11.0 — sandboxed plugins release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, and an explicit
@@ -57,9 +57,9 @@ simulated.
   authenticated call API, approval-gated agent tools, and `syntara mcp serve`
   read-only MCP server over stdio.
 - **Plugins** — local manifest install with checksum, copy into the data dir,
-  declared permissions, isolated MCP stdio process, explicit enable/start and
-  approval-gated `plugin.call`. Signed marketplace and hard sandbox remain
-  pending.
+  declared permissions, **bubblewrap sandbox** (no network unless granted,
+  filesystem read-only unless granted), explicit enable/start and
+  approval-gated `plugin.call`. Signed marketplace remains pending.
 - **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
   Vault-backed auth, SSRF-safe requests, OAuth 2.0 + PKCE authorization and
   callback, token refresh, test and request API/Studio.
@@ -140,8 +140,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.10.0_amd64.deb`
-- `syntara-0.10.0-linux-x86_64.tar.gz`
+- `syntara_0.11.0_amd64.deb`
+- `syntara-0.11.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

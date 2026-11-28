@@ -34,6 +34,8 @@ struct CreateServer {
     #[serde(default)]
     args: Vec<String>,
     #[serde(default)]
+    cwd: Option<String>,
+    #[serde(default)]
     env: std::collections::BTreeMap<String, String>,
     #[serde(default)]
     endpoint: Option<String>,
@@ -55,6 +57,7 @@ async fn create(
         transport: request.transport,
         command: request.command,
         args: request.args,
+        cwd: request.cwd,
         env: request.env,
         endpoint: request.endpoint,
         enabled: request.enabled,

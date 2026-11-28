@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.11.0] — 2026-11-28
+
+### Added
+
+- Bubblewrap (`bwrap`) sandbox for every plugin process.
+- Network namespace isolated by default; `network` permission shares the host
+  network explicitly.
+- Plugin files read-only by default; `filesystem:write` grants a writable bind
+  of the copied plugin directory.
+- `/usr`, `/etc`, `/lib`, `/lib64` and `/bin` read-only; `/tmp` tmpfs; no home
+  directory; `--unshare-all --die-with-parent --new-session`.
+- Plugin Studio sandbox badge; start refuses to run unsandboxed if bwrap is
+  unavailable.
+- Deterministic network-isolation test using a host localhost listener.
+
+### Tests
+
+- 68 tests total: 66 run by default, two ignored live browser/computer tests.
+
 ## [0.10.0] — 2026-11-27
 
 ### Added

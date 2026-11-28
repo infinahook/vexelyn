@@ -33,6 +33,8 @@ pub struct McpServerConfig {
     pub command: Option<String>,
     #[serde(default)]
     pub args: Vec<String>,
+    #[serde(default)]
+    pub cwd: Option<String>,
     /// Values may be literal or `vault://<item-id>` references. The API never
     /// returns the values, only the keys.
     #[serde(default)]
@@ -110,9 +112,11 @@ impl McpClient {
             McpTransport::Stdio => {
                 let command = config.command.clone().unwrap_or_default();
                 let mut command_builder = Command::new(&command);
+                command_builder.args(&config.args).envs(&env);
+                if let Some(cwd) = &config.cwd {
+                    command_builder.current_dir(cwd);
+                }
                 command_builder
-                    .args(&config.args)
-                    .envs(&env)
                     .stdin(Stdio::piped())
                     .stdout(Stdio::piped())
                     .stderr(Stdio::null())
