@@ -117,6 +117,8 @@ All errors use:
 | POST | `/notification-channels/{id}/test` | send a test event |
 | GET | `/notification-deliveries` | delivery queue and errors |
 | POST | `/notification-deliveries/retry-failed` | reset all failed deliveries |
+| POST | `/notification-deliveries/archive-failed` | archive all failed deliveries |
+| POST | `/notification-deliveries/{id}/archive` | archive one delivery |
 | POST | `/notification-deliveries/{id}/retry` | reset one delivery to pending |
 
 ## Plugins

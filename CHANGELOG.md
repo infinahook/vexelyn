@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.29.0] — 2026-11-28
+
+### Added
+
+- Dead-letter archive status for notification deliveries.
+- Bulk archive endpoint and Studio action; single-delivery archive.
+- Archive test proving archived deliveries are no longer due.
+
+### Limitations
+
+- No retention policy or export.
+- Archived deliveries remain in the same table.
+
+### Tests
+
+- 81 tests total: 78 run by default, 3 ignored live tests.
+
 ## [0.28.0] — 2026-11-28
 
 ### Added

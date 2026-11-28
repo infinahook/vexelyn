@@ -59,6 +59,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   resources reachable from the host; the browser is not an SSRF boundary.
 - Each channel can cap attempts (1–20) and set its backoff base; the worker
   honors these limits.
+- Archived deliveries are terminal and never retried; archiving does not
+  delete audit-relevant event data.
 - Bulk replay is an explicit API/UI action and only resets `failed`
   deliveries; it does not inject new events.
 - Delivery retries are explicit API/UI actions and reset the attempt budget;

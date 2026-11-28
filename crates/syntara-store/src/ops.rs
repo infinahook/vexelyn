@@ -594,6 +594,34 @@ impl Database {
         Ok(())
     }
 
+    pub async fn archive_delivery(&self, id: &str) -> Result<()> {
+        let now = time(Utc::now());
+        let result = sqlx::query(
+            "UPDATE notification_deliveries SET status = 'archived', updated_at = ? WHERE id = ?",
+        )
+        .bind(&now)
+        .bind(id)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        if result.rows_affected() == 0 {
+            return Err(SyntaraError::NotFound(format!("delivery {id}")));
+        }
+        Ok(())
+    }
+
+    pub async fn archive_failed_deliveries(&self) -> Result<u64> {
+        let now = time(Utc::now());
+        let result = sqlx::query(
+            "UPDATE notification_deliveries SET status = 'archived', updated_at = ? WHERE status = 'failed'",
+        )
+        .bind(&now)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(result.rows_affected())
+    }
+
     pub async fn retry_failed_deliveries(&self) -> Result<u64> {
         let now = time(Utc::now());
         let result = sqlx::query(

@@ -179,3 +179,53 @@ async fn per_channel_retry_limit_is_respected() {
     let _ = channel;
     server.await.unwrap();
 }
+
+#[tokio::test]
+async fn failed_delivery_can_be_archived() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let server = tokio::spawn(async move {
+        let (mut socket, _) = listener.accept().await.unwrap();
+        let mut buffer = vec![0u8; 8192];
+        let _ = socket.read(&mut buffer).await.unwrap();
+        socket
+            .write_all(b"HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            .await
+            .unwrap();
+    });
+    let db = Database::connect_memory().await.unwrap();
+    let workspace = db.ensure_workspace("Test").await.unwrap();
+    let vault = Arc::new(VaultService::new(db.clone(), 15));
+    let manager =
+        NotificationManager::new(db, vault, workspace.id.clone(), true).with_retry_base(0);
+    let _channel = manager
+        .create(ChannelConfig {
+            id: String::new(),
+            name: "archive".to_owned(),
+            kind: ChannelKind::Webhook,
+            url: format!("http://127.0.0.1:{port}/hook"),
+            token_ref: None,
+            chat_id: None,
+            smtp_host: None,
+            smtp_port: None,
+            smtp_username: None,
+            smtp_password_ref: None,
+            mail_from: None,
+            mail_to: None,
+            starttls: false,
+            retry_max_attempts: Some(1),
+            retry_base_seconds: Some(0),
+            events: vec!["*".to_owned()],
+            enabled: true,
+        })
+        .await
+        .unwrap();
+    let event = EventEnvelope::new(workspace.id, "mission.failed", serde_json::json!({}));
+    manager.dispatch(&event).await;
+    assert_eq!(manager.process_due().await.unwrap(), 1);
+    assert_eq!(manager.archive_failed_deliveries().await.unwrap(), 1);
+    let deliveries = manager.deliveries().await.unwrap();
+    assert_eq!(deliveries[0]["status"], "archived");
+    assert_eq!(manager.process_due().await.unwrap(), 0);
+    server.await.unwrap();
+}

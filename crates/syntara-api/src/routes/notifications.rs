@@ -15,6 +15,14 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/notification-channels/{id}/test", post(test))
         .route("/notification-deliveries", get(deliveries))
         .route("/notification-deliveries/retry-failed", post(retry_failed))
+        .route(
+            "/notification-deliveries/archive-failed",
+            post(archive_failed),
+        )
+        .route(
+            "/notification-deliveries/{id}/archive",
+            post(archive_delivery),
+        )
         .route("/notification-deliveries/{id}/retry", post(retry_delivery))
 }
 
@@ -108,6 +116,19 @@ async fn deliveries(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_
 async fn retry_failed(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
     let count = state.notifier.retry_failed_deliveries().await?;
     Ok(Json(serde_json::json!({ "retried": count })))
+}
+
+async fn archive_failed(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let count = state.notifier.archive_failed_deliveries().await?;
+    Ok(Json(serde_json::json!({ "archived": count })))
+}
+
+async fn archive_delivery(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.notifier.archive_delivery(&id).await?;
+    Ok(Json(serde_json::json!({ "archived": true })))
 }
 
 async fn retry_delivery(
