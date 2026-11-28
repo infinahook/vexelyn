@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** VEXELYN  
-**Version:** 0.40.2  
+**Version:** 0.40.3  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -91,7 +91,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 175 tests (171 run by default, 4 live browser/computer/container/remote tests ignored in CI).
+last run. Current suite: 176 tests (172 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 

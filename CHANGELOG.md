@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.40.3] — 2026-11-28
+
+### Fixed
+
+- Streaming OpenAI-compatible providers now decode encoded tool names
+  (`web__search` → `web.search`) before registry lookup. This fixes every tool
+  reporting `unknown tool` in Chat when the selected provider streams.
+- Chat tool activity updates only its activity strip and witness instead of
+  re-rendering the whole page, removing the flicker during long runs.
+
+### Added
+
+- A small black VEXELYN witness with a whale-fluke tail, animated while the
+  agent is reasoning or using tools, with the current activity label.
+
+### Tests
+
+- Added `streaming_tool_call_names_are_decoded_before_execution`.
+- Suite: 172 passed, 4 live tests ignored, 0 failed.
+
 ## [0.40.2] — 2026-11-28
 
 ### Fixed

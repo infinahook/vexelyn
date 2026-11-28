@@ -415,7 +415,7 @@ impl ModelProvider for OpenAiCompatibleProvider {
                     yield CompletionStreamEvent::ToolCall {
                         call: ToolCall {
                             id: if call.id.is_empty() { format!("call-{}", uuid::Uuid::now_v7()) } else { call.id },
-                            name: call.name,
+                            name: decode_provider_tool_name(&call.name),
                             arguments: parse_arguments(&call.arguments),
                         },
                     };

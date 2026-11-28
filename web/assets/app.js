@@ -386,7 +386,8 @@ async function renderAssistant(root) {
         </div>
         <div class="chat-main">
           ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-mode" style="max-width:190px" onchange="S.setChatMode(this.value)"><option value="auto" ${state.chat.mode === 'auto' ? 'selected' : ''}>Auto</option><option value="direct" ${state.chat.mode === 'direct' ? 'selected' : ''}>Réponse directe</option><option value="web" ${state.chat.mode === 'web' ? 'selected' : ''}>Recherche Web</option><option value="research" ${state.chat.mode === 'research' ? 'selected' : ''}>Recherche approfondie</option><option value="documents" ${state.chat.mode === 'documents' ? 'selected' : ''}>Documents</option><option value="analysis" ${state.chat.mode === 'analysis' ? 'selected' : ''}>Analyse de données</option><option value="agent" ${state.chat.mode === 'agent' ? 'selected' : ''}>Agent</option><option value="mission" ${state.chat.mode === 'mission' ? 'selected' : ''}>Mission</option></select><select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
-          ${state.chat.activity.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.activity.slice(0, 4).map((item) => `<span class="badge ${item.error ? 'danger' : ''}">${esc(item.label)}</span>`).join('')}</div>` : ''}<div class="chat-log" id="chat-log">${renderMessages()}</div>
+          <div id="chat-activity" class="chat-activity">${chatActivityMarkup()}</div><div class="chat-log" id="chat-log">${renderMessages()}</div>
+          ${renderWitness()}
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
             <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql,.docx,.xlsx,.pptx" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button>${state.chat.sending && state.chat.executionId ? `<button class="btn danger" onclick="S.stopChat()">Arrêter</button>` : ''}</div>
@@ -499,6 +500,57 @@ function renderMessages() {
   }
   return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}${m.metadata?.sources?.length ? `<div class="sources mt"><div class="small muted">Sources consultées</div>${m.metadata.sources.map((source, index) => `<div class="list-row"><div class="list-main">${source.url ? `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" class="list-title">[${index + 1}] ${esc(source.title || source.url)}</a>` : `<div class="list-title mono">[${index + 1}] ${esc(source.path || source.title)}${source.line ? ':' + esc(String(source.line)) : ''}</div>`}<div class="list-sub">${esc(source.snippet || '')}</div></div></div>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`}${m.metadata?.mode === 'research' && m.metadata?.execution_id ? ` <button class="btn small" onclick="S.openResearch('${m.metadata.execution_id}')">Recherche</button>` : ''} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
     (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
+}
+
+function chatActivityMarkup() {
+  const items = (state.chat.activity || []).slice(0, 4);
+  if (!items.length) return '';
+  return `<div class="chat-activity-strip">${items.map((item) => `<span class="badge ${item.error ? 'danger' : ''}">${esc(item.label)}</span>`).join('')}</div>`;
+}
+
+function witnessLabel() {
+  const latest = (state.chat.activity || [])[0];
+  if (!latest) return 'Raisonnement…';
+  if (latest.error) return 'Attention · ' + latest.label;
+  return 'Travail · ' + latest.label;
+}
+
+function witnessMark() {
+  return `<svg viewBox="0 0 44 32" width="40" height="30" aria-hidden="true">
+    <g class="witness-tail">
+      <path d="M5 25 C12 29 17 22 22 23 C28 24 29 17 34 15" fill="none" stroke="#0b0d10" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M33 15 C36 11 40 10 43 8 C41 13 41 16 43 20 C39 19 36 17 33 17 Z" fill="#0b0d10" stroke="#35e0c2" stroke-width="1.1" stroke-linejoin="round"/>
+    </g>
+    <path d="M11 12 L11 7 L17 10 Z" fill="#0b0d10" stroke="#35e0c2" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M29 10 L35 7 L35 12 Z" fill="#0b0d10" stroke="#35e0c2" stroke-width="1.1" stroke-linejoin="round"/>
+    <circle cx="23" cy="18" r="10.5" fill="#0b0d10" stroke="#35e0c2" stroke-width="1.2"/>
+    <circle cx="19.5" cy="17" r="1.5" fill="#35e0c2"/>
+    <circle cx="26.5" cy="17" r="1.5" fill="#35e0c2"/>
+    <path d="M20.5 22 Q23 24 25.5 22" fill="none" stroke="#35e0c2" stroke-width="1.1" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function renderWitness() {
+  const active = Boolean(state.chat.sending);
+  return `<div id="chat-witness" class="chat-witness ${active ? 'active' : ''}" ${active ? '' : 'hidden'} aria-live="polite">
+    <div class="witness-mark">${witnessMark()}</div>
+    <div class="witness-copy"><span class="witness-kicker">VEXELYN</span><span id="witness-label">${esc(active ? witnessLabel() : '')}</span></div>
+    <div class="witness-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>`;
+}
+
+function renderChatActivity() {
+  const el = $('#chat-activity');
+  if (el) el.innerHTML = chatActivityMarkup();
+}
+
+function renderChatWitness() {
+  const el = $('#chat-witness');
+  if (!el) return;
+  el.classList.toggle('active', state.chat.sending);
+  el.hidden = !state.chat.sending;
+  const label = $('#witness-label');
+  if (label) label.textContent = state.chat.sending ? witnessLabel() : '';
 }
 
 function formatMessage(text) {
@@ -675,7 +727,10 @@ function connectChatEvents() {
         return;
       }
       state.chat.activity = state.chat.activity.slice(0, 8);
-      if (state.route === 'assistant') renderPage();
+      if (state.route === 'assistant') {
+        renderChatActivity();
+        renderChatWitness();
+      }
     } catch {}
   };
   for (const type of ['tool.started', 'tool.completed', 'approval.requested', 'security.alert']) {
@@ -710,6 +765,7 @@ async function sendChat() {
   state.chat.executionId = crypto.randomUUID();
   state.chat.live = '';
   state.chat.activity = [];
+  renderChatWitness();
   state.chat.messages.push({ role: 'user', content: prompt, created_at: new Date().toISOString() });
   if (input) input.value = '';
   $('#chat-log').innerHTML = renderMessages();

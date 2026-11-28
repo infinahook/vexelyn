@@ -1,5 +1,5 @@
 Name:           vexelyn
-Version:        0.40.2
+Version:        0.40.3
 Release:        1%{?dist}
 Summary:        Local-first autonomous AI workspace
 License:        Apache-2.0
@@ -36,6 +36,9 @@ install -Dm644 %{_repo}/plugins/hello/plugin.json %{buildroot}/usr/share/vexelyn
 /usr/share/vexelyn/plugins/hello/plugin.json
 
 %changelog
+* Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.40.3-1
+- VEXELYN 0.40.3 Chat tools and witness
+
 * Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.40.2-1
 - VEXELYN 0.40.2 CI browser selection patch
 
