@@ -206,3 +206,11 @@ MCP `call` now evaluates `PolicyEngine` with an `mcp.call` ActionRequest before
 invoking the MCP client. `Deny` returns 403; `RequireApproval` returns a 409
 `approval_required` and does not execute. This closes the previous direct-call
 policy bypass, though MCP tools are still not certified through the resolver.
+
+
+## Policy fields in agent resolution v1.15
+
+`GET /agents/{id}/capabilities` now evaluates `ToolExecutor::policy_preview`
+for each declared tool and adds `policy_allowed`, `approval_required`,
+`approval_granted` and `policy_reason` to the capability decision. The runtime
+still re-evaluates policy at execution.

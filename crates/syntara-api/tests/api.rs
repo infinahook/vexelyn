@@ -1886,6 +1886,8 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
         "verified"
     );
     assert_eq!(agent_caps["capabilities"][0]["executable"], true);
+    assert!(agent_caps["capabilities"][0]["policy_allowed"].is_boolean());
+    assert!(agent_caps["capabilities"][0]["approval_required"].is_boolean());
     let (status, result) = request(
         &state,
         "POST",

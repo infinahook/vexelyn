@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Policy fields in capability decisions
+
+### Added
+
+- Agent capability resolution includes real PolicyEngine preview fields
+  (`policy_allowed`, `approval_required`, `approval_granted`, reason).
 ## [Unreleased] — MCP call policy enforcement
 
 ### Fixed

@@ -646,7 +646,51 @@ async fn agent_capabilities(
     );
     let mut decisions = Vec::new();
     for tool in &agent.tools {
-        decisions.push(resolver.resolve_tool(&agent, tool).await?);
+        let decision = resolver.resolve_tool(&agent, tool).await?;
+        let risk = state
+            .tools
+            .registry()
+            .get(tool)
+            .map(|descriptor| descriptor.risk())
+            .unwrap_or(syntara_domain::policy::RiskLevel::Execute);
+        let action = syntara_domain::policy::ActionRequest {
+            action: tool.clone(),
+            tool: tool.clone(),
+            agent_id: Some(agent.id.clone()),
+            mission_id: None,
+            task_id: None,
+            params: serde_json::json!({}),
+            target: None,
+            risk,
+            idempotency_key: None,
+            context: serde_json::Value::Null,
+        };
+        let policy = state.tools.policy_preview(&action, &agent.tools).await;
+        let mut value = serde_json::to_value(decision)
+            .map_err(|error| ApiError::bad_request(error.to_string()))?;
+        let (policy_allowed, approval_required, policy_reason) = match policy {
+            Ok(syntara_domain::policy::PolicyDecision::Allow) => (true, false, None),
+            Ok(syntara_domain::policy::PolicyDecision::RequireApproval { reason, .. }) => {
+                (false, true, Some(reason))
+            }
+            Ok(syntara_domain::policy::PolicyDecision::Deny { reason }) => {
+                (false, false, Some(reason))
+            }
+            Err(error) => (false, false, Some(error.to_string())),
+        };
+        if let Some(object) = value.as_object_mut() {
+            object.insert(
+                "policy_allowed".to_owned(),
+                serde_json::json!(policy_allowed),
+            );
+            object.insert(
+                "approval_required".to_owned(),
+                serde_json::json!(approval_required),
+            );
+            object.insert("approval_granted".to_owned(), serde_json::json!(false));
+            object.insert("policy_reason".to_owned(), serde_json::json!(policy_reason));
+        }
+        decisions.push(value);
     }
     Ok(Json(serde_json::json!({
         "agent_id": agent.id,
