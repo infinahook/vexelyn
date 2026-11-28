@@ -8,6 +8,7 @@ use syntara_mcp::client::{McpServerConfig, McpTransport};
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
+use sha2::Digest;
 use syntara_trust::AuditService;
 
 pub fn router() -> Router<Arc<AppState>> {
@@ -217,10 +218,22 @@ async fn capabilities(
         .tools
         .iter()
         .map(|tool| {
+            let fingerprint = format!(
+                "{:x}",
+                sha2::Sha256::digest(
+                    serde_json::to_vec(&serde_json::json!({
+                        "server": server.id,
+                        "tool": tool.name,
+                        "schema": tool.input_schema
+                    }))
+                    .unwrap_or_default()
+                )
+            );
             serde_json::json!({
                 "tool": tool.name,
                 "capability": format!("mcp.{}.{}", server.id, tool.name),
                 "discovered": true,
+                "schema_fingerprint": fingerprint,
                 "verified": false,
                 "state": if connected { "unknown" } else { "requires_user_action" },
                 "executable": false,

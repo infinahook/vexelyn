@@ -192,7 +192,7 @@ still re-evaluates policy in `ToolExecutor`.
 
 - `GET /api/v1/mcp/servers/{id}/capabilities` exposes discovered MCP tools as
   `unknown` (connected) or `requires_user_action` (disconnected), always
-  `verified=false`, `executable=false`.
+  `verified=false`, `executable=false`, with a SHA-256 schema fingerprint.
 - `GET /api/v1/connectors/{id}/capabilities` distinguishes disabled,
   OAuth-consent-required, auth-missing and configured-but-uncertified states.
   Connectors are never reported executable/verified here.

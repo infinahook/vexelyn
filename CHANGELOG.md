@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP schema fingerprint
+
+### Added
+
+- MCP capability diagnostics include a deterministic schema fingerprint, still
+  non-certified/non-executable.
 ## [Unreleased] — Approval invariant tests
 
 ### Added

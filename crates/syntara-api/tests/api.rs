@@ -3099,3 +3099,53 @@ async fn connector_request_requires_and_consumes_approval() {
     .await;
     assert_eq!(status, StatusCode::OK, "{approved}");
 }
+
+#[tokio::test]
+async fn mcp_capabilities_expose_schema_fingerprint() {
+    if std::process::Command::new("python3")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/mock_mcp.py")
+        .to_string_lossy()
+        .to_string();
+    let (_, server) = request(
+        &state,
+        "POST",
+        "/api/v1/mcp/servers",
+        Some(serde_json::json!({
+            "name": "Fingerprint MCP", "transport": "stdio", "command": "python3", "args": [fixture]
+        })),
+        true,
+    )
+    .await;
+    let id = server["server"]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{id}/connect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/mcp/servers/{id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let tools = caps["capabilities"].as_array().unwrap();
+    assert!(!tools.is_empty());
+    assert_eq!(tools[0]["schema_fingerprint"].as_str().unwrap().len(), 64);
+    assert_eq!(tools[0]["verified"], false);
+    assert_eq!(tools[0]["executable"], false);
+}
