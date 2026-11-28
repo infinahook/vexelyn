@@ -177,3 +177,12 @@ Registered real tools: `git.status`, `git.diff`, `git.log`, `git.branch.list`,
 They invoke the `git` binary with separated arguments under the allowed root,
 bounded output and a 15s timeout. `tool.git.read` is probed in a temporary git
 repository. Write tools are now probed in a temporary repository.
+
+
+## Policy precheck v1.12
+
+`ToolExecutor::policy_preview` evaluates the same permission and PolicyEngine
+path as execution without invoking the handler. AgentRuntime calls it after a
+successful capability resolution; a `Deny` blocks before ToolExecutor, while
+`RequireApproval` continues to the existing approval flow. The final execution
+still re-evaluates policy in `ToolExecutor`.

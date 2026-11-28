@@ -1632,6 +1632,23 @@ impl ToolExecutor {
         &self.registry
     }
 
+    /// Evaluate the same permission and policy path used by `invoke`, without
+    /// executing the tool. Callers must still invoke `invoke` for execution.
+    pub async fn policy_preview(
+        &self,
+        action: &ActionRequest,
+        granted_tools: &[String],
+    ) -> Result<PolicyDecision> {
+        let tool = self
+            .registry
+            .get(&action.tool)
+            .ok_or_else(|| SyntaraError::Tool(format!("unknown tool '{}'", action.tool)))?;
+        self.policy.authorize_tool(granted_tools, &action.tool)?;
+        let mut action = action.clone();
+        action.risk = tool.risk();
+        self.policy.evaluate_detailed(&action).await
+    }
+
     /// Apply permission + policy, then execute or request approval. The risk
     /// is always taken from the tool descriptor, never from model-supplied
     /// arguments.

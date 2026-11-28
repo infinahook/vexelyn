@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Policy precheck
+
+### Added
+
+- ToolExecutor::policy_preview and AgentRuntime policy precheck before tool
+  execution, sharing the same permission/PolicyEngine path.
 ## [Unreleased] — Git write certification
 
 ### Added

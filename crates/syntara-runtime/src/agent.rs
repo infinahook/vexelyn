@@ -522,10 +522,7 @@ impl AgentRuntime {
                     .with_agent(agent.id.clone()),
                 )
                 .await?;
-                if let Err(error) = self
-                    .enforce_ecosystem_tool(agent, &action.tool, &state.id)
-                    .await
-                {
+                if let Err(error) = self.enforce_ecosystem_tool(agent, &action, &state.id).await {
                     return self.fail(state, &error.to_string()).await;
                 }
                 match self
@@ -787,12 +784,13 @@ impl AgentRuntime {
     async fn enforce_ecosystem_tool(
         &self,
         agent: &Agent,
-        tool: &str,
+        action: &syntara_domain::policy::ActionRequest,
         execution_id: &ExecutionId,
     ) -> Result<()> {
         if agent.ecosystem_extension_id.is_none() {
             return Ok(());
         }
+        let tool = action.tool.as_str();
         let resolver = crate::capability::CapabilityResolver::new(
             &self.db,
             &self.workspace_id,
@@ -800,7 +798,12 @@ impl AgentRuntime {
         );
         let decision = resolver.resolve_tool(agent, tool).await?;
         if decision.executable {
-            return Ok(());
+            match self.tools.policy_preview(action, &agent.tools).await? {
+                syntara_domain::policy::PolicyDecision::Deny { reason } => {
+                    return Err(SyntaraError::Forbidden(format!("policy denied: {reason}")));
+                }
+                _ => return Ok(()),
+            }
         }
         self.audit_ecosystem_denial(
             agent,
