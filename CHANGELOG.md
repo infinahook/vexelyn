@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.39.3] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Real PDF upload and text extraction with `pdf-extract` 0.7.12.
+- PDF page markers (`--- Page N ---`), 10 MB and 100-page limits, invalid
+  signature/encrypted/corrupt errors and `needs_ocr` status for empty text.
+- PDF accepted by the Studio attachment picker and sent as base64.
+- SHA-256 verification on attachment download.
+- Persisted document text and images are re-injected into later chat turns:
+  last 8 attachments, 30k characters of document context, last 3 images.
+- API test using a real generated PDF fixture with page text.
+
+### Limitations
+
+- DOCX/XLSX/PPTX/RTF/ODT/ODS/HTML extraction remains unimplemented.
+- OCR is not implemented.
+- No service-restart integration test; no browser E2E.
+- Message editing, regeneration, deletion and generation cancellation remain
+  unimplemented.
+- DeepSeek provider key still returns HTTP 401; not changed.
+
+### Tests
+
+- 97 tests total: 93 run by default, 4 ignored live tests.
 ## [0.39.2] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

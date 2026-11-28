@@ -1,6 +1,7 @@
 pub mod auth;
 pub mod backups;
 pub mod error;
+pub mod extract;
 pub mod routes;
 pub mod state;
 

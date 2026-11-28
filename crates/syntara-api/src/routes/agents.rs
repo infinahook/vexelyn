@@ -344,7 +344,10 @@ pub struct AttachmentInput {
     pub name: String,
     #[serde(default)]
     pub media_type: String,
+    #[serde(default)]
     pub content: String,
+    #[serde(default)]
+    pub data_base64: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -421,20 +424,36 @@ async fn run(
     }
     let mut attachment_context = String::new();
     let mut attachment_metadata = Vec::new();
+    let mut prepared_attachments = Vec::new();
     let mut total = 0usize;
     for attachment in &request.attachments {
         let name = attachment.name.trim();
         if name.is_empty() || name.len() > 255 {
             return Err(ApiError::bad_request("invalid attachment name"));
         }
-        if attachment.content.contains('\0') {
-            return Err(ApiError::bad_request("binary attachment is not supported"));
-        }
-        total = total.saturating_add(attachment.content.len());
-        if attachment.content.len() > 1_000_000 || total > 4_000_000 {
+        let bytes = if attachment.media_type == "application/pdf" {
+            let encoded = attachment
+                .data_base64
+                .as_deref()
+                .ok_or_else(|| ApiError::bad_request("PDF requires base64 content"))?;
+            base64::engine::general_purpose::STANDARD
+                .decode(encoded)
+                .map_err(|_| ApiError::bad_request("invalid base64 PDF"))?
+        } else {
+            if attachment.content.contains('\0') {
+                return Err(ApiError::bad_request("binary attachment is not supported"));
+            }
+            attachment.content.as_bytes().to_vec()
+        };
+        total = total.saturating_add(bytes.len());
+        if bytes.len() > 1_000_000 && attachment.media_type != "application/pdf" {
             return Err(ApiError::bad_request("attachment is too large"));
         }
-        let supported = attachment.media_type.starts_with("text/")
+        if bytes.len() > 10_000_000 || total > 12_000_000 {
+            return Err(ApiError::bad_request("attachment is too large"));
+        }
+        let supported = attachment.media_type == "application/pdf"
+            || attachment.media_type.starts_with("text/")
             || matches!(
                 attachment.media_type.as_str(),
                 "application/json"
@@ -447,19 +466,30 @@ async fn run(
             );
         if !supported {
             return Err(ApiError::bad_request(format!(
-                "unsupported attachment type '{}'; text, code, JSON, CSV and Markdown are accepted",
+                "unsupported attachment type '{}'; PDF, text, code, JSON, CSV and Markdown are accepted",
                 attachment.media_type
             )));
         }
+        let extraction = crate::extract::extract(&attachment.media_type, &bytes)
+            .map_err(ApiError::bad_request)?;
         attachment_context.push_str(&format!(
-            "\n\n[Attached file: {} ({})]\n{}",
-            name, attachment.media_type, attachment.content
+            "\n\n[Attached file: {} ({}) | status: {}]\n{}",
+            name, attachment.media_type, extraction.status, extraction.text
         ));
         attachment_metadata.push(serde_json::json!({
             "name": name,
             "media_type": attachment.media_type,
-            "size": attachment.content.len(),
+            "size": bytes.len(),
+            "extraction_status": extraction.status,
+            "pages": extraction.pages,
         }));
+        prepared_attachments.push((
+            name.to_owned(),
+            attachment.media_type.clone(),
+            bytes,
+            extraction.text,
+            extraction.status,
+        ));
     }
     if request.images.len() > 3 {
         return Err(ApiError::bad_request("at most 3 images per message"));
@@ -533,16 +563,17 @@ async fn run(
     state.db.insert_message(&user_message).await?;
     let attachment_dir = state.config.storage.data_dir.join("attachments");
     tokio::fs::create_dir_all(&attachment_dir).await?;
-    for attachment in &request.attachments {
+    for (name, media_type, bytes, extracted_text, status) in &prepared_attachments {
         persist_attachment(
             &state,
             &attachment_dir,
             &conversation.id,
             &user_message.id,
-            &attachment.name,
-            &attachment.media_type,
-            attachment.content.as_bytes(),
-            Some(attachment.content.clone()),
+            name,
+            media_type,
+            bytes,
+            Some(extracted_text.clone()),
+            status,
         )
         .await?;
     }
@@ -559,6 +590,7 @@ async fn run(
             &image.media_type,
             &bytes,
             None,
+            "ready",
         )
         .await?;
     }
@@ -769,6 +801,7 @@ async fn persist_attachment(
     media_type: &str,
     bytes: &[u8],
     extracted_text: Option<String>,
+    extraction_status: &str,
 ) -> ApiResult<()> {
     let id = uuid::Uuid::now_v7().to_string();
     let extension = match media_type {
@@ -806,7 +839,7 @@ async fn persist_attachment(
             sha256,
             storage_name,
             extracted_text,
-            extraction_status: "ready".to_owned(),
+            extraction_status: extraction_status.to_owned(),
             created_at: Utc::now(),
         })
         .await?;
@@ -850,6 +883,12 @@ async fn download_attachment(
         .join("attachments")
         .join(&attachment.storage_name);
     let bytes = tokio::fs::read(&path).await?;
+    let digest = format!("{:x}", Sha256::digest(&bytes));
+    if digest != attachment.sha256 {
+        return Err(ApiError::conflict(
+            "attachment integrity check failed; file may be corrupted",
+        ));
+    }
     Response::builder()
         .status(StatusCode::OK)
         .header(header::CONTENT_TYPE, attachment.media_type)

@@ -1,5 +1,6 @@
 use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode, header};
+use base64::Engine;
 use serde_json::Value;
 use std::sync::Arc;
 use syntara_api::{AppState, build_state, router};
@@ -506,4 +507,81 @@ async fn chat_attachment_is_persisted_and_downloadable() {
     assert_eq!(response.status(), StatusCode::OK);
     let bytes = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
     assert_eq!(bytes.as_ref(), b"durable content");
+    let storage_name = items[0]["storage_name"].as_str().unwrap();
+    let path = state
+        .config
+        .storage
+        .data_dir
+        .join("attachments")
+        .join(storage_name);
+    std::fs::write(&path, b"tampered").unwrap();
+    let response = router(state.clone())
+        .oneshot(
+            Request::builder()
+                .uri(format!("/api/v1/attachments/{attachment_id}"))
+                .header(header::AUTHORIZATION, format!("Bearer {}", state.token))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::CONFLICT);
+}
+
+#[tokio::test]
+async fn pdf_attachment_is_extracted_with_page_text() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "PDF agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let encoded =
+        base64::engine::general_purpose::STANDARD.encode(include_bytes!("fixtures/sample.pdf"));
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({
+            "prompt": "summarize",
+            "conversation_id": conversation_id,
+            "attachments": [{
+                "name": "sample.pdf",
+                "media_type": "application/pdf",
+                "data_base64": encoded
+            }]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/attachments"),
+        None,
+        true,
+    )
+    .await;
+    let item = &listed["attachments"][0];
+    assert_eq!(item["extraction_status"], "ready");
+    assert!(
+        item["extracted_text"]
+            .as_str()
+            .unwrap()
+            .contains("Hello PDF clause")
+    );
 }

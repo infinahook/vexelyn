@@ -384,7 +384,7 @@ async function renderAssistant(root) {
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
-            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
             <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
           </div>
         </div>
@@ -459,6 +459,12 @@ async function addChatFiles(files) {
       state.chat.images.push({ name: file.name, media_type: type, size: file.size, data_base64: String(dataUrl).split(',')[1] || '', preview: dataUrl });
       continue;
     }
+    if (type === 'application/pdf') {
+      if (file.size > 10_000_000) { toast(`${file.name} dépasse 10 Mo.`, 'error'); continue; }
+      const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+      state.chat.attachments.push({ name: file.name, media_type: type, size: file.size, data_base64: String(dataUrl).split(',')[1] || '' });
+      continue;
+    }
     const supported = type.startsWith('text/') || ['application/json', 'application/xml', 'application/x-yaml', 'application/javascript', 'application/typescript', 'application/x-rust', 'application/sql', 'application/csv'].includes(type);
     if (!supported) { toast(`${file.name} : type non pris en charge (texte, code, JSON, CSV, Markdown, images PNG/JPEG/WebP).`, 'error'); continue; }
     try {
@@ -506,7 +512,7 @@ async function sendChat() {
     if (state.chat.conversationId) payload.conversation_id = state.chat.conversationId;
     if (state.chat.providerId) payload.provider_id = state.chat.providerId;
     if (state.chat.model) payload.model = state.chat.model;
-    if (state.chat.attachments.length) payload.attachments = state.chat.attachments.map((a) => ({ name: a.name, media_type: a.media_type, content: a.content }));
+    if (state.chat.attachments.length) payload.attachments = state.chat.attachments.map((a) => ({ name: a.name, media_type: a.media_type, content: a.content || '', data_base64: a.data_base64 || null }));
     if (state.chat.images.length) payload.images = state.chat.images.map((a) => ({ media_type: a.media_type, data_base64: a.data_base64 }));
     const result = await api(`/agents/${state.chat.agentId}/run`, { method: 'POST', body: payload });
     state.chat.conversationId = result.conversation_id || state.chat.conversationId;
