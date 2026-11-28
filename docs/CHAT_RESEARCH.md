@@ -61,6 +61,12 @@ returns row counts and per-column numeric statistics. Both are read-only tools
 and use the existing ToolExecutor policy path.
 
 
+## Activity
+
+The chat subscribes to the server SSE stream and shows recent tool starts,
+completions, approval requests and security refusals related to the current
+execution. It is an observability aid, not a second execution path.
+
 ## Document formats
 
 PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV and Markdown are extracted before

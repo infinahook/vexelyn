@@ -35,7 +35,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', activity: [], sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', saved: null, connected: false },
@@ -386,7 +386,7 @@ async function renderAssistant(root) {
         </div>
         <div class="chat-main">
           ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-mode" style="max-width:190px" onchange="S.setChatMode(this.value)"><option value="auto" ${state.chat.mode === 'auto' ? 'selected' : ''}>Auto</option><option value="direct" ${state.chat.mode === 'direct' ? 'selected' : ''}>Réponse directe</option><option value="web" ${state.chat.mode === 'web' ? 'selected' : ''}>Recherche Web</option><option value="research" ${state.chat.mode === 'research' ? 'selected' : ''}>Recherche approfondie</option><option value="documents" ${state.chat.mode === 'documents' ? 'selected' : ''}>Documents</option><option value="analysis" ${state.chat.mode === 'analysis' ? 'selected' : ''}>Analyse de données</option><option value="agent" ${state.chat.mode === 'agent' ? 'selected' : ''}>Agent</option></select><select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
-          <div class="chat-log" id="chat-log">${renderMessages()}</div>
+          ${state.chat.activity.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.activity.slice(0, 4).map((item) => `<span class="badge ${item.error ? 'danger' : ''}">${esc(item.label)}</span>`).join('')}</div>` : ''}<div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
             <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql,.docx,.xlsx,.pptx" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button>${state.chat.sending && state.chat.executionId ? `<button class="btn danger" onclick="S.stopChat()">Arrêter</button>` : ''}</div>
@@ -641,6 +641,38 @@ async function openConversation(id) {
 
 function setChatMode(mode) { state.chat.mode = mode; }
 
+
+function connectChatEvents() {
+  if (window.__vexChatEvents) return;
+  window.__vexChatEvents = new EventSource('/api/v1/events/stream');
+  const onEvent = (type) => (event) => {
+    try {
+      const data = JSON.parse(event.data);
+      const payload = data.payload || {};
+      const execution = payload.execution_id || data.execution_id;
+      if (state.chat.executionId && execution && execution !== state.chat.executionId) return;
+      if (type === 'tool.started') {
+        state.chat.activity.unshift({ label: `outil : ${payload.tool || 'inconnu'}`, error: false });
+      } else if (type === 'tool.completed') {
+        const outcome = payload.outcome || {};
+        state.chat.activity.unshift({ label: `résultat : ${payload.tool || 'outil'}`, error: Boolean(outcome.error || outcome.denied) });
+      } else if (type === 'approval.requested') {
+        state.chat.activity.unshift({ label: 'approbation requise', error: false });
+      } else if (type === 'security.alert') {
+        state.chat.activity.unshift({ label: `refus : ${payload.reason || 'sécurité'}`, error: true });
+      } else {
+        return;
+      }
+      state.chat.activity = state.chat.activity.slice(0, 8);
+      if (state.route === 'assistant') renderPage();
+    } catch {}
+  };
+  for (const type of ['tool.started', 'tool.completed', 'approval.requested', 'security.alert']) {
+    window.__vexChatEvents.addEventListener(type, onEvent(type));
+  }
+}
+window.addEventListener('load', connectChatEvents);
+
 async function sendChat() {
   const input = $('#chat-input');
   const prompt = input?.value?.trim();
@@ -648,6 +680,7 @@ async function sendChat() {
   state.chat.sending = true;
   state.chat.executionId = crypto.randomUUID();
   state.chat.live = '';
+  state.chat.activity = [];
   state.chat.messages.push({ role: 'user', content: prompt, created_at: new Date().toISOString() });
   if (input) input.value = '';
   $('#chat-log').innerHTML = renderMessages();
