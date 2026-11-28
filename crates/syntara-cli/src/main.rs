@@ -202,6 +202,12 @@ enum PluginCommand {
     Untrust { public_key: String },
     /// List trusted plugin public keys.
     Keys,
+    /// Revoke a plugin public key (existing plugins cannot start).
+    Revoke { public_key: String },
+    /// Remove a revocation.
+    Unrevoke { public_key: String },
+    /// List revoked plugin public keys.
+    Revoked,
 }
 
 #[derive(Subcommand, Debug)]
@@ -919,6 +925,28 @@ async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
         }
         PluginCommand::Keys => {
             let keys = crate::api("GET", "/plugins/trusted-keys", None).await?;
+            println!("{}", serde_json::to_string_pretty(&keys)?);
+        }
+        PluginCommand::Revoke { public_key } => {
+            crate::api(
+                "POST",
+                "/plugins/revoked-keys",
+                Some(serde_json::json!({ "public_key": public_key })),
+            )
+            .await?;
+            println!("Plugin key revoked.");
+        }
+        PluginCommand::Unrevoke { public_key } => {
+            crate::api(
+                "DELETE",
+                &format!("/plugins/revoked-keys/{public_key}"),
+                None,
+            )
+            .await?;
+            println!("Plugin key unrevoked.");
+        }
+        PluginCommand::Revoked => {
+            let keys = crate::api("GET", "/plugins/revoked-keys", None).await?;
             println!("{}", serde_json::to_string_pretty(&keys)?);
         }
     }

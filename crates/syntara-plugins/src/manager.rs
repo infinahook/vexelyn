@@ -114,6 +114,8 @@ pub struct PluginView {
     pub checksum: String,
     pub signed: bool,
     pub signer: Option<String>,
+    #[serde(default)]
+    pub revoked: bool,
     pub sandbox: String,
 }
 
@@ -139,6 +141,7 @@ impl PluginView {
             checksum: record.checksum.clone(),
             signed: record.signed,
             signer: record.signer.clone(),
+            revoked: false,
             sandbox: if sandbox_available() {
                 "bubblewrap".to_owned()
             } else {
@@ -154,6 +157,7 @@ pub struct PluginManager {
     data_dir: PathBuf,
     clients: RwLock<HashMap<String, Arc<syntara_mcp::client::McpClient>>>,
     trusted_keys: RwLock<Vec<String>>,
+    revoked_keys: RwLock<Vec<String>>,
 }
 
 impl PluginManager {
@@ -163,31 +167,82 @@ impl PluginManager {
             .ok()
             .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
             .unwrap_or_default();
+        let revoked_keys = std::fs::read_to_string(data_dir.join("revoked-keys.json"))
+            .ok()
+            .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
+            .unwrap_or_default();
         Self {
             db,
             workspace_id,
             data_dir,
             clients: RwLock::new(HashMap::new()),
             trusted_keys: RwLock::new(trusted_keys),
+            revoked_keys: RwLock::new(revoked_keys),
         }
     }
 
     pub async fn list(&self) -> Result<Vec<PluginView>> {
         let values = self.db.list_plugins().await?;
         let clients = self.clients.read().await;
-        Ok(values
+        let revoked = self.revoked_keys.read().await;
+        let mut views: Vec<PluginView> = values
             .into_iter()
             .filter_map(|value| serde_json::from_value::<PluginRecord>(value).ok())
             .map(|record| PluginView::from_record(&record, clients.contains_key(&record.id)))
-            .collect())
+            .collect();
+        for view in &mut views {
+            view.revoked = view
+                .signer
+                .as_ref()
+                .is_some_and(|signer| revoked.contains(signer));
+        }
+        Ok(views)
     }
 
     pub async fn trusted_keys(&self) -> Vec<String> {
         self.trusted_keys.read().await.clone()
     }
 
+    pub async fn revoked_keys(&self) -> Vec<String> {
+        self.revoked_keys.read().await.clone()
+    }
+
+    pub async fn revoke_key(&self, public_key: &str) -> Result<()> {
+        let key = normalize_public_key(public_key)?;
+        let mut revoked = self.revoked_keys.write().await;
+        if !revoked.contains(&key) {
+            revoked.push(key);
+            self.persist_key_list("revoked-keys.json", &revoked).await?;
+        }
+        Ok(())
+    }
+
+    pub async fn unrevoke_key(&self, public_key: &str) -> Result<()> {
+        let key = normalize_public_key(public_key)?;
+        let mut revoked = self.revoked_keys.write().await;
+        revoked.retain(|existing| existing != &key);
+        self.persist_key_list("revoked-keys.json", &revoked).await
+    }
+
+    async fn persist_key_list(&self, file: &str, keys: &[String]) -> Result<()> {
+        tokio::fs::create_dir_all(&self.data_dir).await?;
+        let path = self.data_dir.join(file);
+        tokio::fs::write(&path, serde_json::to_vec_pretty(keys)?).await?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
+    }
+
     pub async fn trust_key(&self, public_key: &str) -> Result<()> {
         let key = normalize_public_key(public_key)?;
+        if self.revoked_keys.read().await.contains(&key) {
+            return Err(SyntaraError::Forbidden(
+                "plugin key is revoked; unrevoke it before trusting".to_owned(),
+            ));
+        }
         let mut keys = self.trusted_keys.write().await;
         if !keys.contains(&key) {
             keys.push(key);
@@ -204,15 +259,7 @@ impl PluginManager {
     }
 
     async fn persist_trusted_keys(&self, keys: &[String]) -> Result<()> {
-        tokio::fs::create_dir_all(&self.data_dir).await?;
-        let path = self.data_dir.join("trusted-keys.json");
-        tokio::fs::write(&path, serde_json::to_vec_pretty(keys)?).await?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600));
-        }
-        Ok(())
+        self.persist_key_list("trusted-keys.json", keys).await
     }
 
     pub async fn verify_external(&self, message: &[u8], encoded: &str) -> Result<String> {
@@ -232,6 +279,9 @@ impl PluginManager {
             ));
         }
         for key in keys.iter() {
+            if self.revoked_keys.read().await.contains(key) {
+                continue;
+            }
             let bytes = hex::decode(key)
                 .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
             let array: [u8; 32] = bytes
@@ -320,7 +370,13 @@ impl PluginManager {
     pub async fn get(&self, id: &str) -> Result<PluginView> {
         let record = self.load(id).await?;
         let running = self.clients.read().await.contains_key(id);
-        Ok(PluginView::from_record(&record, running))
+        let revoked = self.revoked_keys.read().await;
+        let mut view = PluginView::from_record(&record, running);
+        view.revoked = record
+            .signer
+            .as_ref()
+            .is_some_and(|signer| revoked.contains(signer));
+        Ok(view)
     }
 
     async fn load(&self, id: &str) -> Result<PluginRecord> {
@@ -370,6 +426,13 @@ impl PluginManager {
             ));
         }
         verify_checksum(&record)?;
+        if let Some(signer) = &record.signer {
+            if self.revoked_keys.read().await.contains(signer) {
+                return Err(SyntaraError::Forbidden(
+                    "plugin signer key is revoked".to_owned(),
+                ));
+            }
+        }
         if !sandbox_available() {
             return Err(SyntaraError::Unsupported(
                 "bubblewrap (bwrap) is required to start plugins; refusing to run one unsandboxed"

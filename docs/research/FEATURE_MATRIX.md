@@ -29,7 +29,7 @@ Légende d'état SYNTARA : `NOT_STARTED`, `DESIGNED`, `IMPLEMENTING`,
 | F20 | Audit | exigence spec | — | chaîne SHA-256, vérification | Rust | unit + E2E | P0 | DESIGNED |
 | F21 | Scheduler | NOD schedules | fuseaux complexes | cron + once + event, persistant | cron, tokio | intégration | P1 | DESIGNED |
 | F22 | Notifications | les deux | canaux externes | centre local + webhook + desktop | Rust | intégration | P1 | DESIGNED |
-| F23 | Plugins | les deux | isolation variable | manifeste + checksum + Ed25519 + bubblewrap | Rust | sécurité | P2 | INTEGRATED |
+| F23 | Plugins | les deux | isolation variable | manifeste + checksum + Ed25519 + révocation + bubblewrap | Rust | sécurité | P2 | INTEGRATED |
 | F24 | Marketplace | exigence spec | — | catalogue local signé (P2) | Rust | unit | P2 | DESIGNED |
 | F25 | Desktop | les deux | Electron/Node | shell natif + Studio web local | Rust | E2E | P0 | DESIGNED |
 | F26 | API | les deux | couplage interne | REST versionnée + SSE + WS | Axum | contrat | P0 | DESIGNED |

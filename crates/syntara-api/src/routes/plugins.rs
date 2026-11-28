@@ -22,6 +22,11 @@ pub fn router() -> Router<Arc<AppState>> {
             "/plugins/trusted-keys/{key}",
             axum::routing::delete(untrust_key),
         )
+        .route("/plugins/revoked-keys", get(revoked_keys).post(revoke_key))
+        .route(
+            "/plugins/revoked-keys/{key}",
+            axum::routing::delete(unrevoke_key),
+        )
 }
 
 async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
@@ -37,6 +42,30 @@ async fn trusted_keys(State(state): State<Arc<AppState>>) -> Json<serde_json::Va
 #[derive(Debug, Deserialize)]
 struct TrustKeyRequest {
     public_key: String,
+}
+
+async fn revoked_keys(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    Json(serde_json::json!({ "keys": state.plugins.revoked_keys().await }))
+}
+
+async fn revoke_key(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<TrustKeyRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.revoke_key(&request.public_key).await?;
+    Ok(Json(
+        serde_json::json!({ "keys": state.plugins.revoked_keys().await }),
+    ))
+}
+
+async fn unrevoke_key(
+    State(state): State<Arc<AppState>>,
+    Path(key): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.unrevoke_key(&key).await?;
+    Ok(Json(
+        serde_json::json!({ "keys": state.plugins.revoked_keys().await }),
+    ))
 }
 
 async fn trust_key(

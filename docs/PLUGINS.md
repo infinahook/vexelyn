@@ -74,6 +74,9 @@ is accepted but visibly marked **non signé**.
 ```bash
 syntara plugin keys
 syntara plugin untrust <public-key>
+syntara plugin revoke <public-key>
+syntara plugin unrevoke <public-key>
+syntara plugin revoked
 ```
 
 Signature verification does not replace the sandbox; it proves which publisher

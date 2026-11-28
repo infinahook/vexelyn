@@ -128,6 +128,8 @@ All errors use:
 | POST | `/plugins/{id}/call` | `{tool,arguments}` |
 | GET/POST | `/plugins/trusted-keys` | list / add `{public_key}` |
 | DELETE | `/plugins/trusted-keys/{key}` | remove a trusted key |
+| GET/POST | `/plugins/revoked-keys` | list / revoke `{public_key}` |
+| DELETE | `/plugins/revoked-keys/{key}` | remove a revocation |
 
 Plugins are copied into the data directory and checksummed; install, enable and
 start are separate explicit actions.

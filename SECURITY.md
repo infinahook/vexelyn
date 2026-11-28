@@ -73,7 +73,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   key; unsigned packages are rejected and entries cannot escape the
   marketplace root.
 - Plugin signatures are Ed25519 over the manifest+entrypoint digest. A signed
-  plugin is refused unless its publisher key is explicitly trusted; unsigned
+  plugin is refused unless its publisher key is explicitly trusted; revoked
+  publisher keys are skipped and their installed plugins cannot start. Unsigned
   plugins are marked as such.
 - Host computer mode controls the real `DISPLAY`; it is disabled by default and
   requires explicit `host_computer_enabled` configuration. Treat it as the

@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.21.0] — 2026-11-28
+
+### Added
+
+- Plugin publisher key revocation persisted in `revoked-keys.json`.
+- Revoked keys are skipped during signature verification and installed plugins
+  signed by them refuse to start.
+- Trusting a revoked key is refused.
+- CLI `plugin revoke`, `unrevoke`, `revoked`.
+- Studio revocation controls and badge.
+- Revocation test.
+
+### Limitations
+
+- Revocation is by publisher key, not by individual plugin digest.
+- No revocation expiry or propagation to remote catalogs.
+
+### Tests
+
+- 78 tests total: 75 run by default, 3 ignored live tests.
+
 ## [0.20.0] — 2026-11-28
 
 ### Added
