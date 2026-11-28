@@ -169,6 +169,50 @@ impl Database {
         Ok(map)
     }
 
+    /// Validate a backup without modifying it. Opens read-only/immutable,
+    /// checks SQLite integrity and verifies that the SYNTARA schema exists.
+    pub async fn verify_backup(path: &Path) -> Result<()> {
+        if !path.exists() {
+            return Err(SyntaraError::NotFound(format!(
+                "backup not found: {}",
+                path.display()
+            )));
+        }
+        let options = SqliteConnectOptions::new()
+            .filename(path)
+            .read_only(true)
+            .immutable(true);
+        let pool = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(options)
+            .await
+            .map_err(db_err)?;
+        let integrity: String = sqlx::query_scalar("PRAGMA integrity_check")
+            .fetch_one(&pool)
+            .await
+            .map_err(db_err)?;
+        if integrity != "ok" {
+            pool.close().await;
+            return Err(SyntaraError::Validation(format!(
+                "backup integrity check failed: {integrity}"
+            )));
+        }
+        let tables: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('agents','missions','workflows','audit_events')",
+        )
+        .fetch_one(&pool)
+        .await
+        .map_err(db_err)?;
+        if tables < 4 {
+            pool.close().await;
+            return Err(SyntaraError::Validation(
+                "backup does not contain the SYNTARA schema".to_owned(),
+            ));
+        }
+        pool.close().await;
+        Ok(())
+    }
+
     pub async fn backup_to(&self, path: &Path) -> Result<()> {
         if path.exists() {
             return Err(SyntaraError::Conflict(format!(
@@ -202,6 +246,20 @@ mod tests {
         let again = db.ensure_workspace("Test").await.unwrap();
         assert_eq!(workspace.id, again.id);
         assert_eq!(db.first_workspace().await.unwrap().unwrap().name, "Test");
+    }
+
+    #[tokio::test]
+    async fn backup_can_be_verified_read_only() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("syntara.db");
+        let db = Database::connect(&path).await.unwrap();
+        db.ensure_workspace("Test").await.unwrap();
+        let backup = dir.path().join("backup.db");
+        db.backup_to(&backup).await.unwrap();
+        Database::verify_backup(&backup).await.unwrap();
+        let bad = dir.path().join("bad.db");
+        std::fs::write(&bad, b"not a database").unwrap();
+        assert!(Database::verify_backup(&bad).await.is_err());
     }
 
     #[tokio::test]

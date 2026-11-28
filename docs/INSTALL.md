@@ -89,6 +89,7 @@ syntara workflow list
 syntara memory search invoice
 syntara approval list
 syntara backup
+syntara restore /path/to/backup.db --yes
 ```
 
 Commands use the same HTTP services as the Studio and the local token file.

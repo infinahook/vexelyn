@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.9.0  
+**Version:** 0.10.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -39,6 +39,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | isolated Xvfb + Openbox + Chromium, screenshot, click, type, key, close; live test |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
 | MCP server mode | INTEGRATED | `syntara mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
+| Backup & restore | INTEGRATED/TESTED | `syntara backup`, read-only integrity validation, pre-restore safety copy, atomic replace, service restart and health check |
 | Connectors | INTEGRATED/TESTED | explicit HTTP registry, Vault auth, SSRF-safe request/test, OAuth 2.0/PKCE callback, token refresh; mock OAuth test |
 | Plugins | PARTIAL | local manifest install, checksum, copied files, permissions, MCP stdio process, enable/start/call; no signature or hard sandbox |
 | Installer / desktop entry / systemd unit | VERIFIED | installed to `~/.local`, service active, `.deb` and tarball release assets |
@@ -84,7 +85,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 66 tests (64 run by default, 2 live browser/computer tests ignored in CI).
+last run. Current suite: 67 tests (65 run by default, 2 live browser/computer tests ignored in CI).
 
 ## Known operational constraints
 

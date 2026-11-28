@@ -57,6 +57,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   mode remains disabled.
 - Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
+- Restore is destructive and requires `--yes`; it validates the backup, creates
+  a pre-restore safety copy and only then atomically replaces the database.
 - Plugins are separate processes but not hard-sandboxed (no seccomp/container);
   declared permissions are not an OS enforcement boundary. Plugins require an
   explicit install, checksum verification, enable and start. Never install a

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.10.0] — 2026-11-27
+
+### Added
+
+- `syntara restore <backup> --yes`: read-only integrity validation, pre-restore
+  safety backup, WAL/SHM cleanup, atomic database replacement.
+- Service-aware restore: stops the active systemd user service or PID-based
+  server, restarts it, and verifies `/healthz`.
+- `Database::verify_backup` checks SQLite integrity and the SYNTARA schema
+  without modifying the backup.
+- Store test for valid/invalid backup validation.
+
+### Tests
+
+- 67 tests total: 65 run by default, two ignored live browser/computer tests.
+
 ## [0.9.0] — 2026-11-27
 
 ### Added

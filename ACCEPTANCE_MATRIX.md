@@ -12,7 +12,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | 5 | Workflow | VERIFIED (manual/API) | created a 2-node DAG, ran it, output persisted | UI canvas run verified visually |
 | 6 | Memory | PARTIAL | create/search/delete API; restart persistence via SQLite | not yet automated E2E across restart |
 | 7 | Connector | VERIFIED (mock OAuth) | GitHub API test, `/zen` request, OAuth authorization URL, S256 PKCE, callback token exchange, Bearer use and refresh path | no real provider client credentials |
-| 8 | Recovery | TESTED (unit) | interrupted mission/task recovery marks non-idempotent tasks uncertain | not yet tested against a killed real process |
+| 8 | Recovery | PARTIAL | interrupted mission/task recovery marks non-idempotent tasks uncertain; backup/restore verified with service stop/restart | not yet a killed in-flight mission |
 | 9 | Security | PARTIAL | auth, path traversal, SSRF classification, vault ciphertext, audit tamper, approval drift, plugin manifest escape/checksum | plugin process is isolated but not hard-sandboxed; no browser injection test |
 | 10 | Installation | VERIFIED (user-local) | installer script, desktop entry, systemd user unit, installed binaries, service active, Studio loaded, `syntara doctor` green; .deb built and extract-checked | .deb not installed system-wide (user-local chosen to avoid root) |
 

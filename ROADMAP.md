@@ -48,7 +48,7 @@
 - Skills, SDK templates, local marketplace index.
 - Import/export of agents, teams and workflows.
 
-## 1.1.0 — Distribution
+## 1.0.0 — Distribution
 
 - `.deb`, `.rpm`, Arch package, AppImage, portable tarball.
 - GitHub Actions matrix, reproducible releases, checksums.

@@ -81,6 +81,12 @@ enum Commands {
         #[arg(long, default_value_t = 80)]
         lines: usize,
     },
+    /// Restore a SQLite backup. Requires --yes and stops/restarts the server.
+    Restore {
+        file: PathBuf,
+        #[arg(long)]
+        yes: bool,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -217,6 +223,7 @@ async fn main() -> anyhow::Result<()> {
         },
         Commands::Backup { output } => backup(output).await,
         Commands::Logs { lines } => logs(lines),
+        Commands::Restore { file, yes } => restore(file, yes).await,
     }
 }
 
@@ -716,5 +723,90 @@ fn logs(lines: usize) -> anyhow::Result<()> {
         }
         Err(error) => eprintln!("cannot read {}: {error}", path.display()),
     }
+    Ok(())
+}
+
+async fn restore(file: PathBuf, yes: bool) -> anyhow::Result<()> {
+    if !yes {
+        bail!("restore is destructive; re-run with --yes after verifying the backup path");
+    }
+    let config = config()?;
+    syntara_store::Database::verify_backup(&file).await?;
+    println!("Backup integrity: OK");
+    let was_active = is_running().await;
+    let pid_path = pid_file(&config);
+    let service_was_active = Command::new("systemctl")
+        .args(["--user", "is-active", "--quiet", "syntara.service"])
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false);
+    if pid_path.exists() {
+        if let Ok(pid) = std::fs::read_to_string(&pid_path) {
+            let _ = Command::new("kill").arg("-TERM").arg(pid.trim()).status();
+        }
+        let _ = std::fs::remove_file(&pid_path);
+    } else if service_was_active {
+        let status = Command::new("systemctl")
+            .args(["--user", "stop", "syntara.service"])
+            .status()?;
+        if !status.success() {
+            bail!("could not stop syntara.service");
+        }
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(800)).await;
+    std::fs::create_dir_all(&config.storage.backups_dir)?;
+    let safety = config.storage.backups_dir.join(format!(
+        "pre-restore-{}.db",
+        chrono::Utc::now().format("%Y%m%d-%H%M%S")
+    ));
+    if config.storage.database_path.exists() {
+        if let Ok(db) = syntara_store::Database::connect(&config.storage.database_path).await {
+            let _ = db.backup_to(&safety).await;
+        }
+    }
+    let tmp = config
+        .storage
+        .database_path
+        .with_extension("db.restore-tmp");
+    std::fs::copy(&file, &tmp).with_context(|| format!("cannot copy {}", file.display()))?;
+    let _ = std::fs::remove_file(config.storage.database_path.with_extension("db-wal"));
+    let _ = std::fs::remove_file(config.storage.database_path.with_extension("db-shm"));
+    std::fs::rename(&tmp, &config.storage.database_path)
+        .context("cannot atomically replace the database")?;
+    println!("Restored {}", config.storage.database_path.display());
+    println!("Safety backup: {}", safety.display());
+    if was_active {
+        if service_was_active && !pid_path.exists() {
+            let status = Command::new("systemctl")
+                .args(["--user", "start", "syntara.service"])
+                .status()?;
+            if !status.success() {
+                bail!("database restored but the service did not restart");
+            }
+        } else {
+            let server = server_binary()?;
+            let log = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(config.storage.data_dir.join("syntara.log"))?;
+            let log_err = log.try_clone()?;
+            let child = Command::new(server)
+                .arg("--no-open")
+                .stdout(Stdio::from(log))
+                .stderr(Stdio::from(log_err))
+                .spawn()
+                .context("database restored but server did not restart")?;
+            std::fs::write(&pid_path, child.id().to_string())?;
+        }
+        for _ in 0..40 {
+            tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+            if is_running().await {
+                println!("SYNTARA health check: OK");
+                return Ok(());
+            }
+        }
+        bail!("database restored but health check failed; inspect syntara logs");
+    }
+    println!("Server was not running; data restored without starting it.");
     Ok(())
 }
