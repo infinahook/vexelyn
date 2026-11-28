@@ -2940,3 +2940,70 @@ async fn mcp_and_connector_capabilities_expose_non_certified_states() {
     assert_eq!(caps["capabilities"][0]["executable"], false);
     assert_eq!(caps["capabilities"][0]["state"], "requires_user_action");
 }
+
+#[tokio::test]
+async fn mcp_call_requires_and_consumes_approval() {
+    if std::process::Command::new("python3")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/mock_mcp.py")
+        .to_string_lossy()
+        .to_string();
+    let (status, server) = request(
+        &state,
+        "POST",
+        "/api/v1/mcp/servers",
+        Some(serde_json::json!({
+            "name": "Approval MCP", "transport": "stdio", "command": "python3", "args": [fixture]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let server_id = server["server"]["id"].as_str().unwrap().to_owned();
+    let (status, connected) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{server_id}/connect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{connected}");
+    let (status, blocked) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{server_id}/call"),
+        Some(serde_json::json!({"tool": "echo", "arguments": {"text": "bonjour"}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "{blocked}");
+    let (_, pending) = request(
+        &state,
+        "GET",
+        "/api/v1/approvals?status=pending",
+        None,
+        true,
+    )
+    .await;
+    let approval_id = pending["approvals"][0]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, approved) = request(&state, "POST", &format!("/api/v1/mcp/servers/{server_id}/call"), Some(serde_json::json!({"tool": "echo", "arguments": {"text": "bonjour"}, "approval_id": approval_id})), true).await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert_eq!(approved["result"]["content"][0]["text"], "bonjour");
+}

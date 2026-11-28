@@ -221,3 +221,8 @@ still re-evaluates policy at execution.
 When PolicyEngine returns `RequireApproval` for `mcp.call`, a durable approval
 request is created and the API returns 409 with its `approval_id`. The MCP call
 is not executed. Consumption/execution after approval is not yet wired.
+
+
+Test `mcp_call_requires_and_consumes_approval` uses the local mock MCP server:
+first call returns 409, creates a pending approval; after approval the call
+executes with the approval id and consumes it.

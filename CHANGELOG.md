@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP approval flow test
+
+### Added
+
+- Integration test proving MCP call blocked pending approval and executed once
+  approved through the real mock MCP server.
 ## [Unreleased] — MCP approval consumption
 
 ### Added
