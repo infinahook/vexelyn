@@ -198,3 +198,11 @@ still re-evaluates policy in `ToolExecutor`.
   Connectors are never reported executable/verified here.
 
 These are honest diagnostics, not functional certification or execution.
+
+
+## MCP execution policy v1.14
+
+MCP `call` now evaluates `PolicyEngine` with an `mcp.call` ActionRequest before
+invoking the MCP client. `Deny` returns 403; `RequireApproval` returns a 409
+`approval_required` and does not execute. This closes the previous direct-call
+policy bypass, though MCP tools are still not certified through the resolver.

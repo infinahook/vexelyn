@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP call policy enforcement
+
+### Fixed
+
+- MCP call no longer bypasses PolicyEngine: deny and require-approval states
+  block execution before the MCP client is invoked.
 ## [Unreleased] — MCP/connector capability diagnostics
 
 ### Added

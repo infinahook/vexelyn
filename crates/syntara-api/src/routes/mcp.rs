@@ -3,6 +3,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use std::sync::Arc;
+use syntara_domain::policy::{ActionRequest, PolicyDecision, RiskLevel};
 use syntara_mcp::client::{McpServerConfig, McpTransport};
 
 use crate::error::{ApiError, ApiResult};
@@ -130,6 +131,31 @@ async fn call(
     Path(id): Path<String>,
     Json(request): Json<CallRequest>,
 ) -> ApiResult<Json<serde_json::Value>> {
+    let action = ActionRequest {
+        action: "mcp.call".to_owned(),
+        tool: "mcp.call".to_owned(),
+        agent_id: None,
+        mission_id: None,
+        task_id: None,
+        params: serde_json::json!({"server": id, "tool": request.tool, "arguments": request.arguments}),
+        target: Some(id.clone()),
+        risk: RiskLevel::Execute,
+        idempotency_key: None,
+        context: serde_json::Value::Null,
+    };
+    match state.policy.evaluate_detailed(&action).await? {
+        PolicyDecision::Deny { reason } => {
+            return Err(ApiError::forbidden(reason));
+        }
+        PolicyDecision::RequireApproval { reason, .. } => {
+            return Err(ApiError::new(
+                axum::http::StatusCode::CONFLICT,
+                "approval_required",
+                reason,
+            ));
+        }
+        PolicyDecision::Allow => {}
+    }
     let result = state
         .mcp
         .call(&id, &request.tool, request.arguments)
