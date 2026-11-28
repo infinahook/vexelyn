@@ -27,8 +27,8 @@ La révocation est lue à chaque exécution : aucun cache d'autorisation.
 
 - les agents sans `ecosystem_extension_id` conservent uniquement les contrôles
   PolicyEngine historiques ;
-- aucune approbation humaine persistante de permission n'est encore créée ;
-- `RequireApproval` renvoie 409 ;
+- approbation persistante créée via le mécanisme existant ; aucun test
+  d'intégration du parcours complet n'est encore présent ;
 - pas de portées utilisateur/ressource ;
 - pas d'intégration ModelRouter/capacités vérifiées ;
 - pas de test runtime avec outil réel et extension (limite explicite).

@@ -28,3 +28,21 @@ l'exécution est refusée avant le ToolExecutor.
 
 Les agents sans extension conservent les contrôles PolicyEngine existants.
 Les approbations humaines persistantes ne sont pas encore implémentées.
+
+
+## Approbations persistantes
+
+`RequireApproval` crée désormais une demande via `ApprovalService` avec
+`action = ecosystem.permission`, params extension/permission, workspace.
+La réponse est `202`-like JSON `approval_required` avec l'approbation.
+
+`POST /api/v1/approvals/{id}/approve` :
+- le mécanisme d'approbation existant décide ;
+- `grant_permission_from_approval` vérifie workspace, extension active,
+  permission déclarée, puis persiste `granted` ;
+- audit `permission.approval_granted`.
+
+Un refus ne crée aucun droit. Une approbation d'un autre workspace est refusée.
+
+Limite : le parcours approbation n'est pas encore couvert par un test
+d'intégration.

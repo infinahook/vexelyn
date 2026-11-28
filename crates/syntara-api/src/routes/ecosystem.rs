@@ -305,7 +305,7 @@ async fn request_permission(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,
     Json(request): Json<PermissionRequest>,
-) -> ApiResult<Json<ExtensionPermission>> {
+) -> ApiResult<Json<serde_json::Value>> {
     let extension = state
         .db
         .get_extension(state.workspace.id.as_str(), &id)
@@ -356,7 +356,31 @@ async fn request_permission(
             return Err(ApiError::forbidden(reason));
         }
         PolicyDecision::RequireApproval { reason, .. } => {
-            return Err(ApiError::conflict(format!("approval required: {reason}")));
+            let approval = state
+                .approvals
+                .request(&state.workspace.id, &action, reason.clone())
+                .await?;
+            AuditService::new(state.db.clone())
+                .record(
+                    &state.workspace.id,
+                    "permission.approval_requested",
+                    "ecosystem",
+                    "permission.approval_requested",
+                    Some(&approval.id.to_string()),
+                    Some("pending"),
+                    serde_json::json!({
+                        "extension_id": id,
+                        "permission": request.permission,
+                        "reason": reason
+                    }),
+                )
+                .await?;
+            return Ok(Json(serde_json::json!({
+                "status": "approval_required",
+                "approval": approval,
+                "extension_id": id,
+                "permission": request.permission
+            })));
         }
     };
     let permission = ExtensionPermission {
@@ -382,7 +406,9 @@ async fn request_permission(
             serde_json::json!({"extension_id": permission.extension_id, "permission": permission.permission, "reason": reason}),
         )
         .await?;
-    Ok(Json(permission))
+    Ok(Json(
+        serde_json::json!({ "status": "granted", "permission": permission }),
+    ))
 }
 
 async fn revoke_permission(
@@ -410,4 +436,72 @@ async fn revoke_permission(
         )
         .await?;
     Ok(Json(permission))
+}
+
+pub async fn grant_permission_from_approval(
+    state: &AppState,
+    approval: &syntara_domain::policy::Approval,
+) -> ApiResult<Option<ExtensionPermission>> {
+    if approval.action != "ecosystem.permission" {
+        return Ok(None);
+    }
+    if approval.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden("approval belongs to another workspace"));
+    }
+    let extension_id = approval
+        .params
+        .get("extension_id")
+        .and_then(|value| value.as_str())
+        .ok_or_else(|| ApiError::bad_request("approval has no extension_id"))?;
+    let permission_name = approval
+        .params
+        .get("permission")
+        .and_then(|value| value.as_str())
+        .ok_or_else(|| ApiError::bad_request("approval has no permission"))?;
+    let extension = state
+        .db
+        .get_extension(state.workspace.id.as_str(), extension_id)
+        .await?;
+    if extension.status != ExtensionStatus::Active {
+        return Err(ApiError::conflict("extension is no longer active"));
+    }
+    if !extension
+        .manifest
+        .permissions
+        .iter()
+        .any(|item| item == permission_name)
+    {
+        return Err(ApiError::bad_request("permission is no longer declared"));
+    }
+    let now = Utc::now();
+    let permission = ExtensionPermission {
+        id: uuid::Uuid::now_v7().to_string(),
+        workspace_id: state.workspace.id.to_string(),
+        extension_id: extension_id.to_owned(),
+        permission: permission_name.to_owned(),
+        status: PermissionStatus::Granted,
+        scope: "workspace".to_owned(),
+        reason: format!(
+            "approved by {}",
+            approval.decided_by.as_deref().unwrap_or("user")
+        ),
+        created_at: now,
+        expires_at: None,
+    };
+    state.db.save_extension_permission(&permission).await?;
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "permission.approval_granted",
+            "ecosystem",
+            "permission.approval_granted",
+            Some(&approval.id.to_string()),
+            Some("allowed"),
+            serde_json::json!({
+                "extension_id": extension_id,
+                "permission": permission_name
+            }),
+        )
+        .await?;
+    Ok(Some(permission))
 }

@@ -1531,7 +1531,8 @@ async fn ecosystem_permission_is_granted_by_policy_and_revoked() {
     .await;
     assert_eq!(status, StatusCode::OK, "{permission}");
     assert_eq!(permission["status"], "granted");
-    let permission_id = permission["id"].as_str().unwrap().to_owned();
+    assert_eq!(permission["permission"]["status"], "granted");
+    let permission_id = permission["permission"]["id"].as_str().unwrap().to_owned();
     let (status, revoked) = request(
         &state,
         "POST",

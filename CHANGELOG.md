@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Persistent permission approvals
+
+### Added
+
+- `RequireApproval` creates a durable `Approval` for `ecosystem.permission`.
+- Approval endpoint grants exactly the approved extension/permission after
+  workspace, active-extension and declaration checks.
+- Audit events for approval request/grant.
+
+### Not delivered
+
+- Approval grant/reject integration test, runtime tool-effect test,
+  multi-workspace tests, storage-error refusal test.
 ## [Unreleased] — Permission runtime enforcement
 
 ### Added

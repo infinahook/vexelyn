@@ -75,9 +75,12 @@ async fn approve(
         .decide(&approval_id, true, request.note, "user")
         .await?;
     let resumed = resume_for_approval(&state, &approval_id).await;
+    let ecosystem_permission =
+        crate::routes::ecosystem::grant_permission_from_approval(&state, &approval).await?;
     Ok(Json(serde_json::json!({
         "approval": approval,
         "resumed": resumed,
+        "ecosystem_permission": ecosystem_permission,
     })))
 }
 
