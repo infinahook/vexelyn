@@ -2119,3 +2119,222 @@ async fn ecosystem_multi_workspace_isolation_prevents_cross_workspace_access() {
     .await;
     assert_eq!(b_permissions["permissions"][0]["status"], "granted");
 }
+
+#[tokio::test]
+async fn ecosystem_runtime_fails_closed_when_permission_storage_is_unavailable() {
+    let (state, dir) = ecosystem_runtime_state().await;
+    let target = dir
+        .path()
+        .join("fail-closed.txt")
+        .to_string_lossy()
+        .to_string();
+    let address = spawn_tool_call_server(target.clone(), "must not be written".to_owned()).await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Fail closed provider", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let manifest = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.fail-closed", "name": "Fail Closed",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.write"],
+        "permissions": ["files.write"]
+    });
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.fail-closed/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.fail-closed/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Fail closed agent", "role": "tester", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["fs.write"],
+            "ecosystem_extension_id": "com.example.fail-closed"
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    // Corrupt the serialized permission row: the production repository must fail
+    // to deserialize it and the runtime must refuse execution.
+    sqlx::query("UPDATE ecosystem_permissions SET data = 'not-json' WHERE extension_id = 'com.example.fail-closed'")
+        .execute(state.db.pool())
+        .await
+        .unwrap();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result["status"], "failed", "{result}");
+    assert!(!std::path::Path::new(&target).exists());
+}
+
+#[tokio::test]
+async fn ecosystem_runtime_prevents_cross_workspace_extension_and_permission_use() {
+    use syntara_api::build_state_with_workspace;
+    use syntara_store::Database;
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    let db = Database::connect(&config.storage.database_path)
+        .await
+        .unwrap();
+    let workspace_a = db.create_workspace("Runtime A").await.unwrap();
+    let workspace_b = db.create_workspace("Runtime B").await.unwrap();
+    drop(db);
+    let state_a = build_state_with_workspace(config.clone(), Some(workspace_a))
+        .await
+        .unwrap();
+    let state_b = build_state_with_workspace(config, Some(workspace_b))
+        .await
+        .unwrap();
+
+    let target_a = dir
+        .path()
+        .join("runtime-a.txt")
+        .to_string_lossy()
+        .to_string();
+    let target_b = dir
+        .path()
+        .join("runtime-b.txt")
+        .to_string_lossy()
+        .to_string();
+    let address_a = spawn_tool_call_server(target_a.clone(), "workspace A".to_owned()).await;
+    let address_b = spawn_tool_call_server(target_b.clone(), "workspace B".to_owned()).await;
+
+    for (state, id, address) in [
+        (&state_a, "com.example.runtime-a", address_a),
+        (&state_b, "com.example.runtime-b", address_b),
+    ] {
+        let _ = request(
+            state,
+            "POST",
+            "/api/v1/ecosystem/extensions",
+            Some(serde_json::json!({
+                "manifest_version": "1", "id": id, "name": id, "version": "1.0.0",
+                "type": "tool", "capabilities": ["tool.files.write"], "permissions": ["files.write"]
+            })),
+            true,
+        )
+        .await;
+        let _ = request(
+            state,
+            "POST",
+            &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+            Some(serde_json::json!({})),
+            true,
+        )
+        .await;
+        let _ = request(state, "POST", "/api/v1/providers", Some(serde_json::json!({
+            "name": format!("Provider {id}"), "kind": "ollama", "base_url": format!("http://{address}"),
+            "default_model": "http-model",
+            "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+        })), true).await;
+    }
+    let (status, _) = request(
+        &state_a,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.runtime-a/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (_, providers_a) = request(&state_a, "GET", "/api/v1/providers", None, true).await;
+    let provider_a = providers_a["providers"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let (_, providers_b) = request(&state_b, "GET", "/api/v1/providers", None, true).await;
+    let provider_b = providers_b["providers"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let (_, agent_a) = request(
+        &state_a,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Runtime A agent", "role": "tester", "provider_id": provider_a,
+            "model": "http-model", "model_mode": "fixed", "tools": ["fs.write"],
+            "ecosystem_extension_id": "com.example.runtime-a"
+        })),
+        true,
+    )
+    .await;
+    let (_, agent_b) = request(
+        &state_b,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Runtime B agent", "role": "tester", "provider_id": provider_b,
+            "model": "http-model", "model_mode": "fixed", "tools": ["fs.write"],
+            "ecosystem_extension_id": "com.example.runtime-b"
+        })),
+        true,
+    )
+    .await;
+    let (status, result_a) = request(
+        &state_a,
+        "POST",
+        &format!("/api/v1/agents/{}/run", agent_a["id"].as_str().unwrap()),
+        Some(serde_json::json!({"prompt": "write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result_a["status"], "completed", "{result_a}");
+    assert_eq!(std::fs::read_to_string(&target_a).unwrap(), "workspace A");
+    let (status, result_b) = request(
+        &state_b,
+        "POST",
+        &format!("/api/v1/agents/{}/run", agent_b["id"].as_str().unwrap()),
+        Some(serde_json::json!({"prompt": "write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result_b["status"], "failed", "{result_b}");
+    assert!(!std::path::Path::new(&target_b).exists());
+}

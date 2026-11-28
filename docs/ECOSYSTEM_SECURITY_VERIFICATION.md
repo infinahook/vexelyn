@@ -13,7 +13,8 @@
 | Extension désactivée pendant exécution | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, extension désactivée, fichier absent |
 | Audit de refus runtime | même test | PASS | événement `permission.check_failed` avec agent, execution_id, outil, permission, raison |
 | Multi-workspace API isolation | `ecosystem_multi_workspace_isolation_prevents_cross_workspace_access` | PASS | A/B states same SQLite ; B ne voit ni extension ni permissions A, rattachement refusé, révocation A sans effet sur B |
-| Erreur de stockage → refus | non testé | NON EXÉCUTÉ | — |
+| Erreur de stockage → refus | `ecosystem_runtime_fails_closed_when_permission_storage_is_unavailable` | PASS | ligne permission corrompue, runtime refusé, fichier absent |
+| Multi-workspace runtime | `ecosystem_runtime_prevents_cross_workspace_extension_and_permission_use` | PASS | A écrit, B refusé, fichier B absent |
 
 Le test d'approbation a révélé et fait corriger un défaut réel :
 `ON CONFLICT` mettait à jour le statut mais pas le JSON `data`, donc une
@@ -57,3 +58,22 @@ rattachement de l'agent B à l'extension A → 400, permissions A invisibles,
 révocation A sans effet sur la permission B.
 
 L'exécution runtime croisée et le fail-closed SQLite restent **NON EXÉCUTÉS**.
+
+
+## Runtime boundary closure
+
+- **Fail-closed SQLite** : test
+  `ecosystem_runtime_fails_closed_when_permission_storage_is_unavailable`.
+  La ligne `ecosystem_permissions.data` est corrompue en SQLite. Le repository
+  de production échoue à la désérialiser ; `AgentRuntime` refuse avant
+  `ToolExecutor`, le fichier cible reste absent.
+- **Isolation runtime A/B** : test
+  `ecosystem_runtime_prevents_cross_workspace_extension_and_permission_use`.
+  A et B partagent une base mais ont deux AppState. A écrit son fichier ; B,
+  sans permission, est refusé et son fichier reste absent.
+
+## Clôture B.1
+
+Les deux garanties critiques de cette tranche sont démontrées. Les limitations
+non bloquantes restent : scénario continu unique approval→execution, expiration
+et concurrence des approbations, approbation croisée A/B.

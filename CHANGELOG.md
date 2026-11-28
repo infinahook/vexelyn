@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — Runtime fail-closed and cross-workspace proof
+
+### Added
+
+- Real SQLite permission-row corruption test proving fail-closed execution.
+- Two-AppState runtime test proving workspace A writes while B is refused.
+
+### Closure
+
+- B.1 critical runtime guarantees (fail-closed storage, cross-workspace runtime
+  enforcement) are demonstrated. Non-blocking limitations remain documented.
 ## [Unreleased] — Multi-workspace isolation proof
 
 ### Added
