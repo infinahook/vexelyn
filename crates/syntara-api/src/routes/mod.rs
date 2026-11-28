@@ -1,4 +1,5 @@
 pub mod agents;
+pub mod backups;
 pub mod browser;
 pub mod computer;
 pub mod connectors;
@@ -26,6 +27,7 @@ use crate::state::AppState;
 pub fn api_router() -> Router<Arc<AppState>> {
     Router::new()
         .merge(core::router())
+        .merge(backups::router())
         .merge(connectors::router())
         .merge(oauth::router())
         .merge(plugins::router())

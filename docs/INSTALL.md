@@ -88,6 +88,11 @@ syntara provider list
 syntara workflow list
 syntara memory search invoice
 syntara approval list
+# config.toml
+[storage]
+backup_interval_hours = 24
+max_backups = 10
+
 syntara backup
 syntara restore /path/to/backup.db --yes
 ```

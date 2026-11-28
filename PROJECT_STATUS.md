@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.29.0  
+**Version:** 0.30.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -39,7 +39,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | local Xvfb, bubblewrap Chromium container, opt-in host DISPLAY, screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
 | MCP server mode | INTEGRATED | `syntara mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
-| Backup & restore | INTEGRATED/TESTED | `syntara backup`, read-only integrity validation, pre-restore safety copy, atomic replace, service restart and health check |
+| Backup & restore | INTEGRATED/TESTED | manual/automatic backups, retention, integrity validation, pre-restore safety copy, atomic replace, health check |
 | Connectors | INTEGRATED/TESTED | explicit HTTP registry, Vault auth, SSRF-safe request/test, OAuth 2.0/PKCE callback, token refresh; mock OAuth test |
 | Plugins | INTEGRATED/TESTED | manifest, checksum, Ed25519, trusted/revoked keys, revoked artifacts, bubblewrap sandbox |
 | Marketplace | INTEGRATED/TESTED | local + remote catalogue, mandatory Ed25519 catalog header, SHA-256 archive check, bounded extraction, plugin trust |
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 81 tests (78 run by default, 3 live browser/computer/container tests ignored in CI).
+last run. Current suite: 82 tests (79 run by default, 3 live browser/computer/container tests ignored in CI).
 
 ## Known operational constraints
 

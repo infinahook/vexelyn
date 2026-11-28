@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.30.0] — 2026-11-28
+
+### Added
+
+- Automatic SQLite backups (`backup_interval_hours`, default 24) with retention
+  (`max_backups`) and pruning.
+- `/api/v1/backups` list/manual-trigger API.
+- Backup service retention test.
+
+### Limitations
+
+- Backup interval is hours-only.
+- No backup encryption at rest.
+- Automatic worker has no UI configuration yet.
+
+### Tests
+
+- 82 tests total: 79 run by default, 3 ignored live tests.
+
 ## [0.29.0] — 2026-11-28
 
 ### Added

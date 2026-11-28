@@ -70,6 +70,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
 - Email uses STARTTLS and optional SMTP credentials stored in Vault; webhooks
   and Telegram use pinned HTTP clients; channel tokens
   are Vault references. Delivery is asynchronous and failures are logged.
+- Automatic backups use the same local SQLite file and are not encrypted at
+  rest; protect the data directory permissions.
 - Restore is destructive and requires `--yes`; it validates the backup, creates
   a pre-restore safety copy and only then atomically replaces the database.
 - A signed catalog can add publisher/artifact revocations; they are applied

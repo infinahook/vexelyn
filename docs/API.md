@@ -140,6 +140,13 @@ All errors use:
 Plugins are copied into the data directory and checksummed; install, enable and
 start are separate explicit actions.
 
+## Backups
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/backups` | list automatic backups |
+| POST | `/backups` | create a backup immediately |
+
 ## Computer modes
 
 `POST /computer/sessions` accepts `{url, mode}` where mode is `local`,

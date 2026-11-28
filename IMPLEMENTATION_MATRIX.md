@@ -39,9 +39,9 @@ TESTED · VERIFIED · BLOCKED.
 | 32 | API | INTEGRATED | REST + SSE + WS + OpenAPI subset |
 | 33 | CLI | INTEGRATED | start/stop/status/doctor/agents/missions/workflows/... |
 | 34 | Auth | TESTED | Bearer, HttpOnly cookie, Host/Origin checks |
-| 35 | Backup | INTEGRATED/TESTED | `syntara backup`, read-only integrity check |
+| 35 | Backup | INTEGRATED/TESTED | manual + automatic backups with retention, read-only integrity check |
 | 36 | Restore | INTEGRATED/TESTED | `syntara restore --yes`, pre-restore safety backup, atomic replace, service restart, health check |
 | 37 | Packaging | IMPLEMENTED | user install script + .desktop + systemd; .deb and portable tarball per release |
-| 38 | Tests | 81 | unit + API integration; 3 live browser/computer/container tests ignored by default |
+| 38 | Tests | 82 | unit + API integration; 3 live browser/computer/container tests ignored by default |
 | 39 | Docs | INTEGRATED | architecture, audits, API, security, status |
 | 40 | E2E scenarios 1–10 | PARTIAL | see ACCEPTANCE_MATRIX.md |

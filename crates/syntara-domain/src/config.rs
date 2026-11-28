@@ -37,6 +37,12 @@ pub struct StorageConfig {
     pub database_path: PathBuf,
     pub backups_dir: PathBuf,
     pub max_backups: u32,
+    #[serde(default = "default_backup_interval_hours")]
+    pub backup_interval_hours: u64,
+}
+
+fn default_backup_interval_hours() -> u64 {
+    24
 }
 
 impl Default for StorageConfig {
@@ -49,6 +55,7 @@ impl Default for StorageConfig {
             backups_dir: data.join("backups"),
             data_dir: data,
             max_backups: 10,
+            backup_interval_hours: 24,
         }
     }
 }

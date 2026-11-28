@@ -1,3 +1,4 @@
+use crate::backups::BackupService;
 use base64::Engine;
 use rand::RngCore;
 use rand::rngs::OsRng;
@@ -46,6 +47,7 @@ pub struct AppState {
     pub plugins: Arc<PluginManager>,
     pub notifier: Arc<NotificationManager>,
     pub marketplace: Arc<MarketplaceManager>,
+    pub backups: Arc<BackupService>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -121,6 +123,16 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         workspace.id.to_string(),
         config.storage.data_dir.clone(),
     ));
+    let backups = Arc::new(BackupService::new(
+        db.clone(),
+        config.storage.backups_dir.clone(),
+        config.storage.max_backups,
+    ));
+    let backup_worker = backups.clone();
+    let backup_hours = config.storage.backup_interval_hours;
+    tokio::spawn(async move {
+        backup_worker.worker_loop(backup_hours).await;
+    });
     let marketplace = Arc::new(MarketplaceManager::new(
         plugins.clone(),
         &config.storage.data_dir,
@@ -214,6 +226,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         plugins,
         notifier,
         marketplace,
+        backups,
         events,
         token,
         started_at: Instant::now(),
