@@ -1,39 +1,34 @@
-# Ecosystem Runtime Integration (Tranche B — état réel)
+# Ecosystem Runtime Integration (Tranche B.1)
 
-## Livré
+## Permissions appliquées au runtime
 
-### Permissions
+Un agent peut référencer `ecosystem_extension_id`. Si ce champ est présent,
+`AgentRuntime::enforce_ecosystem_tool` vérifie avant **chaque** exécution
+d'outil :
 
-- table `ecosystem_permissions` (migration 0010) ;
-- permission déclarée obligatoire dans le manifeste ;
-- décision via `PolicyEngineService::evaluate_detailed` ;
-- `Allow` → permission `granted` persistée ;
-- `Deny` → permission `denied`, HTTP 403 ;
-- `RequireApproval` → HTTP 409, aucune permission accordée ;
-- révocation persistée + audit ;
-- API :
-  - `GET /ecosystem/extensions/{id}/permissions`
-  - `POST /ecosystem/extensions/{id}/permissions/request`
-  - `POST /ecosystem/permissions/{id}/revoke`.
+- extension enregistrée dans le workspace ;
+- statut `active` ;
+- permission déclarée dans le manifeste ;
+- permission persistée `granted` non expirée.
 
-### Audit
+Mapping :
 
-Événements `permission.granted` et `permission.revoked` via `AuditService`.
+- `fs.read`/`fs.list` → `files.read` ;
+- `fs.write`/`fs.delete` → `files.write` ;
+- `shell.exec` → `terminal.exec` ;
+- `http.*`/`connector.request` → `network.access` ;
+- `mcp.*`/`plugin.*` → `tool.use`.
 
-## Non livré
+Un refus intervient avant `ToolExecutor`, donc avant tout effet de bord.
 
-- CapabilityResolver réel : aucune API de résolution/selection.
-- Vérification de capacité : `verified` reste toujours 0.
-- Intégration AgentRuntime/tools : aucune vérification Ecosystem avant outil.
-- Intégration ModelRouter : aucune capacité vérifiée consommée.
-- Approbations humaines persistantes pour permissions : `RequireApproval` est
-  seulement renvoyé en conflit.
-- Portées utilisateur/globales/ressource.
-- Studio/CLI.
-- Tests d'exécution AgentRuntime/ModelRouter et multi-workspace.
+La révocation est lue à chaque exécution : aucun cache d'autorisation.
 
-## Conséquence
+## Limites
 
-Une permission peut être accordée et auditée, mais **aucune exécution d’outil
-ou de modèle ne la vérifie encore**. Le système ne doit pas être décrit comme
-appliquant effectivement ces permissions au runtime.
+- les agents sans `ecosystem_extension_id` conservent uniquement les contrôles
+  PolicyEngine historiques ;
+- aucune approbation humaine persistante de permission n'est encore créée ;
+- `RequireApproval` renvoie 409 ;
+- pas de portées utilisateur/ressource ;
+- pas d'intégration ModelRouter/capacités vérifiées ;
+- pas de test runtime avec outil réel et extension (limite explicite).

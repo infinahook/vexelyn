@@ -18,3 +18,13 @@ renvoie HTTP 409 sans accord. La révocation est persistée et auditée.
 
 Limite : AgentRuntime et les tools ne vérifient pas encore cette autorisation
 au moment de l'exécution.
+
+
+## Enforcement runtime
+
+Les agents liés à une extension active passent par
+`enforce_ecosystem_tool` avant chaque outil mappé. Sans permission `granted`,
+l'exécution est refusée avant le ToolExecutor.
+
+Les agents sans extension conservent les contrôles PolicyEngine existants.
+Les approbations humaines persistantes ne sont pas encore implémentées.

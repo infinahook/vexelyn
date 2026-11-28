@@ -189,6 +189,8 @@ pub struct Agent {
     pub required_capabilities: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model_profile_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ecosystem_extension_id: Option<String>,
     #[serde(default)]
     pub parameters_explicit: bool,
     #[serde(default)]
@@ -230,6 +232,7 @@ impl Agent {
             fallback_models: Vec::new(),
             required_capabilities: Vec::new(),
             model_profile_id: None,
+            ecosystem_extension_id: None,
             parameters_explicit: false,
             parameter_overrides: Vec::new(),
             parameters: ModelParameters::default(),

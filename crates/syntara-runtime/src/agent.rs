@@ -510,6 +510,9 @@ impl AgentRuntime {
                     .with_agent(agent.id.clone()),
                 )
                 .await?;
+                if let Err(error) = self.enforce_ecosystem_tool(agent, &action.tool).await {
+                    return self.fail(state, &error.to_string()).await;
+                }
                 match self
                     .tools
                     .invoke_with_agent(action.clone(), &agent.tools, Some(&agent.id))
@@ -737,6 +740,66 @@ impl AgentRuntime {
             execution_id: state.id,
             error: "cancelled by user".to_owned(),
         })
+    }
+
+    async fn enforce_ecosystem_tool(&self, agent: &Agent, tool: &str) -> Result<()> {
+        let Some(extension_id) = agent.ecosystem_extension_id.as_deref() else {
+            return Ok(());
+        };
+        let extension = self
+            .db
+            .get_extension(self.workspace_id.as_str(), extension_id)
+            .await
+            .map_err(|_| {
+                SyntaraError::Forbidden("agent ecosystem extension is not registered".to_owned())
+            })?;
+        if extension.status != syntara_domain::ecosystem::ExtensionStatus::Active {
+            return Err(SyntaraError::Forbidden(
+                "agent ecosystem extension is not active".to_owned(),
+            ));
+        }
+        let permission = if tool.starts_with("fs.read") || tool.starts_with("fs.list") {
+            "files.read"
+        } else if tool.starts_with("fs.write") || tool.starts_with("fs.delete") {
+            "files.write"
+        } else if tool == "shell.exec" {
+            "terminal.exec"
+        } else if tool.starts_with("http.") || tool == "connector.request" {
+            "network.access"
+        } else if tool.starts_with("mcp.") || tool.starts_with("plugin.") {
+            "tool.use"
+        } else {
+            return Ok(());
+        };
+        if !extension
+            .manifest
+            .permissions
+            .iter()
+            .any(|item| item == permission)
+        {
+            return Err(SyntaraError::Forbidden(format!(
+                "extension does not declare permission '{permission}'"
+            )));
+        }
+        let granted = self
+            .db
+            .list_extension_permissions(self.workspace_id.as_str(), extension_id)
+            .await?
+            .into_iter()
+            .any(|record| {
+                record.permission == permission
+                    && record.status == syntara_domain::ecosystem::PermissionStatus::Granted
+                    && record
+                        .expires_at
+                        .map(|value| value > Utc::now())
+                        .unwrap_or(true)
+            });
+        if !granted {
+            return Err(SyntaraError::Forbidden(format!(
+                "extension permission '{permission}' is not granted"
+            )));
+        }
+        Ok(())
     }
 
     async fn complete_with_fallback(

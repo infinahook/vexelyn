@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased] — Permission runtime enforcement
+
+### Added
+
+- Optional `Agent.ecosystem_extension_id` with API validation (extension must be
+  registered and active).
+- Runtime check before every mapped tool call: active extension, declared
+  permission, persisted granted permission, expiry.
+- File, terminal, network and MCP/plugin permission mapping.
+
+### Not delivered
+
+- Persistent human approval requests for `RequireApproval`.
+- ModelRouter capability verification, capability resolver, scopes.
+- Runtime integration test with an actual tool call and extension.
 ## [Unreleased] — Ecosystem Tranche B (partial)
 
 ### Added

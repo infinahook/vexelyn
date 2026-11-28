@@ -128,6 +128,8 @@ pub struct CreateAgentRequest {
     #[serde(default)]
     pub model_profile_id: Option<Option<String>>,
     #[serde(default)]
+    pub ecosystem_extension_id: Option<Option<String>>,
+    #[serde(default)]
     pub parameters: Option<ModelParameters>,
     #[serde(default)]
     pub parameter_overrides: Option<Vec<String>>,
@@ -253,6 +255,24 @@ async fn apply(agent: &mut Agent, request: CreateAgentRequest, state: &AppState)
             )));
         }
         agent.required_capabilities = capabilities;
+    }
+    if let Some(extension_id) = request.ecosystem_extension_id {
+        match extension_id.filter(|value| !value.is_empty()) {
+            Some(id) => {
+                let extension = state
+                    .db
+                    .get_extension(state.workspace.id.as_str(), &id)
+                    .await
+                    .map_err(|_| {
+                        ApiError::bad_request("ecosystem_extension_id is not registered")
+                    })?;
+                if extension.status != syntara_domain::ecosystem::ExtensionStatus::Active {
+                    return Err(ApiError::bad_request("ecosystem extension is not active"));
+                }
+                agent.ecosystem_extension_id = Some(id);
+            }
+            None => agent.ecosystem_extension_id = None,
+        }
     }
     if let Some(profile) = request.model_profile_id {
         match profile.filter(|value| !value.is_empty()) {
