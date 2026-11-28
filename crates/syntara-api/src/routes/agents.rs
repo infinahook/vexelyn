@@ -268,6 +268,7 @@ async fn apply(agent: &mut Agent, request: CreateAgentRequest, state: &AppState)
     }
     if let Some(value) = request.parameters {
         agent.parameters = value;
+        agent.parameters_explicit = true;
     }
     if let Some(value) = request.tools {
         agent.tools = value;

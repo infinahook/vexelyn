@@ -300,11 +300,14 @@ async function openProfileModal(id = null) {
     <div class="field"><label>Provider</label><select class="select" id="profile-provider"><option value="">Routeur</option>${providerOptions}</select></div>
     <div class="field"><label>Modèle</label><input class="input" id="profile-model" value="${esc(profile?.model || '')}" placeholder="auto"></div>
     <div class="field"><label>Capacités requises</label><input class="input" id="profile-caps" value="${esc((profile?.required_capabilities || []).join(','))}" placeholder="vision,tools,long_context"></div>
+    <div class="field"><label>Température</label><input class="input" id="profile-temperature" type="number" step="0.05" min="0" max="2" value="${profile?.parameters?.temperature ?? ''}" placeholder="héritée"></div>
+    <div class="field"><label>Top P</label><input class="input" id="profile-top-p" type="number" step="0.05" min="0" max="1" value="${profile?.parameters?.top_p ?? ''}" placeholder="hérité"></div>
+    <div class="field"><label>Max tokens</label><input class="input" id="profile-max-tokens" type="number" min="1" value="${profile?.parameters?.max_tokens ?? ''}" placeholder="hérité"></div>
     <div class="field full"><label>Description</label><input class="input" id="profile-description" value="${esc(profile?.description || '')}"></div>
   </div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.saveProfile('${id || ''}')">Enregistrer</button>` });
 }
 async function saveProfile(id) {
-  const payload = { name: $('#profile-name').value.trim(), display_name: $('#profile-display').value.trim(), description: $('#profile-description').value.trim(), mode: $('#profile-mode').value, provider_id: $('#profile-provider').value || null, model: $('#profile-model').value.trim() || null, required_capabilities: $('#profile-caps').value.split(',').map((v) => v.trim()).filter(Boolean), fallback_models: [], min_context: 0, prefer_local: false };
+  const payload = { name: $('#profile-name').value.trim(), display_name: $('#profile-display').value.trim(), description: $('#profile-description').value.trim(), mode: $('#profile-mode').value, provider_id: $('#profile-provider').value || null, model: $('#profile-model').value.trim() || null, required_capabilities: $('#profile-caps').value.split(',').map((v) => v.trim()).filter(Boolean), fallback_models: [], min_context: 0, prefer_local: false, parameters: $('#profile-temperature').value || $('#profile-top-p').value || $('#profile-max-tokens').value ? { temperature: Number($('#profile-temperature').value || 0.3), top_p: Number($('#profile-top-p').value || 1), max_tokens: Number($('#profile-max-tokens').value || 4096), frequency_penalty: 0, presence_penalty: 0 } : null };
   if (!payload.name) return toast('Le nom est requis.', 'error');
   try { if (id) await api(`/model-profiles/${id}`, { method: 'PUT', body: payload }); else await api('/model-profiles', { method: 'POST', body: payload }); closeModal(); toast('Profil enregistré.', 'success'); await loadProfiles(); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }

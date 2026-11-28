@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -312,7 +313,7 @@ impl AgentRuntime {
                 return self.fail(state, "agent tool-call limit reached").await;
             }
             state.step += 1;
-            let effective_agent = self.effective_agent(agent).await?;
+            let (effective_agent, profile) = self.effective_agent(agent).await?;
             let route = match self
                 .router
                 .route(&crate::provider::agent_route_requirements(
@@ -336,7 +337,13 @@ impl AgentRuntime {
                 "model_mode": effective_agent.model_mode,
                 "profile_id": agent.model_profile_id,
                 "profile_id_effective": effective_agent.model_profile_id,
+                "profile_name": profile.as_ref().map(|p| p.name.clone()),
+                "profile_updated_at": profile.as_ref().map(|p| p.updated_at),
+                "profile_fingerprint": profile.as_ref().map(|p| {
+                    format!("{:x}", Sha256::digest(serde_json::to_vec(p).unwrap_or_default()))
+                }),
                 "requested_capabilities": effective_agent.required_capabilities,
+                "parameters": effective_agent.parameters,
                 "capabilities": route.info.capabilities,
                 "reason": "resolved by ModelRouter at execution start",
                 "resolved_at": Utc::now(),
@@ -346,7 +353,11 @@ impl AgentRuntime {
                 messages: state.messages.clone(),
                 tools: tool_definitions.clone(),
                 temperature: agent.parameters.temperature,
+                top_p: agent.parameters.top_p,
                 max_tokens: agent.parameters.max_tokens,
+                frequency_penalty: agent.parameters.frequency_penalty,
+                presence_penalty: agent.parameters.presence_penalty,
+                reasoning_effort: agent.parameters.reasoning_effort.clone(),
                 stream: route.info.capabilities.streaming,
                 json_schema: None,
             };
@@ -741,9 +752,12 @@ impl AgentRuntime {
         })
     }
 
-    async fn effective_agent(&self, agent: &Agent) -> Result<Agent> {
+    async fn effective_agent(
+        &self,
+        agent: &Agent,
+    ) -> Result<(Agent, Option<syntara_domain::agent::ModelProfile>)> {
         let Some(profile_id) = agent.model_profile_id.as_deref() else {
-            return Ok(agent.clone());
+            return Ok((agent.clone(), None));
         };
         let profile = self.db.get_model_profile(profile_id).await?;
         if profile.workspace_id != self.workspace_id {
@@ -777,6 +791,11 @@ impl AgentRuntime {
                 .required_capabilities
                 .push("long_context".to_owned());
         }
+        if let Some(parameters) = &profile.parameters {
+            if !agent.parameters_explicit {
+                effective.parameters = parameters.clone();
+            }
+        }
         if profile.prefer_local
             && !effective
                 .required_capabilities
@@ -785,7 +804,7 @@ impl AgentRuntime {
         {
             effective.required_capabilities.push("local".to_owned());
         }
-        Ok(effective)
+        Ok((effective, Some(profile)))
     }
 
     async fn fail(&self, state: ExecutionState, error: &str) -> Result<AgentRunOutcome> {

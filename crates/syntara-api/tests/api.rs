@@ -954,6 +954,17 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(snapshot["model_snapshot"]["model"], "deterministic");
     assert_eq!(snapshot["model_snapshot"]["profile_id"], profile_id);
+    assert_eq!(
+        snapshot["model_snapshot"]["profile_name"],
+        "deterministic-profile"
+    );
+    assert_eq!(
+        snapshot["model_snapshot"]["profile_fingerprint"]
+            .as_str()
+            .unwrap()
+            .len(),
+        64
+    );
     let initial_branch = first["conversation_id"].as_str().unwrap();
     let _ = initial_branch;
     let (_, branches) = request(

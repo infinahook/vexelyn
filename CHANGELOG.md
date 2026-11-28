@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased] — Profile parameters and resolution audit
+
+### Added
+
+- Completion requests carry `top_p`, frequency/presence penalties and
+  reasoning effort to providers.
+- Profile generation parameters are merged into the effective agent only when
+  the agent has no explicit parameters.
+- Snapshots include profile name, updated-at version and SHA-256 fingerprint.
+- Studio profile form exposes temperature, top_p and max tokens.
+
+### Limitations
+
+- No test proves provider receives profile temperature; snapshot assertions
+  cover model/profile/fingerprint only.
+- Fallback, multi-agent mission tests and E2E remain pending.
 ## [Unreleased] — Model Profiles v2.1
 
 ### Added

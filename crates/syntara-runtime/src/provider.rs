@@ -159,12 +159,18 @@ impl OpenAiCompatibleProvider {
             "model": request.model,
             "messages": Self::openai_messages(&request.messages),
             "temperature": request.temperature,
+            "top_p": request.top_p,
             "max_tokens": request.max_tokens,
+            "frequency_penalty": request.frequency_penalty,
+            "presence_penalty": request.presence_penalty,
             "stream": stream,
         });
         if !request.tools.is_empty() {
             payload["tools"] = serde_json::json!(Self::openai_tools(&request.tools));
             payload["tool_choice"] = serde_json::json!("auto");
+        }
+        if let Some(effort) = &request.reasoning_effort {
+            payload["reasoning_effort"] = serde_json::json!(effort);
         }
         if let Some(schema) = &request.json_schema {
             payload["response_format"] = serde_json::json!({

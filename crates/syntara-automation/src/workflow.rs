@@ -642,10 +642,14 @@ impl WorkflowEngine {
                         messages: vec![ChatMessage::system(system), ChatMessage::user(prompt)],
                         tools: Vec::new(),
                         temperature: 0.2,
+                        top_p: 1.0,
                         max_tokens: config
                             .get("max_tokens")
                             .and_then(|value| value.as_u64())
                             .unwrap_or(1500) as u32,
+                        frequency_penalty: 0.0,
+                        presence_penalty: 0.0,
+                        reasoning_effort: None,
                         stream: false,
                         json_schema: None,
                     })

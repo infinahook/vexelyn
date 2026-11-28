@@ -189,6 +189,8 @@ pub struct Agent {
     pub required_capabilities: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model_profile_id: Option<String>,
+    #[serde(default)]
+    pub parameters_explicit: bool,
     pub parameters: ModelParameters,
     pub tools: Vec<String>,
     pub connectors: Vec<String>,
@@ -226,6 +228,7 @@ impl Agent {
             fallback_models: Vec::new(),
             required_capabilities: Vec::new(),
             model_profile_id: None,
+            parameters_explicit: false,
             parameters: ModelParameters::default(),
             tools: Vec::new(),
             connectors: Vec::new(),

@@ -47,7 +47,8 @@ Priorité : agent explicite > profil > routeur.
 ## Snapshot
 
 `ExecutionState.model_snapshot` contient provider, modèle, mode, profil demandé,
-capacités requises, capacités du modèle et date. Il est persisté avec
+nom du profil, date de version, empreinte SHA-256 du JSON du profil, capacités
+requises, capacités du modèle, paramètres effectifs et date. Il est persisté avec
 l'exécution et lu par `GET /executions/{id}`.
 
 ## Studio
@@ -69,7 +70,8 @@ l'exécution et lu par `GET /executions/{id}`.
 
 - fallback non exécuté ;
 - profils « quality/speed/economy » : pas d'algorithme de classement ;
-- paramètres de génération du profil non fusionnés ;
+- paramètres de génération du profil fusionnés uniquement si l'agent n'a pas de
+  paramètres explicites (`parameters_explicit`) ;
 - pas de test inter-workspace multi-base ;
 - pas d'E2E navigateur ;
 - suppression non transactionnelle avec réaffectation automatique (refusée).

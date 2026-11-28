@@ -336,7 +336,11 @@ async fn generate(
             ],
             tools: Vec::new(),
             temperature: 0.2,
+            top_p: 1.0,
             max_tokens: 4000,
+            frequency_penalty: 0.0,
+            presence_penalty: 0.0,
+            reasoning_effort: None,
             stream: false,
             json_schema: Some(schema),
         })

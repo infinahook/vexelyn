@@ -249,7 +249,15 @@ pub struct CompletionRequest {
     #[serde(default)]
     pub tools: Vec<ToolDefinition>,
     pub temperature: f32,
+    #[serde(default = "default_top_p")]
+    pub top_p: f32,
     pub max_tokens: u32,
+    #[serde(default)]
+    pub frequency_penalty: f32,
+    #[serde(default)]
+    pub presence_penalty: f32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reasoning_effort: Option<String>,
     pub stream: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub json_schema: Option<serde_json::Value>,
@@ -260,6 +268,10 @@ pub struct Usage {
     pub input_tokens: u64,
     pub output_tokens: u64,
     pub cost_usd: f64,
+}
+
+fn default_top_p() -> f32 {
+    1.0
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

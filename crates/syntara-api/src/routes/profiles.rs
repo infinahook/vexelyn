@@ -4,7 +4,7 @@ use axum::{Json, Router};
 use chrono::Utc;
 use serde::Deserialize;
 use std::sync::Arc;
-use syntara_domain::agent::{ModelProfile, ModelReference, ModelSelectionMode};
+use syntara_domain::agent::{ModelParameters, ModelProfile, ModelReference, ModelSelectionMode};
 use syntara_domain::ids::ProviderId;
 
 use crate::error::{ApiError, ApiResult};
@@ -41,6 +41,8 @@ struct ProfileRequest {
     min_context: u64,
     #[serde(default)]
     prefer_local: bool,
+    #[serde(default)]
+    parameters: Option<ModelParameters>,
 }
 
 fn default_mode() -> ModelSelectionMode {
@@ -208,6 +210,7 @@ async fn update(
     profile.required_capabilities = request.required_capabilities;
     profile.min_context = request.min_context;
     profile.prefer_local = request.prefer_local;
+    profile.parameters = request.parameters;
     profile.updated_at = Utc::now();
     state.db.save_model_profile(&profile).await?;
     Ok(Json(profile))
