@@ -128,6 +128,21 @@ an HttpOnly cookie; API clients use a Bearer token.
 4. Create an agent under **Agents**.
 5. Run it from **Assistant** or create a **Mission**.
 
+### Optional Vault auto-unlock
+
+Normal start keeps the Vault locked until you enter its passphrase. To unlock it
+automatically after each boot, enrol the passphrase once with host-bound
+`systemd-creds`:
+
+```bash
+./scripts/enroll-vault.sh
+```
+
+It writes `~/.config/syntara/vault.pass` with mode `0600` and a service drop-in
+that points the server at it. The Vault then unlocks at startup without a
+prompt. This is a local single-user trade-off: anyone who can read that file as
+your account can decrypt the Vault, so do not use it on a shared machine.
+
 ## Architecture
 
 ```text

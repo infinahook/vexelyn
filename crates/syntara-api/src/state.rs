@@ -69,6 +69,38 @@ impl AppState {
     }
 }
 
+async fn auto_unlock_vault(vault: &VaultService) {
+    if vault.is_unlocked().await {
+        return;
+    }
+    let Some(passphrase) = vault_passphrase() else {
+        return;
+    };
+    let passphrase = passphrase.trim_end_matches(['\r', '\n']);
+    if passphrase.is_empty() {
+        return;
+    }
+    match vault.unlock(passphrase).await {
+        Ok(()) => tracing::info!("vault auto-unlocked from local credential"),
+        Err(error) => tracing::warn!(%error, "vault auto-unlock failed"),
+    }
+}
+
+fn vault_passphrase() -> Option<String> {
+    if let Some(directory) = std::env::var_os("CREDENTIALS_DIRECTORY") {
+        let path = std::path::Path::new(&directory).join("vexelyn-vault");
+        if let Ok(value) = std::fs::read_to_string(path) {
+            return Some(value);
+        }
+    }
+    if let Some(path) = std::env::var_os("VEXELYN_VAULT_PASSPHRASE_FILE") {
+        if let Ok(value) = std::fs::read_to_string(path) {
+            return Some(value);
+        }
+    }
+    std::env::var("VEXELYN_VAULT_PASSPHRASE").ok()
+}
+
 pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
     build_state_with_workspace(config, None).await
 }
@@ -97,6 +129,7 @@ pub async fn build_state_with_workspace(
         config.security.vault_auto_lock_minutes,
     ));
     let registry = Arc::new(ProviderRegistry::new());
+    auto_unlock_vault(&vault).await;
     let _ = registry.rebuild(&db, &vault).await;
     let router = Arc::new(ModelRouter::new(registry.clone()));
     let tool_config = NativeToolConfig {
