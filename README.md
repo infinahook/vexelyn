@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.36.0 — bounded inbox release.** The core vertical slice works and is tested:
+**v0.37.0 — CLI mailbox release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -78,6 +78,13 @@ simulated.
   screenshot/click/type/key actions.
 - **Studio** — 24-section navigation, dark/light, French/English labels,
   responsive.
+
+## Agent mailbox CLI
+
+```bash
+syntara agent message <agent-id> "Please review task 3" --from <sender-agent-id>
+syntara agent inbox <agent-id>
+```
 
 ## Quick start
 
@@ -150,10 +157,10 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.36.0_amd64.deb`
-- `syntara-0.36.0-linux-x86_64.tar.gz`
-- `syntara-0.36.0-1.x86_64.rpm`
-- `syntara-0.36.0-x86_64.AppImage`
+- `syntara_0.37.0_amd64.deb`
+- `syntara-0.37.0-linux-x86_64.tar.gz`
+- `syntara-0.37.0-1.x86_64.rpm`
+- `syntara-0.37.0-x86_64.AppImage`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

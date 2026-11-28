@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.37.0] — 2026-11-28
+
+### Added
+
+- CLI `syntara agent message <to> <body> [--from <agent>]`.
+- CLI `syntara agent inbox <id>`.
+- README CLI examples for the agent mailbox.
+
+### Limitations
+
+- CLI sender defaults to the user; agent-to-agent CLI sends are subject to the
+  same shared-team ACL.
+
+### Tests
+
+- 87 tests total: 83 run by default, 4 ignored live tests.
+
 ## [0.36.0] — 2026-11-28
 
 ### Added

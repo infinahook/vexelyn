@@ -122,6 +122,17 @@ enum AgentCommand {
         #[arg(long)]
         conversation: Option<String>,
     },
+    /// Send a message to an agent inbox.
+    Message {
+        to: String,
+        body: String,
+        #[arg(long)]
+        from: Option<String>,
+    },
+    /// Read an agent inbox.
+    Inbox {
+        id: String,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -555,6 +566,13 @@ async fn agent(command: AgentCommand) -> anyhow::Result<()> {
         } => {
             let body = serde_json::json!({ "prompt": prompt, "conversation_id": conversation });
             print(api("POST", &format!("/agents/{id}/run"), Some(body)).await?)
+        }
+        AgentCommand::Message { to, body, from } => {
+            let payload = serde_json::json!({ "body": body, "from_agent_id": from });
+            print(api("POST", &format!("/agents/{to}/messages"), Some(payload)).await?)
+        }
+        AgentCommand::Inbox { id } => {
+            print(api("GET", &format!("/agents/{id}/messages"), None).await?)
         }
     }
 }
