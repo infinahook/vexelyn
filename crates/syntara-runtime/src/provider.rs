@@ -107,7 +107,7 @@ impl OpenAiCompatibleProvider {
                                 "id": call.id,
                                 "type": "function",
                                 "function": {
-                                    "name": call.name,
+                                    "name": provider_tool_name(&call.name),
                                     "arguments": call.arguments.to_string(),
                                 }
                             }))
@@ -126,7 +126,7 @@ impl OpenAiCompatibleProvider {
                 serde_json::json!({
                     "type": "function",
                     "function": {
-                        "name": tool.name,
+                        "name": provider_tool_name(&tool.name),
                         "description": tool.description,
                         "parameters": tool.parameters,
                     }
@@ -277,11 +277,12 @@ impl ModelProvider for OpenAiCompatibleProvider {
                         .and_then(|v| v.as_str())
                         .unwrap_or_default()
                         .to_owned(),
-                    name: function
-                        .get("name")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or_default()
-                        .to_owned(),
+                    name: decode_provider_tool_name(
+                        function
+                            .get("name")
+                            .and_then(|v| v.as_str())
+                            .unwrap_or_default(),
+                    ),
                     arguments: parse_arguments(
                         function
                             .get("arguments")
@@ -410,6 +411,18 @@ struct PartialToolCall {
     id: String,
     name: String,
     arguments: String,
+}
+
+/// OpenAI-compatible providers and Anthropic restrict function names to
+/// `[a-zA-Z0-9_-]`; SYNTARA's public tool names contain dots. Encode only at
+/// the provider boundary and decode in responses so the internal registry and
+/// approval fingerprints stay unchanged.
+fn provider_tool_name(name: &str) -> String {
+    name.replace('.', "__")
+}
+
+fn decode_provider_tool_name(name: &str) -> String {
+    name.replace("__", ".")
 }
 
 fn parse_arguments(raw: &str) -> serde_json::Value {
@@ -542,7 +555,7 @@ impl ModelProvider for AnthropicProvider {
                         blocks.push(serde_json::json!({
                             "type": "tool_use",
                             "id": call.id,
-                            "name": call.name,
+                            "name": provider_tool_name(&call.name),
                             "input": call.arguments,
                         }));
                     }
@@ -557,7 +570,7 @@ impl ModelProvider for AnthropicProvider {
             .iter()
             .map(|tool| {
                 serde_json::json!({
-                    "name": tool.name,
+                    "name": provider_tool_name(&tool.name),
                     "description": tool.description,
                     "input_schema": tool.parameters,
                 })
@@ -606,11 +619,12 @@ impl ModelProvider for AnthropicProvider {
                                 .and_then(|v| v.as_str())
                                 .unwrap_or_default()
                                 .to_owned(),
-                            name: block
-                                .get("name")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or_default()
-                                .to_owned(),
+                            name: decode_provider_tool_name(
+                                block
+                                    .get("name")
+                                    .and_then(|v| v.as_str())
+                                    .unwrap_or_default(),
+                            ),
                             arguments: block.get("input").cloned().unwrap_or_default(),
                         });
                     }
@@ -1019,5 +1033,18 @@ mod tests {
             Err(error) => error,
         };
         assert!(error.to_string().contains("no AI provider"));
+    }
+    #[test]
+    fn provider_tool_names_are_encoded_and_decoded() {
+        assert_eq!(provider_tool_name("fs.list"), "fs__list");
+        assert_eq!(decode_provider_tool_name("fs__list"), "fs.list");
+        assert_eq!(provider_tool_name("time.now"), "time__now");
+        assert_eq!(decode_provider_tool_name("time__now"), "time.now");
+        let tools = OpenAiCompatibleProvider::openai_tools(&[ToolDefinition {
+            name: "fs.list".to_owned(),
+            description: "list".to_owned(),
+            parameters: serde_json::json!({"type": "object"}),
+        }]);
+        assert_eq!(tools[0]["function"]["name"], "fs__list");
     }
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.38.1] — 2026-11-28
+
+### Fixed
+
+- Provider tool names are encoded to `[a-zA-Z0-9_-]` at the OpenAI-compatible
+  and Anthropic boundaries (`fs.list` → `fs__list`) and decoded from responses.
+  DeepSeek and strict OpenAI-compatible endpoints no longer reject SYNTARA's
+  dotted tool names with HTTP 400.
+- Added regression test for tool-name encoding/decoding.
+
+### Tests
+
+- 91 tests total: 87 run by default, 4 ignored live tests.
 ## [0.38.0] — 2026-11-28
 
 Branch: `feat/v0.38-production-hardening`  

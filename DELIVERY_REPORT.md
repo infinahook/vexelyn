@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: reviewed, published and installed as v0.38.0 on 2026-11-28 after explicit user authorization.
+Status: v0.38.0 published and installed; v0.38.1 fixes provider tool-name encoding for DeepSeek/strict OpenAI-compatible endpoints.
 
 Changes in this branch:
 

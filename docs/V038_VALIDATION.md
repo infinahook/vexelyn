@@ -13,10 +13,19 @@ cargo build --workspace --release
 
 - `cargo fmt --check` : OK.
 - `cargo clippy ... -D warnings` : OK.
-- `cargo test --workspace` : **86 tests par défaut**, 4 tests live ignorés
+- `cargo test --workspace` : **87 tests par défaut**, 4 tests live ignorés
   (browser, computer local, container, remote fake-SSH).
-- Total: **90 tests**.
+- Total: **91 tests**.
 - `cargo build --workspace --release` : OK.
+
+### Correctif 0.38.1
+
+- Les noms d’outils sont encodés (`fs.list` → `fs__list`) avant envoi aux
+  providers OpenAI-compatible/Anthropic, puis décodés dans les réponses.
+- Test `provider_tool_names_are_encoded_and_decoded`.
+- Le chat DeepSeek atteint désormais l’authentification ; l’erreur observée
+  ensuite est `HTTP 401` (clé DeepSeek invalide/expirée), et non plus un rejet
+  de nom d’outil.
 
 ## Scénarios couverts
 
