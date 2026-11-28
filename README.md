@@ -188,8 +188,7 @@ cargo run -p syntara-cli -- doctor
 - [Ecosystem security verification](docs/ECOSYSTEM_SECURITY_VERIFICATION.md)
 - [Providers and models](docs/PROVIDERS.md)
 - [Plugins](docs/PLUGINS.md)
-- [MCP](docs/MCP.md)
-- [Connectors](docs/CONNECTORS.md)
+- [MCP](docs/MCP_SERVER.md)
 - [Branding](docs/VEXELYN_BRANDING.md)
 - [Research decisions](docs/research/)
 
