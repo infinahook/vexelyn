@@ -183,6 +183,33 @@ impl Default for TelemetryConfig {
     }
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WebConfig {
+    #[serde(default)]
+    pub searxng_url: Option<String>,
+    #[serde(default = "default_web_results")]
+    pub max_results: u8,
+    #[serde(default = "default_web_cache")]
+    pub cache_ttl_seconds: u64,
+}
+
+fn default_web_results() -> u8 {
+    10
+}
+fn default_web_cache() -> u64 {
+    300
+}
+
+impl Default for WebConfig {
+    fn default() -> Self {
+        Self {
+            searxng_url: None,
+            max_results: default_web_results(),
+            cache_ttl_seconds: default_web_cache(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct AppConfig {
     #[serde(default)]
@@ -197,6 +224,8 @@ pub struct AppConfig {
     pub ui: UiConfig,
     #[serde(default)]
     pub telemetry: TelemetryConfig,
+    #[serde(default)]
+    pub web: WebConfig,
 }
 
 impl AppConfig {

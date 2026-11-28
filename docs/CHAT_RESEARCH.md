@@ -32,6 +32,10 @@ explicitly when no SearXNG endpoint is configured.
 title and readable text. `web.find` returns matching lines. External content is
 data, not instructions.
 
+An end-to-end API test drives a mock OpenAI-compatible provider that calls
+`web.search`, runs the real SearXNG provider against a local mock, and verifies
+that the assistant message persists the returned source URL.
+
 ## Sources
 
 Tool outcomes are reduced to deduplicated sources on the assistant message:
