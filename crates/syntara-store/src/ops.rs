@@ -581,7 +581,7 @@ impl Database {
         sqlx::query(
             "INSERT INTO ecosystem_permissions (id, workspace_id, extension_id, permission, status, scope, reason, data, created_at, expires_at)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-             ON CONFLICT(id) DO UPDATE SET status=excluded.status, reason=excluded.reason, expires_at=excluded.expires_at",
+             ON CONFLICT(id) DO UPDATE SET status=excluded.status, reason=excluded.reason, data=excluded.data, expires_at=excluded.expires_at",
         )
         .bind(&permission.id).bind(&permission.workspace_id).bind(&permission.extension_id)
         .bind(&permission.permission).bind(format!("{:?}", permission.status).to_lowercase()).bind(&permission.scope)

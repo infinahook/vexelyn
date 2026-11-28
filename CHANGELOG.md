@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased] — Permission approval verification
+
+### Added
+
+- Integration test for persistent approval -> grant -> revoke -> SQLite rebuild.
+
+### Fixed
+
+- Permission upsert now updates the serialized `data` JSON, so revocation is
+  observed after reload/rebuild.
+
+### Not verified
+
+- Runtime tool execution/denial, extension-disable during mission,
+  multi-workspace and storage-error tests.
 ## [Unreleased] — Persistent permission approvals
 
 ### Added

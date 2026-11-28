@@ -46,3 +46,11 @@ Un refus ne crée aucun droit. Une approbation d'un autre workspace est refusée
 
 Limite : le parcours approbation n'est pas encore couvert par un test
 d'intégration.
+
+
+## Validation
+
+`ecosystem_permission_requires_persistent_approval_then_grants` couvre :
+approbation persistante, absence de droit avant décision, octroi exact,
+révocation, reconstruction SQLite. Les preuves runtime outil et multi-workspace
+restent absentes.

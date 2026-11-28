@@ -1544,3 +1544,104 @@ async fn ecosystem_permission_is_granted_by_policy_and_revoked() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(revoked["status"], "revoked");
 }
+
+#[tokio::test]
+async fn ecosystem_permission_requires_persistent_approval_then_grants() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.security.approval_mode = syntara_domain::config::ApprovalMode::Strict;
+    config.ui.open_browser = false;
+    let state = build_state(config.clone()).await.unwrap();
+    let manifest = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.writer", "name": "Writer",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.write"],
+        "permissions": ["files.write"]
+    });
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, requested) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions/request",
+        Some(serde_json::json!({"permission": "files.write", "scope": "workspace"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{requested}");
+    assert_eq!(requested["status"], "approval_required");
+    let approval_id = requested["approval"]["id"].as_str().unwrap().to_owned();
+    let (_, before) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert!(before["permissions"].as_array().unwrap().is_empty());
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert_eq!(
+        approved["ecosystem_permission"]["permission"],
+        "files.write"
+    );
+    let (_, after) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(after["permissions"][0]["status"], "granted");
+    let permission_id = after["permissions"][0]["id"].as_str().unwrap().to_owned();
+    let (status, revoked) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/permissions/{permission_id}/revoke"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(revoked["status"], "revoked");
+    drop(state);
+    let state = build_state(config).await.unwrap();
+    let (_, after_rebuild) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(after_rebuild["permissions"][0]["status"], "revoked");
+}
