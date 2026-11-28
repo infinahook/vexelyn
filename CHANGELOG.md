@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Studio MCP/connector diagnostics
+
+### Added
+
+- Capabilities page lists discovered MCP tools and connector states from the
+  real backend APIs; no browser E2E was run.
 ## [Unreleased] — MCP schema fingerprint
 
 ### Added

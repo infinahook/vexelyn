@@ -369,7 +369,26 @@ async function renderCapabilities(root) {
       rows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(entry.capability)}</div><div class="list-sub">${esc(extension.manifest.name)} · ${esc(extension.status)} · ${esc(entry.state || (verification?.verified ? 'verified' : 'unknown'))}${verification?.expires_at ? ' · expire ' + esc(verification.expires_at) : ''}${verification?.error ? ' · ' + esc(verification.error) : ''}</div></div><div class="list-actions"><button class="btn small" onclick="S.verifyCapability('${esc(extension.id)}','${esc(entry.capability)}')">Vérifier</button><button class="btn small" onclick="S.capabilityHistory('${esc(extension.id)}','${esc(entry.capability)}')">Historique</button></div></div>`);
     }
   }
-  root.innerHTML = `<div class="page-head"><div><h2>Capacités</h2><p>Capacités déclarées par les extensions, état de vérification et preuves persistées.</p></div></div><div class="card"><div class="list">${rows.length ? rows.join('') : emptyRow('Aucune capacité', 'Enregistrez une extension déclarant des capacités.')}</div></div>`;
+  const mcpServers = (await api('/mcp/servers').catch(() => ({ servers: [] }))).servers || [];
+  const mcpRows = [];
+  for (const server of mcpServers) {
+    const caps = await api(`/mcp/servers/${server.id}/capabilities`).catch(() => ({ capabilities: [] }));
+    for (const cap of caps.capabilities || []) {
+      mcpRows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(cap.tool)}</div><div class="list-sub">MCP ${esc(server.name)} · ${esc(cap.state)} · fingerprint ${esc((cap.schema_fingerprint || '').slice(0, 12))}…</div></div><div class="list-actions"><span class="badge">${esc(cap.executable ? 'exécutable' : 'non exécutable')}</span></div></div>`);
+    }
+  }
+  const connectors = (await api('/connectors').catch(() => ({ connectors: [] }))).connectors || [];
+  const connectorRows = [];
+  for (const connector of connectors) {
+    const caps = await api(`/connectors/${connector.id}/capabilities`).catch(() => ({ capabilities: [] }));
+    const cap = (caps.capabilities || [])[0];
+    if (!cap) continue;
+    connectorRows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(connector.name)}</div><div class="list-sub">${esc(cap.capability)} · ${esc(cap.state)} · ${esc(cap.reason || '')}</div></div><div class="list-actions"><span class="badge">${esc(cap.executable ? 'exécutable' : 'non exécutable')}</span></div></div>`);
+  }
+  root.innerHTML = `<div class="page-head"><div><h2>Capacités</h2><p>Capacités déclarées, vérification, outils MCP et connecteurs — données réelles du backend.</p></div></div>
+    <div class="card"><div class="section-title">Extensions</div><div class="list">${rows.length ? rows.join('') : emptyRow('Aucune capacité', 'Enregistrez une extension déclarant des capacités.')}</div></div>
+    <div class="card" style="margin-top:16px"><div class="section-title">Outils MCP découverts</div><div class="list">${mcpRows.length ? mcpRows.join('') : emptyRow('Aucun outil MCP', 'Connectez un serveur MCP pour découvrir ses outils.')}</div></div>
+    <div class="card" style="margin-top:16px"><div class="section-title">Connecteurs</div><div class="list">${connectorRows.length ? connectorRows.join('') : emptyRow('Aucun connecteur', 'Ajoutez un connecteur pour voir son diagnostic.')}</div></div>`;
 }
 function capabilityTool(capability) {
   return { 'tool.files.read': 'fs.read', 'tool.files.write': 'fs.write', 'tool.files.list': 'fs.list', 'tool.files.delete': 'fs.delete', 'tool.terminal.exec': 'shell.exec', 'tool.network.access': 'http.fetch', 'tool.mcp.execute': 'mcp.call' }[capability] || '';

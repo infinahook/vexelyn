@@ -248,3 +248,7 @@ request is blocked pending approval, then executes with the approved
 `RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS` (directory
 handles for listing and `unlinkat` for deletion), closing the validate-then-open
 race for the filesystem tools on Linux.
+
+
+The Studio Capabilities page now also lists discovered MCP tool states/fingerprints
+and connector diagnostics, read from the real APIs.
