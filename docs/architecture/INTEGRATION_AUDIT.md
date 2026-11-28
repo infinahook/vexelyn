@@ -58,7 +58,7 @@ Reused foundations:
 | Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
 | E2E multi-component mission | OPERATIONAL (new proof) | `mission_uses_web_and_documents_then_reports` |
-| Fully unified central scenario incl. approval | PARTIAL | Web/docs mission and approval mission are separate tests |
+| Fully unified central scenario incl. approval | OPERATIONAL (new proof) | `central_scenario_web_change_approval_and_verification` |
 
 ## Breakages corrected in this phase
 
@@ -85,8 +85,9 @@ Reused foundations:
 
 ## Next priorities
 
-1. One deterministic scenario combining Chat -> Mission -> agents -> web/docs ->
-   approval -> verification -> report (web/docs and approval are proven separately).
+1. Extend the central scenario with Chat input and Studio presentation; the
+   backend mission path now covers research, change, approval, verification and
+   report.
 2. Crash/restart mission resume test with idempotency assertions.
 3. Studio mission/task graph browser test.
 4. Explicit task capability/model provenance fields.

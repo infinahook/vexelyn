@@ -4617,9 +4617,9 @@ async fn mission_uses_web_and_documents_then_reports() {
             } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Analyze") {
                 r#"{"choices":[{"message":{"content":"analysis report"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
             } else if body.contains("Your task: Research") {
-                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":{"query":"checked boundaries"}}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":"{\"query\":\"checked boundaries\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
             } else {
-                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":{"path":".","query":"evidence"}}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":"{\"path\":\".\",\"query\":\"evidence\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
             };
             let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
         }
@@ -4764,4 +4764,184 @@ async fn mission_recovery_refuses_to_replay_interrupted_task() {
             .unwrap()
             .contains("refusing")
     );
+}
+
+#[tokio::test]
+async fn central_scenario_web_change_approval_and_verification() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let first = headers.lines().next().unwrap_or_default();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if first.contains("/models") {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if first.contains("/search") {
+                format!(
+                    r#"{{"results":[{{"title":"Practice","url":"http://{address}/page","content":"Verify changes"}}]}}"#
+                )
+            } else if first.contains("/page") {
+                "<html><title>Practice</title><body>Verify changes with tests.</body></html>"
+                    .to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"research, change, verify\",\"tasks\":[{\"title\":\"Research\",\"description\":\"search web\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Change\",\"description\":\"touch marker\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"change\",\"idempotent\":false,\"priority\":\"high\"},{\"title\":\"Verify\",\"description\":\"search documents\",\"agent_index\":0,\"depends_on\":[1],\"expected_output\":\"verification\",\"idempotent\":true,\"priority\":\"high\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"research evidence"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Change") {
+                r#"{"choices":[{"message":{"content":"change applied"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Verify") {
+                r#"{"choices":[{"message":{"content":"verification passed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":"{\"query\":\"verify changes\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Change") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"central-marker.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":"{\"path\":\".\",\"query\":\"change\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    std::fs::write(dir.path().join("change.txt"), "change applied and verified").unwrap();
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-central-shell"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Central approval".to_owned(),
+            description: "shell requires approval".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["shell.exec".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Central full", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Central specialist", "role": "researcher", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed",
+            "tools": ["web.search", "shell.exec", "documents.search"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Central scenario", "objective": "research, change, verify",
+            "mode": "deep", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (_, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(started["status"], "waiting_approval", "{started}");
+    assert!(!dir.path().join("central-marker.txt").exists());
+    let approval_id = started["approval_id"].as_str().unwrap().to_owned();
+    let (_, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(approved["resumed"]["kind"], "execution", "{approved}");
+    assert!(dir.path().join("central-marker.txt").exists(), "{approved}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    let outputs = inspected["mission"]["report"]["outputs"]
+        .as_array()
+        .unwrap();
+    let content = |title: &str| {
+        outputs
+            .iter()
+            .find(|output| output["title"] == title)
+            .unwrap()["output"]["content"]
+            .as_str()
+            .unwrap()
+    };
+    assert_eq!(content("Research"), "research evidence");
+    assert_eq!(content("Change"), "change applied");
+    assert_eq!(content("Verify"), "verification passed");
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 3);
 }
