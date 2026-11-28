@@ -262,6 +262,10 @@ impl NotificationManager {
         self.db.retry_delivery(id).await
     }
 
+    pub async fn retry_failed_deliveries(&self) -> Result<u64> {
+        self.db.retry_failed_deliveries().await
+    }
+
     pub async fn process_due(&self) -> Result<usize> {
         let now = chrono::Utc::now().to_rfc3339();
         let due = self.db.list_due_deliveries(&now, 20).await?;

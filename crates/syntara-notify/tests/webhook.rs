@@ -172,7 +172,10 @@ async fn per_channel_retry_limit_is_respected() {
     let deliveries = manager.deliveries().await.unwrap();
     assert_eq!(deliveries[0]["status"], "failed");
     assert_eq!(deliveries[0]["attempts"], 1);
-    assert_eq!(manager.process_due().await.unwrap(), 0);
+    assert_eq!(manager.retry_failed_deliveries().await.unwrap(), 1);
+    let reset = manager.deliveries().await.unwrap();
+    assert_eq!(reset[0]["status"], "pending");
+    assert_eq!(reset[0]["attempts"], 0);
     let _ = channel;
     server.await.unwrap();
 }

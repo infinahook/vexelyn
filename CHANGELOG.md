@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.28.0] — 2026-11-28
+
+### Added
+
+- Bulk replay endpoint `POST /notification-deliveries/retry-failed`.
+- Studio "Relancer les échecs" action.
+- Store/manager bulk reset and test coverage.
+
+### Limitations
+
+- No separate dead-letter archive.
+- Bulk replay resets all failed deliveries regardless of channel policy.
+
+### Tests
+
+- 80 tests total: 77 run by default, 3 ignored live tests.
+
 ## [0.27.0] — 2026-11-28
 
 ### Added

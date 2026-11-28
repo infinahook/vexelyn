@@ -14,6 +14,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/notification-channels/{id}", axum::routing::delete(delete))
         .route("/notification-channels/{id}/test", post(test))
         .route("/notification-deliveries", get(deliveries))
+        .route("/notification-deliveries/retry-failed", post(retry_failed))
         .route("/notification-deliveries/{id}/retry", post(retry_delivery))
 }
 
@@ -102,6 +103,11 @@ async fn deliveries(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_
     Ok(Json(
         serde_json::json!({ "deliveries": state.notifier.deliveries().await? }),
     ))
+}
+
+async fn retry_failed(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let count = state.notifier.retry_failed_deliveries().await?;
+    Ok(Json(serde_json::json!({ "retried": count })))
 }
 
 async fn retry_delivery(

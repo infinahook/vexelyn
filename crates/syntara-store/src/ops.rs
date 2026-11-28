@@ -594,6 +594,21 @@ impl Database {
         Ok(())
     }
 
+    pub async fn retry_failed_deliveries(&self) -> Result<u64> {
+        let now = time(Utc::now());
+        let result = sqlx::query(
+            "UPDATE notification_deliveries
+             SET status = 'pending', attempts = 0, next_attempt_at = ?, last_error = NULL, updated_at = ?
+             WHERE status = 'failed'",
+        )
+        .bind(&now)
+        .bind(&now)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(result.rows_affected())
+    }
+
     pub async fn retry_delivery(&self, id: &str) -> Result<()> {
         let now = time(Utc::now());
         let updated = sqlx::query(
