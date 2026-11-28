@@ -1,0 +1,27 @@
+[package]
+name = "vexelyn-connectors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "VEXELYN connector registry and safe HTTP execution"
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+rand.workspace = true
+sha2.workspace = true
+futures.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+vexelyn-domain.workspace = true
+vexelyn-runtime.workspace = true
+vexelyn-store.workspace = true
+vexelyn-trust.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true

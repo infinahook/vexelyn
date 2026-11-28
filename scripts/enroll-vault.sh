@@ -4,9 +4,9 @@
 # is mode 0600, but it is not protected by a hardware key.
 set -euo pipefail
 
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/syntara"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/vexelyn"
 PASSFILE="$CONFIG_DIR/vault.pass"
-DROPIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/syntara.service.d"
+DROPIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/vexelyn.service.d"
 
 command -v systemctl >/dev/null || { echo "systemd user service required" >&2; exit 1; }
 mkdir -p "$CONFIG_DIR" "$DROPIN_DIR"
@@ -25,5 +25,5 @@ cat > "$DROPIN_DIR/vault.conf" <<EOF
 Environment=VEXELYN_VAULT_PASSPHRASE_FILE=$PASSFILE
 EOF
 systemctl --user daemon-reload
-systemctl --user restart syntara.service
+systemctl --user restart vexelyn.service
 echo "Vault auto-unlock enrolled (mode 0600 file)."

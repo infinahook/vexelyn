@@ -1,0 +1,13 @@
+[Unit]
+Description=VEXELYN local server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/vexelyn-server --no-open
+Restart=on-failure
+RestartSec=3
+Environment=VEXELYN_LOG=info
+
+[Install]
+WantedBy=default.target

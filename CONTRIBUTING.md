@@ -18,15 +18,15 @@
 cargo fmt --all
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
-cargo run -p syntara-server -- --no-open
+cargo run -p vexelyn-server -- --no-open
 ```
 
 Use a disposable data directory:
 
 ```bash
-export SYNTARA_DATA_DIR=$PWD/.data
-export SYNTARA_PORT=8787
-cargo run -p syntara-server -- --no-open
+export VEXELYN_DATA_DIR=$PWD/.data
+export VEXELYN_PORT=8787
+cargo run -p vexelyn-server -- --no-open
 ```
 
 The Studio is embedded at compile time from `web/`. Rebuild the server after

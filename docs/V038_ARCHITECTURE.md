@@ -3,17 +3,17 @@
 ## Couches existantes
 
 ```text
-web/ Studio ──HTTP/SSE──> syntara-api (Axum)
+web/ Studio ──HTTP/SSE──> vexelyn-api (Axum)
                               │
-                              ├─ syntara-runtime (agents, routeur, outils, missions)
-                              ├─ syntara-automation (workflows, scheduler)
-                              ├─ syntara-world (fichiers, PTY, browser, computer)
-                              ├─ syntara-mcp (client/serveur MCP)
-                              ├─ syntara-connectors (HTTP/OAuth)
-                              ├─ syntara-plugins (installateur, sandbox, marketplace)
-                              ├─ syntara-notify (canaux, file, retry)
-                              ├─ syntara-trust (Vault, policy, approbations, audit)
-                              └─ syntara-store (SQLite, migrations)
+                              ├─ vexelyn-runtime (agents, routeur, outils, missions)
+                              ├─ vexelyn-automation (workflows, scheduler)
+                              ├─ vexelyn-world (fichiers, PTY, browser, computer)
+                              ├─ vexelyn-mcp (client/serveur MCP)
+                              ├─ vexelyn-connectors (HTTP/OAuth)
+                              ├─ vexelyn-plugins (installateur, sandbox, marketplace)
+                              ├─ vexelyn-notify (canaux, file, retry)
+                              ├─ vexelyn-trust (Vault, policy, approbations, audit)
+                              └─ vexelyn-store (SQLite, migrations)
 ```
 
 ## Flux sensibles

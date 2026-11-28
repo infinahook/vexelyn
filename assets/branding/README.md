@@ -10,7 +10,7 @@ Present in this tranche:
 
 - `app-icon.svg` / `wordmark*.svg` — vector brand marks;
 - copied to `web/assets/logo.svg` and `web/assets/favicon.svg`;
-- legacy SYNTARA logo preserved at `web/assets/logo-syntara-legacy.svg`.
+- legacy VEXELYN logo preserved at `web/assets/logo-vexelyn-legacy.svg`.
 
 ## Palette
 

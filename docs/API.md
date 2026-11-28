@@ -1,8 +1,8 @@
 # API
 
 Base URL: `http://127.0.0.1:8787/api/v1`  
-Auth: `Authorization: Bearer <token>` or HttpOnly `syntara_session` cookie.  
-Token file: `~/.local/share/syntara/api-token` (0600).
+Auth: `Authorization: Bearer <token>` or HttpOnly `vexelyn_session` cookie.  
+Token file: `~/.local/share/vexelyn/api-token` (0600).
 
 All errors use:
 
@@ -105,7 +105,7 @@ All errors use:
 | Method | Path | Description |
 |---|---|---|
 | GET | `/marketplace` | local + loaded remote catalogue |
-| POST | `/marketplace/catalog` | load remote catalogue `{url}`; requires `X-Syntara-Signature`; may carry `revocations` |
+| POST | `/marketplace/catalog` | load remote catalogue `{url}`; requires `X-Vexelyn-Signature`; may carry `revocations` |
 | POST | `/marketplace/{id}/install` | install a signed local or remote package |
 
 ## Notification channels
@@ -186,12 +186,12 @@ the environment keys, never the values.
 ### MCP server mode
 
 ```bash
-syntara mcp serve
+vexelyn mcp serve
 ```
 
-A read-only MCP stdio server. It exposes `syntara_meta`, `syntara_agents`,
-`syntara_missions`, `syntara_workflows`, `syntara_approvals`,
-`syntara_memory_search` and `syntara_usage` through the local API.
+A read-only MCP stdio server. It exposes `vexelyn_meta`, `vexelyn_agents`,
+`vexelyn_missions`, `vexelyn_workflows`, `vexelyn_approvals`,
+`vexelyn_memory_search` and `vexelyn_usage` through the local API.
 
 ## Trust
 

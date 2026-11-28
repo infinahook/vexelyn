@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VEXELYN
+GenericName=Autonomous AI workspace
+Comment=Local-first agents, missions and workflows
+Exec=vexelyn-desktop
+Icon=vexelyn
+Terminal=false
+Categories=Development;Office;Utility;
+Keywords=AI;agents;automation;workflow;
+StartupNotify=true

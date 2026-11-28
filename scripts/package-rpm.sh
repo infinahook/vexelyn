@@ -13,8 +13,8 @@ mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 rpmbuild -bb \
   --define "_topdir $TOPDIR" \
   --define "_repo $ROOT" \
-  "$ROOT/packaging/syntara.spec"
-RPM=$(find "$TOPDIR/RPMS" -name 'syntara-*.rpm' -type f | head -1)
+  "$ROOT/packaging/vexelyn.spec"
+RPM=$(find "$TOPDIR/RPMS" -name 'vexelyn-*.rpm' -type f | head -1)
 [ -n "$RPM" ] || { echo "rpmbuild produced no package" >&2; exit 1; }
 cp "$RPM" "$ROOT/dist/"
 sha256sum "$ROOT/dist/$(basename "$RPM")" >> "$ROOT/dist/SHA256SUMS"

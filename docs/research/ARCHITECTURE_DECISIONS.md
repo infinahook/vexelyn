@@ -18,17 +18,17 @@ Le workspace contient des crates de domaine, pas 40 micro-crates vides :
 
 | Crate | Responsabilité |
 |---|---|
-| `syntara-domain` | types métier, contrats, erreurs, événements |
-| `syntara-store` | pool SQLite, migrations, dépôts |
-| `syntara-trust` | politiques, approbations, vault, audit |
-| `syntara-runtime` | providers, agents, missions, orchestrateurs, outils |
-| `syntara-automation` | workflows, nœuds, scheduler, triggers |
-| `syntara-knowledge` | mémoire, connaissances, recherche |
-| `syntara-world` | terminal, fichiers, navigateur, connecteurs, MCP |
-| `syntara-api` | routes HTTP/SSE/WS |
-| `syntara-cli` | commande `syntara` |
-| `syntara-server` | assemblage du serveur |
-| `syntara-desktop` | shell desktop natif |
+| `vexelyn-domain` | types métier, contrats, erreurs, événements |
+| `vexelyn-store` | pool SQLite, migrations, dépôts |
+| `vexelyn-trust` | politiques, approbations, vault, audit |
+| `vexelyn-runtime` | providers, agents, missions, orchestrateurs, outils |
+| `vexelyn-automation` | workflows, nœuds, scheduler, triggers |
+| `vexelyn-knowledge` | mémoire, connaissances, recherche |
+| `vexelyn-world` | terminal, fichiers, navigateur, connecteurs, MCP |
+| `vexelyn-api` | routes HTTP/SSE/WS |
+| `vexelyn-cli` | commande `vexelyn` |
+| `vexelyn-server` | assemblage du serveur |
+| `vexelyn-desktop` | shell desktop natif |
 
 La correspondance avec les 45 crates de la spécification est documentée dans
 `docs/IMPLEMENTATION_MAP.md`.
@@ -106,7 +106,7 @@ exportées en Prometheus.
 
 ## ADR-010 — Distribution
 
-Cible initiale : Linux x86_64. Binaire `syntara`, archive portable, paquet
+Cible initiale : Linux x86_64. Binaire `vexelyn`, archive portable, paquet
 Debian, entrée `.desktop`, service utilisateur systemd optionnel. Installation
 sans root dans `~/.local`. Les paquets RPM/AppImage et les cibles macOS/Windows
 suivent après stabilisation.

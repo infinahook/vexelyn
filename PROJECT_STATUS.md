@@ -3,7 +3,7 @@
 **Product:** VEXELYN  
 **Version:** 0.39.10  
 **Date:** 2026-11-28  
-**Repository:** `https://github.com/arbigenix/syntara`  
+**Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
 
 This file is the factual status. A feature is not listed as done because code
@@ -13,7 +13,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 
 | Area | State | Evidence |
 |---|---|---|
-| Domain types, IDs, state machines, DAG validation | TESTED | `cargo test -p syntara-domain` |
+| Domain types, IDs, state machines, DAG validation | TESTED | `cargo test -p vexelyn-domain` |
 | SQLite schema + migrations | TESTED | store tests create a real DB from migrations |
 | Agents CRUD + versions | INTEGRATED/TESTED | API integration test |
 | Conversations + messages | INTEGRATED | API + Studio assistant |
@@ -38,7 +38,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | local, bubblewrap container, opt-in host, remote SSH via Xvfb; screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
-| MCP server mode | INTEGRATED | `syntara mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
+| MCP server mode | INTEGRATED | `vexelyn mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
 | Backup & restore | INTEGRATED/TESTED | manual/automatic backups, retention, integrity validation, pre-restore safety copy, atomic replace, health check |
 | Connectors | INTEGRATED/TESTED | explicit HTTP registry, Vault auth, SSRF-safe request/test, OAuth 2.0/PKCE callback, token refresh; mock OAuth test |
 | Plugins | INTEGRATED/TESTED | manifest, checksum, Ed25519, trusted/revoked keys, revoked artifacts, bubblewrap sandbox |

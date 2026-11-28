@@ -2,7 +2,7 @@
 
 ## Livré
 
-`CapabilityResolver` (crates/syntara-runtime/src/capability.rs) résout l'usage
+`CapabilityResolver` (crates/vexelyn-runtime/src/capability.rs) résout l'usage
 d'un outil par un agent lié à une extension.
 
 États exposés dans `CapabilityDecision` :
@@ -263,7 +263,7 @@ capability is auto-certified.
 
 ## OAuth local flow v1.29
 
-`crates/syntara-connectors/tests/oauth_local.rs` exercises PKCE authorization URL
+`crates/vexelyn-connectors/tests/oauth_local.rs` exercises PKCE authorization URL
 generation, the local token endpoint exchange, and Vault persistence. The test
 does not use production credentials.
 

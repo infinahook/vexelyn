@@ -5,20 +5,20 @@ cd "$ROOT"
 export PATH="${HOME}/.cargo/bin:${PATH}"
 VERSION="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
 ARCH="$(dpkg --print-architecture)"
-PKG="syntara_${VERSION}_${ARCH}"
+PKG="vexelyn_${VERSION}_${ARCH}"
 DIST="$ROOT/dist"
 STAGE="$DIST/$PKG"
-cargo build --release -p syntara-server -p syntara-cli -p syntara-desktop
+cargo build --release -p vexelyn-server -p vexelyn-cli -p vexelyn-desktop
 rm -rf "$STAGE"
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/scalable/apps" "$STAGE/usr/lib/systemd/user"
-install -m 0755 target/release/syntara "$STAGE/usr/bin/syntara"
-install -m 0755 target/release/syntara-server "$STAGE/usr/bin/syntara-server"
-install -m 0755 target/release/syntara-desktop "$STAGE/usr/bin/syntara-desktop"
-install -m 0644 packaging/syntara.desktop "$STAGE/usr/share/applications/syntara.desktop"
-install -m 0644 web/assets/logo.svg "$STAGE/usr/share/icons/hicolor/scalable/apps/syntara.svg"
-install -m 0644 packaging/syntara-package.service "$STAGE/usr/lib/systemd/user/syntara.service"
+install -m 0755 target/release/vexelyn "$STAGE/usr/bin/vexelyn"
+install -m 0755 target/release/vexelyn-server "$STAGE/usr/bin/vexelyn-server"
+install -m 0755 target/release/vexelyn-desktop "$STAGE/usr/bin/vexelyn-desktop"
+install -m 0644 packaging/vexelyn.desktop "$STAGE/usr/share/applications/vexelyn.desktop"
+install -m 0644 web/assets/logo.svg "$STAGE/usr/share/icons/hicolor/scalable/apps/vexelyn.svg"
+install -m 0644 packaging/vexelyn-package.service "$STAGE/usr/lib/systemd/user/vexelyn.service"
 cat > "$STAGE/DEBIAN/control" <<EOF
-Package: syntara
+Package: vexelyn
 Version: $VERSION
 Section: utils
 Priority: optional

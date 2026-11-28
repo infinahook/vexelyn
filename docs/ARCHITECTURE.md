@@ -4,23 +4,23 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│ Studio (SPA locale)          CLI `syntara`        API externe    │
+│ Studio (SPA locale)          CLI `vexelyn`        API externe    │
 │  HTTP / SSE / WS                  │                   │           │
 └──────────────┬────────────────────┴───────────────────┴───────────┘
                │
 ┌──────────────▼───────────────────────────────────────────────────┐
-│                        syntara-server                            │
+│                        vexelyn-server                            │
 │  auth · routes · SSE · WS · static Studio · lifecycle            │
 └──────────────┬───────────────────────────────────────────────────┘
                │
 ┌──────────────▼─────────────┐   ┌─────────────────────────────────┐
-│      syntara-runtime       │   │      syntara-automation         │
+│      vexelyn-runtime       │   │      vexelyn-automation         │
 │ agents · missions · tools  │   │ workflows · scheduler · triggers│
 │ providers · router         │   │                                 │
 └──────┬──────────┬──────────┘   └──────────────┬──────────────────┘
        │          │                             │
 ┌──────▼──────┐ ┌─▼──────────────┐  ┌───────────▼────────────────┐
-│syntara-trust│ │syntara-knowledge│  │      syntara-world         │
+│vexelyn-trust│ │vexelyn-knowledge│  │      vexelyn-world         │
 │policy       │ │memory · search  │  │ terminal · files · browser │
 │approvals    │ │ingestion        │  │ connectors · MCP           │
 │vault · audit│ └────────┬────────┘  └───────────┬────────────────┘
@@ -28,12 +28,12 @@
        └─────────────────┴───────────┬───────────┘
                                      │
                           ┌──────────▼──────────┐
-                          │    syntara-store    │
+                          │    vexelyn-store    │
                           │ SQLite · migrations │
                           └──────────┬──────────┘
                                      │
                           ┌──────────▼──────────┐
-                          │   syntara-domain    │
+                          │   vexelyn-domain    │
                           │ types · contrats    │
                           └─────────────────────┘
 ```

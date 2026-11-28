@@ -16,7 +16,7 @@ concrete exit condition.
 | TD-09 | Teams have no communication protocol | teams are organizational only | typed mailbox/event channel with per-member grants |
 | TD-10 | SSE progress frames can be dropped under backpressure | UI may miss a delta | sequence + client replay; never drop audit events |
 | TD-11 | Desktop shell uses Chromium `--app` | no native Chromium embedding | evaluate wry/WebKitGTK or eframe shell without duplicating services |
-| TD-12 | SQLite backup uses `VACUUM INTO` but restore is manual | recovery friction | `syntara restore` with integrity check and explicit confirmation |
+| TD-12 | SQLite backup uses `VACUUM INTO` but restore is manual | recovery friction | `vexelyn restore` with integrity check and explicit confirmation |
 | TD-13 | Provider cost tables are user-supplied/zero | usage cost may be unknown | signed model catalog with prices and currency |
 | TD-14 | HTTP SSRF pinning selects the first resolved address | multi-homed providers can fail | happy-eyeballs with per-address validation and retry |
 | TD-15 | No `cargo-deny` config/CI yet | licence drift risk | add `deny.toml` + CI job |

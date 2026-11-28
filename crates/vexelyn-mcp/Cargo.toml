@@ -1,0 +1,23 @@
+[package]
+name = "vexelyn-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "VEXELYN MCP client, discovery and agent tools"
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+serde.workspace = true
+sha2.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+vexelyn-domain.workspace = true
+vexelyn-store.workspace = true
+vexelyn-trust.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+url = "2.5"

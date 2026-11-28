@@ -20,8 +20,8 @@ conservateurs :
 
 | Sous-système | Emplacement | Interfaces | Intégration réelle | Tests | Maturité | Limites / risques |
 |---|---|---|---|---|---|---|
-| Domaine, IDs, états, DAG | `crates/syntara-domain` | types, validateurs | runtime, store, API | unitaires | RÉELLE | pas de schéma versionné public |
-| SQLite et migrations | `crates/syntara-store` | `Database`, migrations | tous les services | tests store + migrations | RÉELLE | une seule base locale, pas de réplication |
+| Domaine, IDs, états, DAG | `crates/vexelyn-domain` | types, validateurs | runtime, store, API | unitaires | RÉELLE | pas de schéma versionné public |
+| SQLite et migrations | `crates/vexelyn-store` | `Database`, migrations | tous les services | tests store + migrations | RÉELLE | une seule base locale, pas de réplication |
 | Providers OpenAI-compatible | `runtime/src/provider.rs` | `ModelProvider::complete/stream` | agent runtime | router, fallback, mocks | PARTIELLE | Gemini absent, retry ajouté sur non-streaming, pas de validation live des capacités |
 | Anthropic | `provider.rs` | Messages API | agent runtime | code, pas de clé live | PARTIELLE | non-streaming uniquement |
 | Routeur | `provider.rs` | sélection capacité/coût | agents | tests | RÉELLE | coûts fournis par l'utilisateur, circuit breaker simple |
@@ -36,22 +36,22 @@ conservateurs :
 | Computer remote | `world/src/computer.rs` | SSH + Xvfb distant | API/Studio | fake-SSH live | PARTIELLE | pas de vrai hôte SSH testé, known_hosts strict désormais requis |
 | Terminal PTY | `world/src/terminal.rs` | WebSocket | Studio | manuel | PARTIELLE | rendu ANSI minimal, session unique |
 | Fichiers | `runtime/tools` | fs.* | API/Studio | tests confinement | RÉELLE | aperçu texte uniquement |
-| MCP client | `crates/syntara-mcp` | stdio/HTTP | API/Studio/tools | mock stdio | RÉELLE | HTTP basique, ressources/prompts absents |
+| MCP client | `crates/vexelyn-mcp` | stdio/HTTP | API/Studio/tools | mock stdio | RÉELLE | HTTP basique, ressources/prompts absents |
 | MCP serveur | CLI `mcp serve` | JSON-RPC stdio | clients externes | test manuel + outils | RÉELLE | lecture seule, pas de mutations |
-| Connecteurs/OAuth | `crates/syntara-connectors` | registry/request/OAuth | API/Studio | GitHub réel, OAuth mock | RÉELLE | presets natifs absents, pas de test OAuth réel |
-| Plugins | `crates/syntara-plugins` | install/start/tools | API/Studio | bwrap, signatures, révocation | RÉELLE | pas de seccomp/VM, permissions déclaratives |
+| Connecteurs/OAuth | `crates/vexelyn-connectors` | registry/request/OAuth | API/Studio | GitHub réel, OAuth mock | RÉELLE | presets natifs absents, pas de test OAuth réel |
+| Plugins | `crates/vexelyn-plugins` | install/start/tools | API/Studio | bwrap, signatures, révocation | RÉELLE | pas de seccomp/VM, permissions déclaratives |
 | Marketplace | plugins + API | local/distant | API/Studio | local réel, distant mock | PARTIELLE | pas de service public, index/expiration, rollback |
-| Vault | `syntara-trust` | put/reveal/update | providers/connecteurs | tests | RÉELLE | pas de rotation automatisée planifiée |
-| Policy Engine | `syntara-trust` | evaluate/approve | outils/API | tests | RÉELLE | toutes les routes ne passent pas par le PolicyEngine (actions utilisateur) |
+| Vault | `vexelyn-trust` | put/reveal/update | providers/connecteurs | tests | RÉELLE | pas de rotation automatisée planifiée |
+| Policy Engine | `vexelyn-trust` | evaluate/approve | outils/API | tests | RÉELLE | toutes les routes ne passent pas par le PolicyEngine (actions utilisateur) |
 | Approbations | trust/domain | one-use fingerprint | agents/API | tests | RÉELLE | pas de délégation multi-utilisateur |
 | Audit | trust/audit | hash chain | services | test tamper | RÉELLE | pas d'export signé, pas de rétention |
-| Notifications | `syntara-notify` | webhook/Telegram/SMTP | API/Studio | mocks | RÉELLE | Telegram/SMTP non testés en réel |
+| Notifications | `vexelyn-notify` | webhook/Telegram/SMTP | API/Studio | mocks | RÉELLE | Telegram/SMTP non testés en réel |
 | Backups/restore | API + CLI | auto/manuel/restore | serveur/CLI | tests + restore réel | RÉELLE | pas de chiffrement/remote |
 | API auth | `api/auth.rs` | bearer/cookie | toutes routes privées | tests | RÉELLE | taux de rafraîchissement token basique |
-| CLI | `syntara-cli` | API | opérateur | manuel | RÉELLE | pas de tests CLI automatisés complets |
+| CLI | `vexelyn-cli` | API | opérateur | manuel | RÉELLE | pas de tests CLI automatisés complets |
 | Studio | `web/` | UI | serveur | parcours manuels | PARTIELLE | pas de tests E2E navigateur automatisés |
 | Packaging | scripts | deb/rpm/AppImage | machine | builds locaux | RÉELLE | RPM non installé, AppImage GUI non lancée |
-| Desktop | `apps/syntara-desktop` | Chromium `--app` | machine | manuel | PARTIELLE | pas d'UI native |
+| Desktop | `apps/vexelyn-desktop` | Chromium `--app` | machine | manuel | PARTIELLE | pas d'UI native |
 
 ## Risques prioritaires
 

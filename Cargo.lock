@@ -2981,310 +2981,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "syntara-api"
-version = "0.39.10"
-dependencies = [
- "async-stream",
- "axum",
- "base64 0.22.1",
- "chrono",
- "chrono-tz",
- "futures",
- "hex",
- "mime_guess",
- "pdf-extract",
- "portable-pty",
- "rand 0.8.8",
- "reqwest",
- "rust-embed",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sqlx",
- "subtle",
- "syntara-automation",
- "syntara-connectors",
- "syntara-domain",
- "syntara-mcp",
- "syntara-notify",
- "syntara-plugins",
- "syntara-runtime",
- "syntara-store",
- "syntara-trust",
- "syntara-world",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-stream",
- "tower",
- "tower-http",
- "tracing",
- "url",
- "uuid",
- "zip",
-]
-
-[[package]]
-name = "syntara-automation"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "chrono",
- "chrono-tz",
- "cron",
- "futures",
- "serde",
- "serde_json",
- "syntara-domain",
- "syntara-runtime",
- "syntara-store",
- "syntara-trust",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "syntara-cli"
-version = "0.39.10"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "chrono",
- "clap",
- "ed25519-dalek",
- "hex",
- "rand 0.8.8",
- "reqwest",
- "serde",
- "serde_json",
- "syntara-domain",
- "syntara-plugins",
- "syntara-store",
- "tokio",
- "toml",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "syntara-connectors"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "futures",
- "rand 0.8.8",
- "reqwest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syntara-domain",
- "syntara-runtime",
- "syntara-store",
- "syntara-trust",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "syntara-desktop"
-version = "0.39.10"
-dependencies = [
- "anyhow",
- "syntara-domain",
-]
-
-[[package]]
-name = "syntara-domain"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "chrono",
- "cron",
- "dirs",
- "futures",
- "hex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "toml",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "syntara-mcp"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "chrono",
- "reqwest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syntara-domain",
- "syntara-store",
- "syntara-trust",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "syntara-notify"
-version = "0.39.10"
-dependencies = [
- "chrono",
- "lettre",
- "reqwest",
- "serde",
- "serde_json",
- "syntara-domain",
- "syntara-runtime",
- "syntara-store",
- "syntara-trust",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "syntara-plugins"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "ed25519-dalek",
- "flate2",
- "hex",
- "rand 0.8.8",
- "reqwest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syntara-domain",
- "syntara-mcp",
- "syntara-runtime",
- "syntara-store",
- "tar",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "syntara-runtime"
-version = "0.39.10"
-dependencies = [
- "async-stream",
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "futures",
- "hex",
- "libc",
- "rand 0.8.8",
- "reqwest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syntara-domain",
- "syntara-store",
- "syntara-trust",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "syntara-server"
-version = "0.39.10"
-dependencies = [
- "anyhow",
- "axum",
- "clap",
- "syntara-api",
- "syntara-domain",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "syntara-store"
-version = "0.39.10"
-dependencies = [
- "chrono",
- "hex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sqlx",
- "syntara-domain",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "syntara-trust"
-version = "0.39.10"
-dependencies = [
- "argon2",
- "async-trait",
- "base64 0.22.1",
- "chacha20poly1305",
- "chrono",
- "rand 0.8.8",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syntara-domain",
- "syntara-store",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
- "zeroize",
-]
-
-[[package]]
-name = "syntara-world"
-version = "0.39.10"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "futures",
- "reqwest",
- "serde",
- "serde_json",
- "syntara-domain",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
 name = "tar"
 version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3799,6 +3495,310 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vexelyn-api"
+version = "0.39.10"
+dependencies = [
+ "async-stream",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "chrono-tz",
+ "futures",
+ "hex",
+ "mime_guess",
+ "pdf-extract",
+ "portable-pty",
+ "rand 0.8.8",
+ "reqwest",
+ "rust-embed",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlx",
+ "subtle",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-stream",
+ "tower",
+ "tower-http",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-automation",
+ "vexelyn-connectors",
+ "vexelyn-domain",
+ "vexelyn-mcp",
+ "vexelyn-notify",
+ "vexelyn-plugins",
+ "vexelyn-runtime",
+ "vexelyn-store",
+ "vexelyn-trust",
+ "vexelyn-world",
+ "zip",
+]
+
+[[package]]
+name = "vexelyn-automation"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "chrono-tz",
+ "cron",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-runtime",
+ "vexelyn-store",
+ "vexelyn-trust",
+]
+
+[[package]]
+name = "vexelyn-cli"
+version = "0.39.10"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "chrono",
+ "clap",
+ "ed25519-dalek",
+ "hex",
+ "rand 0.8.8",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tokio",
+ "toml",
+ "tracing",
+ "url",
+ "vexelyn-domain",
+ "vexelyn-plugins",
+ "vexelyn-store",
+]
+
+[[package]]
+name = "vexelyn-connectors"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "rand 0.8.8",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-runtime",
+ "vexelyn-store",
+ "vexelyn-trust",
+]
+
+[[package]]
+name = "vexelyn-desktop"
+version = "0.39.10"
+dependencies = [
+ "anyhow",
+ "vexelyn-domain",
+]
+
+[[package]]
+name = "vexelyn-domain"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "cron",
+ "dirs",
+ "futures",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "toml",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "vexelyn-mcp"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-store",
+ "vexelyn-trust",
+]
+
+[[package]]
+name = "vexelyn-notify"
+version = "0.39.10"
+dependencies = [
+ "chrono",
+ "lettre",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-runtime",
+ "vexelyn-store",
+ "vexelyn-trust",
+]
+
+[[package]]
+name = "vexelyn-plugins"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "ed25519-dalek",
+ "flate2",
+ "hex",
+ "rand 0.8.8",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-mcp",
+ "vexelyn-runtime",
+ "vexelyn-store",
+]
+
+[[package]]
+name = "vexelyn-runtime"
+version = "0.39.10"
+dependencies = [
+ "async-stream",
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "hex",
+ "libc",
+ "rand 0.8.8",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-store",
+ "vexelyn-trust",
+]
+
+[[package]]
+name = "vexelyn-server"
+version = "0.39.10"
+dependencies = [
+ "anyhow",
+ "axum",
+ "clap",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "vexelyn-api",
+ "vexelyn-domain",
+]
+
+[[package]]
+name = "vexelyn-store"
+version = "0.39.10"
+dependencies = [
+ "chrono",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "uuid",
+ "vexelyn-domain",
+]
+
+[[package]]
+name = "vexelyn-trust"
+version = "0.39.10"
+dependencies = [
+ "argon2",
+ "async-trait",
+ "base64 0.22.1",
+ "chacha20poly1305",
+ "chrono",
+ "rand 0.8.8",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "uuid",
+ "vexelyn-domain",
+ "vexelyn-store",
+ "zeroize",
+]
+
+[[package]]
+name = "vexelyn-world"
+version = "0.39.10"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "url",
+ "uuid",
+ "vexelyn-domain",
+]
 
 [[package]]
 name = "walkdir"

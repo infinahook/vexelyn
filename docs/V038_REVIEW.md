@@ -22,7 +22,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### ÉLEVÉ — Provider retry répétait les erreurs non récupérables
 
-- **Fichier :** `crates/syntara-runtime/src/agent.rs`.
+- **Fichier :** `crates/vexelyn-runtime/src/agent.rs`.
 - **Constat initial :** la boucle répétait toute erreur `Provider` trois fois, y
   compris 401/403, 404 et requêtes invalides.
 - **Preuve :** `fc9a935` bouclait sur `Err(error)` sans classification.
@@ -33,7 +33,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### ÉLEVÉ — Injection d'options SSH via user/host
 
-- **Fichier :** `crates/syntara-world/src/computer.rs`.
+- **Fichier :** `crates/vexelyn-world/src/computer.rs`.
 - **Constat initial :** `user` pouvait commencer par `-` et `host` pouvait
   contenir `@`/`:`, permettant une ambiguïté d'argument SSH.
 - **Preuve :** validation limitée à `host.starts_with('-')`, whitespace et `@`
@@ -45,7 +45,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### MOYEN — Les actions Computer en échec n'étaient pas auditées
 
-- **Fichier :** `crates/syntara-api/src/routes/computer.rs`.
+- **Fichier :** `crates/vexelyn-api/src/routes/computer.rs`.
 - **Constat initial :** audit uniquement après `session.action(...).await?`.
 - **Correction réalisée :** audit `result: error` avant retour d'erreur.
 - **Confidentialité :** seuls type d'action, session et mode sont enregistrés.
@@ -53,16 +53,16 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### MOYEN — Env de l'hôte dans les plugins
 
-- **Fichier :** `crates/syntara-plugins/src/manager.rs`.
+- **Fichier :** `crates/vexelyn-plugins/src/manager.rs`.
 - **Constat :** `--clearenv` et `--cap-drop ALL` sont présents ; `HOME` et
   `TMPDIR` sont fixés à `/tmp`.
 - **Test ajouté :** le plugin `hello` vérifie qu'une variable
-  `SYNTARA_TEST_SECRET` de l'hôte vaut `absent` dans le sandbox.
+  `VEXELYN_TEST_SECRET` de l'hôte vaut `absent` dans le sandbox.
 - **Statut :** vérifié.
 
 ### MOYEN — `/etc` est monté en lecture seule en entier
 
-- **Fichier :** `crates/syntara-plugins/src/manager.rs`.
+- **Fichier :** `crates/vexelyn-plugins/src/manager.rs`.
 - **Constat :** les plugins peuvent lire tout fichier world-readable de `/etc`
   (configurations, certificats, éventuels secrets mal placés). Aucun accès
   `/home`, `/run` ou socket X11.
@@ -72,7 +72,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### MOYEN — Pas de seccomp ni de limites CPU/mémoire
 
-- **Fichier :** `crates/syntara-plugins/src/manager.rs`.
+- **Fichier :** `crates/vexelyn-plugins/src/manager.rs`.
 - **Constat :** bubblewrap fournit namespaces, caps et réseau, mais pas de
   seccomp dédié ni de rlimit.
 - **Recommandation :** profil seccomp et `prlimit`/cgroup.
@@ -80,7 +80,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### MOYEN — SSH réel non validé
 
-- **Fichier :** `crates/syntara-world/src/computer.rs`.
+- **Fichier :** `crates/vexelyn-world/src/computer.rs`.
 - **Constat :** `StrictHostKeyChecking=yes` et `BatchMode=yes` sont bien
   appliqués, mais le test est un faux `ssh`. Un vrai hôte, known_hosts, clé
   modifiée et timeout ne sont pas testés.
@@ -88,7 +88,7 @@ Aucun défaut critique non corrigé identifié dans le périmètre testable.
 
 ### FAIBLE — Métriques
 
-- **Fichier :** `crates/syntara-api/src/routes/core.rs`.
+- **Fichier :** `crates/vexelyn-api/src/routes/core.rs`.
 - Authentification testée ; aucun secret exposé ; compteurs issus de requêtes
   SQL et du service d'approbations.
 - Pas de test de concurrence ; pas de content-type Prometheus explicite.

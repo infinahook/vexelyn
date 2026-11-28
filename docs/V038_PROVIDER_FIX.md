@@ -27,7 +27,7 @@ Encodage uniquement à la frontière provider :
 
 Le registre interne, les approvals, l'API et les fingerprints ne changent pas.
 
-Test de régression ajouté dans `syntara-runtime`.
+Test de régression ajouté dans `vexelyn-runtime`.
 
 ## Validation réelle
 

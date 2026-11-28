@@ -16,13 +16,13 @@ README, status and documentation.
 The following are intentionally unchanged to avoid breaking data, APIs, env
 configuration or packaging automation:
 
-- crate names `syntara-*` and application binaries `syntara*`;
+- crate names `vexelyn-*` and application binaries `vexelyn*`;
 - SQLite schema/table identifiers;
 - historical API path `/api/v1`;
-- environment variables `SYNTARA_*` (data dir, port, log, approval mode,
+- environment variables `VEXELYN_*` (data dir, port, log, approval mode,
   auth token, config, server binary);
-- package/service filenames `syntara` and icon file `syntara.svg`;
-- `syntara_domain` identifiers.
+- package/service filenames `vexelyn` and icon file `vexelyn.svg`;
+- `vexelyn_domain` identifiers.
 
 The service remains compatible with the installed data directory and existing
 Vault.
@@ -35,7 +35,7 @@ Vault.
 - `assets/branding/wordmark-light.svg`
 - `web/assets/logo.svg`
 - `web/assets/favicon.svg`
-- legacy logo preserved: `web/assets/logo-syntara-legacy.svg`
+- legacy logo preserved: `web/assets/logo-vexelyn-legacy.svg`
 
 ## Mascot status
 

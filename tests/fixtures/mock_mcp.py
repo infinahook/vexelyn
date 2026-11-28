@@ -46,7 +46,7 @@ for line in sys.stdin:
         send({"jsonrpc": "2.0", "id": request_id, "result": {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "syntara-mock", "version": "0.0.0"},
+            "serverInfo": {"name": "vexelyn-mock", "version": "0.0.0"},
         }})
     elif method == "tools/list":
         send({"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}})

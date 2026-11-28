@@ -8,7 +8,7 @@
   "description": "Agent de recherche",
   "version": "1.0.0",
   "type": "agent",
-  "compatibility": {"syntara_min": "0.1.0"},
+  "compatibility": {"vexelyn_min": "0.1.0"},
   "capabilities": ["agent.execution"],
   "permissions": ["network.search"],
   "dependencies": [{"id": "com.example.base", "version": "1.0.0", "required": true}],

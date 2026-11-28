@@ -20,16 +20,16 @@ A plugin is a local directory with a manifest and an MCP stdio server.
 - `protocol` must be `mcp-stdio`.
 - permissions: `network`, `filesystem:read`, `filesystem:write`, `secrets`,
   `computer`.
-- Files are copied into `~/.local/share/syntara/plugins/<id>`.
+- Files are copied into `~/.local/share/vexelyn/plugins/<id>`.
 - Symlinks are refused.
 - A SHA-256 digest covers `plugin.json` + entrypoint.
 
 ## Install and lifecycle
 
 ```bash
-syntara plugin keygen --out publisher.json
-syntara plugin trust <public-key>
-syntara plugin sign /path/to/plugin --key publisher.json
+vexelyn plugin keygen --out publisher.json
+vexelyn plugin trust <public-key>
+vexelyn plugin sign /path/to/plugin --key publisher.json
 ```
 
 Then install the directory from the Studio **Plugins** page or:
@@ -58,9 +58,9 @@ If `bwrap` is unavailable, plugins refuse to start.
 
 ## Local marketplace
 
-Signed packages placed in `~/.local/share/syntara/marketplace/<id>/` appear in
+Signed packages placed in `~/.local/share/vexelyn/marketplace/<id>/` appear in
 the Marketplace page. A remote catalogue can be loaded by URL; its response must include an
-`X-Syntara-Signature` Ed25519 header over the raw body. It may include a
+`X-Vexelyn-Signature` Ed25519 header over the raw body. It may include a
 `revocations` object; those entries are applied after signature verification.
 Archives are
 SHA-256 checked, bounded and extracted with traversal guards. Installing copies them through the normal plugin checksum
@@ -74,14 +74,14 @@ signed plugin is refused unless its public key is trusted. An unsigned plugin
 is accepted but visibly marked **non signé**.
 
 ```bash
-syntara plugin keys
-syntara plugin untrust <public-key>
-syntara plugin revoke <public-key>
-syntara plugin unrevoke <public-key>
-syntara plugin revoked
-syntara plugin revoke-checksum <checksum>
-syntara plugin unrevoke-checksum <checksum>
-syntara plugin revoked-checksums
+vexelyn plugin keys
+vexelyn plugin untrust <public-key>
+vexelyn plugin revoke <public-key>
+vexelyn plugin unrevoke <public-key>
+vexelyn plugin revoked
+vexelyn plugin revoke-checksum <checksum>
+vexelyn plugin unrevoke-checksum <checksum>
+vexelyn plugin revoked-checksums
 ```
 
 Signature verification does not replace the sandbox; it proves which publisher

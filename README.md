@@ -117,25 +117,25 @@ See [CHAT_RESEARCH.md](docs/CHAT_RESEARCH.md),
 Requirements: Linux x86_64, Rust stable, Chromium (optional desktop window).
 
 ```bash
-git clone https://github.com/arbigenix/syntara.git
-cd syntara
+git clone https://github.com/arbigenix/vexelyn.git
+cd vexelyn
 ./scripts/install.sh --enable-service
-syntara doctor
+vexelyn doctor
 ```
 
 The installer is user-local and does not require root. It installs:
 
-- `~/.local/bin/syntara`
-- `~/.local/bin/syntara-server`
-- `~/.local/bin/syntara-desktop`
+- `~/.local/bin/vexelyn`
+- `~/.local/bin/vexelyn-server`
+- `~/.local/bin/vexelyn-desktop`
 - a user systemd unit and desktop entry
 - a system icon
 
 Start or restart:
 
 ```bash
-systemctl --user restart syntara.service
-syntara open
+systemctl --user restart vexelyn.service
+vexelyn open
 ```
 
 Studio: <http://127.0.0.1:8787>  
@@ -143,7 +143,7 @@ Health: <http://127.0.0.1:8787/healthz>
 OpenAPI: <http://127.0.0.1:8787/api/v1/openapi.json>
 
 On first start an API token is generated at
-`~/.local/share/syntara/api-token` with mode `0600`. The Studio receives it as
+`~/.local/share/vexelyn/api-token` with mode `0600`. The Studio receives it as
 an HttpOnly cookie; API clients use a Bearer token.
 
 ## First run
@@ -164,7 +164,7 @@ automatically after each boot, enrol the passphrase once with host-bound
 ./scripts/enroll-vault.sh
 ```
 
-It writes `~/.config/syntara/vault.pass` with mode `0600` and a service drop-in
+It writes `~/.config/vexelyn/vault.pass` with mode `0600` and a service drop-in
 that points the server at it. The Vault then unlocks at startup without a
 prompt. This is a local single-user trade-off: anyone who can read that file as
 your account can decrypt the Vault, so do not use it on a shared machine.
@@ -172,18 +172,18 @@ your account can decrypt the Vault, so do not use it on a shared machine.
 ## Architecture
 
 ```text
-Studio SPA            CLI `syntara`          HTTP API
+Studio SPA            CLI `vexelyn`          HTTP API
       └───────────────────┬──────────────────────┘
-                 syntara-server (Axum)
+                 vexelyn-server (Axum)
         ┌──────────────┼──────────────┬─────────────┐
-  syntara-runtime  syntara-automation  syntara-trust
+  vexelyn-runtime  vexelyn-automation  vexelyn-trust
   agents/missions  workflows/scheduler policy/vault/approvals/audit
         └──────────────┼──────────────┴─────────────┘
-                 syntara-store (SQLite)
-                 syntara-domain (contracts)
+                 vexelyn-store (SQLite)
+                 vexelyn-domain (contracts)
 ```
 
-Historical crate, binary, schema and environment names remain `syntara*` for
+Historical crate, binary, schema and environment names remain `vexelyn*` for
 compatibility with existing databases and deployments. See
 [VEXELYN_BRANDING.md](docs/VEXELYN_BRANDING.md).
 
@@ -216,8 +216,8 @@ cargo build --workspace --release
 ```
 
 ```bash
-cargo run -p syntara-server -- --no-open
-cargo run -p syntara-cli -- doctor
+cargo run -p vexelyn-server -- --no-open
+cargo run -p vexelyn-cli -- doctor
 ```
 
 ## Documentation

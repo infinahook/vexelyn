@@ -1,0 +1,49 @@
+[package]
+name = "vexelyn-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "VEXELYN HTTP API, SSE, authentication and Studio hosting"
+
+[dependencies]
+async-stream = "0.3"
+axum.workspace = true
+base64.workspace = true
+chrono.workspace = true
+chrono-tz = "0.10"
+futures.workspace = true
+hex.workspace = true
+mime_guess = "2"
+portable-pty = "0.9"
+pdf-extract = "0.7"
+rand.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle = "2.6"
+vexelyn-automation.workspace = true
+vexelyn-connectors.workspace = true
+vexelyn-domain.workspace = true
+vexelyn-mcp.workspace = true
+vexelyn-notify.workspace = true
+vexelyn-plugins.workspace = true
+vexelyn-runtime.workspace = true
+vexelyn-store.workspace = true
+vexelyn-trust.workspace = true
+vexelyn-world.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+url = "2.5"
+uuid.workspace = true
+zip = "2"
+
+[dev-dependencies]
+tempfile = "3"
+sqlx.workspace = true
+reqwest.workspace = true
+tower = { workspace = true, features = ["util"] }

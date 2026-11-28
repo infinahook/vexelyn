@@ -326,11 +326,11 @@
 - Visible product identity renamed to VEXELYN across Web Studio, Desktop,
   packaging metadata, README and docs.
 - Brand palette moved to anthracite/graphite/coral/gold.
-- New VEXELYN wordmark and application icon; legacy SYNTARA logo preserved.
+- New VEXELYN wordmark and application icon; legacy VEXELYN logo preserved.
 
 ### Preserved
 
-- crate and binary names, SQLite identifiers, API paths, `SYNTARA_*` env vars,
+- crate and binary names, SQLite identifiers, API paths, `VEXELYN_*` env vars,
   package/service filenames and installed data compatibility.
 
 ### Missing
@@ -1005,8 +1005,8 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- CLI `syntara agent message <to> <body> [--from <agent>]`.
-- CLI `syntara agent inbox <id>`.
+- CLI `vexelyn agent message <to> <body> [--from <agent>]`.
+- CLI `vexelyn agent inbox <id>`.
 - README CLI examples for the agent mailbox.
 
 ### Limitations
@@ -1342,7 +1342,7 @@ Base: v0.37.0 (`41787ed`)
 ### Added
 
 - Remote catalog signature requirement: raw catalog bytes must carry
-  `X-Syntara-Signature`, an Ed25519 signature by a trusted plugin key.
+  `X-Vexelyn-Signature`, an Ed25519 signature by a trusted plugin key.
 - Catalog signature verification before JSON parsing or installation.
 - Tests for trusted signed catalog and missing-signature rejection.
 
@@ -1481,7 +1481,7 @@ Base: v0.37.0 (`41787ed`)
 - Trusted publisher key store persisted with mode 0600, API/UI management.
 - Signed plugins are refused until a matching trusted key exists; invalid
   signatures fail installation; unsigned plugins remain visibly unsigned.
-- CLI: `syntara plugin keygen`, `sign`, `trust`, `untrust`, `keys`.
+- CLI: `vexelyn plugin keygen`, `sign`, `trust`, `untrust`, `keys`.
 - Plugin Studio shows signed/unsigned and trusted keys.
 - Tests for valid, untrusted and tampered signatures.
 
@@ -1512,7 +1512,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara restore <backup> --yes`: read-only integrity validation, pre-restore
+- `vexelyn restore <backup> --yes`: read-only integrity validation, pre-restore
   safety backup, WAL/SHM cleanup, atomic database replacement.
 - Service-aware restore: stops the active systemd user service or PID-based
   server, restarts it, and verifies `/healthz`.
@@ -1528,11 +1528,11 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara mcp serve`: read-only MCP stdio server exposing the local VEXELYN
+- `vexelyn mcp serve`: read-only MCP stdio server exposing the local VEXELYN
   API to MCP clients.
-- Tools: `syntara_meta`, `syntara_agents`, `syntara_missions`,
-  `syntara_workflows`, `syntara_approvals`, `syntara_memory_search`,
-  `syntara_usage`.
+- Tools: `vexelyn_meta`, `vexelyn_agents`, `vexelyn_missions`,
+  `vexelyn_workflows`, `vexelyn_approvals`, `vexelyn_memory_search`,
+  `vexelyn_usage`.
 - Initialize/ping/tools/list/tools/call/shutdown handling and error content.
 - CLI tests for tool names and schemas.
 
@@ -1549,7 +1549,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara-plugins`: local plugin installer and MCP stdio runtime.
+- `vexelyn-plugins`: local plugin installer and MCP stdio runtime.
 - Strict `plugin.json` validation: name, version, relative entrypoint, allowed
   permissions, `mcp-stdio` protocol only.
 - Plugin files copied into the VEXELYN data directory, symlinks refused,
@@ -1590,7 +1590,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara-connectors`: explicit connector registry persisted in SQLite.
+- `vexelyn-connectors`: explicit connector registry persisted in SQLite.
 - Vault-backed bearer credentials (`vault://<id>`), custom headers and default
   base URLs for GitHub, GitLab, Slack, Notion, Gmail and Calendar.
 - SSRF-safe request execution: host pinning, private-network refusal, no
@@ -1644,7 +1644,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- `syntara-mcp`: stdio and HTTP JSON-RPC client, `initialize`, `tools/list`,
+- `vexelyn-mcp`: stdio and HTTP JSON-RPC client, `initialize`, `tools/list`,
   `tools/call`, explicit connect/disconnect and process cleanup.
 - MCP Studio: server registry, explicit connection, discovered tools, tool call
   panel and environment-key display (values never returned).
@@ -1667,7 +1667,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Added
 
-- Isolated Xvfb + Openbox + Chromium computer sessions in `syntara-world`.
+- Isolated Xvfb + Openbox + Chromium computer sessions in `vexelyn-world`.
 - Screenshot, click, double-click, move, type, key, scroll, wait and close.
 - Computer Studio page with live desktop capture and mouse/keyboard controls.
 - Authenticated `/api/v1/computer/*` API.
@@ -1684,13 +1684,13 @@ Base: v0.37.0 (`41787ed`)
 ### Tests
 
 - 56 tests total: 54 run by default, plus two ignored live browser/computer
-  tests (`cargo test -p syntara-world -- --ignored`).
+  tests (`cargo test -p vexelyn-world -- --ignored`).
 
 ## [0.2.0] — 2026-11-27
 
 ### Added
 
-- Real Chromium sessions over the DevTools Protocol in `syntara-world`:
+- Real Chromium sessions over the DevTools Protocol in `vexelyn-world`:
   launch, navigate, observe (URL/title/text/DOM), click, type, JavaScript
   evaluation, screenshot and close.
 - Browser Studio page with isolated sessions, live screenshot, navigation,
@@ -1711,7 +1711,7 @@ Base: v0.37.0 (`41787ed`)
 ### Tests
 
 - 53 tests total: 52 run by default, plus one ignored live Chromium
-  navigation/screenshot test (`cargo test -p syntara-world -- --ignored`).
+  navigation/screenshot test (`cargo test -p vexelyn-world -- --ignored`).
 
 ## [0.1.0] — 2026-11-27
 
@@ -1738,7 +1738,7 @@ First public foundation release.
 - Scheduler (cron/once/interval), notifications, usage and dashboard.
 - Memory and knowledge with FTS5, provenance and trust levels.
 - Local Studio with 24 sections, dark/light theme, responsive layout.
-- CLI `syntara` (start/stop/status/doctor/config/agents/missions/workflows/
+- CLI `vexelyn` (start/stop/status/doctor/config/agents/missions/workflows/
   providers/approvals/memory/scheduler/backup/logs/desktop).
 - Files explorer with root confinement and a real PTY terminal.
 - Installer, desktop entry, systemd user unit.

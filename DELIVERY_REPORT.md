@@ -25,8 +25,8 @@ marketplace index, native desktop UI, macOS/Windows packages, Studio E2E tests.
 
 Date: 2026-11-28
 Version: 0.37.0
-Repository: https://github.com/arbigenix/syntara
-Release: https://github.com/arbigenix/syntara/releases/tag/v0.37.0
+Repository: https://github.com/arbigenix/vexelyn
+Release: https://github.com/arbigenix/vexelyn/releases/tag/v0.37.0
 Commit at release: `41787ed`
 
 This report records what was actually built, run, and verified on the delivery
@@ -46,7 +46,7 @@ machine. It is deliberately explicit about what is partial or absent.
   audit, Vault XChaCha20-Poly1305 + Argon2id.
 - Files, PTY terminal, Chromium CDP browser, local Xvfb desktop, bubblewrap
   Chromium container, opt-in host display and SSH remote computer modes.
-- MCP client (stdio/HTTP), MCP read-only server (`syntara mcp serve`), connector
+- MCP client (stdio/HTTP), MCP read-only server (`vexelyn mcp serve`), connector
   registry with Vault auth and OAuth 2.0/PKCE, plugin installer with Ed25519
   signatures, trusted/revoked keys, artifact revocation, bubblewrap sandbox and
   local/remote signed marketplace.
@@ -59,7 +59,7 @@ machine. It is deliberately explicit about what is partial or absent.
 
 ## Verified on the delivery machine
 
-- Installed `syntara 0.37.0`; systemd user service active at
+- Installed `vexelyn 0.37.0`; systemd user service active at
   `http://127.0.0.1:8787`.
 - 83 tests run by default, all passing; 4 live tests are ignored by default
   (browser, local Xvfb, container, remote fake-SSH).
@@ -77,13 +77,13 @@ machine. It is deliberately explicit about what is partial or absent.
 - Notifications: mock webhook 500→200 retry, SMTP mock delivery, archive.
 - Backups: manual and automatic creation, retention pruning, real restore with
   service stop/restart and health check.
-- Packages built and inspected: `syntara_0.37.0_amd64.deb`,
-  `syntara-0.37.0-linux-x86_64.tar.gz`, `syntara-0.37.0-1.x86_64.rpm`,
-  `syntara-0.37.0-x86_64.AppImage`, `SHA256SUMS`.
+- Packages built and inspected: `vexelyn_0.37.0_amd64.deb`,
+  `vexelyn-0.37.0-linux-x86_64.tar.gz`, `vexelyn-0.37.0-1.x86_64.rpm`,
+  `vexelyn-0.37.0-x86_64.AppImage`, `SHA256SUMS`.
 
 ## Partial / not delivered
 
-- Application desktop: `syntara-desktop` is a Chromium `--app` shell, not a
+- Application desktop: `vexelyn-desktop` is a Chromium `--app` shell, not a
   native egui/Qt UI.
 - Marketplace: local/remote signed catalogues exist, but there is no public
   marketplace service, signed index, expiry or revocation propagation daemon.
@@ -102,21 +102,21 @@ machine. It is deliberately explicit about what is partial or absent.
 ## Reproduction
 
 ```bash
-git clone https://github.com/arbigenix/syntara.git
-cd syntara
+git clone https://github.com/arbigenix/vexelyn.git
+cd vexelyn
 ./scripts/install.sh
-syntara doctor
-syntara status
+vexelyn doctor
+vexelyn status
 cargo test --workspace
 ```
 
 Release assets:
 
 ```text
-syntara_0.37.0_amd64.deb
-syntara-0.37.0-linux-x86_64.tar.gz
-syntara-0.37.0-1.x86_64.rpm
-syntara-0.37.0-x86_64.AppImage
+vexelyn_0.37.0_amd64.deb
+vexelyn-0.37.0-linux-x86_64.tar.gz
+vexelyn-0.37.0-1.x86_64.rpm
+vexelyn-0.37.0-x86_64.AppImage
 SHA256SUMS
 ```
 

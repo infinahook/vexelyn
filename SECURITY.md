@@ -6,7 +6,7 @@ vulnerabilities privately.
 ## Reporting
 
 Use GitHub private vulnerability reporting on the repository:
-`https://github.com/arbigenix/syntara/security/advisories/new`.
+`https://github.com/arbigenix/vexelyn/security/advisories/new`.
 
 Include the version, commit, platform, a minimal reproduction with synthetic
 data, and the impact. Do not include real secrets or personal data. We aim to
@@ -76,7 +76,7 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   a pre-restore safety copy and only then atomically replaces the database.
 - A signed catalog can add publisher/artifact revocations; they are applied
   only after signature verification and cannot un-revoke.
-- A remote catalog must carry an `X-Syntara-Signature` Ed25519 signature over
+- A remote catalog must carry an `X-Vexelyn-Signature` Ed25519 signature over
   the raw bytes, verified against a trusted plugin key before parsing.
 - Remote marketplace archives are size-limited, SHA-256 checked, extracted
   with traversal/link/entry/size guards, and still require a trusted plugin
@@ -116,7 +116,7 @@ acknowledge within 3 working days and provide an initial assessment within 10.
 - Connectors use a configured base URL and relative paths; path escapes, private
   network targets (unless explicitly allowed), redirects and oversized bodies
   are refused. Tokens are Vault references. Interactive OAuth is not shipped.
-- The MCP server exposed by `syntara mcp serve` is read-only and uses the local
+- The MCP server exposed by `vexelyn mcp serve` is read-only and uses the local
   API token. MCP clients run as the same local user; stdin/stdout is the only
   channel.
 - MCP servers execute local commands (stdio) or receive HTTP requests. They are

@@ -33,8 +33,8 @@ const state = {
   memories: [],
   docs: [],
   route: 'dashboard',
-  theme: localStorage.getItem('syntara.theme') || 'dark',
-  lang: localStorage.getItem('syntara.lang') || 'fr',
+  theme: localStorage.getItem('vexelyn.theme') || 'dark',
+  lang: localStorage.getItem('vexelyn.lang') || 'fr',
   chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', activity: [], sending: false, loading: false },
   lastEvents: [],
   filePath: null,
@@ -174,7 +174,7 @@ function icon(name) {
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  localStorage.setItem('syntara.theme', state.theme);
+  localStorage.setItem('vexelyn.theme', state.theme);
 }
 function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); renderShell(); renderPage(); }
 

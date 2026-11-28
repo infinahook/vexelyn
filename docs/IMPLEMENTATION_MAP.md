@@ -6,32 +6,32 @@ single purpose.
 
 | Specification area | Delivered location |
 |---|---|
-| `syntara-core`, `syntara-domain` | `crates/syntara-domain` |
-| `syntara-config` | `crates/syntara-domain/src/config.rs` + `~/.config/syntara/config.toml` |
-| `syntara-database`, `syntara-migrations` | `crates/syntara-store`, `crates/syntara-store/migrations` |
-| `syntara-events` | `crates/syntara-domain/src/events.rs`, `crates/syntara-store/src/ops.rs` |
-| `syntara-runtime`, `syntara-agents`, `syntara-orchestrator` | `crates/syntara-runtime` |
-| `syntara-agent-teams` | domain type + `agent_teams` table + `/teams` API |
-| `syntara-models`, `syntara-providers`, `syntara-cli-drivers` | `crates/syntara-runtime/src/provider.rs` (CLI driver contract separate) |
-| `syntara-tools`, `syntara-connectors` | `crates/syntara-connectors` (registry, Vault auth, safe HTTP); OAuth interactive flow pending |
-| `syntara-workflows`, `syntara-workflow-nodes` | `crates/syntara-automation/src/workflow.rs`, `catalog.rs` |
-| `syntara-scheduler`, `syntara-triggers` | `crates/syntara-automation/src/scheduler.rs` |
-| `syntara-computer`, `syntara-browser`, `syntara-workspaces`, `syntara-sandbox` | `crates/syntara-world` (Chromium/CDP + Xvfb desktop); terminal/files in API; container/remote/host sessions pending |
-| `syntara-memory`, `syntara-knowledge` | `crates/syntara-store` + API/Studio (dedicated service layer is future work) |
-| `syntara-vault`, `syntara-security`, `syntara-policy`, `syntara-approvals`, `syntara-audit` | `crates/syntara-trust` |
-| `syntara-mcp` | `crates/syntara-mcp` (stdio/HTTP client, discovery, tools, mock server test) |
-| `syntara-plugins`, `syntara-skills`, `syntara-marketplace` | not shipped |
-| `syntara-notifications` | notification table/API/SSE; no external channels |
-| `syntara-voice` | not shipped |
-| `syntara-observability` | `tracing`, events, usage tables, `/usage` |
-| `syntara-api` | `crates/syntara-api` |
-| `syntara-import-export`, `syntara-resource-manager` | partial: backup and resource snapshot schema |
-| `syntara-desktop`, `syntara-server`, `syntara-cli` | `apps/syntara-desktop`, `apps/syntara-server`, `crates/syntara-cli` |
+| `vexelyn-core`, `vexelyn-domain` | `crates/vexelyn-domain` |
+| `vexelyn-config` | `crates/vexelyn-domain/src/config.rs` + `~/.config/vexelyn/config.toml` |
+| `vexelyn-database`, `vexelyn-migrations` | `crates/vexelyn-store`, `crates/vexelyn-store/migrations` |
+| `vexelyn-events` | `crates/vexelyn-domain/src/events.rs`, `crates/vexelyn-store/src/ops.rs` |
+| `vexelyn-runtime`, `vexelyn-agents`, `vexelyn-orchestrator` | `crates/vexelyn-runtime` |
+| `vexelyn-agent-teams` | domain type + `agent_teams` table + `/teams` API |
+| `vexelyn-models`, `vexelyn-providers`, `vexelyn-cli-drivers` | `crates/vexelyn-runtime/src/provider.rs` (CLI driver contract separate) |
+| `vexelyn-tools`, `vexelyn-connectors` | `crates/vexelyn-connectors` (registry, Vault auth, safe HTTP); OAuth interactive flow pending |
+| `vexelyn-workflows`, `vexelyn-workflow-nodes` | `crates/vexelyn-automation/src/workflow.rs`, `catalog.rs` |
+| `vexelyn-scheduler`, `vexelyn-triggers` | `crates/vexelyn-automation/src/scheduler.rs` |
+| `vexelyn-computer`, `vexelyn-browser`, `vexelyn-workspaces`, `vexelyn-sandbox` | `crates/vexelyn-world` (Chromium/CDP + Xvfb desktop); terminal/files in API; container/remote/host sessions pending |
+| `vexelyn-memory`, `vexelyn-knowledge` | `crates/vexelyn-store` + API/Studio (dedicated service layer is future work) |
+| `vexelyn-vault`, `vexelyn-security`, `vexelyn-policy`, `vexelyn-approvals`, `vexelyn-audit` | `crates/vexelyn-trust` |
+| `vexelyn-mcp` | `crates/vexelyn-mcp` (stdio/HTTP client, discovery, tools, mock server test) |
+| `vexelyn-plugins`, `vexelyn-skills`, `vexelyn-marketplace` | not shipped |
+| `vexelyn-notifications` | notification table/API/SSE; no external channels |
+| `vexelyn-voice` | not shipped |
+| `vexelyn-observability` | `tracing`, events, usage tables, `/usage` |
+| `vexelyn-api` | `crates/vexelyn-api` |
+| `vexelyn-import-export`, `vexelyn-resource-manager` | partial: backup and resource snapshot schema |
+| `vexelyn-desktop`, `vexelyn-server`, `vexelyn-cli` | `apps/vexelyn-desktop`, `apps/vexelyn-server`, `crates/vexelyn-cli` |
 
 ## Why this grouping
 
 - Domain types have no I/O and no runtime.
-- Persistence is isolated behind `syntara-store`.
+- Persistence is isolated behind `vexelyn-store`.
 - Trust has no dependency on providers or UI; it can be audited independently.
 - Runtime depends on trust and store, never the reverse.
 - Automation depends on runtime and trust.

@@ -3,10 +3,10 @@
 VEXELYN can expose a read-only set of tools to any MCP client over stdio.
 
 ```bash
-syntara mcp serve
+vexelyn mcp serve
 ```
 
-It reads `~/.local/share/syntara/api-token` and calls the local API at
+It reads `~/.local/share/vexelyn/api-token` and calls the local API at
 `http://127.0.0.1:8787/api/v1`. The VEXELYN server must be running.
 
 ## Client configuration
@@ -16,8 +16,8 @@ Claude Desktop / Cursor-style configuration:
 ```json
 {
   "mcpServers": {
-    "syntara": {
-      "command": "syntara",
+    "vexelyn": {
+      "command": "vexelyn",
       "args": ["mcp", "serve"]
     }
   }
@@ -31,13 +31,13 @@ file.
 
 | Tool | Purpose |
 |---|---|
-| `syntara_meta` | version, capabilities, Vault state |
-| `syntara_agents` | list agents |
-| `syntara_missions` | list missions |
-| `syntara_workflows` | list workflows |
-| `syntara_approvals` | list approvals by status |
-| `syntara_memory_search` | search local memory |
-| `syntara_usage` | token/cost summary |
+| `vexelyn_meta` | version, capabilities, Vault state |
+| `vexelyn_agents` | list agents |
+| `vexelyn_missions` | list missions |
+| `vexelyn_workflows` | list workflows |
+| `vexelyn_approvals` | list approvals by status |
+| `vexelyn_memory_search` | search local memory |
+| `vexelyn_usage` | token/cost summary |
 
 All tools are read-only. Mutating actions stay in the Studio/API where the
 PolicyEngine, approvals and audit are authoritative. The server does not expose

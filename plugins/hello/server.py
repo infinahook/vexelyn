@@ -44,7 +44,7 @@ for line in sys.stdin:
     elif method == "tools/call":
         args = message.get("params", {}).get("arguments", {})
         if message.get("params", {}).get("name") == "env":
-            value = os.environ.get("SYNTARA_TEST_SECRET", "absent")
+            value = os.environ.get("VEXELYN_TEST_SECRET", "absent")
             send({"jsonrpc": "2.0", "id": request_id, "result": {
                 "content": [{"type": "text", "text": value}]
             }})
