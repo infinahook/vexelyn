@@ -54,7 +54,8 @@ Reused foundations:
 | Mission restart after process crash | OPERATIONAL fail-closed | `mission_recovery_refuses_to_replay_interrupted_task`; no automatic replay |
 | Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
-| Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
+| Workflows / scheduler | OPERATIONAL (new proof) | `workflow_runs_an_agent_node_end_to_end` |
+| Scheduler in central scenario | PARTIAL | Scheduler engine exists; not exercised here |
 | Memory / workspace isolation | OPERATIONAL (new fix) | Search now filters by workspace; isolation test added |
 | Result verification | OPERATIONAL (ledger-based) | Report compares task output with persisted execution status/final content |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
