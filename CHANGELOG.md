@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Runtime refusal audit
+
+### Added
+
+- AgentRuntime writes `permission.check_failed` audit events for ecosystem
+  denials (inactive extension, undeclared or ungranted permission).
+- Runtime test asserts the refusal audit event.
 ## [Unreleased] — Runtime disable and approval refusal proofs
 
 ### Added

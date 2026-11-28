@@ -11,6 +11,7 @@
 | Demande déjà traitée non réutilisable | même test | PASS | second approve rejeté |
 | Outil réel autorisé / refusé avant effet de bord | même test | PASS | `fs.write` réel, fichier autorisé écrit, fichier refusé absent |
 | Extension désactivée pendant exécution | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, extension désactivée, fichier absent |
+| Audit de refus runtime | même test | PASS | événement `permission.check_failed` avec agent, execution_id, outil, permission, raison |
 | Multi-workspace | non testé | NON EXÉCUTÉ | — |
 | Erreur de stockage → refus | non testé | NON EXÉCUTÉ | — |
 
@@ -39,3 +40,9 @@ l'erreur SQLite.
 Le test runtime réactive une permission puis désactive l'extension via l'API.
 La même exécution est refusée et le fichier cible reste absent : le statut
 `granted` ne contourne pas la désactivation.
+
+
+## Audit de refus
+
+Le test runtime vérifie un événement réel `permission.check_failed` dans
+`/api/v1/audit`, avec `decision=denied`, agent, execution_id, outil et raison.

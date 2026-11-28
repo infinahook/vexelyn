@@ -510,7 +510,10 @@ impl AgentRuntime {
                     .with_agent(agent.id.clone()),
                 )
                 .await?;
-                if let Err(error) = self.enforce_ecosystem_tool(agent, &action.tool).await {
+                if let Err(error) = self
+                    .enforce_ecosystem_tool(agent, &action.tool, &state.id)
+                    .await
+                {
                     return self.fail(state, &error.to_string()).await;
                 }
                 match self
@@ -742,7 +745,39 @@ impl AgentRuntime {
         })
     }
 
-    async fn enforce_ecosystem_tool(&self, agent: &Agent, tool: &str) -> Result<()> {
+    async fn audit_ecosystem_denial(
+        &self,
+        agent: &Agent,
+        tool: &str,
+        permission: Option<&str>,
+        reason: &str,
+        execution_id: &ExecutionId,
+    ) {
+        let _ = syntara_trust::AuditService::new(self.db.clone())
+            .record(
+                &self.workspace_id,
+                "permission.check_failed",
+                "agent",
+                tool,
+                agent.ecosystem_extension_id.as_deref(),
+                Some("denied"),
+                serde_json::json!({
+                    "agent_id": agent.id,
+                    "execution_id": execution_id,
+                    "tool": tool,
+                    "permission": permission,
+                    "reason": reason
+                }),
+            )
+            .await;
+    }
+
+    async fn enforce_ecosystem_tool(
+        &self,
+        agent: &Agent,
+        tool: &str,
+        execution_id: &ExecutionId,
+    ) -> Result<()> {
         let Some(extension_id) = agent.ecosystem_extension_id.as_deref() else {
             return Ok(());
         };
@@ -754,6 +789,8 @@ impl AgentRuntime {
                 SyntaraError::Forbidden("agent ecosystem extension is not registered".to_owned())
             })?;
         if extension.status != syntara_domain::ecosystem::ExtensionStatus::Active {
+            self.audit_ecosystem_denial(agent, tool, None, "extension is not active", execution_id)
+                .await;
             return Err(SyntaraError::Forbidden(
                 "agent ecosystem extension is not active".to_owned(),
             ));
@@ -777,6 +814,14 @@ impl AgentRuntime {
             .iter()
             .any(|item| item == permission)
         {
+            self.audit_ecosystem_denial(
+                agent,
+                tool,
+                Some(permission),
+                "permission is not declared",
+                execution_id,
+            )
+            .await;
             return Err(SyntaraError::Forbidden(format!(
                 "extension does not declare permission '{permission}'"
             )));
@@ -795,6 +840,14 @@ impl AgentRuntime {
                         .unwrap_or(true)
             });
         if !granted {
+            self.audit_ecosystem_denial(
+                agent,
+                tool,
+                Some(permission),
+                "permission is not granted",
+                execution_id,
+            )
+            .await;
             return Err(SyntaraError::Forbidden(format!(
                 "extension permission '{permission}' is not granted"
             )));

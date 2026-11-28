@@ -1979,4 +1979,13 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(denied["status"], "failed", "{denied}");
     assert!(!std::path::Path::new(&denied_target).exists());
+    let (_, audit) = request(&state, "GET", "/api/v1/audit?limit=200", None, true).await;
+    assert!(
+        audit["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|event| event["event_type"] == "permission.check_failed"),
+        "{audit}"
+    );
 }
