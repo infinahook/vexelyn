@@ -180,6 +180,7 @@ root, builds from source).
 - [Implementation matrix](IMPLEMENTATION_MATRIX.md)
 - [Acceptance matrix](ACCEPTANCE_MATRIX.md)
 - [Technical debt](TECHNICAL_DEBT.md)
+- [Delivery report](DELIVERY_REPORT.md)
 - [Research audits](docs/research/)
 - [Implementation map](docs/IMPLEMENTATION_MAP.md)
 
