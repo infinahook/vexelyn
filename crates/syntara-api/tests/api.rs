@@ -323,6 +323,16 @@ async fn conversation_can_be_deleted_with_its_messages() {
             || status == StatusCode::CONFLICT
             || status == StatusCode::BAD_GATEWAY
     );
+    let (status, renamed) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/conversations/{conversation_id}"),
+        Some(serde_json::json!({"title": "Renamed"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(renamed["title"], "Renamed");
     let (status, _) = request(
         &state,
         "DELETE",

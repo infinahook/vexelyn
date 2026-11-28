@@ -16,6 +16,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
   size/type limits, preview chips, backend validation and prompt inclusion.
 - Message copy action; assistant messages display the selected model.
 - Attachment metadata displayed on conversation messages.
+- Conversation search and rename (`PUT /conversations/{id}`).
 - API test for unsupported attachment rejection.
 
 ### Limitations

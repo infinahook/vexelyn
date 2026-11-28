@@ -11,8 +11,8 @@
 
 ## Conversations
 
-- liste, ouverture, suppression ;
-- recherche/renommage/archivage non livrés ;
+- liste, recherche, ouverture, renommage, suppression ;
+- archivage/duplication non livrés ;
 - pièces jointes visibles via métadonnées.
 
 ## Reste du Studio

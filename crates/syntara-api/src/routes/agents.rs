@@ -30,7 +30,9 @@ pub fn router() -> Router<Arc<AppState>> {
         )
         .route(
             "/conversations/{id}",
-            get(inspect_conversation).delete(delete_conversation),
+            get(inspect_conversation)
+                .put(rename_conversation)
+                .delete(delete_conversation),
         )
         .route("/conversations/{id}/messages", get(conversation_messages))
 }
@@ -591,6 +593,27 @@ async fn inspect_conversation(
         "conversation": conversation,
         "messages": messages,
     })))
+}
+
+#[derive(Debug, Deserialize)]
+struct RenameConversation {
+    title: String,
+}
+
+async fn rename_conversation(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<RenameConversation>,
+) -> ApiResult<Json<Conversation>> {
+    let title = request.title.trim();
+    if title.is_empty() || title.len() > 200 {
+        return Err(ApiError::bad_request("title must be 1..200 characters"));
+    }
+    let mut conversation = state.db.get_conversation(&ConversationId::from(id)).await?;
+    conversation.title = title.to_owned();
+    conversation.updated_at = Utc::now();
+    state.db.update_conversation(&conversation).await?;
+    Ok(Json(conversation))
 }
 
 async fn delete_conversation(

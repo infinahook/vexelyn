@@ -523,7 +523,22 @@ async function sendChat() {
 async function renderConversations(root) {
   await loadConversations();
   root.innerHTML = `<div class="page-head"><div><h2>Conversations</h2><p>Historique persistant des échanges avec vos agents.</p></div><div class="page-actions"><button class="btn primary" onclick="S.nav('assistant')">Nouvelle conversation</button></div></div>
-    <div class="card"><div class="list">${state.conversations.length ? state.conversations.map((c) => `<div class="list-row pointer" onclick="S.openConversationFromList('${c.id}')"><div class="list-main"><div class="list-title">${esc(c.title)}</div><div class="list-sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div><div class="list-actions"><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">Supprimer</button><span class="badge mono">${shortId(c.id)}</span><span class="badge">${esc(c.agent_id?.slice(0, 8) || 'agent')}</span></div></div>`).join('') : emptyRow('Aucune conversation', 'Lancez une conversation depuis l’assistant.')}</div></div>`;
+    <div class="card"><div class="card-header"><h3>Conversations</h3><div class="spacer"></div><input class="input" id="conversation-search" placeholder="Rechercher…" oninput="S.filterConversations(this.value)" style="width:240px"></div><div class="list" id="conversation-list">${conversationRows(state.conversations)}</div></div>`;
+}
+function conversationRows(conversations) {
+  return conversations.length ? conversations.map((c) => `<div class="list-row pointer" onclick="S.openConversationFromList('${c.id}')"><div class="list-main"><div class="list-title">${esc(c.title)}</div><div class="list-sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div><div class="list-actions"><button class="btn small" onclick="event.stopPropagation();S.renameConversation('${c.id}')">Renommer</button><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">Supprimer</button><span class="badge mono">${shortId(c.id)}</span></div></div>`).join('') : emptyRow('Aucune conversation', 'Lancez une conversation depuis l’assistant.');
+}
+function filterConversations(query) {
+  const q = query.trim().toLowerCase();
+  const filtered = (state.conversations || []).filter((c) => c.title.toLowerCase().includes(q));
+  const list = $('#conversation-list'); if (list) list.innerHTML = conversationRows(filtered);
+}
+async function renameConversation(id) {
+  const conversation = (state.conversations || []).find((c) => c.id === id);
+  const title = prompt('Nouveau titre', conversation?.title || '');
+  if (!title || !title.trim()) return;
+  try { await api(`/conversations/${id}`, { method: 'PUT', body: { title: title.trim() } }); toast('Conversation renommée.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
 }
 async function openConversationFromList(id) { state.chat.conversationId = id; state.route = 'assistant'; location.hash = '#assistant'; updateActiveNav(); await renderPage(); }
 async function deleteConversation(id) {

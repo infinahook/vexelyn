@@ -33,7 +33,7 @@ pas toutes accessibles. Les manques prioritaires du chat étaient :
 
 | Page | Présent | Manquant / reporté |
 |---|---|---|
-| Conversations | liste, ouverture, suppression, historique | recherche, filtre, renommage, archivage, duplication, pièces jointes durables |
+| Conversations | liste, recherche, renommage, suppression, historique | archivage, duplication, pièces jointes durables |
 | Agents | CRUD, activation, versions, modèles, outils | duplication, édition avancée des permissions, mémoire/compétences dédiées |
 | Providers | CRUD, test, modèles, clés Vault, statut | édition en place du provider, quotas, latence historique |
 | Missions | création, plan, suivi, reprise, annulation, approbations | rollback automatique, édition du graphe |
