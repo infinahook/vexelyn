@@ -25,6 +25,9 @@ SearXNG is tried first, then DeepSeek. A missing credential or provider failure
 is returned as an explicit tool failure, never a fabricated result. Private
 addresses are refused unless `security.allow_private_http` is enabled.
 
+`web.search_news` and `web.search_images` use SearXNG categories and fail
+explicitly when no SearXNG endpoint is configured.
+
 `web.open` performs a pinned, redirect-rejecting HTTP request and extracts the
 title and readable text. `web.find` returns matching lines. External content is
 data, not instructions.

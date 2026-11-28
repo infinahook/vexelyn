@@ -553,6 +553,24 @@ pub fn native_registry(
         timeout: config.shell_timeout,
         max_bytes: config.max_read_bytes,
     }));
+    registry.register(Arc::new(WebCategoryTool {
+        searxng_url: config.searxng_url.clone(),
+        allow_private: config.allow_private_http,
+        max_bytes: config.max_http_bytes,
+        category: "news",
+        tool_name: "web.search_news",
+        tool_description: "Search recent news through SearXNG.",
+        tool_id: "tool-web-search-news",
+    }));
+    registry.register(Arc::new(WebCategoryTool {
+        searxng_url: config.searxng_url.clone(),
+        allow_private: config.allow_private_http,
+        max_bytes: config.max_http_bytes,
+        category: "images",
+        tool_name: "web.search_images",
+        tool_description: "Search image results through SearXNG.",
+        tool_id: "tool-web-search-images",
+    }));
     registry.register(Arc::new(ResearchGatherTool {
         db: db.clone(),
         vault: config_vault.clone(),
@@ -1857,7 +1875,16 @@ impl Tool for WebSearchTool {
             .unwrap_or(5)
             .clamp(1, 10) as usize;
         if let Some(searxng) = &self.searxng_url {
-            match search_searxng(searxng, &query, limit, self.allow_private, self.max_bytes).await {
+            match search_searxng(
+                searxng,
+                &query,
+                limit,
+                None,
+                self.allow_private,
+                self.max_bytes,
+            )
+            .await
+            {
                 Ok(results) => {
                     return Ok(tool_success(
                         serde_json::json!({
@@ -1974,6 +2001,7 @@ async fn search_searxng(
     base_url: &str,
     query: &str,
     limit: usize,
+    category: Option<&str>,
     allow_private: bool,
     max_bytes: usize,
 ) -> std::result::Result<Vec<serde_json::Value>, String> {
@@ -1986,6 +2014,9 @@ async fn search_searxng(
         .append_pair("q", query)
         .append_pair("format", "json")
         .append_pair("count", &limit.to_string());
+    if let Some(category) = category {
+        url.query_pairs_mut().append_pair("categories", category);
+    }
     let (client, parsed) = build_pinned_client(url.as_str(), allow_private)
         .await
         .map_err(|error| error.to_string())?;
@@ -2018,6 +2049,7 @@ async fn search_searxng(
                         "url": url,
                         "snippet": row.get("content").and_then(|v| v.as_str()),
                         "date": row.get("publishedDate").and_then(|v| v.as_str()),
+                        "image": row.get("img_src").or_else(|| row.get("thumbnail_src")).and_then(|v| v.as_str()),
                         "provider": "searxng",
                     }))
                 })
@@ -2191,6 +2223,91 @@ impl Tool for ResearchGatherTool {
             started,
             false,
         ))
+    }
+}
+
+pub struct WebCategoryTool {
+    searxng_url: Option<String>,
+    allow_private: bool,
+    max_bytes: usize,
+    category: &'static str,
+    tool_name: &'static str,
+    tool_description: &'static str,
+    tool_id: &'static str,
+}
+
+#[async_trait]
+impl Tool for WebCategoryTool {
+    fn id(&self) -> &ToolId {
+        static NEWS: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        static IMAGES: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        if self.category == "news" {
+            NEWS.get_or_init(|| ToolId::from(self.tool_id))
+        } else {
+            IMAGES.get_or_init(|| ToolId::from(self.tool_id))
+        }
+    }
+    fn name(&self) -> &str {
+        self.tool_name
+    }
+    fn description(&self) -> &str {
+        self.tool_description
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "query": {"type": "string"},
+                "limit": {"type": "integer"},
+            }),
+            vec!["query"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let query = match absolute_arg(&arguments, "query") {
+            Ok(query) if !query.trim().is_empty() => query,
+            _ => return Ok(tool_failure("query must not be empty", false, started)),
+        };
+        let limit = arguments
+            .get("limit")
+            .and_then(|value| value.as_u64())
+            .unwrap_or(5)
+            .clamp(1, 10) as usize;
+        let Some(base) = &self.searxng_url else {
+            return Ok(tool_failure(
+                "this search category requires a configured SearXNG provider",
+                false,
+                started,
+            ));
+        };
+        match search_searxng(
+            base,
+            &query,
+            limit,
+            Some(self.category),
+            self.allow_private,
+            self.max_bytes,
+        )
+        .await
+        {
+            Ok(results) => Ok(tool_success(
+                serde_json::json!({
+                    "query": query,
+                    "source": "searxng",
+                    "category": self.category,
+                    "results": results,
+                }),
+                started,
+                false,
+            )),
+            Err(error) => Ok(tool_failure(error, true, started)),
+        }
     }
 }
 
@@ -3360,7 +3477,7 @@ mod tests {
             "application/json",
         )
         .await;
-        let results = search_searxng(&url, "test", 5, true, 100_000)
+        let results = search_searxng(&url, "test", 5, None, true, 100_000)
             .await
             .unwrap();
         assert_eq!(results.len(), 1);
@@ -3473,5 +3590,40 @@ mod tests {
             .await
             .unwrap();
         assert!(matches!(denied, ToolOutcome::Failure { .. }));
+    }
+
+    #[tokio::test]
+    async fn news_search_uses_searxng_category() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut request = [0u8; 4096];
+            let size = socket.read(&mut request).await.unwrap();
+            let request = String::from_utf8_lossy(&request[..size]).to_string();
+            assert!(request.contains("categories=news"), "request: {request}");
+            let body =
+                r#"{"results":[{"title":"News","url":"https://example.com","content":"Today"}]}"#;
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                body.len()
+            );
+            let _ = socket.write_all(response.as_bytes()).await;
+        });
+        let tool = WebCategoryTool {
+            searxng_url: Some(format!("http://{address}")),
+            allow_private: true,
+            max_bytes: 100_000,
+            category: "news",
+            tool_name: "web.search_news",
+            tool_description: "news",
+            tool_id: "tool-web-search-news",
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"query":"today"}))
+            .await
+            .unwrap();
+        assert!(matches!(outcome, ToolOutcome::Success { .. }));
     }
 }
