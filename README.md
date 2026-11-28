@@ -62,9 +62,11 @@ AgentRuntime → CapabilityResolver → permissions/policy → ToolExecutor → 
 ```
 
 A capability can be declared, registered, functionally probed, fingerprinted,
-authorized and executable — each a separate state. Filesystem, terminal and
-local HTTP probes are implemented. Git/MCP/connector functional probes remain
-incomplete; they are never reported as verified.
+authorized and executable — each a separate state. Filesystem, terminal, HTTP,
+Git, MCP and connector proofs now run through their real handlers, with
+fingerprint-bound 24h validity, explicit expiration and fail-closed behavior.
+Studio exposes verification, history and diagnostics; Chromium CDP tests cover
+navigation and the verify/history controls.
 
 See [VEXELYN_CAPABILITY_RESOLVER.md](docs/VEXELYN_CAPABILITY_RESOLVER.md) and
 [ECOSYSTEM_SECURITY_VERIFICATION.md](docs/ECOSYSTEM_SECURITY_VERIFICATION.md).
@@ -194,12 +196,16 @@ cargo run -p syntara-cli -- doctor
 
 ## Status and limits
 
-VEXELYN is not finished. The current base deliberately does **not** claim:
+VEXELYN is not finished. The current base does **not** claim:
 
-- full functional verification for Git, MCP or connectors;
-- complete Studio parity for every backend capability;
+- external provider integrations without a configured provider;
+- production OAuth/provider credentials exercised in tests;
 - desktop packaging validated on every Linux distribution;
-- external provider integrations without a configured provider.
+- universal GUI control beyond supported runtimes.
+
+The Capability Engine closes with local deterministic proofs: filesystem,
+terminal, HTTP, Git, MCP and connectors are verified through real handlers, and
+the Studio verify/history path is covered by a real Chromium CDP test.
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) and
 [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) for the factual list.
