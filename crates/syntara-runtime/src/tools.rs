@@ -557,6 +557,10 @@ pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
         risk: RiskLevel::ExternalCommunication,
         idempotent: false,
     }));
+    registry.register(Arc::new(WebSearchTool {
+        allow_private: config.allow_private_http,
+        max_bytes: config.max_http_bytes,
+    }));
     registry.register(Arc::new(AgentMessageTool {
         db: db.clone(),
         workspace_id: config.workspace_id.clone(),
@@ -1156,6 +1160,208 @@ impl Tool for ShellTool {
             truncated,
         ))
     }
+}
+
+pub struct WebSearchTool {
+    allow_private: bool,
+    max_bytes: usize,
+}
+
+#[async_trait]
+impl Tool for WebSearchTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-web-search"))
+    }
+    fn name(&self) -> &str {
+        "web.search"
+    }
+    fn description(&self) -> &str {
+        "Search the public web through DuckDuckGo Lite and return titles, URLs and snippets."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "query": {"type": "string"},
+                "limit": {"type": "integer"},
+            }),
+            vec!["query"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Read
+    }
+    fn idempotent(&self) -> bool {
+        true
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let query = match absolute_arg(&arguments, "query") {
+            Ok(query) if !query.trim().is_empty() => query,
+            Ok(_) => return Ok(tool_failure("query must not be empty", false, started)),
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let limit = arguments
+            .get("limit")
+            .and_then(|value| value.as_u64())
+            .unwrap_or(5)
+            .clamp(1, 10) as usize;
+        let url = {
+            let mut form = url::form_urlencoded::Serializer::new(String::new());
+            form.append_pair("q", query.trim());
+            format!("https://lite.duckduckgo.com/lite/?{}", form.finish())
+        };
+        let (client, parsed) = match build_pinned_client(&url, self.allow_private).await {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let request = client
+            .get(parsed)
+            .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) VEXELYN/0.39")
+            .header("Accept-Language", "en-US,en;q=0.8");
+        let response = match request.send().await {
+            Ok(response) => response,
+            Err(error) => {
+                return Ok(tool_failure(
+                    format!("search request failed: {error}"),
+                    true,
+                    started,
+                ));
+            }
+        };
+        if !response.status().is_success() {
+            return Ok(tool_failure(
+                format!("search provider returned HTTP {}", response.status()),
+                true,
+                started,
+            ));
+        }
+        let mut bytes = Vec::new();
+        let mut stream = response.bytes_stream();
+        use futures::StreamExt;
+        let mut truncated = false;
+        while let Some(chunk) = stream.next().await {
+            let chunk = match chunk {
+                Ok(chunk) => chunk,
+                Err(error) => return Ok(tool_failure(error.to_string(), true, started)),
+            };
+            if bytes.len() + chunk.len() > self.max_bytes {
+                let room = self.max_bytes.saturating_sub(bytes.len());
+                bytes.extend_from_slice(&chunk[..room]);
+                truncated = true;
+                break;
+            }
+            bytes.extend_from_slice(&chunk);
+        }
+        let html = String::from_utf8_lossy(&bytes);
+        let results = parse_ddg_lite(&html, limit);
+        if results.is_empty() {
+            return Ok(tool_failure("no search results returned", true, started));
+        }
+        Ok(tool_success(
+            serde_json::json!({
+                "query": query,
+                "source": "duckduckgo-lite",
+                "results": results,
+            }),
+            started,
+            truncated,
+        ))
+    }
+}
+
+fn parse_ddg_lite(html: &str, limit: usize) -> Vec<serde_json::Value> {
+    let marker = "class='result-link'";
+    let snippet_marker = "class='result-snippet'";
+    let mut offset = 0;
+    let mut results = Vec::new();
+    while results.len() < limit {
+        let Some(found) = html[offset..].find(marker) else {
+            break;
+        };
+        let anchor = offset + found;
+        let Some(href_start) = html[..anchor].rfind("href=\"") else {
+            break;
+        };
+        let href_start = href_start + 6;
+        let Some(href_len) = html[href_start..].find('"') else {
+            break;
+        };
+        let href = &html[href_start..href_start + href_len];
+        let Some(title_open) = html[anchor..].find('>') else {
+            break;
+        };
+        let title_start = anchor + title_open + 1;
+        let Some(title_len) = html[title_start..].find("</a>") else {
+            break;
+        };
+        let title = strip_html(&html[title_start..title_start + title_len]);
+        let after = title_start + title_len + 4;
+        let snippet = if let Some(found) = html[after..].find(snippet_marker) {
+            let start = after + found;
+            if let Some(open) = html[start..].find('>') {
+                let body = start + open + 1;
+                if let Some(end) = html[body..].find("</td>") {
+                    strip_html(&html[body..body + end])
+                } else {
+                    String::new()
+                }
+            } else {
+                String::new()
+            }
+        } else {
+            String::new()
+        };
+        if !title.is_empty() {
+            results.push(serde_json::json!({
+                "title": title,
+                "url": decode_ddg_href(href),
+                "snippet": snippet,
+            }));
+        }
+        offset = after;
+    }
+    results
+}
+
+fn decode_ddg_href(href: &str) -> String {
+    let absolute = if href.starts_with("//") {
+        format!("https:{href}")
+    } else {
+        href.to_owned()
+    };
+    let Ok(url) = url::Url::parse(&absolute) else {
+        return absolute;
+    };
+    for (key, value) in url.query_pairs() {
+        if key == "uddg" {
+            return value.into_owned();
+        }
+    }
+    absolute
+}
+
+fn strip_html(input: &str) -> String {
+    let mut output = String::new();
+    let mut in_tag = false;
+    for character in input.chars() {
+        match character {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => output.push(character),
+            _ => {}
+        }
+    }
+    output
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#x27;", "'")
+        .replace("&#39;", "'")
+        .replace("&nbsp;", " ")
+        .trim()
+        .to_owned()
 }
 
 pub struct HttpFetchTool {
@@ -1978,5 +2184,18 @@ mod tests {
         let result = safe_path(std::slice::from_ref(&root), ".ssh/id_ed25519");
         assert!(result.is_err());
         let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn parses_duckduckgo_lite_results() {
+        let html = r#"
+        <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2Fdocs&amp;rut=x" class='result-link'>Example docs</a>
+        <td class='result-snippet'>A short <b>snippet</b>.</td>
+        "#;
+        let results = parse_ddg_lite(html, 5);
+        assert_eq!(results.len(), 1);
+        assert_eq!(results[0]["title"], "Example docs");
+        assert_eq!(results[0]["url"], "https://example.com/docs");
+        assert_eq!(results[0]["snippet"], "A short snippet.");
     }
 }

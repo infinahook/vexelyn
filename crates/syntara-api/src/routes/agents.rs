@@ -471,6 +471,7 @@ fn default_tools() -> Vec<String> {
         "fs.list".to_owned(),
         "fs.read".to_owned(),
         "http.fetch".to_owned(),
+        "web.search".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),
