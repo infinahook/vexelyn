@@ -32,6 +32,9 @@ All errors use:
 | POST | `/agents/{id}/run` | run a turn `{prompt, conversation_id?}` |
 | GET | `/agents/{id}/versions` | version snapshots |
 | GET | `/tools` | registered native tools |
+| GET | `/executions?limit=` | workspace-scoped agent executions with parsed tool activity |
+| GET | `/executions/{id}` | full persisted execution |
+| POST | `/executions/{id}/cancel` | request cancellation |
 | GET | `/conversations` | list |
 | POST | `/conversations` | create `{agent_id,title?}` |
 | GET | `/conversations/{id}` | conversation + messages |
@@ -235,7 +238,7 @@ A read-only MCP stdio server. It exposes `vexelyn_meta`, `vexelyn_agents`,
 | POST | `/files/mkdir` | `{path}` |
 | DELETE | `/files?path=` | delete |
 | GET | `/files/roots` | allowed roots |
-| GET | `/terminal/ws` | WebSocket PTY |
+| GET | `/terminal/ws?cols=&rows=` | WebSocket PTY; binary frames carry raw PTY output, JSON frames carry `input`/`resize` |
 
 ## Idempotency
 

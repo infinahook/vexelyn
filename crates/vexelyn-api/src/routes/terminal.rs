@@ -1,9 +1,10 @@
-use axum::extract::State;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
+use axum::extract::{Query, State};
 use axum::response::Response;
 use axum::routing::get;
 use axum::{Json, Router};
 use portable_pty::{CommandBuilder, PtySize, native_pty_system};
+use serde::Deserialize;
 use std::io::{Read, Write};
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -16,6 +17,33 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/terminal/info", get(info))
 }
 
+#[cfg(unix)]
+fn kill_process_tree(pid: u32) {
+    let mut stack = vec![pid];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(current) = stack.pop() {
+        if current <= 1 || !seen.insert(current) {
+            continue;
+        }
+        let task_dir = format!("/proc/{current}/task");
+        if let Ok(tasks) = std::fs::read_dir(&task_dir) {
+            for task in tasks.flatten() {
+                let children = task.path().join("children");
+                if let Ok(contents) = std::fs::read_to_string(children) {
+                    for child in contents.split_whitespace() {
+                        if let Ok(child) = child.parse::<u32>() {
+                            stack.push(child);
+                        }
+                    }
+                }
+            }
+        }
+        unsafe {
+            libc::kill(current as i32, libc::SIGKILL);
+        }
+    }
+}
+
 async fn info() -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "transport": "websocket",
@@ -24,15 +52,28 @@ async fn info() -> Json<serde_json::Value> {
     }))
 }
 
-async fn upgrade(ws: WebSocketUpgrade, State(state): State<Arc<AppState>>) -> Response {
-    ws.on_upgrade(move |socket| session(socket, state))
+#[derive(Debug, Deserialize)]
+struct TerminalQuery {
+    cols: Option<u16>,
+    rows: Option<u16>,
 }
 
-async fn session(mut socket: WebSocket, state: Arc<AppState>) {
+async fn upgrade(
+    ws: WebSocketUpgrade,
+    State(state): State<Arc<AppState>>,
+    Query(query): Query<TerminalQuery>,
+) -> Response {
+    let cols = query.cols.unwrap_or(120).clamp(20, 400);
+    let rows = query.rows.unwrap_or(30).clamp(5, 200);
+    ws.max_message_size(1024 * 1024)
+        .on_upgrade(move |socket| session(socket, state, cols, rows))
+}
+
+async fn session(mut socket: WebSocket, state: Arc<AppState>, cols: u16, rows: u16) {
     let pty_system = native_pty_system();
     let pair = match pty_system.openpty(PtySize {
-        rows: 30,
-        cols: 120,
+        rows,
+        cols,
         pixel_width: 0,
         pixel_height: 0,
     }) {
@@ -77,6 +118,7 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         }
     };
     drop(pair.slave);
+    let child_pid = child.process_id();
     let master = pair.master;
     let mut reader = match master.try_clone_reader() {
         Ok(reader) => reader,
@@ -117,21 +159,12 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
         }
     });
     let master = Arc::new(Mutex::new(master));
-    let _ = socket
-        .send(Message::Text(
-            format!(
-                "VEXELYN terminal — PTY réel ({shell}). Les commandes s'exécutent sur cette machine sous votre compte.\r\n"
-            )
-            .into(),
-        ))
-        .await;
     loop {
         tokio::select! {
             output = output_rx.recv() => {
                 match output {
                     Some(bytes) => {
-                        let text = String::from_utf8_lossy(&bytes).to_string();
-                        if socket.send(Message::Text(text.into())).await.is_err() {
+                        if socket.send(Message::Binary(bytes.into())).await.is_err() {
                             break;
                         }
                     }
@@ -173,6 +206,16 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>) {
                     _ => {}
                 }
             }
+        }
+    }
+    #[cfg(unix)]
+    if let Some(pid) = child_pid {
+        // Kill descendants first (background jobs can have their own process
+        // group), then the session group and the shell itself.
+        kill_process_tree(pid);
+        unsafe {
+            libc::kill(-(pid as i32), libc::SIGHUP);
+            libc::kill(-(pid as i32), libc::SIGKILL);
         }
     }
     let _ = child.kill();

@@ -114,9 +114,8 @@ async function runDoctor() {
 
 // ---------------------------------------------------------------- unavailable
 const UNAVAILABLE = {
-  computer: ['Computer Use', 'Les sessions locales, conteneurs et terminaux ne sont pas encore exposés par cette build. Le noyau de politique et le terminal PTY sont planifiés dans la prochaine tranche.'],
+  computer: ['Computer Use', 'Utilisez la page Computer pour les sessions locales, conteneurs et distantes.'],
   browser: ['Navigateur autonome', 'L’intégration Chromium/CDP n’est pas active dans cette build. Aucune simulation de navigation n’est proposée.'],
-  terminal: ['Terminal', 'Le terminal PTY réel n’est pas encore raccordé à l’interface. Le contrat existe côté architecture, mais aucun faux terminal n’est affiché.'],
   files: ['Fichiers', 'L’explorateur de fichiers n’est pas encore exposé. Les outils fs.read/fs.write restent disponibles aux agents avec confinement des racines.'],
   connectors: ['Connecteurs', 'Les connecteurs OAuth (Gmail, Calendar, GitHub…) et le connecteur HTTP universel sont spécifiés mais ne sont pas livrés dans cette build.'],
   mcp: ['MCP', 'Le client/serveur MCP n’est pas encore actif. Les outils MCP seront traités comme des capacités externes non fiables.'],
@@ -252,77 +251,309 @@ async function deleteFile(path) { if (!(await ask('Supprimer', 'Cette action est
 Object.assign(S, { filesGo, openFile, saveFile, newFile, commitNewFile, newFolder, commitNewFolder, deleteFile });
 
 // ---------------------------------------------------------------- terminal
+function agentLabel(id) {
+  const agent = (state.agents || []).find((item) => item.id === id);
+  return agent ? agent.name : (id ? shortId(id) : 'agent inconnu');
+}
+function missionLabel(id) {
+  const mission = (state.missions || []).find((item) => item.id === id);
+  return mission ? mission.title : (id ? shortId(id) : '');
+}
+function toolDisplayName(name) {
+  return String(name || 'outil').replace(/__/g, '.');
+}
+function toolCommand(tool, args) {
+  const value = args || {};
+  if (value.program && Array.isArray(value.args)) return `${value.program} ${value.args.join(' ')}`.trim();
+  if (value.command) return String(value.command);
+  if (value.query) return String(value.query);
+  if (value.url) return String(value.url);
+  if (value.path) return String(value.path);
+  return '';
+}
+
 async function renderTerminal(root) {
-  if (state.term.ws) { try { state.term.ws.close(); } catch {} state.term.ws = null; state.term.lines = []; state.term.current = ''; }
-  root.innerHTML = `<div class="page-head"><div><h2>Terminal</h2><p>PTY réel sur cette machine, sous votre compte. Les commandes ne sont ni simulées ni filtrées par un faux shell : le PolicyEngine couvre les outils d’agents, pas votre frappe humaine.</p></div><div class="page-actions"><span class="badge" id="term-status">connexion…</span><button class="btn" onclick="S.termReconnect()">Reconnecter</button><button class="btn danger" onclick="S.termClear()">Effacer</button></div></div>
-    <div class="card" style="overflow:hidden;background:#05070d"><div id="terminal" tabindex="0" style="height:70vh;overflow:auto;padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:#c9f7ec;background:#05070d;outline:none;white-space:pre-wrap"><div class="muted">Connexion au PTY…</div></div></div>
-    <div class="small muted mt">Cliquez dans le terminal puis tapez. Ctrl+C, flèches et collage sont transmis. Fermer l’onglet termine la session.</div>`;
-  const term = $('#terminal');
-  term.focus();
-  connectTerminal();
-  term.addEventListener('keydown', (event) => {
-    if (event.metaKey || event.ctrlKey) {
-      if (event.key.toLowerCase() === 'c') { event.preventDefault(); termSend('\x03'); return; }
-      if (event.key.toLowerCase() === 'l') { event.preventDefault(); termSend('\x0c'); return; }
-      if (event.key.toLowerCase() === 'd') { event.preventDefault(); termSend('\x04'); return; }
-    }
-    const map = { Enter: '\r', Backspace: '\x7f', Tab: '\t', ArrowUp: '\x1b[A', ArrowDown: '\x1b[B', ArrowRight: '\x1b[C', ArrowLeft: '\x1b[D', Home: '\x1b[H', End: '\x1b[F', Delete: '\x1b[3~', Escape: '\x1b' };
-    if (map[event.key]) { event.preventDefault(); termSend(map[event.key]); return; }
-    if (event.key.length === 1) { event.preventDefault(); termSend(event.key); }
+  state.term.tab = 'pty';
+  if (typeof S.termDispose === 'function') S.termDispose();
+  await Promise.all([loadAgents(), loadMissions(), loadTerminalExecutions()]);
+  root.innerHTML = `<div class="page-head"><div><h2>Terminal</h2><p>Un vrai PTY sous votre compte, séparé de la console d’exécution des agents. Les commandes manuelles ne sont pas filtrées par le PolicyEngine ; les outils des agents le sont.</p></div><div class="page-actions"><span class="badge" id="term-status">connexion…</span></div></div>
+    <div class="terminal-tabbar"><button class="terminal-tab active" id="tab-pty" onclick="S.termTab('pty')">Terminal</button><button class="terminal-tab" id="tab-activity" onclick="S.termTab('activity')">Activité des agents <span class="badge" id="term-live-count">0</span></button><div class="spacer"></div><span class="small muted" id="term-dims">—</span></div>
+    <section id="terminal-pty-panel" class="terminal-panel">
+      <div class="terminal-shell">
+        <div class="terminal-toolbar"><span class="small muted">Shell utilisateur</span><div class="spacer"></div><button class="btn small" onclick="S.termReconnect()">Reconnecter</button><button class="btn small" onclick="S.termNew()">Nouvelle session</button><button class="btn small" onclick="S.termClear()">Effacer</button><button class="btn small" onclick="S.termCopy()">Copier</button><button class="btn small" onclick="S.termPaste()">Coller</button><button class="btn danger small" onclick="S.termClose()">Fermer</button><select class="select small" id="term-font" onchange="S.termFont(this.value)" title="Taille de police"><option value="12">12 px</option><option value="13">13 px</option><option value="14">14 px</option><option value="15">15 px</option><option value="16">16 px</option><option value="18">18 px</option></select></div>
+        <div id="terminal-host" tabindex="0"></div>
+      </div>
+      <div class="small muted mt">Session PTY liée à cet onglet : la fermeture de la page ou la navigation hors du Terminal termine le shell. « Effacer » ne détruit pas la session.</div>
+    </section>
+    <section id="terminal-activity-panel" class="terminal-panel" hidden>
+      <div class="card console-live-card"><div class="card-header"><h3>Flux live</h3><span class="sub" id="term-live-state">événements SSE réels</span><div class="spacer"></div><button class="btn small" onclick="S.termRefreshActivity()">Rafraîchir</button></div><div id="terminal-live" class="console-live"></div></div>
+      <div class="console-grid mt"><div class="card console-list-card"><div class="card-header"><h3>Exécutions</h3><span class="sub" id="term-exec-count"></span></div><div id="terminal-executions" class="list console-list"></div></div><div class="card console-detail-card"><div id="terminal-execution-detail"></div></div></div>
+    </section>`;
+  const font = $('#term-font'); if (font) font.value = String(state.term.fontSize);
+  setupTerminal();
+  renderTerminalActivity();
+  window.__vexTerminalEvent = terminalSseEvent;
+}
+
+function terminalSetup() {
+  const host = $('#terminal-host');
+  if (!host || !window.Terminal) return null;
+  const term = new window.Terminal({
+    cursorBlink: true,
+    cursorStyle: 'bar',
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    fontSize: state.term.fontSize,
+    lineHeight: 1.25,
+    scrollback: 8000,
+    allowTransparency: true,
+    macOptionIsMeta: true,
+    theme: {
+      background: '#05070d', foreground: '#d7fff5', cursor: '#35e0c2', cursorAccent: '#05070d',
+      selectionBackground: 'rgba(53,224,194,.28)',
+      black: '#0b0d10', red: '#ff6b7a', green: '#4ade80', yellow: '#f6c177', blue: '#7aa2ff',
+      magenta: '#c792ea', cyan: '#35e0c2', white: '#e6edf3', brightBlack: '#5b6673',
+      brightRed: '#ff8a95', brightGreen: '#77e6a0', brightYellow: '#ffd79a', brightBlue: '#9bb8ff',
+      brightMagenta: '#dbb3ff', brightCyan: '#7ff0dc', brightWhite: '#ffffff',
+    },
   });
-  term.addEventListener('paste', (event) => { event.preventDefault(); termSend(event.clipboardData.getData('text')); });
-  term.addEventListener('click', () => term.focus());
+  const fit = new window.FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(host);
+  try { fit.fit(); } catch {}
+  state.term.term = term;
+  state.term.fit = fit;
+  state.term.decoder = new TextDecoder('utf-8');
+  term.onData((data) => {
+    if (state.term.ws?.readyState === WebSocket.OPEN) state.term.ws.send(JSON.stringify({ type: 'input', data }));
+  });
+  term.onResize(({ cols, rows }) => {
+    state.term.dims = { cols, rows };
+    const dims = $('#term-dims'); if (dims) dims.textContent = `${cols} × ${rows}`;
+    if (state.term.ws?.readyState === WebSocket.OPEN) state.term.ws.send(JSON.stringify({ type: 'resize', cols, rows }));
+  });
+  state.term.ro = new ResizeObserver(() => {
+    requestAnimationFrame(() => {
+      if (!state.term.term || state.term.tab !== 'pty') return;
+      try { state.term.fit?.fit(); } catch {}
+    });
+  });
+  state.term.ro.observe(host);
+  connectTerminal();
+  term.focus();
+  return term;
 }
+
+function setupTerminal() {
+  if (!state.term.term) terminalSetup();
+}
+
 function connectTerminal() {
+  if (!state.term.term) return;
+  try { state.term.ws?.close(); } catch {}
   const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  const ws = new WebSocket(`${protocol}://${location.host}/api/v1/terminal/ws`);
+  const cols = state.term.term.cols || 100;
+  const rows = state.term.term.rows || 30;
+  const ws = new WebSocket(`${protocol}://${location.host}/api/v1/terminal/ws?cols=${cols}&rows=${rows}`);
+  ws.binaryType = 'arraybuffer';
   state.term.ws = ws;
-  ws.onopen = () => { state.term.connected = true; updateTermStatus(); termResize(); };
-  ws.onclose = () => { state.term.connected = false; updateTermStatus(); appendTerm('\r\n[connexion terminée]\r\n'); };
-  ws.onerror = () => { state.term.connected = false; updateTermStatus(); };
-  ws.onmessage = (event) => appendTerm(typeof event.data === 'string' ? event.data : '');
-  window.addEventListener('resize', termResize);
+  updateTermStatus('connexion…', 'warning');
+  ws.onopen = () => {
+    if (state.term.ws !== ws) return;
+    state.term.connected = true;
+    updateTermStatus('PTY connecté', 'success');
+    try { state.term.fit?.fit(); } catch {}
+    state.term.term.focus();
+  };
+  ws.onclose = () => {
+    if (state.term.ws !== ws) return;
+    state.term.connected = false;
+    updateTermStatus('déconnecté', 'danger');
+    state.term.term?.write('\r\n\x1b[90m[connexion terminée]\x1b[0m\r\n');
+  };
+  ws.onerror = () => {
+    if (state.term.ws === ws) updateTermStatus('erreur WebSocket', 'danger');
+  };
+  ws.onmessage = async (event) => {
+    if (!state.term.term) return;
+    try {
+      if (event.data instanceof ArrayBuffer) state.term.term.write(new Uint8Array(event.data));
+      else if (event.data instanceof Blob) state.term.term.write(new Uint8Array(await event.data.arrayBuffer()));
+      else state.term.term.write(String(event.data));
+    } catch (error) { console.error('terminal output', error); }
+  };
 }
-function updateTermStatus() {
+
+function updateTermStatus(label, tone) {
+  state.term.status = label;
   const el = $('#term-status'); if (!el) return;
-  el.className = `badge ${state.term.connected ? 'success' : 'danger'}`;
-  el.textContent = state.term.connected ? 'PTY connecté' : 'déconnecté';
+  el.className = `badge ${tone || ''}`;
+  el.textContent = label;
 }
-function termSend(data) { if (state.term.ws?.readyState === WebSocket.OPEN) state.term.ws.send(JSON.stringify({ type: 'input', data })); }
-function termResize() {
-  const term = $('#terminal'); if (!term || state.term.ws?.readyState !== WebSocket.OPEN) return;
-  const cols = Math.max(20, Math.floor(term.clientWidth / 7.4)); const rows = Math.max(5, Math.floor(term.clientHeight / 19));
-  state.term.ws.send(JSON.stringify({ type: 'resize', cols, rows }));
+
+function termSend(data) {
+  if (state.term.ws?.readyState === WebSocket.OPEN) state.term.ws.send(JSON.stringify({ type: 'input', data }));
 }
-function appendTerm(text) {
-  if (/\x1b\[(2|3)J/.test(text)) {
-    state.term.lines = [];
-    state.term.current = '';
+
+function termTab(tab) {
+  state.term.tab = tab === 'activity' ? 'activity' : 'pty';
+  $('#terminal-pty-panel')?.toggleAttribute('hidden', state.term.tab !== 'pty');
+  $('#terminal-activity-panel')?.toggleAttribute('hidden', state.term.tab !== 'activity');
+  $('#tab-pty')?.classList.toggle('active', state.term.tab === 'pty');
+  $('#tab-activity')?.classList.toggle('active', state.term.tab === 'activity');
+  if (state.term.tab === 'pty') {
+    requestAnimationFrame(() => { try { state.term.fit?.fit(); } catch {} state.term.term?.focus(); });
+  } else {
+    renderTerminalActivity();
   }
-  if (/\x1b\[\?(1049|1047|47)h/.test(text)) {
-    state.term.saved = { lines: state.term.lines, current: state.term.current };
-    state.term.lines = [];
-    state.term.current = '';
-  }
-  if (/\x1b\[\?(1049|1047|47)l/.test(text)) {
-    state.term.lines = state.term.saved?.lines || [];
-    state.term.current = state.term.saved?.current || '';
-    state.term.saved = null;
-  }
-  const clean = text.replace(/\x1b\][^\x07]*\x07/g, '').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '').replace(/\x1b[()][A-Z0-9]/g, '');
-  for (const char of clean) {
-    if (char === '\r') { state.term.current = ''; }
-    else if (char === '\n') { state.term.lines.push(state.term.current); state.term.current = ''; }
-    else if (char === '\b') { state.term.current = state.term.current.slice(0, -1); }
-    else if (char === '\x07') { /* bell */ }
-    else { state.term.current += char; }
-  }
-  if (state.term.lines.length > 3000) state.term.lines = state.term.lines.slice(-2000);
-  const term = $('#terminal'); if (!term) return;
-  term.innerHTML = `${esc(state.term.lines.join('\n'))}\n${esc(state.term.current)}<span style="display:inline-block;width:7px;height:14px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(2) infinite"></span>`;
-  term.scrollTop = term.scrollHeight;
 }
-function termClear() { state.term.lines = []; state.term.current = ''; appendTerm(''); }
-function termReconnect() { if (state.term.ws) state.term.ws.close(); state.term.lines = []; state.term.current = ''; connectTerminal(); }
-Object.assign(S, { termReconnect, termClear });
+
+function termClear() { state.term.term?.clear(); state.term.term?.focus(); }
+function termNew() {
+  state.term.term?.reset();
+  connectTerminal();
+  state.term.term?.focus();
+}
+function termReconnect() {
+  state.term.term?.write('\r\n\x1b[90m[reconnexion]\x1b[0m\r\n');
+  connectTerminal();
+}
+function termClose() {
+  try { state.term.ws?.close(); } catch {}
+  state.term.ws = null;
+  state.term.connected = false;
+  updateTermStatus('session terminée', 'warning');
+  state.term.term?.write('\r\n\x1b[90m[session fermée — utilisez Nouvelle session]\x1b[0m\r\n');
+}
+async function termCopy() {
+  const text = state.term.term?.getSelection() || '';
+  if (!text) { toast('Sélectionnez du texte dans le terminal.', 'error'); return; }
+  try { await navigator.clipboard.writeText(text); toast('Sélection copiée.', 'success'); }
+  catch { toast('Copie refusée par le navigateur.', 'error'); }
+}
+async function termPaste() {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text) state.term.term?.paste(text);
+  } catch { toast('Collage refusé par le navigateur.', 'error'); }
+}
+function termFont(value) {
+  const size = Number(value) || 13;
+  state.term.fontSize = Math.min(22, Math.max(10, size));
+  if (state.term.term) {
+    state.term.term.options.fontSize = state.term.fontSize;
+    try { state.term.fit?.fit(); } catch {}
+  }
+}
+function termDispose() {
+  try { state.term.ws?.close(); } catch {}
+  state.term.ws = null;
+  state.term.connected = false;
+  state.term.ro?.disconnect();
+  state.term.ro = null;
+  try { state.term.term?.dispose(); } catch {}
+  state.term.term = null;
+  state.term.fit = null;
+  if (window.__vexTerminalEvent) window.__vexTerminalEvent = null;
+}
+
+async function loadTerminalExecutions() {
+  state.term.loading = true;
+  try {
+    const data = await api('/executions?limit=50');
+    state.term.executions = data.executions || [];
+    if (!state.term.selected || !state.term.executions.some((item) => item.id === state.term.selected)) {
+      state.term.selected = state.term.executions[0]?.id || null;
+    }
+  } catch (error) {
+    state.term.executions = [];
+    toast(`Activité indisponible : ${error.message}`, 'error');
+  } finally { state.term.loading = false; }
+}
+
+function executionStatusTone(status) {
+  return status === 'completed' ? 'success' : status === 'failed' || status === 'cancelled' ? 'danger' : status === 'waiting_approval' || status === 'pending' ? 'warning' : '';
+}
+
+function renderTerminalActivity() {
+  const count = $('#term-exec-count'); if (count) count.textContent = `${state.term.executions.length} exécution(s)`;
+  const liveCount = $('#term-live-count'); if (liveCount) liveCount.textContent = String(state.term.live.length);
+  renderTerminalLive();
+  renderTerminalExecutionList();
+  renderTerminalExecutionDetail();
+}
+
+function renderTerminalLive() {
+  const el = $('#terminal-live'); if (!el) return;
+  const events = state.term.live || [];
+  el.innerHTML = events.length ? events.slice(0, 40).map((event) => `<div class="console-event ${event.type === 'tool.completed' && event.error ? 'failed' : ''}"><div class="console-event-head"><span class="badge ${event.type === 'tool.completed' ? (event.error ? 'danger' : 'success') : 'violet'}">${esc(event.type)}</span><span class="mono small">${esc(toolDisplayName(event.tool))}</span><span class="spacer"></span><span class="small muted">${esc(relTime(event.at))}</span></div><div class="small muted">${esc(agentLabel(event.agent_id))}${event.mission_id ? ' · ' + esc(missionLabel(event.mission_id)) : ''}${event.task_id ? ' · tâche ' + esc(shortId(event.task_id)) : ''}</div>${event.command ? `<div class="mono small console-command">$ ${esc(event.command)}</div>` : ''}${event.output ? `<pre class="terminal-output">${esc(event.output)}</pre>` : ''}</div>`).join('') : `<div class="empty" style="padding:26px"><h3>Aucun agent en cours d’exécution</h3><p>Les événements d’outils réels apparaîtront ici. Le terminal utilisateur reste indépendant.</p></div>`;
+}
+
+function renderTerminalExecutionList() {
+  const el = $('#terminal-executions'); if (!el) return;
+  const executions = state.term.executions || [];
+  el.innerHTML = executions.length ? executions.map((execution) => {
+    const toolCount = (execution.tools || []).length;
+    return `<div class="list-row pointer ${execution.id === state.term.selected ? 'active' : ''}" onclick="S.termSelect('${execution.id}')"><div class="list-main"><div class="list-title">${esc((execution.prompt || 'Sans prompt').slice(0, 90))}</div><div class="list-sub">${esc(agentLabel(execution.agent_id))} · ${relTime(execution.created_at)} · ${toolCount} outil(s)</div><div class="row wrap mt"><span class="badge ${executionStatusTone(execution.status)}">${esc(execution.status || 'inconnu')}</span>${execution.mission_id ? `<span class="badge violet">${esc(missionLabel(execution.mission_id) || 'mission')}</span>` : ''}</div></div></div>`;
+  }).join('') : `<div class="empty" style="padding:26px"><h3>En attente d’une mission</h3><p>Lancez un agent ou une mission : son exécution apparaîtra ici, avec ses outils et sorties persistés.</p></div>`;
+}
+
+function renderTerminalExecutionDetail() {
+  const el = $('#terminal-execution-detail'); if (!el) return;
+  const execution = (state.term.executions || []).find((item) => item.id === state.term.selected);
+  if (!execution) {
+    el.innerHTML = `<div class="empty" style="padding:40px"><h3>Aucune exécution sélectionnée</h3><p>Sélectionnez une exécution à gauche.</p></div>`;
+    return;
+  }
+  const tools = execution.tools || [];
+  const model = execution.model && typeof execution.model === 'object' ? (execution.model.model || execution.model.name || '') : execution.model || '';
+  el.innerHTML = `<div class="card-header"><h3>${esc((execution.prompt || 'Exécution').slice(0, 100))}</h3><div class="spacer"></div><span class="badge ${executionStatusTone(execution.status)}">${esc(execution.status)}</span></div>
+    <div class="card-body"><div class="row wrap small muted"><span>${esc(agentLabel(execution.agent_id))}</span>${execution.mission_id ? `<span>· mission ${esc(missionLabel(execution.mission_id))}</span>` : ''}${execution.task_id ? `<span>· tâche ${esc(shortId(execution.task_id))}</span>` : ''}<span>· ${esc(fmtDate(execution.created_at))}</span>${model ? `<span>· ${esc(model)}</span>` : ''}<span>· ${esc(execution.workspace_id ? shortId(execution.workspace_id) : 'workspace local')}</span></div>
+      ${execution.error ? `<div class="card pad mt" style="border-color:rgba(255,107,122,.35);background:var(--danger-soft)"><div class="small" style="color:var(--danger)">${esc(execution.error)}</div></div>` : ''}
+      <div class="section-title">Outils exécutés (${tools.length})</div>
+      <div class="console-tools">${tools.length ? tools.map((tool) => `<div class="console-tool"><div class="row wrap"><span class="badge ${tool.status === 'failed' ? 'danger' : tool.status === 'completed' ? 'success' : 'warning'}">${esc(tool.status)}</span><span class="mono small">${esc(toolDisplayName(tool.tool))}</span>${tool.exit_code !== null && tool.exit_code !== undefined ? `<span class="badge">code ${esc(String(tool.exit_code))}</span>` : ''}${tool.duration_ms ? `<span class="small muted">${esc(String(tool.duration_ms))} ms</span>` : ''}</div>${tool.command ? `<div class="mono small console-command">$ ${esc(tool.command)}</div>` : ''}<details class="mt"><summary class="small muted pointer">Arguments</summary><pre class="terminal-output">${esc(JSON.stringify(tool.arguments || {}, null, 2))}</pre></details>${tool.stdout ? `<pre class="terminal-output">${esc(tool.stdout)}</pre>` : ''}${tool.stderr ? `<pre class="terminal-output stderr">${esc(tool.stderr)}</pre>` : ''}${!tool.stdout && !tool.stderr && tool.output ? `<pre class="terminal-output">${esc(tool.output)}</pre>` : ''}${tool.error ? `<div class="small" style="color:var(--danger);margin-top:6px">${esc(typeof tool.error === 'string' ? tool.error : JSON.stringify(tool.error))}</div>` : ''}</div>`).join('') : '<div class="muted small">Aucun outil exécuté.</div>'}</div>
+      ${execution.final_content ? `<div class="section-title">Résultat</div><div class="bubble console-final">${formatMessage(execution.final_content)}</div>` : ''}
+    </div>`;
+}
+
+function termSelect(id) { state.term.selected = id; renderTerminalExecutionList(); renderTerminalExecutionDetail(); }
+async function termRefreshActivity() {
+  await loadTerminalExecutions();
+  renderTerminalActivity();
+  toast('Activité actualisée.', 'success');
+}
+
+function terminalSseEvent(type, payload, data) {
+  if (state.route !== 'terminal') return;
+  const tool = payload.tool || '';
+  const outcome = payload.outcome || {};
+  let output = '';
+  if (outcome && typeof outcome === 'object') {
+    if (outcome.output) {
+      const value = outcome.output;
+      output = value.stdout || value.stderr || (typeof value === 'string' ? value : JSON.stringify(value));
+    } else if (outcome.error) output = String(outcome.error);
+  }
+  const arguments_ = payload.arguments || {};
+  const event = {
+    type, tool, agent_id: payload.agent_id, mission_id: payload.mission_id,
+    task_id: payload.task_id, execution_id: payload.execution_id,
+    command: toolCommand(tool, arguments_), output: String(output || '').slice(0, 4000),
+    error: Boolean(outcome.error || outcome.denied), at: new Date().toISOString(),
+  };
+  state.term.live.unshift(event);
+  state.term.live = state.term.live.slice(0, 80);
+  renderTerminalLive();
+  const liveCount = $('#term-live-count'); if (liveCount) liveCount.textContent = String(state.term.live.length);
+  if (type === 'tool.completed') {
+    clearTimeout(state.term.refreshTimer);
+    state.term.refreshTimer = setTimeout(async () => {
+      await loadTerminalExecutions();
+      renderTerminalExecutionList();
+      renderTerminalExecutionDetail();
+      const count = $('#term-exec-count'); if (count) count.textContent = `${state.term.executions.length} exécution(s)`;
+    }, 350);
+  }
+}
+
+Object.assign(S, { termTab, termClear, termNew, termReconnect, termClose, termCopy, termPaste, termFont, termDispose, termSelect, termRefreshActivity });
 

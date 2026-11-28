@@ -13,13 +13,26 @@ evidence ledger.
 </p>
 
 <p align="center">
-  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.40.3-6e56cf"></a>
+  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.41.0-6e56cf"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-000000">
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-2f81f7">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-2ea043">
 </p>
 
 ---
+
+## v0.41 — Terminal and live agent execution
+
+- **Real xterm.js PTY** — ANSI colours, Unicode, selection, cursor, 8k
+  scrollback, copy/paste and dynamic resize.
+- **Binary PTY transport** — output is no longer lossy per-chunk UTF-8.
+- **Session lifecycle** — reconnect, new session, clear, close and full
+  process-tree cleanup, including background jobs.
+- **Agent activity console** — live SSE tool events plus persisted executions,
+  with agent, mission, task, command, stdout/stderr, exit code and result.
+- **Strict separation** — the user shell stays a user shell; agent commands
+  remain on AgentRuntime/PolicyEngine/ToolExecutor and are never injected into
+  the interactive PTY.
 
 ## v0.40 — Autonomous orchestration
 
@@ -99,6 +112,8 @@ unverified result as verified.
 | **Security** | PolicyEngine, risk levels, one-use fingerprint-bound approvals, encrypted Vault, hash-chained audit |
 | **Capabilities** | Resolution, permission enforcement, functional verification, fingerprints, expiry and revocation |
 | **Tools** | Confined filesystem, shell/PTY, Git, HTTP, browser, MCP, plugins and connectors |
+| **Terminal** | xterm.js PTY, ANSI/Unicode, dynamic resize, reconnect, process-tree cleanup |
+| **Agent console** | Live SSE tool activity plus persisted executions, outputs, exit codes and errors |
 | **Research** | Web search, page extraction, Deep Research, citations, persisted sources and evidence |
 | **Documents** | PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV, Markdown; page-aware RAG |
 | **Data** | Deterministic calculations, CSV statistics, charts and an isolated Python sandbox |

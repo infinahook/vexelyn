@@ -3702,7 +3702,7 @@ async fn studio_capabilities_verify_click_via_chromium_cdp() {
 }
 
 #[tokio::test]
-async fn terminal_clear_resets_display_via_chromium_cdp() {
+async fn terminal_supports_pty_unicode_ansi_resize_and_cleanup() {
     if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
@@ -5690,4 +5690,195 @@ async fn streaming_tool_call_names_are_decoded_before_execution() {
         tool_content.contains("utc"),
         "tool did not execute: {tool_content}"
     );
+    let (status, activity) =
+        request(&state, "GET", "/api/v1/executions?limit=10", None, true).await;
+    assert_eq!(status, StatusCode::OK, "{activity}");
+    let summary = activity["executions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["id"] == result["execution_id"])
+        .expect("execution summary missing");
+    assert_eq!(summary["tools"][0]["tool"], "time.now");
+    assert_eq!(summary["tools"][0]["status"], "completed");
+    assert!(
+        summary["tools"][0]["output"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("utc")
+    );
+}
+
+#[tokio::test]
+async fn terminal_activity_console_shows_real_agent_execution() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"activity-model"}]}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"time checked"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("live shell check") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-shell","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/true\",\"args\":[]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"time__now","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Activity HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "activity-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Activity agent", "role": "worker", "provider_id": provider_id,
+            "model": "activity-model", "model_mode": "fixed", "tools": ["time.now"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-activity-shell"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Activity shell approval".to_owned(),
+            description: "shell requires approval in the activity test".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["shell.exec".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, shell_agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Shell agent", "role": "worker", "provider_id": provider_id,
+            "model": "activity-model", "model_mode": "fixed", "tools": ["shell.exec"]
+        })),
+        true,
+    )
+    .await;
+    let shell_agent_id = shell_agent["id"].as_str().unwrap().to_owned();
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "time please"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "completed", "{run}");
+    let app = vexelyn_api::router(state.clone());
+    let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = server.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(server, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new(chromium_binary())
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                _dir.path().join("chromium-activity").display()
+            ),
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
+    let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/test/terminal_activity_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .arg(&shell_agent_id)
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "activity CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_TERMINAL_ACTIVITY_OK"));
 }

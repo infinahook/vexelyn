@@ -50,6 +50,7 @@ pub fn router() -> Router<Arc<AppState>> {
             "/messages/{id}",
             axum::routing::put(edit_message).delete(delete_message),
         )
+        .route("/executions", get(list_executions))
         .route("/executions/{id}", get(inspect_execution))
         .route("/executions/{id}/cancel", post(cancel_execution))
         .route("/storage/gc", post(gc_attachments))
@@ -1917,6 +1918,174 @@ async fn gc_attachments(State(state): State<Arc<AppState>>) -> ApiResult<Json<se
     Ok(Json(serde_json::json!({
         "removed": removed, "missing": missing, "failed": failed, "invalid": invalid
     })))
+}
+
+#[derive(Debug, Deserialize)]
+struct ExecutionListQuery {
+    limit: Option<i64>,
+}
+
+async fn list_executions(
+    State(state): State<Arc<AppState>>,
+    Query(query): Query<ExecutionListQuery>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let limit = query.limit.unwrap_or(50).clamp(1, 200);
+    let executions = state
+        .db
+        .list_executions(limit)
+        .await?
+        .into_iter()
+        .filter(|data| {
+            data.get("workspace_id").and_then(|value| value.as_str())
+                == Some(state.workspace.id.as_str())
+        })
+        .map(|data| execution_summary(&data))
+        .collect::<Vec<_>>();
+    Ok(Json(serde_json::json!({ "executions": executions })))
+}
+
+fn trim_text(value: &str, max: usize) -> String {
+    if value.chars().count() <= max {
+        return value.to_owned();
+    }
+    let mut text = value.chars().take(max).collect::<String>();
+    text.push('…');
+    text
+}
+
+fn execution_summary(data: &serde_json::Value) -> serde_json::Value {
+    let mut tools: Vec<serde_json::Value> = Vec::new();
+    let mut tool_index = std::collections::HashMap::<String, usize>::new();
+    if let Some(messages) = data.get("messages").and_then(|value| value.as_array()) {
+        for message in messages {
+            let role = message.get("role").and_then(|value| value.as_str());
+            if role == Some("assistant") {
+                if let Some(calls) = message.get("tool_calls").and_then(|value| value.as_array()) {
+                    for call in calls {
+                        let id = call
+                            .get("id")
+                            .and_then(|value| value.as_str())
+                            .unwrap_or_default();
+                        let name = call
+                            .get("name")
+                            .and_then(|value| value.as_str())
+                            .unwrap_or("tool")
+                            .replace("__", ".");
+                        let arguments = call
+                            .get("arguments")
+                            .cloned()
+                            .unwrap_or(serde_json::json!({}));
+                        let command = arguments
+                            .get("program")
+                            .and_then(|value| value.as_str())
+                            .map(|program| {
+                                let args = arguments
+                                    .get("args")
+                                    .and_then(|value| value.as_array())
+                                    .map(|args| {
+                                        args.iter()
+                                            .filter_map(|arg| arg.as_str())
+                                            .collect::<Vec<_>>()
+                                            .join(" ")
+                                    })
+                                    .unwrap_or_default();
+                                format!("{program} {args}").trim().to_owned()
+                            })
+                            .filter(|value| !value.is_empty());
+                        tool_index.insert(id.to_owned(), tools.len());
+                        tools.push(serde_json::json!({
+                            "id": id,
+                            "tool": name,
+                            "arguments": arguments,
+                            "command": command,
+                            "status": "pending",
+                        }));
+                    }
+                }
+            } else if role == Some("tool") {
+                let id = message
+                    .get("tool_call_id")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or_default();
+                let Some(index) = tool_index.get(id).copied() else {
+                    continue;
+                };
+                let raw = message
+                    .get("content")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let parsed: serde_json::Value = serde_json::from_str(raw)
+                    .unwrap_or_else(|_| serde_json::json!({ "text": raw }));
+                let failed = parsed.get("error").is_some()
+                    || parsed.get("ok").and_then(|value| value.as_bool()) == Some(false);
+                let output = parsed
+                    .get("output")
+                    .cloned()
+                    .unwrap_or_else(|| parsed.clone());
+                let stdout = output
+                    .get("stdout")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let stderr = output
+                    .get("stderr")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let exit_code = output.get("exit_code").cloned();
+                let duration_ms = output.get("duration_ms").cloned();
+                let rendered = if !stdout.is_empty() || !stderr.is_empty() {
+                    let mut text = String::new();
+                    if !stdout.is_empty() {
+                        text.push_str(stdout);
+                    }
+                    if !stderr.is_empty() {
+                        if !text.is_empty() {
+                            text.push('\n');
+                        }
+                        text.push_str(stderr);
+                    }
+                    text
+                } else {
+                    output.to_string()
+                };
+                tools[index]["status"] =
+                    serde_json::json!(if failed { "failed" } else { "completed" });
+                tools[index]["error"] = parsed
+                    .get("error")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null);
+                tools[index]["stdout"] = serde_json::json!(trim_text(stdout, 12_000));
+                tools[index]["stderr"] = serde_json::json!(trim_text(stderr, 12_000));
+                tools[index]["exit_code"] = exit_code.unwrap_or(serde_json::Value::Null);
+                tools[index]["duration_ms"] = duration_ms.unwrap_or(serde_json::Value::Null);
+                tools[index]["output"] = serde_json::json!(trim_text(&rendered, 12_000));
+            }
+        }
+    }
+    let prompt = data
+        .get("prompt")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let final_content = data
+        .get("final_content")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    serde_json::json!({
+        "id": data.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        "status": data.get("status").cloned().unwrap_or(serde_json::Value::Null),
+        "agent_id": data.get("agent_id").cloned().unwrap_or(serde_json::Value::Null),
+        "mission_id": data.get("mission_id").cloned().unwrap_or(serde_json::Value::Null),
+        "task_id": data.get("task_id").cloned().unwrap_or(serde_json::Value::Null),
+        "workspace_id": data.get("workspace_id").cloned().unwrap_or(serde_json::Value::Null),
+        "created_at": data.get("created_at").cloned().unwrap_or(serde_json::Value::Null),
+        "updated_at": data.get("updated_at").cloned().unwrap_or(serde_json::Value::Null),
+        "model": data.get("model_snapshot").cloned().unwrap_or(serde_json::Value::Null),
+        "prompt": trim_text(prompt, 2_000),
+        "final_content": trim_text(final_content, 12_000),
+        "error": data.get("error").cloned().unwrap_or(serde_json::Value::Null),
+        "usage": data.get("usage").cloned().unwrap_or(serde_json::Value::Null),
+        "tool_calls": data.get("tool_calls").cloned().unwrap_or(serde_json::json!(0)),
+        "tools": tools,
+    })
 }
 
 async fn inspect_execution(

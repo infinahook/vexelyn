@@ -321,3 +321,39 @@ code, pre, .mono { font-family: var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   .witness-tail, .witness-dots i, .chat-witness.active { animation: none; }
 }
+
+/* Terminal + live agent execution console */
+.terminal-tabbar { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.terminal-tab { border: 0; background: transparent; color: var(--ink-3); padding: 9px 12px; border-bottom: 2px solid transparent; font-size: 13px; }
+.terminal-tab:hover { color: var(--ink); }
+.terminal-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+.terminal-shell { display: flex; flex-direction: column; height: calc(100vh - 245px); min-height: 460px; background: #05070d; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.terminal-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); }
+.terminal-toolbar .select { max-width: 92px; height: 28px; padding: 2px 6px; }
+#terminal-host { flex: 1; min-height: 0; padding: 10px 12px; background: #05070d; outline: none; }
+#terminal-host .xterm { height: 100%; }
+#terminal-host .xterm-viewport { background: transparent !important; }
+#terminal-host .xterm-screen { height: 100%; }
+.console-live-card { max-height: 220px; overflow: auto; }
+.console-live { padding: 8px 0; }
+.console-event { padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.console-event:last-child { border-bottom: 0; }
+.console-event.failed { background: var(--danger-soft); }
+.console-event-head { display: flex; align-items: center; gap: 8px; }
+.console-command { margin-top: 5px; color: var(--accent); overflow-wrap: anywhere; }
+.console-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 16px; align-items: start; }
+.console-list-card, .console-detail-card { min-height: 260px; }
+.console-list { max-height: calc(100vh - 500px); overflow: auto; }
+.console-list .list-row.active { background: var(--accent-soft); }
+.console-detail-card { overflow: hidden; }
+.console-detail-card > #terminal-execution-detail > .card-body { max-height: calc(100vh - 430px); overflow: auto; }
+.console-tools { display: flex; flex-direction: column; gap: 10px; }
+.console-tool { border: 1px solid var(--line); border-radius: 9px; padding: 10px; background: rgba(255,255,255,.02); }
+.terminal-output { margin: 8px 0 0; padding: 8px 10px; border-radius: 7px; background: #040609; border: 1px solid rgba(255,255,255,.06); color: #d7fff5; font-family: var(--mono); font-size: 11.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.terminal-output.stderr { color: #ff9aa5; border-color: rgba(255,107,122,.25); }
+.console-final { max-height: 360px; overflow: auto; }
+@media (max-width: 980px) {
+  .console-grid { grid-template-columns: 1fr; }
+  .console-list { max-height: 260px; }
+  .terminal-shell { height: 64vh; min-height: 380px; }
+}

@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.41.0] — 2026-11-28
+
+### Added
+
+- Vendored xterm.js 5.5.0 and the fit addon for a real terminal renderer with
+  ANSI colours, Unicode, selection, cursor, scrollback and dynamic resizing.
+- Terminal toolbar: reconnect, new session, clear, copy, paste, close and font
+  size, plus live connection and dimensions status.
+- Agent activity console in Studio, fed by the persisted execution ledger and
+  live SSE tool events. It shows agent, mission, task, tool, command, output,
+  exit code, duration, errors and final result.
+- `GET /executions?limit=` workspace-scoped summaries with parsed tool calls.
+
+### Fixed
+
+- PTY output is sent as binary frames instead of lossy per-chunk UTF-8 strings.
+- PTY dimensions are negotiated at WebSocket open and updated with xterm resize.
+- Closing a terminal kills the shell plus descendant processes, including
+  background jobs, instead of leaving orphans.
+- Tool SSE events now carry agent, mission and task correlation identifiers.
+- Removed the stale Studio placeholder claiming the PTY was not connected.
+
+### Tests
+
+- Expanded Chromium CDP terminal E2E: prompt, exact output, multiple commands,
+  multiline, ANSI, Unicode, Ctrl+C, resize, reconnect, close/new and orphan
+  cleanup.
+- Added live activity console E2E with a real AgentRuntime execution, a waiting
+  approval event, and proof that the user PTY never receives the agent command.
+
 ## [0.40.3] — 2026-11-28
 
 ### Fixed
