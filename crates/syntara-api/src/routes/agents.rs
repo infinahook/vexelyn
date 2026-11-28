@@ -507,6 +507,8 @@ pub struct RunAgentRequest {
     pub images: Vec<ImageInput>,
     #[serde(default)]
     pub execution_id: Option<String>,
+    #[serde(default)]
+    pub mode: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -766,11 +768,44 @@ async fn run(
         .as_ref()
         .map(|id| ProviderId::from(id.clone()));
     conversation.model = selected_model.clone();
+    let mode = request.mode.as_deref().unwrap_or("auto");
+    let runtime_prompt = match mode {
+        "auto" => request.prompt.clone(),
+        "direct" => format!(
+            "Réponds directement, sans recherche externe sauf nécessité absolue.\n\n{}",
+            request.prompt
+        ),
+        "web" => format!(
+            "Utilise web.search puis web.open pour répondre avec des sources vérifiées et cite les URL consultées.\n\n{}",
+            request.prompt
+        ),
+        "research" => format!(
+            "Mode recherche approfondie : planifie plusieurs requêtes, utilise web.search et web.open, compare les sources, signale les contradictions et termine par un rapport cité.\n\n{}",
+            request.prompt
+        ),
+        "documents" => format!(
+            "Appuie ta réponse sur les documents joints et cite le fichier concerné.\n\n{}",
+            request.prompt
+        ),
+        "analysis" => format!(
+            "Analyse les données disponibles avec des calculs déterministes ; n'invente aucun chiffre.\n\n{}",
+            request.prompt
+        ),
+        "agent" => format!(
+            "Décompose la tâche et mobilise les outils et agents pertinents.\n\n{}",
+            request.prompt
+        ),
+        other => {
+            return Err(ApiError::bad_request(format!(
+                "unknown chat mode '{other}'"
+            )));
+        }
+    };
     let outcome = state
         .agents
         .start_with_context(
             &agent.id,
-            &request.prompt,
+            &runtime_prompt,
             None,
             None,
             history,
@@ -843,6 +878,7 @@ async fn run(
                 "provider_id": selected_provider,
                 "model": selected_model,
                 "sources": sources,
+                "mode": mode,
             }),
             branch_id: conversation.active_branch_id.clone(),
             parent_message_id: None,

@@ -35,7 +35,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, providerId: null, model: null, executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', saved: null, connected: false },
@@ -303,7 +303,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.S = {
-  nav, renderPage, toggleTheme, closeModal, _resolveAsk,
+  nav, renderPage, toggleTheme, closeModal, _resolveAsk, setChatMode,
   state, api, toast, openModal, ask, fmtDate, relTime, esc, badge, riskBadge,
 };
 
@@ -385,7 +385,7 @@ async function renderAssistant(root) {
           ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="row"><div class="title">${esc(c.title)}</div><div class="spacer"></div><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">×</button></div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
         </div>
         <div class="chat-main">
-          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
+          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-mode" style="max-width:190px" onchange="S.setChatMode(this.value)"><option value="auto" ${state.chat.mode === 'auto' ? 'selected' : ''}>Auto</option><option value="direct" ${state.chat.mode === 'direct' ? 'selected' : ''}>Réponse directe</option><option value="web" ${state.chat.mode === 'web' ? 'selected' : ''}>Recherche Web</option><option value="research" ${state.chat.mode === 'research' ? 'selected' : ''}>Recherche approfondie</option><option value="documents" ${state.chat.mode === 'documents' ? 'selected' : ''}>Documents</option><option value="analysis" ${state.chat.mode === 'analysis' ? 'selected' : ''}>Analyse de données</option><option value="agent" ${state.chat.mode === 'agent' ? 'selected' : ''}>Agent</option></select><select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
@@ -621,6 +621,8 @@ async function openConversation(id) {
   await renderPage();
 }
 
+function setChatMode(mode) { state.chat.mode = mode; }
+
 async function sendChat() {
   const input = $('#chat-input');
   const prompt = input?.value?.trim();
@@ -633,7 +635,7 @@ async function sendChat() {
   $('#chat-log').innerHTML = renderMessages();
   scrollChat();
   try {
-    const payload = { prompt };
+    const payload = { prompt, mode: state.chat.mode };
     if (state.chat.executionId) payload.execution_id = state.chat.executionId;
     if (state.chat.conversationId) payload.conversation_id = state.chat.conversationId;
     if (state.chat.providerId) payload.provider_id = state.chat.providerId;
