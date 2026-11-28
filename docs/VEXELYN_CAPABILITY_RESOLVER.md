@@ -186,3 +186,15 @@ path as execution without invoking the handler. AgentRuntime calls it after a
 successful capability resolution; a `Deny` blocks before ToolExecutor, while
 `RequireApproval` continues to the existing approval flow. The final execution
 still re-evaluates policy in `ToolExecutor`.
+
+
+## MCP and connector diagnostics v1.13
+
+- `GET /api/v1/mcp/servers/{id}/capabilities` exposes discovered MCP tools as
+  `unknown` (connected) or `requires_user_action` (disconnected), always
+  `verified=false`, `executable=false`.
+- `GET /api/v1/connectors/{id}/capabilities` distinguishes disabled,
+  OAuth-consent-required, auth-missing and configured-but-uncertified states.
+  Connectors are never reported executable/verified here.
+
+These are honest diagnostics, not functional certification or execution.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP/connector capability diagnostics
+
+### Added
+
+- Workspace-scoped MCP and connector capabilities endpoints with explicit
+  non-certified/requires-user-action states.
 ## [Unreleased] — Policy precheck
 
 ### Added

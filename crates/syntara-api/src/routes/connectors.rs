@@ -17,6 +17,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/connectors/{id}/test", post(test))
         .route("/connectors/{id}/oauth/start", post(oauth_start))
         .route("/connectors/{id}/request", post(request))
+        .route("/connectors/{id}/capabilities", get(capabilities))
 }
 
 async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
@@ -155,4 +156,47 @@ async fn request(
         )
         .await?;
     Ok(Json(serde_json::json!({ "response": response })))
+}
+
+async fn capabilities(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let connector = state.connectors.get(&id).await?;
+    let (state_name, reason, action) = if !connector.enabled {
+        ("blocked", "connector is disabled", None)
+    } else if connector.oauth_configured && !connector.oauth_connected {
+        (
+            "requires_user_action",
+            "OAuth consent is required",
+            Some("oauth"),
+        )
+    } else if !connector.auth_configured {
+        (
+            "requires_user_action",
+            "authentication is not configured",
+            Some("configure_auth"),
+        )
+    } else {
+        (
+            "unknown",
+            "connector is configured but not functionally certified",
+            None,
+        )
+    };
+    Ok(Json(serde_json::json!({
+        "connector": connector.id,
+        "workspace": state.workspace.id,
+        "capabilities": [{
+            "capability": "connector.request",
+            "configured": true,
+            "auth_configured": connector.auth_configured,
+            "oauth_connected": connector.oauth_connected,
+            "state": state_name,
+            "verified": false,
+            "executable": false,
+            "reason": reason,
+            "required_action": action
+        }]
+    })))
 }

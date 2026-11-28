@@ -15,6 +15,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/mcp/servers/{id}/connect", post(connect))
         .route("/mcp/servers/{id}/disconnect", post(disconnect))
         .route("/mcp/servers/{id}/tools", get(tools))
+        .route("/mcp/servers/{id}/capabilities", get(capabilities))
         .route("/mcp/servers/{id}/call", post(call))
 }
 
@@ -134,4 +135,37 @@ async fn call(
         .call(&id, &request.tool, request.arguments)
         .await?;
     Ok(Json(serde_json::json!({ "result": result })))
+}
+
+async fn capabilities(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let server = state.mcp.get(&id).await?;
+    let connected = server.status == "connected";
+    let tools = server
+        .tools
+        .iter()
+        .map(|tool| {
+            serde_json::json!({
+                "tool": tool.name,
+                "capability": format!("mcp.{}.{}", server.id, tool.name),
+                "discovered": true,
+                "verified": false,
+                "state": if connected { "unknown" } else { "requires_user_action" },
+                "executable": false,
+                "reason": if connected {
+                    "discovered MCP tool is not functionally certified"
+                } else {
+                    "MCP server must be connected"
+                }
+            })
+        })
+        .collect::<Vec<_>>();
+    Ok(Json(serde_json::json!({
+        "server": server.id,
+        "workspace": state.workspace.id,
+        "connected": connected,
+        "capabilities": tools
+    })))
 }

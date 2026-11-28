@@ -2887,3 +2887,54 @@ async fn git_write_capability_uses_real_git_tools() {
     assert_eq!(status, StatusCode::OK, "{verified}");
     assert_eq!(verified["decision"]["verified"], true, "{verified}");
 }
+
+#[tokio::test]
+async fn mcp_and_connector_capabilities_expose_non_certified_states() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (status, server) = request(
+        &state,
+        "POST",
+        "/api/v1/mcp/servers",
+        Some(serde_json::json!({
+            "name": "Probe MCP", "transport": "stdio", "command": "true"
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let server_id = server["server"]["id"].as_str().unwrap().to_owned();
+    let (status, mcp) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/mcp/servers/{server_id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(mcp["connected"], false);
+
+    let (status, connector) = request(
+        &state,
+        "POST",
+        "/api/v1/connectors",
+        Some(serde_json::json!({
+            "name": "Probe connector", "kind": "generic_http", "base_url": "http://127.0.0.1:9"
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{connector}");
+    let connector_id = connector["connector"]["id"].as_str().unwrap().to_owned();
+    let (status, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{connector_id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{caps}");
+    assert_eq!(caps["capabilities"][0]["executable"], false);
+    assert_eq!(caps["capabilities"][0]["state"], "requires_user_action");
+}
