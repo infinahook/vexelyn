@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.26.0] — 2026-11-28
+
+### Added
+
+- AppImage builder (`scripts/package-appimage.sh`) using the AppImage runtime
+  and `mksquashfs`.
+- AppDir with `AppRun`, desktop entry, icon and all three binaries.
+- AppImage extraction test (`--appimage-extract`) verified.
+
+### Limitations
+
+- AppImage runtime binary is not vendored; the script downloads it if absent.
+- AppImage was extracted and its binary executed, but the GUI was not launched
+  in this headless session.
+- macOS/Windows packages remain unavailable.
+
+### Tests
+
+- 80 tests total: 77 run by default, 3 ignored live tests.
+
 ## [0.25.0] — 2026-11-28
 
 ### Added
