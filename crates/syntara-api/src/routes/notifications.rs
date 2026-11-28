@@ -48,6 +48,10 @@ struct CreateChannel {
     #[serde(default)]
     starttls: bool,
     #[serde(default)]
+    retry_max_attempts: Option<u32>,
+    #[serde(default)]
+    retry_base_seconds: Option<u64>,
+    #[serde(default)]
     events: Vec<String>,
     #[serde(default = "default_enabled")]
     enabled: bool,
@@ -77,6 +81,8 @@ async fn create(
             mail_from: request.mail_from,
             mail_to: request.mail_to,
             starttls: request.starttls,
+            retry_max_attempts: request.retry_max_attempts,
+            retry_base_seconds: request.retry_base_seconds,
             events: request.events,
             enabled: request.enabled,
         })

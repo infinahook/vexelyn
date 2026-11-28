@@ -112,7 +112,7 @@ All errors use:
 
 | Method | Path | Description |
 |---|---|---|
-| GET/POST | `/notification-channels` | list/create `{name,kind,url,token_ref,chat_id,events}` |
+| GET/POST | `/notification-channels` | list/create with `retry_max_attempts`/`retry_base_seconds` |
 | DELETE | `/notification-channels/{id}` | remove |
 | POST | `/notification-channels/{id}/test` | send a test event |
 | GET | `/notification-deliveries` | delivery queue and errors |

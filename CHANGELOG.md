@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.24.0] — 2026-11-28
+
+### Added
+
+- Per-channel notification retry policy: `retry_max_attempts` (1–20) and
+  `retry_base_seconds`.
+- Worker honors channel limits instead of the fixed five attempts.
+- Studio retry fields and card summary.
+- Test proving a max-attempts=1 channel fails after one delivery and is not
+  retried again.
+
+### Limitations
+
+- No bulk replay or separate dead-letter archive.
+
+### Tests
+
+- 80 tests total: 77 run by default, 3 ignored live tests.
+
 ## [0.23.0] — 2026-11-28
 
 ### Added

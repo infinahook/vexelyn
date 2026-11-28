@@ -70,6 +70,8 @@ async fn email_channel_delivers_through_smtp() {
             mail_from: Some("syntara@example.test".to_owned()),
             mail_to: Some("user@example.test".to_owned()),
             starttls: false,
+            retry_max_attempts: None,
+            retry_base_seconds: None,
             events: vec!["*".to_owned()],
             enabled: true,
         })

@@ -57,6 +57,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   mode remains disabled.
 - Browser and computer pages are untrusted data. They can reach network
   resources reachable from the host; the browser is not an SSRF boundary.
+- Each channel can cap attempts (1–20) and set its backoff base; the worker
+  honors these limits.
 - Delivery retries are explicit API/UI actions and reset the attempt budget;
   no arbitrary event can be injected.
 - Notification deliveries are persisted with attempts and next-attempt time;

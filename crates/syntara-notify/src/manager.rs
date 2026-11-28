@@ -51,6 +51,10 @@ pub struct ChannelConfig {
     #[serde(default)]
     pub starttls: bool,
     #[serde(default)]
+    pub retry_max_attempts: Option<u32>,
+    #[serde(default)]
+    pub retry_base_seconds: Option<u64>,
+    #[serde(default)]
     pub events: Vec<String>,
     #[serde(default)]
     pub enabled: bool,
@@ -69,6 +73,8 @@ pub struct ChannelView {
     pub mail_from: Option<String>,
     pub mail_to: Option<String>,
     pub starttls: bool,
+    pub retry_max_attempts: Option<u32>,
+    pub retry_base_seconds: Option<u64>,
     pub events: Vec<String>,
     pub enabled: bool,
 }
@@ -87,6 +93,8 @@ impl ChannelView {
             mail_from: config.mail_from.clone(),
             mail_to: config.mail_to.clone(),
             starttls: config.starttls,
+            retry_max_attempts: config.retry_max_attempts,
+            retry_base_seconds: config.retry_base_seconds,
             events: config.events.clone(),
             enabled: config.enabled,
         }
@@ -303,14 +311,16 @@ impl NotificationManager {
                 }
                 Err(error) => {
                     let next_attempts = attempts + 1;
-                    let status = if next_attempts >= 5 {
+                    let max_attempts = channel.retry_max_attempts.unwrap_or(5).clamp(1, 20);
+                    let status = if next_attempts >= max_attempts as i64 {
                         "failed"
                     } else {
                         "pending"
                     };
-                    let delay = self
+                    let base = channel
                         .retry_base_seconds
-                        .saturating_mul(1u64 << attempts.clamp(0, 5) as u32);
+                        .unwrap_or(self.retry_base_seconds);
+                    let delay = base.saturating_mul(1u64 << attempts.clamp(0, 8) as u32);
                     let next = chrono::Utc::now() + chrono::Duration::seconds(delay as i64);
                     self.db
                         .save_delivery(
