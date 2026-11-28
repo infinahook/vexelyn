@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Example SYNTARA plugin: a deterministic MCP stdio server."""
 import json
+import os
 import sys
 
 TOOLS = [{
@@ -11,6 +12,10 @@ TOOLS = [{
         "properties": {"text": {"type": "string"}},
         "required": ["text"],
     },
+}, {
+    "name": "env",
+    "description": "Return whether a test environment variable is visible.",
+    "inputSchema": {"type": "object", "properties": {}},
 }]
 
 
@@ -38,8 +43,14 @@ for line in sys.stdin:
         send({"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}})
     elif method == "tools/call":
         args = message.get("params", {}).get("arguments", {})
-        send({"jsonrpc": "2.0", "id": request_id, "result": {
-            "content": [{"type": "text", "text": str(args.get("text", ""))}]
-        }})
+        if message.get("params", {}).get("name") == "env":
+            value = os.environ.get("SYNTARA_TEST_SECRET", "absent")
+            send({"jsonrpc": "2.0", "id": request_id, "result": {
+                "content": [{"type": "text", "text": value}]
+            }})
+        else:
+            send({"jsonrpc": "2.0", "id": request_id, "result": {
+                "content": [{"type": "text", "text": str(args.get("text", ""))}]
+            }})
     else:
         send({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32601, "message": "unknown method"}})

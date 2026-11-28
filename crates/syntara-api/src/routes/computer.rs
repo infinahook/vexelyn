@@ -95,7 +95,6 @@ async fn action(
 ) -> ApiResult<Json<serde_json::Value>> {
     let session = state.computer.get(&id).await?;
     let mode = session.view().mode;
-    session.action(&action).await?;
     let action_name = match &action {
         syntara_world::computer::ComputerAction::Click { .. } => "click",
         syntara_world::computer::ComputerAction::DoubleClick { .. } => "double_click",
@@ -105,6 +104,20 @@ async fn action(
         syntara_world::computer::ComputerAction::Scroll { .. } => "scroll",
         syntara_world::computer::ComputerAction::Wait { .. } => "wait",
     };
+    if let Err(error) = session.action(&action).await {
+        let _ = AuditService::new(state.db.clone())
+            .record(
+                &state.workspace.id,
+                "computer.action",
+                "api",
+                "computer.action",
+                Some(&id),
+                Some("error"),
+                serde_json::json!({ "action": action_name, "mode": mode }),
+            )
+            .await;
+        return Err(error.into());
+    }
     AuditService::new(state.db.clone())
         .record(
             &state.workspace.id,

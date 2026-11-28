@@ -33,8 +33,14 @@ async fn install_enable_start_and_call_example_plugin() {
     assert!(!plugin.enabled);
     let plugin = manager.enable(&plugin.id).await.unwrap();
     assert!(plugin.enabled);
+    unsafe { std::env::set_var("SYNTARA_TEST_SECRET", "must-not-leak") };
     let plugin = manager.start(&plugin.id).await.unwrap();
     assert_eq!(plugin.status, "running");
+    let env = manager
+        .call(&plugin.id, "env", serde_json::json!({}))
+        .await
+        .unwrap();
+    assert_eq!(env["content"][0]["text"], "absent");
     assert!(plugin.tools.iter().any(|tool| tool.name == "echo"));
     let result = manager
         .call(
@@ -46,6 +52,7 @@ async fn install_enable_start_and_call_example_plugin() {
         .unwrap();
     assert_eq!(result["content"][0]["text"], "bonjour plugin");
     manager.uninstall(&plugin.id).await.unwrap();
+    unsafe { std::env::remove_var("SYNTARA_TEST_SECRET") };
     let _ = std::fs::remove_dir_all(data_dir);
 }
 

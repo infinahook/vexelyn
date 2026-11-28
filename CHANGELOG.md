@@ -15,7 +15,10 @@ Base: v0.37.0 (`41787ed`)
 
 ### Reliability / observability
 
-- Non-streaming provider completions retry up to 3 times with short backoff.
+- Non-streaming provider completions retry up to 3 times with short backoff,
+  but only transient errors are retried (auth/404/invalid requests stop).
+- SSH target validation rejects option injection (`-o...`, `@`, `:`, separators).
+- Failed Computer actions are audited with result `error`.
 - Authenticated Prometheus-style `/api/v1/metrics` endpoint.
 - Audit report, architecture, security and validation documents added.
 
@@ -26,7 +29,7 @@ Base: v0.37.0 (`41787ed`)
 
 ### Tests
 
-- 88 tests total: 84 run by default, 4 ignored live tests.
+- 90 tests total: 86 run by default, 4 ignored live tests.
 
 ### Not done in this branch
 

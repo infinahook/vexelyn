@@ -13,10 +13,10 @@ cargo build --workspace --release
 
 - `cargo fmt --check` : OK.
 - `cargo clippy ... -D warnings` : OK.
-- `cargo test --workspace` : **84 tests par défaut**, 4 tests live ignorés
+- `cargo test --workspace` : **86 tests par défaut**, 4 tests live ignorés
   (browser, computer local, container, remote fake-SSH).
-- Total: **88 tests**.
-- Build release: à exécuter après le bump 0.38.0.
+- Total: **90 tests**.
+- `cargo build --workspace --release` : OK.
 
 ## Scénarios couverts
 

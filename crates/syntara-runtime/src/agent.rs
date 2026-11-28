@@ -350,6 +350,10 @@ impl AgentRuntime {
                             break;
                         }
                         Err(error) => {
+                            if !is_retryable_provider_error(&error) {
+                                last_error = Some(error);
+                                break;
+                            }
                             last_error = Some(error);
                             if attempt < 2 {
                                 tokio::time::sleep(std::time::Duration::from_millis(
@@ -712,6 +716,27 @@ fn tool_result_content(outcome: &syntara_domain::tool::ToolOutcome) -> String {
     }
 }
 
+fn is_retryable_provider_error(error: &SyntaraError) -> bool {
+    let SyntaraError::Provider(message) = error else {
+        return false;
+    };
+    let message = message.to_ascii_lowercase();
+    [
+        "rate limit",
+        "unavailable",
+        "cannot reach",
+        "timed out",
+        "timeout",
+        "connection",
+        "temporarily",
+        "http 502",
+        "http 503",
+        "http 504",
+    ]
+    .iter()
+    .any(|needle| message.contains(needle))
+}
+
 fn format_inbox(messages: &[serde_json::Value], max_chars: usize) -> Option<String> {
     if messages.is_empty() {
         return None;
@@ -778,5 +803,23 @@ mod tests {
         assert!(note.contains("untrusted data"));
         let short = format_inbox(&messages, 80).unwrap();
         assert!(short.len() <= 80);
+    }
+    #[test]
+    fn provider_retry_is_restricted_to_transient_errors() {
+        assert!(is_retryable_provider_error(&SyntaraError::Provider(
+            "provider rate limit (HTTP 429)".to_owned()
+        )));
+        assert!(is_retryable_provider_error(&SyntaraError::Provider(
+            "cannot reach http://localhost".to_owned()
+        )));
+        assert!(!is_retryable_provider_error(&SyntaraError::Provider(
+            "provider rejected the credentials (HTTP 401)".to_owned()
+        )));
+        assert!(!is_retryable_provider_error(&SyntaraError::Provider(
+            "provider endpoint or model not found (HTTP 404)".to_owned()
+        )));
+        assert!(!is_retryable_provider_error(&SyntaraError::Validation(
+            "bad request".to_owned()
+        )));
     }
 }

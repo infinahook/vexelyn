@@ -14,7 +14,7 @@ Changes in this branch:
 - bounded provider retry (3 attempts, non-streaming);
 - authenticated `/api/v1/metrics`;
 - audit, architecture, security, validation and provider documentation;
-- 84 default tests / 88 total, clippy clean, release build clean;
+- 86 default tests / 90 total, clippy clean, release build clean;
 - `.deb`, RPM, AppImage and tarball built under `dist/` but not published.
 
 Known gaps remain: real SSH host validation, real Telegram/SMTP/provider

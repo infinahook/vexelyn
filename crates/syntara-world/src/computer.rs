@@ -60,6 +60,24 @@ struct RemoteSession {
     pids: Vec<u32>,
 }
 
+fn validate_remote_target(host: &str, user: &str) -> Result<()> {
+    let valid_host = !host.is_empty()
+        && !host.starts_with('-')
+        && !host.contains(char::is_whitespace)
+        && !host.contains(['/', ':', '@', '\\']);
+    let valid_user = !user.is_empty()
+        && !user.starts_with('-')
+        && !user.contains(char::is_whitespace)
+        && !user.contains(['@', ':', '/', '\\']);
+    if valid_host && valid_user {
+        Ok(())
+    } else {
+        Err(SyntaraError::Validation(
+            "invalid remote host or user; use a plain hostname and account name".to_owned(),
+        ))
+    }
+}
+
 async fn remote_ssh(remote: &RemoteSession, script: &str) -> Result<std::process::Output> {
     Command::new("ssh")
         .arg("-o")
@@ -519,17 +537,7 @@ impl ComputerManager {
                 "remote computer mode requires ssh on PATH".to_owned(),
             ));
         }
-        if host.is_empty()
-            || user.is_empty()
-            || host.starts_with('-')
-            || host.contains(char::is_whitespace)
-            || user.contains(char::is_whitespace)
-            || user.contains('@')
-        {
-            return Err(SyntaraError::Validation(
-                "invalid remote host or user".to_owned(),
-            ));
-        }
+        validate_remote_target(&host, &user)?;
         let initial_url = match initial_url {
             Some(url) => Some(crate::browser::validate_url(url)?.to_string()),
             None => None,
@@ -1203,5 +1211,15 @@ mod tests {
         }
         let _ = std::fs::remove_dir_all(dir);
         let _ = std::fs::remove_dir_all(bin);
+    }
+    #[test]
+    fn remote_target_rejects_option_injection() {
+        assert!(validate_remote_target("example.lan", "alice").is_ok());
+        assert!(validate_remote_target("-oProxyCommand=evil", "alice").is_err());
+        assert!(validate_remote_target("example.lan", "-oProxyCommand=evil").is_err());
+        assert!(validate_remote_target("user@host", "alice").is_err());
+        assert!(validate_remote_target("host:22", "alice").is_err());
+        assert!(validate_remote_target("host name", "alice").is_err());
+        assert!(validate_remote_target("host", "user@host").is_err());
     }
 }
