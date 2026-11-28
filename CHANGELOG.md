@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Git write certification
+
+### Added
+
+- Functional probe for `tool.git.write` using temporary branch create, add,
+  commit, checkout and restore through real git tools.
 ## [Unreleased] — Real Git tools
 
 ### Added

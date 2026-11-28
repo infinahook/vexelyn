@@ -405,6 +405,7 @@ async fn functional_probe(
         "tool.terminal.exec" => probe_real_terminal(tool, registry).await,
         "tool.network.access" => probe_real_http(tool, registry).await,
         "tool.git.read" => probe_real_git(tool, registry).await,
+        "tool.git.write" => probe_real_git_write(registry).await,
         _ => return None,
     };
     Some(result)
@@ -520,6 +521,88 @@ async fn probe_real_terminal(
             Err("shell interpreter was not refused".to_owned())
         }
     }
+}
+
+async fn invoke_git_tool(
+    registry: &ToolRegistry,
+    name: &str,
+    arguments: serde_json::Value,
+) -> std::result::Result<(), String> {
+    let Some(tool) = registry.get(name) else {
+        return Err(format!("tool {name} is not registered"));
+    };
+    match tool.invoke(arguments).await {
+        Ok(syntara_domain::tool::ToolOutcome::Success { .. }) => Ok(()),
+        Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+async fn probe_real_git_write(registry: &ToolRegistry) -> std::result::Result<(), String> {
+    let root = registry
+        .allowed_roots()
+        .first()
+        .ok_or_else(|| "no allowed root configured".to_owned())?;
+    let dir = root.join(format!(".vexelyn-git-write-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let cwd = dir.to_string_lossy().to_string();
+    let run = |args: &[&str]| {
+        let mut command = std::process::Command::new("git");
+        command.arg("-C").arg(&dir).args(args);
+        command.status()
+    };
+    if !run(&["init", "-q"])
+        .map_err(|error| error.to_string())?
+        .success()
+        || !run(&["config", "user.email", "probe@vexelyn.invalid"])
+            .map_err(|error| error.to_string())?
+            .success()
+        || !run(&["config", "user.name", "VEXELYN Probe"])
+            .map_err(|error| error.to_string())?
+            .success()
+    {
+        let _ = std::fs::remove_dir_all(&dir);
+        return Err("cannot initialize temporary git repository".to_owned());
+    }
+    let file = dir.join("probe.txt");
+    std::fs::write(&file, "probe").map_err(|error| error.to_string())?;
+    let result: std::result::Result<(), String> = async {
+        invoke_git_tool(
+            registry,
+            "git.add",
+            serde_json::json!({"paths": [file.to_string_lossy()], "cwd": cwd}),
+        )
+        .await?;
+        invoke_git_tool(
+            registry,
+            "git.commit",
+            serde_json::json!({"message": "probe", "cwd": cwd}),
+        )
+        .await?;
+        invoke_git_tool(
+            registry,
+            "git.branch.create",
+            serde_json::json!({"name": "vexelyn-probe", "cwd": cwd}),
+        )
+        .await?;
+        invoke_git_tool(
+            registry,
+            "git.checkout",
+            serde_json::json!({"name": "vexelyn-probe", "cwd": cwd}),
+        )
+        .await?;
+        std::fs::write(&file, "changed").map_err(|error| error.to_string())?;
+        invoke_git_tool(
+            registry,
+            "git.restore",
+            serde_json::json!({"paths": [file.to_string_lossy()], "cwd": cwd}),
+        )
+        .await?;
+        Ok(())
+    }
+    .await;
+    let _ = std::fs::remove_dir_all(&dir);
+    result
 }
 
 async fn probe_real_git(

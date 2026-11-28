@@ -108,8 +108,8 @@ The handler rejects agents outside the active workspace.
 - filesystem/terminal/HTTP probes still execute standalone OS operations rather
   than the real `ToolExecutor` tool handlers;
 - no symlink/traversal test on the actual filesystem tool;
-- Git read capabilities are now backed by real `git.*` tools and a temporary
-  repository probe; Git write tools exist but are not yet functionally probed;
+- Git read and write capabilities are backed by real `git.*` tools and
+  temporary repository probes (branch create, add, commit, checkout, restore);
 - MCP/connector functional verifiers are absent;
 - PolicyEngine/approval results are enforced by ToolExecutor and are not yet
   embedded in the resolver decision;
@@ -176,4 +176,4 @@ Registered real tools: `git.status`, `git.diff`, `git.log`, `git.branch.list`,
 `git.branch.create`, `git.add`, `git.commit`, `git.checkout`, `git.restore`.
 They invoke the `git` binary with separated arguments under the allowed root,
 bounded output and a 15s timeout. `tool.git.read` is probed in a temporary git
-repository. Write tools are registered but not yet probed.
+repository. Write tools are now probed in a temporary repository.

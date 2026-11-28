@@ -2495,7 +2495,7 @@ async fn ecosystem_terminal_capability_uses_real_tool_probe() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{verified}");
-    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["verified"], true, "{verified}");
     assert_eq!(verified["decision"]["verification_state"], "verified");
     assert_eq!(verified["decision"]["reason"], "functional probe succeeded");
 }
@@ -2543,7 +2543,7 @@ async fn ecosystem_http_capability_uses_real_http_tool() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{verified}");
-    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["verified"], true, "{verified}");
     assert_eq!(verified["decision"]["reason"], "functional probe succeeded");
 }
 
@@ -2850,5 +2850,40 @@ async fn git_capability_uses_real_git_tool() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{verified}");
-    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["verified"], true, "{verified}");
+}
+
+#[tokio::test]
+async fn git_write_capability_uses_real_git_tools() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let id = "com.example.git-write-probe";
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "Git Write Probe", "version": "1.0.0",
+            "type": "tool", "capabilities": ["tool.git.write"], "permissions": ["git.write"]
+        })),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.git.write/verify"),
+        Some(serde_json::json!({"tool": "git.add"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["decision"]["verified"], true, "{verified}");
 }
