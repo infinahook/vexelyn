@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** VEXELYN  
-**Version:** 0.39.10  
+**Version:** 0.40.0  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -24,10 +24,15 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Approvals + fingerprint | TESTED | domain + store lifecycle; API endpoints |
 | Vault encryption | TESTED | Argon2id + XChaCha20 round-trip, ciphertext check |
 | Audit hash chain | TESTED | tamper detection test |
-| Missions/planner/executor | INTEGRATED/TESTED | validated DAG, bounded parallel ready batches, approval pause; mock-provider parallel mission completed in 970 ms for three 0.9 s tasks |
-| Workflow DAG engine | TESTED/INTEGRATED | API test runs a real workflow |
-| Workflow Studio canvas | INTEGRATED | visual editor in Studio, save/run |
-| Scheduler | TESTED | cron/interval/once unit tests |
+| Missions/planner/executor | INTEGRATED/TESTED | validated DAG, bounded batches, task provenance, budgets, approval pause/resume, ledger verification, fail-closed recovery |
+| Mission crash recovery | TESTED | interrupted execution becomes `uncertain`; automatic replay is refused |
+| Chat → Mission | INTEGRATED/TESTED | Studio mode creates and plans a mission |
+| Agent delegation | INTEGRATED/TESTED | supervisor delegates to a worker with a separate execution |
+| Workflow approval/scheduler | INTEGRATED/TESTED | agent node, approval resume and a due schedule firing a workflow |
+| Memory workspace isolation | TESTED | FTS and fallback queries filter by workspace |
+| Workflow DAG engine | TESTED/INTEGRATED | agent node, approval pause/resume and scheduler tests |
+| Workflow Studio canvas | INTEGRATED | visual editor in Studio, save/run; mission graph CDP test |
+| Scheduler | TESTED | cron/interval/once unit tests + workflow fire test |
 | Memory + FTS5 | TESTED | search test |
 | Knowledge ingestion + FTS5 | INTEGRATED | API endpoints |
 | SSE events | INTEGRATED | server stream + Studio listener |
@@ -61,7 +66,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
 | Notifications | Local center + channels, queue, per-channel retry, bulk replay, archive/dead-letter |
 
-## Not available in v0.38.0
+## Not available in v0.40.0
 
 - Computer remote SSH requires passwordless SSH, known_hosts and remote Xvfb/Openbox/Chromium/xdotool/ImageMagick; container is bubblewrap Chromium, not a full VM.
 - Persistent browser/computer profiles and per-agent ownership.
@@ -86,7 +91,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 139 tests (135 run by default, 4 live browser/computer/container/remote tests ignored in CI).
+last run. Current suite: 175 tests (171 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 

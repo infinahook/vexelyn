@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.40.0] — 2026-11-28
+
+Autonomous orchestration base: the existing engines now execute through one
+runtime and one evidence path.
+
+### Added
+
+- Mission task provenance: required capabilities, selected model, permissions
+  and accumulated budget.
+- Mission result verification against the persisted execution ledger
+  (`verified`, `unverified`, `failed`).
+- Fail-closed crash recovery endpoint and Studio action: interrupted executions
+  become `uncertain` and are never replayed automatically.
+- Chat → Mission handoff from the Studio composer.
+- Agent-to-agent delegation proof with independent worker execution.
+- Workflow agent nodes, workflow approval pause/resume and scheduler workflow
+  proof.
+- Studio mission graph and browser approval tests through Chromium CDP.
+- Integration audit at `docs/architecture/INTEGRATION_AUDIT.md`.
+
+### Fixed
+
+- Memory search now requires and filters by workspace, including FTS retrieval.
+- `ActionRequest.risk` uses the registered tool risk instead of a placeholder.
+- Agent delegation is bounded to four concurrent worker executions.
+
+### Security
+
+- Sensitive workflow actions produce no side effect before approval.
+- Approval fingerprints remain single-use and parameter-bound.
+- Cross-workspace memory contamination is covered by a regression test.
+
+### Validation
+
+- 171 tests passed, 4 live tests ignored, 0 failed.
+- `cargo fmt --all --check`, clippy with `-D warnings`, workspace tests and
+  release build pass.
+
 ## [Unreleased] — DeepSeek web search
 
 ### Changed
