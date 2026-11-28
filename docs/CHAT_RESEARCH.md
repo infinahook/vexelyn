@@ -53,6 +53,13 @@ sources, report contradictions and cite only consulted URLs. The execution state
 (including this tool's sources) is exposed through `GET /research/{id}` and the
 Studio research panel.
 
+## Python sandbox
+
+`data.python` runs a bounded script in bubblewrap: all namespaces unshared, no
+network, read-only `/usr`/`/lib`, a private `/tmp`, and only the script directory
+bound writable. `prlimit` caps CPU and address space; the host process also has
+a hard timeout. The tool is `execute` risk and is not a general host shell.
+
 ## Deterministic calculation
 
 `math.calculate` evaluates arithmetic, powers and basic functions without a

@@ -581,6 +581,10 @@ pub fn native_registry(
         idempotent: false,
     }));
     registry.register(Arc::new(MathTool));
+    registry.register(Arc::new(PythonTool {
+        max_bytes: config.max_read_bytes,
+        timeout: config.shell_timeout,
+    }));
     registry.register(Arc::new(CsvSummaryTool {
         roots: config.allowed_roots.clone().into(),
         max_bytes: config.max_read_bytes,
@@ -1190,6 +1194,170 @@ impl Tool for ShellTool {
             started,
             truncated,
         ))
+    }
+}
+
+pub struct PythonTool {
+    max_bytes: usize,
+    timeout: Duration,
+}
+
+#[async_trait]
+impl Tool for PythonTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-data-python"))
+    }
+    fn name(&self) -> &str {
+        "data.python"
+    }
+    fn description(&self) -> &str {
+        "Run a Python analysis script in a bubblewrap sandbox with no network and a temporary filesystem."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "code": {"type": "string"},
+                "timeout_seconds": {"type": "integer"},
+            }),
+            vec!["code"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Execute
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let code = match absolute_arg(&arguments, "code") {
+            Ok(code) => code,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        if code.len() > 200_000 {
+            return Ok(tool_failure("script is too large", false, started));
+        }
+        let timeout = Duration::from_secs(
+            arguments
+                .get("timeout_seconds")
+                .and_then(|value| value.as_u64())
+                .unwrap_or(5)
+                .clamp(1, 10),
+        )
+        .min(self.timeout);
+        if std::process::Command::new("bwrap")
+            .arg("--version")
+            .output()
+            .is_err()
+        {
+            return Ok(tool_failure(
+                "sandbox unavailable: bubblewrap is not installed",
+                false,
+                started,
+            ));
+        }
+        let dir = std::env::temp_dir().join(format!("syntara-python-{}", uuid::Uuid::now_v7()));
+        if let Err(error) = std::fs::create_dir_all(&dir) {
+            return Ok(tool_failure(
+                format!("cannot create sandbox: {error}"),
+                false,
+                started,
+            ));
+        }
+        let script = dir.join("script.py");
+        if let Err(error) = std::fs::write(&script, &code) {
+            let _ = std::fs::remove_dir_all(&dir);
+            return Ok(tool_failure(
+                format!("cannot write script: {error}"),
+                false,
+                started,
+            ));
+        }
+        let mut command = tokio::process::Command::new("bwrap");
+        command
+            .arg("--die-with-parent")
+            .arg("--new-session")
+            .arg("--unshare-all")
+            .arg("--clearenv")
+            .arg("--ro-bind")
+            .arg("/usr")
+            .arg("/usr")
+            .arg("--ro-bind")
+            .arg("/lib")
+            .arg("/lib");
+        if std::path::Path::new("/lib64").exists() {
+            command.arg("--ro-bind").arg("/lib64").arg("/lib64");
+        }
+        if std::path::Path::new("/etc/ld.so.cache").exists() {
+            command
+                .arg("--ro-bind")
+                .arg("/etc/ld.so.cache")
+                .arg("/etc/ld.so.cache");
+        }
+        command
+            .arg("--proc")
+            .arg("/proc")
+            .arg("--dev")
+            .arg("/dev")
+            .arg("--tmpfs")
+            .arg("/tmp")
+            .arg("--bind")
+            .arg(&dir)
+            .arg("/work")
+            .arg("--chdir")
+            .arg("/work")
+            .arg("--setenv")
+            .arg("PATH")
+            .arg("/usr/bin:/bin")
+            .arg("--setenv")
+            .arg("PYTHONNOUSERSITE")
+            .arg("1")
+            .arg("/usr/bin/prlimit")
+            .arg("--as=536870912")
+            .arg("--cpu=5")
+            .arg("--")
+            .arg("/usr/bin/python3")
+            .arg("/work/script.py")
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped());
+        let output = match tokio::time::timeout(timeout, command.output()).await {
+            Ok(Ok(output)) => output,
+            Ok(Err(error)) => {
+                let _ = std::fs::remove_dir_all(&dir);
+                return Ok(tool_failure(
+                    format!("sandbox failed: {error}"),
+                    false,
+                    started,
+                ));
+            }
+            Err(_) => {
+                let _ = std::fs::remove_dir_all(&dir);
+                return Ok(tool_failure("sandbox timed out", true, started));
+            }
+        };
+        let _ = std::fs::remove_dir_all(&dir);
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let mut text = stdout.to_string();
+        if !stderr.trim().is_empty() {
+            text.push_str("\n[stderr]\n");
+            text.push_str(&stderr);
+        }
+        let text = text.chars().take(self.max_bytes).collect::<String>();
+        if output.status.success() {
+            Ok(tool_success(
+                serde_json::json!({"exit_code": output.status.code(), "output": text}),
+                started,
+                false,
+            ))
+        } else {
+            Ok(tool_failure(
+                format!("Python exited with {:?}: {}", output.status.code(), text),
+                false,
+                started,
+            ))
+        }
     }
 }
 
@@ -3275,5 +3443,35 @@ mod tests {
             other => panic!("research failed: {other:?}"),
         }
         let _ = std::fs::remove_file(db_path);
+    }
+
+    #[tokio::test]
+    async fn python_sandbox_runs_isolated_code() {
+        if std::process::Command::new("bwrap")
+            .arg("--version")
+            .output()
+            .is_err()
+        {
+            return;
+        }
+        let tool = PythonTool {
+            max_bytes: 100_000,
+            timeout: Duration::from_secs(10),
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"code": "print(2 + 2)"}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                assert!(output["output"].as_str().unwrap().contains('4'))
+            }
+            other => panic!("python failed: {other:?}"),
+        }
+        let denied = tool
+            .invoke(serde_json::json!({"code": "print(open('/etc/passwd').read())"}))
+            .await
+            .unwrap();
+        assert!(matches!(denied, ToolOutcome::Failure { .. }));
     }
 }
