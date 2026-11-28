@@ -46,7 +46,7 @@ Reused foundations:
 | Folder RAG + `path:line` citations | OPERATIONAL | `documents.search` tests |
 | Data tools / Python sandbox | OPERATIONAL | Math, CSV, sandbox tests |
 | Media adapters | PARTIAL | Real adapters exist; external provider required |
-| Agent delegation | PARTIAL | `agent.delegate` added; concurrency guard added; nested E2E absent |
+| Agent delegation | OPERATIONAL (new proof) | `chat_agent_delegates_to_another_agent`; concurrency bounded |
 | Mission planner + task DAG | OPERATIONAL (new proof) | `mission_planner_executes_dependency_graph_end_to_end` |
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
 | Task budget accounting | OPERATIONAL (new) | Completed task usage is persisted and summed into the report |

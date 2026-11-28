@@ -4954,3 +4954,163 @@ async fn central_scenario_web_change_approval_and_verification() {
         3
     );
 }
+
+#[tokio::test]
+async fn chat_agent_delegates_to_another_agent() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("You are Worker") {
+                r#"{"choices":[{"message":{"content":"worker result"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"supervisor final"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                let worker_id = body
+                    .split("worker id: ")
+                    .nth(1)
+                    .and_then(|rest| rest.get(..36))
+                    .unwrap_or_default();
+                let arguments =
+                    serde_json::json!({"agent_id": worker_id, "prompt": "child task"}).to_string();
+                format!(
+                    r#"{{"choices":[{{"message":{{"content":"","tool_calls":[{{"id":"call-1","type":"function","function":{{"name":"agent__delegate","arguments":{}}}}}]}},"finish_reason":"tool_calls"}}],"usage":{{"prompt_tokens":4,"completion_tokens":2}}}}"#,
+                    serde_json::to_string(&arguments).unwrap()
+                )
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-test-delegation"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Allow delegation".to_owned(),
+            description: "test".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::Allow,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["agent.delegate".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Delegation HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, worker) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let worker_id = worker["id"].as_str().unwrap().to_owned();
+    let (_, supervisor) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Supervisor", "role": "supervisor", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["agent.delegate"],
+            "instructions": format!("worker id: {worker_id}")
+        })),
+        true,
+    )
+    .await;
+    let supervisor_id = supervisor["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{supervisor_id}/run"),
+        Some(serde_json::json!({"prompt": "delegate this"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["status"], "completed", "{result}");
+    assert_eq!(result["content"], "supervisor final");
+    let executions = state.db.list_executions(100).await.unwrap();
+    let worker_runs = executions
+        .iter()
+        .filter(|execution| {
+            execution.get("agent_id").and_then(|value| value.as_str()) == Some(worker_id.as_str())
+        })
+        .count();
+    assert_eq!(worker_runs, 1, "delegated worker execution missing");
+    let supervisor_runs = executions
+        .iter()
+        .filter(|execution| {
+            execution.get("agent_id").and_then(|value| value.as_str())
+                == Some(supervisor_id.as_str())
+        })
+        .count();
+    assert_eq!(supervisor_runs, 1);
+}
