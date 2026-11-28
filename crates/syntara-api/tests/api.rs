@@ -1408,3 +1408,98 @@ async fn profile_parameters_reach_the_http_provider_payload() {
     assert!((override_payload["presence_penalty"].as_f64().unwrap() - 0.25).abs() < 0.0001);
     assert_eq!(override_payload["reasoning_effort"], "low");
 }
+
+#[tokio::test]
+async fn ecosystem_extension_lifecycle_and_capabilities() {
+    let state = test_state().await;
+    let manifest = serde_json::json!({
+        "manifest_version": "1",
+        "id": "com.example.research",
+        "name": "Research",
+        "version": "1.0.0",
+        "type": "agent",
+        "compatibility": {"syntara_min": "0.1.0"},
+        "capabilities": ["agent.execution", "research.web"],
+        "permissions": ["network.search"],
+        "dependencies": []
+    });
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest.clone()),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    let (status, validated) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.research/validate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{validated}");
+    assert_eq!(validated["status"], "validated");
+    let (status, active) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.research/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{active}");
+    assert_eq!(active["status"], "active");
+    let (_, capabilities) =
+        request(&state, "GET", "/api/v1/ecosystem/capabilities", None, true).await;
+    assert!(capabilities["capabilities"]["agent.execution"].is_array());
+    let providers = &capabilities["capabilities"]["agent.execution"];
+    assert_eq!(providers[0]["verified"], false);
+}
+
+#[tokio::test]
+async fn ecosystem_rejects_missing_dependency_and_invalid_manifest() {
+    let state = test_state().await;
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({"id": "x", "name": "bad", "version": "1", "type": "agent"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": "com.example.dependent", "name": "Dependent",
+            "version": "1.0.0", "type": "tool",
+            "dependencies": [{"id": "com.example.missing", "required": true}]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.dependent/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}

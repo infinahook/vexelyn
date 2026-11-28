@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased] — Ecosystem Foundation Tranche A
+
+### Added
+
+- Typed extension manifest/record/status contracts and validation.
+- SQLite `ecosystem_extensions` and `ecosystem_capabilities` registry.
+- API register/list/get/validate/activate/disable/delete and capability lookup.
+- Dependency presence/version/cycle checks; workspace isolation.
+- Two API lifecycle tests.
+
+### Not delivered
+
+- Granted permissions/PolicyEngine integration.
+- Runtime adapters (AgentRuntime, ModelRouter, tools, MCP, connectors).
+- Studio Ecosystem UI, CLI, package signing/install execution.
+- Capability verification.
 ## [Unreleased] — Runtime fallback (partial)
 
 ### Added

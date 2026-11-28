@@ -574,6 +574,101 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_extension(
+        &self,
+        record: &syntara_domain::ecosystem::ExtensionRecord,
+    ) -> Result<()> {
+        let mut tx = self.pool.begin().await.map_err(db_err)?;
+        sqlx::query(
+            "INSERT INTO ecosystem_extensions (id, workspace_id, name, kind, version, status, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(workspace_id, id) DO UPDATE SET name=excluded.name, kind=excluded.kind,
+             version=excluded.version, status=excluded.status, data=excluded.data, updated_at=excluded.updated_at",
+        )
+        .bind(&record.manifest.id)
+        .bind(&record.workspace_id)
+        .bind(&record.manifest.name)
+        .bind(format!("{:?}", record.manifest.kind).to_lowercase())
+        .bind(&record.manifest.version)
+        .bind(format!("{:?}", record.status).to_lowercase())
+        .bind(serde_json::to_string(record)?)
+        .bind(time(record.created_at))
+        .bind(time(record.updated_at))
+        .execute(&mut *tx).await.map_err(db_err)?;
+        sqlx::query(
+            "DELETE FROM ecosystem_capabilities WHERE workspace_id = ? AND extension_id = ?",
+        )
+        .bind(&record.workspace_id)
+        .bind(&record.manifest.id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        for capability in &record.manifest.capabilities {
+            sqlx::query("INSERT OR IGNORE INTO ecosystem_capabilities (workspace_id, extension_id, capability, verified) VALUES (?, ?, ?, 0)")
+                .bind(&record.workspace_id).bind(&record.manifest.id).bind(capability).execute(&mut *tx).await.map_err(db_err)?;
+        }
+        tx.commit().await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_extension(
+        &self,
+        workspace_id: &str,
+        id: &str,
+    ) -> Result<syntara_domain::ecosystem::ExtensionRecord> {
+        let row: Option<(String,)> = sqlx::query_as(
+            "SELECT data FROM ecosystem_extensions WHERE workspace_id = ? AND id = ?",
+        )
+        .bind(workspace_id)
+        .bind(id)
+        .fetch_optional(&self.pool)
+        .await
+        .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("extension {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid extension row: {error}")))
+    }
+
+    pub async fn list_extensions(
+        &self,
+        workspace_id: &str,
+    ) -> Result<Vec<syntara_domain::ecosystem::ExtensionRecord>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM ecosystem_extensions WHERE workspace_id = ? ORDER BY name ASC",
+        )
+        .bind(workspace_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data).map_err(|error| {
+                    SyntaraError::Storage(format!("invalid extension row: {error}"))
+                })
+            })
+            .collect()
+    }
+
+    pub async fn delete_extension(&self, workspace_id: &str, id: &str) -> Result<()> {
+        let mut tx = self.pool.begin().await.map_err(db_err)?;
+        sqlx::query(
+            "DELETE FROM ecosystem_capabilities WHERE workspace_id = ? AND extension_id = ?",
+        )
+        .bind(workspace_id)
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        sqlx::query("DELETE FROM ecosystem_extensions WHERE workspace_id = ? AND id = ?")
+            .bind(workspace_id)
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn save_model_profile(
         &self,
         profile: &syntara_domain::agent::ModelProfile,

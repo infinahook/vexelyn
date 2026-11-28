@@ -4,6 +4,7 @@ pub mod browser;
 pub mod computer;
 pub mod connectors;
 pub mod core;
+pub mod ecosystem;
 pub mod files;
 pub mod knowledge;
 pub mod marketplace;
@@ -35,6 +36,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(profiles::router())
         .merge(notifications::router())
         .merge(marketplace::router())
+        .merge(ecosystem::router())
         .merge(files::router())
         .merge(agents::router())
         .merge(browser::router())

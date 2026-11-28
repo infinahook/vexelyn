@@ -8,6 +8,7 @@ pub mod computer;
 pub mod config;
 pub mod contracts;
 pub mod conversation;
+pub mod ecosystem;
 pub mod error;
 pub mod events;
 pub mod ids;
