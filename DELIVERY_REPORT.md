@@ -1,5 +1,28 @@
 # SYNTARA — Delivery Report
 
+## v0.38.0 production-hardening branch (unreleased)
+
+Branch: `feat/v0.38-production-hardening`  
+Base: v0.37.0 (`41787ed`)  
+Status: validated locally, **not pushed and not released**.
+
+Changes in this branch:
+
+- plugin sandbox `--clearenv` and `--cap-drop ALL`;
+- remote SSH `StrictHostKeyChecking=yes` (unknown hosts fail);
+- Computer API action audit events without logging typed text/coordinates;
+- bounded provider retry (3 attempts, non-streaming);
+- authenticated `/api/v1/metrics`;
+- audit, architecture, security, validation and provider documentation;
+- 84 default tests / 88 total, clippy clean, release build clean;
+- `.deb`, RPM, AppImage and tarball built under `dist/` but not published.
+
+Known gaps remain: real SSH host validation, real Telegram/SMTP/provider
+validation, seccomp/VM plugin isolation, automatic mission rollback, public
+marketplace index, native desktop UI, macOS/Windows packages, Studio E2E tests.
+
+---
+
 Date: 2026-11-28
 Version: 0.37.0
 Repository: https://github.com/arbigenix/syntara

@@ -23,6 +23,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/events/stream", get(stream))
         .route("/usage", get(usage))
         .route("/resources", get(resources))
+        .route("/metrics", get(metrics))
         .route("/notifications", get(notifications))
         .route("/notifications/{id}/read", post(read_notification))
         .route("/openapi.json", get(openapi))
@@ -188,6 +189,20 @@ async fn usage(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json:
 async fn resources(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
     let snapshot = state.db.latest_resource_snapshot().await?;
     Ok(Json(serde_json::json!({ "resources": snapshot })))
+}
+
+async fn metrics(State(state): State<Arc<AppState>>) -> ApiResult<String> {
+    let counts = state.db.dashboard_counts().await?;
+    let approvals = state.approvals.pending().await?.len();
+    let body = format!(
+        "# TYPE syntara_uptime_seconds gauge\nsyntara_uptime_seconds {}\n# TYPE syntara_agents_total gauge\nsyntara_agents_total {}\n# TYPE syntara_missions_active gauge\nsyntara_missions_active {}\n# TYPE syntara_missions_completed gauge\nsyntara_missions_completed {}\n# TYPE syntara_approvals_pending gauge\nsyntara_approvals_pending {}\n",
+        state.started_at.elapsed().as_secs(),
+        counts.agents,
+        counts.missions_active,
+        counts.missions_completed,
+        approvals,
+    );
+    Ok(body)
 }
 
 async fn notifications(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {

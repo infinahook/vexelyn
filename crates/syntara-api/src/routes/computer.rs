@@ -11,6 +11,7 @@ use syntara_world::computer::ComputerAction;
 
 use crate::error::ApiResult;
 use crate::state::AppState;
+use syntara_trust::audit::AuditService;
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
@@ -93,6 +94,27 @@ async fn action(
     Json(action): Json<ComputerAction>,
 ) -> ApiResult<Json<serde_json::Value>> {
     let session = state.computer.get(&id).await?;
+    let mode = session.view().mode;
     session.action(&action).await?;
+    let action_name = match &action {
+        syntara_world::computer::ComputerAction::Click { .. } => "click",
+        syntara_world::computer::ComputerAction::DoubleClick { .. } => "double_click",
+        syntara_world::computer::ComputerAction::Move { .. } => "move",
+        syntara_world::computer::ComputerAction::Type { .. } => "type",
+        syntara_world::computer::ComputerAction::Key { .. } => "key",
+        syntara_world::computer::ComputerAction::Scroll { .. } => "scroll",
+        syntara_world::computer::ComputerAction::Wait { .. } => "wait",
+    };
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "computer.action",
+            "api",
+            "computer.action",
+            Some(&id),
+            Some("allowed"),
+            serde_json::json!({ "action": action_name, "mode": mode }),
+        )
+        .await?;
     Ok(Json(serde_json::json!({ "ok": true })))
 }

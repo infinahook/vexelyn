@@ -65,7 +65,7 @@ async fn remote_ssh(remote: &RemoteSession, script: &str) -> Result<std::process
         .arg("-o")
         .arg("BatchMode=yes")
         .arg("-o")
-        .arg("StrictHostKeyChecking=accept-new")
+        .arg("StrictHostKeyChecking=yes")
         .arg("-o")
         .arg("ConnectTimeout=10")
         .arg("-p")
@@ -1162,7 +1162,10 @@ mod tests {
         let ssh = bin.join("ssh");
         std::fs::write(
             &ssh,
-            "#!/bin/sh\nwhile [ $# -gt 1 ]; do shift; done\nexec sh -c \"$1\"\n",
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {}/args\nwhile [ $# -gt 1 ]; do shift; done\nexec sh -c \"$1\"\n",
+                bin.display()
+            ),
         )
         .unwrap();
         use std::os::unix::fs::PermissionsExt;
@@ -1185,6 +1188,9 @@ mod tests {
         });
         let session = manager.launch(ComputerMode::Remote, None).await.unwrap();
         assert_eq!(session.view().mode, ComputerMode::Remote);
+        let args = std::fs::read_to_string(bin.join("args")).unwrap();
+        assert!(args.contains("StrictHostKeyChecking=yes"));
+        assert!(args.contains("BatchMode=yes"));
         let shot = session.screenshot().await.unwrap();
         assert!(shot.starts_with(b"\x89PNG"));
         session

@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.38.0] — 2026-11-28
+
+Branch: `feat/v0.38-production-hardening`  
+Base: v0.37.0 (`41787ed`)
+
+### Security
+
+- Plugin sandbox now uses `bwrap --clearenv` and `--cap-drop ALL` so host
+  environment variables and capabilities are not inherited.
+- Remote SSH uses `StrictHostKeyChecking=yes`; unknown hosts fail explicitly.
+- Computer API actions write an audit event (`computer.action`) without logging
+  typed text or coordinates.
+
+### Reliability / observability
+
+- Non-streaming provider completions retry up to 3 times with short backoff.
+- Authenticated Prometheus-style `/api/v1/metrics` endpoint.
+- Audit report, architecture, security and validation documents added.
+
+### Documentation
+
+- `docs/V038_AUDIT.md`, `docs/V038_ARCHITECTURE.md`,
+  `docs/V038_SECURITY.md`, `docs/V038_VALIDATION.md`, `docs/PROVIDERS.md`.
+
+### Tests
+
+- 88 tests total: 84 run by default, 4 ignored live tests.
+
+### Not done in this branch
+
+- Full Studio E2E browser tests.
+- Real SSH host, real Telegram/SMTP, real provider validation.
+- seccomp/VM isolation for plugins.
+- Automatic mission rollback and public marketplace index.
+- Native desktop UI and macOS/Windows packages.
 ## [0.37.0] — 2026-11-28
 
 ### Added

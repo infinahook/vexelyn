@@ -1,8 +1,8 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.37.0  
-**Date:** 2026-11-27  
+**Version:** 0.38.0  
+**Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
 
@@ -61,17 +61,17 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
 | Notifications | Local center + channels, queue, per-channel retry, bulk replay, archive/dead-letter |
 
-## Not available in v0.4.0
+## Not available in v0.38.0
 
-- Computer remote SSH requires passwordless SSH and remote Xvfb/Openbox/Chromium/xdotool/ImageMagick; container is bubblewrap Chromium, not a full VM.
+- Computer remote SSH requires passwordless SSH, known_hosts and remote Xvfb/Openbox/Chromium/xdotool/ImageMagick; container is bubblewrap Chromium, not a full VM.
 - Persistent browser/computer profiles and per-agent ownership.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
 - MCP resources/prompts and mutating MCP tools (server is read-only).
 - Signed marketplace revocation revocation index and expiry.
 - Voice.
-- Bounded parallel mission scheduler and automatic rollback.
-- AppImage/RPM packages and Windows/macOS builds.
+- Automatic rollback of failed mission batches.
+- Windows/macOS builds and native desktop UI.
 
 These are advertised as unavailable in the Studio and in
 `IMPLEMENTATION_MATRIX.md`. No empty module is presented as operational.
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 87 tests (83 run by default, 4 live browser/computer/container/remote tests ignored in CI).
+last run. Current suite: 88 tests (84 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 

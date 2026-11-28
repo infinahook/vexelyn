@@ -341,11 +341,37 @@ impl AgentRuntime {
                     }
                 }
             } else {
-                match route.provider.complete(request).await {
-                    Ok(response) => response,
-                    Err(error) => {
+                let mut last_error = None;
+                let mut response = None;
+                for attempt in 0..3 {
+                    match route.provider.complete(request.clone()).await {
+                        Ok(value) => {
+                            response = Some(value);
+                            break;
+                        }
+                        Err(error) => {
+                            last_error = Some(error);
+                            if attempt < 2 {
+                                tokio::time::sleep(std::time::Duration::from_millis(
+                                    250 * (attempt + 1) as u64,
+                                ))
+                                .await;
+                            }
+                        }
+                    }
+                }
+                match response {
+                    Some(response) => response,
+                    None => {
                         self.router.note_failure(route.provider.id()).await;
-                        return self.fail(state, &error.to_string()).await;
+                        return self
+                            .fail(
+                                state,
+                                &last_error
+                                    .map(|error| error.to_string())
+                                    .unwrap_or_else(|| "provider failed".to_owned()),
+                            )
+                            .await;
                     }
                 }
             };

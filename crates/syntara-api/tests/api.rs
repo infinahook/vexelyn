@@ -66,6 +66,28 @@ async fn health_is_public_and_api_requires_auth() {
 }
 
 #[tokio::test]
+async fn metrics_are_authenticated_and_expose_counts() {
+    let state = test_state().await;
+    let (status, _) = request(&state, "GET", "/api/v1/metrics", None, false).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    let response = router(state.clone())
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/metrics")
+                .header(header::AUTHORIZATION, format!("Bearer {}", state.token))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    let text = String::from_utf8_lossy(&body);
+    assert!(text.contains("syntara_uptime_seconds"));
+    assert!(text.contains("syntara_agents_total"));
+}
+
+#[tokio::test]
 async fn agent_and_workflow_vertical_slice() {
     let state = test_state().await;
     let (status, agent) = request(
