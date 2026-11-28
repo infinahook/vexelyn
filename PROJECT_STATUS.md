@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.39.4  
+**Version:** 0.39.5  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session

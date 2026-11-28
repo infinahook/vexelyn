@@ -384,7 +384,7 @@ async function renderAssistant(root) {
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
-            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button></div>
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button>${state.chat.sending && state.chat.executionId ? `<button class="btn danger" onclick="S.stopChat()">Arrêter</button>` : ''}</div>
             <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
           </div>
         </div>
@@ -419,6 +419,13 @@ async function copyMessage(id) {
   if (!message) return;
   try { await navigator.clipboard.writeText(message.content || ''); toast('Message copié.', 'success'); }
   catch { toast('Copie impossible dans ce navigateur.', 'error'); }
+}
+async function stopChat() {
+  if (!state.chat.executionId) return;
+  try {
+    await api(`/executions/${state.chat.executionId}/cancel`, { method: 'POST', body: { reason: 'cancelled by user' } });
+    toast('Annulation demandée.', 'success');
+  } catch (error) { toast(error.message, 'error'); }
 }
 async function editMessage(id) {
   const message = (state.chat.messages || []).find((m) => m.id === id);
@@ -523,6 +530,7 @@ async function sendChat() {
   const prompt = input?.value?.trim();
   if (!prompt || !state.chat.agentId || state.chat.sending) return;
   state.chat.sending = true;
+  state.chat.executionId = crypto.randomUUID();
   state.chat.live = '';
   state.chat.messages.push({ role: 'user', content: prompt, created_at: new Date().toISOString() });
   if (input) input.value = '';
@@ -530,6 +538,7 @@ async function sendChat() {
   scrollChat();
   try {
     const payload = { prompt };
+    if (state.chat.executionId) payload.execution_id = state.chat.executionId;
     if (state.chat.conversationId) payload.conversation_id = state.chat.conversationId;
     if (state.chat.providerId) payload.provider_id = state.chat.providerId;
     if (state.chat.model) payload.model = state.chat.model;
@@ -543,7 +552,7 @@ async function sendChat() {
     if (result.model) state.chat.model = result.model;
     state.chat.live = '';
     state.chat.sending = false;
-    state.chat.executionId = null;
+    if (result.execution_id) state.chat.executionId = result.execution_id;
     if (result.status === 'waiting_approval') {
       toast('Action en attente d’approbation. Consultez le centre d’approbation.', 'error');
       state.chat.messages.push({ role: 'assistant', content: `${result.content || ''}\n\n⏸ Action en attente d’approbation (${result.approval?.action || result.approval?.tool || 'action'}).`, created_at: new Date().toISOString() });

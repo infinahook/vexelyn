@@ -369,6 +369,8 @@ pub struct RunAgentRequest {
     pub attachments: Vec<AttachmentInput>,
     #[serde(default)]
     pub images: Vec<ImageInput>,
+    #[serde(default)]
+    pub execution_id: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -618,6 +620,10 @@ async fn run(
                 .map(|id| ProviderId::from(id.clone())),
             selected_model.clone(),
             images,
+            request
+                .execution_id
+                .as_ref()
+                .map(|id| syntara_domain::ids::ExecutionId::from(id.clone())),
         )
         .await?;
     conversation.message_count += 1;
@@ -1070,6 +1076,7 @@ async fn regenerate_response(
             conversation.provider_id.clone(),
             conversation.model.clone(),
             Vec::new(),
+            None,
         )
         .await?;
     let (status, content, execution_id) = match outcome {

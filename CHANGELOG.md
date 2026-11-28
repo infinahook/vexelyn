@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.39.5] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Client-generated execution IDs passed to the chat run endpoint, available
+  before the provider call returns.
+- Per-execution cancellation flags in `AgentRuntime`; `cancel` marks the exact
+  execution, checks run at loop/stream boundaries, and late responses are not
+  persisted as completed.
+- Functional Studio **Arrêter** button targeting the prepared execution ID.
+- Streaming loop aborts consumption and returns a cancelled outcome.
+
+### Limitations
+
+- Non-streaming provider HTTP requests cannot always be physically aborted;
+  the local task stops consuming and does not persist a late completion.
+- No branch/version model: editing/deleting still removes later messages.
+- Regeneration does not reconstruct multimodal attachments.
+- No browser E2E and no isolated restart test.
+- DOCX/XLSX/PPTX/OCR remain absent.
+- DeepSeek HTTP 401 remains external.
+
+### Tests
+
+- 98 tests total: 94 run by default, 4 ignored live tests.
 ## [0.39.4] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

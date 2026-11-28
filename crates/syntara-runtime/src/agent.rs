@@ -1,7 +1,9 @@
 use chrono::{DateTime, Utc};
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use syntara_domain::agent::Agent;
 use syntara_domain::error::{Result, SyntaraError};
 use syntara_domain::events::{EventEnvelope, EventLevel, kind};
@@ -74,6 +76,7 @@ pub struct AgentRuntime {
     approvals: Arc<ApprovalService>,
     workspace_id: WorkspaceId,
     events: broadcast::Sender<EventEnvelope>,
+    cancellations: Arc<tokio::sync::Mutex<HashMap<ExecutionId, Arc<AtomicBool>>>>,
 }
 
 impl AgentRuntime {
@@ -92,6 +95,7 @@ impl AgentRuntime {
             approvals,
             workspace_id,
             events,
+            cancellations: Arc::new(tokio::sync::Mutex::new(HashMap::new())),
         }
     }
 
@@ -126,6 +130,7 @@ impl AgentRuntime {
             None,
             None,
             Vec::new(),
+            None,
         )
         .await
     }
@@ -141,6 +146,7 @@ impl AgentRuntime {
         provider_id: Option<ProviderId>,
         model: Option<String>,
         images: Vec<syntara_domain::provider::ImagePart>,
+        requested_execution_id: Option<ExecutionId>,
     ) -> Result<AgentRunOutcome> {
         if prompt.trim().is_empty() {
             return Err(SyntaraError::Validation("prompt is empty".to_owned()));
@@ -164,7 +170,11 @@ impl AgentRuntime {
                 agent.name, agent.status
             )));
         }
-        let execution_id = ExecutionId::new();
+        let execution_id = requested_execution_id.unwrap_or_default();
+        {
+            let mut cancellations = self.cancellations.lock().await;
+            cancellations.insert(execution_id.clone(), Arc::new(AtomicBool::new(false)));
+        }
         let mut user_prompt = prompt.to_owned();
         if let Some(note) = self.take_inbox(agent.id.as_str()).await? {
             user_prompt.push('\n');
@@ -209,7 +219,9 @@ impl AgentRuntime {
             .with_agent(agent.id.clone()),
         )
         .await?;
-        self.drive(&agent, state).await
+        let result = self.drive(&agent, state).await;
+        self.cancellations.lock().await.remove(&execution_id);
+        result
     }
 
     pub async fn resume(&self, execution_id: &ExecutionId) -> Result<AgentRunOutcome> {
@@ -257,6 +269,9 @@ impl AgentRuntime {
         state.error = Some(reason.to_owned());
         state.pending = None;
         state.updated_at = Utc::now();
+        if let Some(flag) = self.cancellations.lock().await.get(execution_id) {
+            flag.store(true, Ordering::SeqCst);
+        }
         self.persist(&state).await?;
         Ok(())
     }
@@ -279,6 +294,9 @@ impl AgentRuntime {
     async fn drive(&self, agent: &Agent, mut state: ExecutionState) -> Result<AgentRunOutcome> {
         let tool_definitions = self.tool_definitions(agent);
         loop {
+            if self.is_cancelled(&state.id).await {
+                return self.fail_cancelled(state).await;
+            }
             if let Some(note) = self.take_inbox(agent.id.as_str()).await? {
                 state.messages.push(ChatMessage::user(note));
                 state.updated_at = Utc::now();
@@ -331,6 +349,9 @@ impl AgentRuntime {
                         let mut finish = "stop".to_owned();
                         let mut stream_error = None;
                         while let Some(item) = stream.next().await {
+                            if self.is_cancelled(&state.id).await {
+                                return self.fail_cancelled(state).await;
+                            }
                             match item {
                                 Ok(CompletionStreamEvent::Delta { text }) => {
                                     content.push_str(&text);
@@ -386,6 +407,9 @@ impl AgentRuntime {
                 for attempt in 0..3 {
                     match route.provider.complete(request.clone()).await {
                         Ok(value) => {
+                            if self.is_cancelled(&state.id).await {
+                                return self.fail_cancelled(state).await;
+                            }
                             response = Some(value);
                             break;
                         }
@@ -686,6 +710,25 @@ impl AgentRuntime {
                     .then(Utc::now),
             )
             .await
+    }
+
+    async fn is_cancelled(&self, execution_id: &ExecutionId) -> bool {
+        self.cancellations
+            .lock()
+            .await
+            .get(execution_id)
+            .is_some_and(|flag| flag.load(Ordering::SeqCst))
+    }
+
+    async fn fail_cancelled(&self, mut state: ExecutionState) -> Result<AgentRunOutcome> {
+        state.status = "cancelled".to_owned();
+        state.error = Some("cancelled by user".to_owned());
+        state.updated_at = Utc::now();
+        self.persist(&state).await?;
+        Ok(AgentRunOutcome::Failed {
+            execution_id: state.id,
+            error: "cancelled by user".to_owned(),
+        })
     }
 
     async fn fail(&self, state: ExecutionState, error: &str) -> Result<AgentRunOutcome> {
