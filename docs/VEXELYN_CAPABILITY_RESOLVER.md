@@ -252,3 +252,10 @@ race for the filesystem tools on Linux.
 
 The Studio Capabilities page now also lists discovered MCP tool states/fingerprints
 and connector diagnostics, read from the real APIs.
+
+
+## MCP schema-change detection v1.26
+
+On reconnect, the MCP manager compares tool names and input schemas with the
+last discovery. A change sets `last_error` to require re-verification; no
+capability is auto-certified.

@@ -164,9 +164,21 @@ impl McpManager {
                 return Err(error);
             }
         };
+        let previous = config.tools.clone();
+        let schema_changed = !previous.is_empty()
+            && previous
+                .iter()
+                .map(|tool| (&tool.name, &tool.input_schema))
+                .collect::<Vec<_>>()
+                != tools
+                    .iter()
+                    .map(|tool| (&tool.name, &tool.input_schema))
+                    .collect::<Vec<_>>();
         config.status = "connected".to_owned();
         config.tools = tools.clone();
-        config.last_error = None;
+        config.last_error = schema_changed.then(|| {
+            "MCP tool schema changed; prior capability proofs must be re-verified".to_owned()
+        });
         self.save(&config).await?;
         self.clients
             .write()

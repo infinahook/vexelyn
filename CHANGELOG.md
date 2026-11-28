@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP schema change detection
+
+### Added
+
+- Reconnect detects MCP tool/schema changes and flags prior proofs for
+  re-verification.
 ## [Unreleased] — Studio MCP/connector diagnostics
 
 ### Added
