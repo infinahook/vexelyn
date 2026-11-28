@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.39.7 installed. Local branch adds per-agent model mode, capability constraints, a central resolver wired into the runtime and a Studio model selector. Profiles, fallback execution and E2E remain pending.
+Status: v0.39.7 installed. Local branch adds per-agent model mode/resolver and a persisted execution model snapshot exposed by API. Profiles, fallback execution and E2E remain pending.
 
 Changes in this branch:
 

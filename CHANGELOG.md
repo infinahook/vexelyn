@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased] — Agent Model Management v2 (partial)
+
+### Added
+
+- Immutable-per-execution `model_snapshot` in `ExecutionState`, populated when
+  the router resolves the provider/model.
+- `GET /api/v1/executions/{id}` returns the execution and its snapshot with
+  workspace isolation.
+
+### Not delivered
+
+- Model profile persistence/CRUD and profile-based resolution.
+- Runtime fallback attempts and typed fallback error classification.
+- Multi-agent mission/parallel deterministic tests.
+- Studio profile management and snapshot display.
 ## [Unreleased] — Agent Model Management
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

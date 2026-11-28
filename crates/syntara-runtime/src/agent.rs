@@ -45,6 +45,8 @@ pub struct ExecutionState {
     pub pending: Option<PendingTool>,
     pub final_content: Option<String>,
     pub error: Option<String>,
+    #[serde(default)]
+    pub model_snapshot: Option<serde_json::Value>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -200,6 +202,7 @@ impl AgentRuntime {
             status: "running".to_owned(),
             pending: None,
             final_content: None,
+            model_snapshot: None,
             error: None,
             created_at: Utc::now(),
             updated_at: Utc::now(),
@@ -325,6 +328,17 @@ impl AgentRuntime {
                 Ok(route) => route,
                 Err(error) => return self.fail(state, &error.to_string()).await,
             };
+            state.model_snapshot = Some(serde_json::json!({
+                "provider_id": route.provider.id().to_string(),
+                "provider": route.provider_name,
+                "model": route.model,
+                "model_mode": agent.model_mode,
+                "profile_id": agent.model_profile_id,
+                "requested_capabilities": agent.required_capabilities,
+                "capabilities": route.info.capabilities,
+                "reason": "resolved by ModelRouter at execution start",
+                "resolved_at": Utc::now(),
+            }));
             let request = CompletionRequest {
                 model: route.model.clone(),
                 messages: state.messages.clone(),
@@ -863,6 +877,7 @@ mod tests {
             pending: None,
             final_content: None,
             error: None,
+            model_snapshot: None,
             created_at: Utc::now(),
             updated_at: Utc::now(),
         };

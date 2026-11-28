@@ -51,13 +51,13 @@ Formulaire agent :
 - `deterministic_provider_regeneration_preserves_two_branches` utilise un agent
   en mode `fixed` et un provider déterministe.
 
-## Non livré
+## Non livré (v2 toujours partiel)
 
 - registre de modèles séparé : les modèles restent ceux des `ProviderRecord` ;
-- CRUD de profils et résolution par profil ;
-- exécution réelle des fallbacks ;
+- CRUD de profils et résolution par profil : absents ;
+- exécution réelle des fallbacks : absente ;
 - classement Quality/Speed/Economy basé sur latence/coût mesurés ;
-- snapshot immuable de résolution par exécution ;
+- snapshot immuable : ajouté en v2 (ExecutionState.model_snapshot + GET /executions/{id}), non couvert par un test dédié ;
 - interface de gestion des profils ;
 - tests multi-agents/mission et E2E navigateur.
 

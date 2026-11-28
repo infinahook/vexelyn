@@ -47,6 +47,7 @@ pub fn router() -> Router<Arc<AppState>> {
             "/messages/{id}",
             axum::routing::put(edit_message).delete(delete_message),
         )
+        .route("/executions/{id}", get(inspect_execution))
         .route("/executions/{id}/cancel", post(cancel_execution))
         .route("/storage/gc", post(gc_attachments))
         .route(
@@ -1680,5 +1681,25 @@ async fn gc_attachments(State(state): State<Arc<AppState>>) -> ApiResult<Json<se
     }
     Ok(Json(serde_json::json!({
         "removed": removed, "missing": missing, "failed": failed, "invalid": invalid
+    })))
+}
+
+async fn inspect_execution(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let data = state.db.get_execution_data(&id).await?;
+    let workspace = data
+        .get("workspace_id")
+        .and_then(|value| value.as_str())
+        .unwrap_or_default();
+    if workspace != state.workspace.id.to_string() {
+        return Err(ApiError::forbidden(
+            "execution belongs to another workspace",
+        ));
+    }
+    Ok(Json(serde_json::json!({
+        "execution": data,
+        "model_snapshot": data.get("model_snapshot").cloned(),
     })))
 }
