@@ -249,6 +249,32 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn agent_messages_can_be_read_and_marked() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Database::connect(&dir.path().join("syntara.db"))
+            .await
+            .unwrap();
+        let workspace = db.ensure_workspace("Test").await.unwrap();
+        db.save_agent_message(
+            "m1",
+            &workspace.id.to_string(),
+            "user",
+            "agent-1",
+            None,
+            "hello",
+        )
+        .await
+        .unwrap();
+        let messages = db.list_agent_messages("agent-1", 10).await.unwrap();
+        assert_eq!(messages.len(), 1);
+        assert_eq!(messages[0]["body"], "hello");
+        assert_eq!(messages[0]["read"], false);
+        assert_eq!(db.mark_agent_messages_read("agent-1").await.unwrap(), 1);
+        let messages = db.list_agent_messages("agent-1", 10).await.unwrap();
+        assert_eq!(messages[0]["read"], true);
+    }
+
+    #[tokio::test]
     async fn backup_can_be_verified_read_only() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("syntara.db");

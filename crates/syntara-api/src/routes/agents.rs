@@ -19,6 +19,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/agents/{id}/activate", post(activate))
         .route("/agents/{id}/run", post(run))
         .route("/agents/{id}/versions", get(versions))
+        .route("/agents/{id}/messages", get(messages).post(send_message))
+        .route("/agents/{id}/messages/read", post(mark_messages_read))
         .route("/tools", get(tools))
         .route(
             "/conversations",
@@ -202,6 +204,78 @@ async fn activate(
     Ok(Json(agent))
 }
 
+#[derive(Debug, Deserialize)]
+struct MessageQuery {
+    #[serde(default = "default_message_limit")]
+    limit: i64,
+}
+
+fn default_message_limit() -> i64 {
+    100
+}
+
+async fn messages(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Query(query): Query<MessageQuery>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.db.get_agent(&AgentId::from(id.clone())).await?;
+    Ok(Json(serde_json::json!({
+        "messages": state.db.list_agent_messages(&id, query.limit.clamp(1, 500)).await?,
+    })))
+}
+
+#[derive(Debug, Deserialize)]
+struct SendMessage {
+    #[serde(default)]
+    from_agent_id: Option<String>,
+    body: String,
+    #[serde(default)]
+    mission_id: Option<String>,
+}
+
+async fn send_message(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<SendMessage>,
+) -> ApiResult<Json<serde_json::Value>> {
+    if request.body.trim().is_empty() || request.body.len() > 20_000 {
+        return Err(ApiError::bad_request("message body must be 1..20000 bytes"));
+    }
+    state.db.get_agent(&AgentId::from(id.clone())).await?;
+    let from = request.from_agent_id.unwrap_or_else(|| "user".to_owned());
+    if from != "user" {
+        state.db.get_agent(&AgentId::from(from.clone())).await?;
+    }
+    let message_id = MessageId::new();
+    state
+        .db
+        .save_agent_message(
+            message_id.as_str(),
+            &state.workspace.id.to_string(),
+            &from,
+            &id,
+            request.mission_id.as_deref(),
+            request.body.trim(),
+        )
+        .await?;
+    Ok(Json(serde_json::json!({
+        "message": {
+            "id": message_id,
+            "from_agent_id": from,
+            "to_agent_id": id,
+        }
+    })))
+}
+
+async fn mark_messages_read(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let count = state.db.mark_agent_messages_read(&id).await?;
+    Ok(Json(serde_json::json!({ "read": count })))
+}
+
 async fn versions(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,
@@ -221,6 +295,7 @@ fn default_tools() -> Vec<String> {
         "http.fetch".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
+        "agent.message".to_owned(),
         "time.now".to_owned(),
     ]
 }

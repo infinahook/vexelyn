@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.32.0] — 2026-11-28
+
+### Added
+
+- Persistent agent mailbox (`agent_messages`) with inbox/history API.
+- Unread messages injected as clearly marked untrusted context into the next
+  agent prompt, then marked read.
+- `agent.message` tool for agent-to-agent messages, with execution context
+  injected by the runtime (not user arguments).
+- Studio team member buttons open a message composer/inbox.
+- Store and API round-trip tests.
+
+### Limitations
+
+- Inbox context is one-shot and not included in resumed executions.
+- Agents can message any agent; no per-team ACL yet.
+
+### Tests
+
+- 85 tests total: 81 run by default, 4 ignored live tests.
+
 ## [0.31.0] — 2026-11-28
 
 ### Added

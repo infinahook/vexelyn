@@ -146,6 +146,10 @@ pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
         risk: RiskLevel::ExternalCommunication,
         idempotent: false,
     }));
+    registry.register(Arc::new(AgentMessageTool {
+        db: db.clone(),
+        workspace_id: config.workspace_id.clone(),
+    }));
     registry.register(Arc::new(MemorySearchTool {
         db: db.clone(),
         workspace_id: config.workspace_id.clone(),
@@ -982,6 +986,113 @@ pub async fn build_pinned_client(
     Ok((client, parsed))
 }
 
+pub struct AgentMessageTool {
+    db: Database,
+    workspace_id: WorkspaceId,
+}
+
+#[async_trait]
+impl Tool for AgentMessageTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-agent-message"))
+    }
+    fn name(&self) -> &str {
+        "agent.message"
+    }
+    fn description(&self) -> &str {
+        "Send a message to another agent's team inbox."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "to_agent_id": {"type": "string"},
+                "body": {"type": "string"},
+                "mission_id": {"type": "string"}
+            }),
+            vec!["to_agent_id", "body"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Write
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = std::time::Instant::now();
+        let from = match arguments.get("__agent_id").and_then(|value| value.as_str()) {
+            Some(value) => value.to_owned(),
+            None => {
+                return Ok(ToolOutcome::Failure {
+                    error: "agent.message requires an agent execution context".to_owned(),
+                    retryable: false,
+                    duration_ms: started.elapsed().as_millis() as u64,
+                });
+            }
+        };
+        let to = match arguments
+            .get("to_agent_id")
+            .and_then(|value| value.as_str())
+        {
+            Some(value) if !value.trim().is_empty() => value.to_owned(),
+            _ => {
+                return Ok(ToolOutcome::Failure {
+                    error: "missing to_agent_id".to_owned(),
+                    retryable: false,
+                    duration_ms: started.elapsed().as_millis() as u64,
+                });
+            }
+        };
+        let body = match arguments.get("body").and_then(|value| value.as_str()) {
+            Some(value) if !value.trim().is_empty() && value.len() <= 20_000 => value,
+            _ => {
+                return Ok(ToolOutcome::Failure {
+                    error: "body must be 1..20000 bytes".to_owned(),
+                    retryable: false,
+                    duration_ms: started.elapsed().as_millis() as u64,
+                });
+            }
+        };
+        if self
+            .db
+            .get_agent(&syntara_domain::ids::AgentId::from(to.clone()))
+            .await
+            .is_err()
+        {
+            return Ok(ToolOutcome::Failure {
+                error: "target agent not found".to_owned(),
+                retryable: false,
+                duration_ms: started.elapsed().as_millis() as u64,
+            });
+        }
+        let message_id = syntara_domain::ids::MessageId::new();
+        match self
+            .db
+            .save_agent_message(
+                message_id.as_str(),
+                &self.workspace_id.to_string(),
+                &from,
+                &to,
+                arguments.get("mission_id").and_then(|value| value.as_str()),
+                body,
+            )
+            .await
+        {
+            Ok(()) => Ok(ToolOutcome::Success {
+                output: serde_json::json!({"message_id": message_id, "to_agent_id": to}),
+                duration_ms: started.elapsed().as_millis() as u64,
+                truncated: false,
+            }),
+            Err(error) => Ok(ToolOutcome::Failure {
+                error: error.to_string(),
+                retryable: false,
+                duration_ms: started.elapsed().as_millis() as u64,
+            }),
+        }
+    }
+}
+
 pub struct MemorySearchTool {
     db: Database,
     workspace_id: WorkspaceId,
@@ -1219,9 +1330,28 @@ impl ToolExecutor {
     /// arguments.
     pub async fn invoke(
         &self,
-        mut action: ActionRequest,
+        action: ActionRequest,
         granted_tools: &[String],
     ) -> Result<ToolExecution> {
+        self.invoke_with_agent(action, granted_tools, None).await
+    }
+
+    pub async fn invoke_with_agent(
+        &self,
+        mut action: ActionRequest,
+        granted_tools: &[String],
+        agent_id: Option<&syntara_domain::ids::AgentId>,
+    ) -> Result<ToolExecution> {
+        if let Some(agent_id) = agent_id {
+            if action.tool == "agent.message" {
+                if let Some(object) = action.params.as_object_mut() {
+                    object.insert(
+                        "__agent_id".to_owned(),
+                        serde_json::json!(agent_id.as_str()),
+                    );
+                }
+            }
+        }
         let tool = self
             .registry
             .get(&action.tool)

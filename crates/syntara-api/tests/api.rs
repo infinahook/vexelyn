@@ -160,3 +160,52 @@ async fn files_are_confined_to_allowed_roots() {
 fn urlencoding(value: &str) -> String {
     value.replace('/', "%2F").replace(' ', "%20")
 }
+
+#[tokio::test]
+async fn agent_message_inbox_round_trip() {
+    let state = test_state().await;
+    let (status, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Inbox agent",
+            "role": "tester",
+            "tools": ["time.now"]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let id = agent["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{id}/messages"),
+        Some(serde_json::json!({"body": "hello from the user"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/agents/{id}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(messages["messages"][0]["body"], "hello from the user");
+    assert_eq!(messages["messages"][0]["read"], false);
+    let (status, read) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{id}/messages/read"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(read["read"], 1);
+}

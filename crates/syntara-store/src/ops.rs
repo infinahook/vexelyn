@@ -489,6 +489,76 @@ impl Database {
             .collect())
     }
 
+    pub async fn save_agent_message(
+        &self,
+        id: &str,
+        workspace_id: &str,
+        from_agent_id: &str,
+        to_agent_id: &str,
+        mission_id: Option<&str>,
+        body: &str,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO agent_messages (id, workspace_id, from_agent_id, to_agent_id, mission_id, body, read, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, 0, ?)",
+        )
+        .bind(id)
+        .bind(workspace_id)
+        .bind(from_agent_id)
+        .bind(to_agent_id)
+        .bind(mission_id)
+        .bind(body)
+        .bind(time(Utc::now()))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_agent_messages(
+        &self,
+        to_agent_id: &str,
+        limit: i64,
+    ) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String, String, String, Option<String>, String, i64, String)> =
+            sqlx::query_as(
+                "SELECT id, from_agent_id, to_agent_id, mission_id, body, read, created_at
+                 FROM agent_messages WHERE to_agent_id = ?
+                 ORDER BY created_at DESC LIMIT ?",
+            )
+            .bind(to_agent_id)
+            .bind(limit)
+            .fetch_all(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .map(
+                |(id, from_agent_id, to_agent_id, mission_id, body, read, created_at)| {
+                    serde_json::json!({
+                        "id": id,
+                        "from_agent_id": from_agent_id,
+                        "to_agent_id": to_agent_id,
+                        "mission_id": mission_id,
+                        "body": body,
+                        "read": read != 0,
+                        "created_at": created_at,
+                    })
+                },
+            )
+            .collect())
+    }
+
+    pub async fn mark_agent_messages_read(&self, to_agent_id: &str) -> Result<u64> {
+        let result =
+            sqlx::query("UPDATE agent_messages SET read = 1 WHERE to_agent_id = ? AND read = 0")
+                .bind(to_agent_id)
+                .execute(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(result.rows_affected())
+    }
+
     pub async fn save_plugin(
         &self,
         id: &str,

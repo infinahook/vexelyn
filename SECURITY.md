@@ -89,6 +89,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   publisher keys are skipped and their installed plugins cannot start; revoked
   artifact checksums are refused at install and start. Unsigned plugins are
   marked as such.
+- Agent messages are untrusted content, labelled as such in prompts. The
+  `agent.message` sender id comes from the execution context, not from tool
+  arguments.
 - Remote computer mode executes commands over SSH with the local SSH agent/key
   and `BatchMode=yes`; no password is stored. Host key checking is
   `accept-new`.
