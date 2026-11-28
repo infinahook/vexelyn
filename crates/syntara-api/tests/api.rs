@@ -3007,3 +3007,72 @@ async fn mcp_call_requires_and_consumes_approval() {
     assert_eq!(status, StatusCode::OK, "{approved}");
     assert_eq!(approved["result"]["content"][0]["text"], "bonjour");
 }
+
+#[tokio::test]
+async fn connector_request_requires_and_consumes_approval() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = [0u8; 2048];
+            let _ = socket.read(&mut buffer).await;
+            let body = r#"{"ok":true}"#;
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).as_bytes()).await;
+        }
+    });
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    let state = syntara_api::build_state(config).await.unwrap();
+    let (status, connector) = request(&state, "POST", "/api/v1/connectors", Some(serde_json::json!({
+        "name": "Local connector", "kind": "generic_http", "base_url": format!("http://{address}")
+    })), true).await;
+    assert_eq!(status, StatusCode::OK, "{connector}");
+    let id = connector["connector"]["id"].as_str().unwrap().to_owned();
+    let (status, blocked) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/connectors/{id}/request"),
+        Some(serde_json::json!({"method": "GET", "path": "/probe"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "{blocked}");
+    let (_, pending) = request(
+        &state,
+        "GET",
+        "/api/v1/approvals?status=pending",
+        None,
+        true,
+    )
+    .await;
+    let approval_id = pending["approvals"][0]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/connectors/{id}/request"),
+        Some(serde_json::json!({"method": "GET", "path": "/probe", "approval_id": approval_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+}

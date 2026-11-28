@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Connector approval flow test
+
+### Added
+
+- Local HTTP connector test proving approval blocking, approval, execution and
+  consumption through the real API.
 ## [Unreleased] — Connector request policy
 
 ### Fixed

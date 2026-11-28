@@ -235,3 +235,8 @@ executes with the approval id and consumes it.
 creates a durable approval and returns 409 with its id; a subsequent request
 with `approval_id` validates fingerprint/workspace, executes, and marks the
 approval executed or failed.
+
+
+Test `connector_request_requires_and_consumes_approval` proves the connector
+request is blocked pending approval, then executes with the approved
+`approval_id` and consumes it.
