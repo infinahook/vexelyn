@@ -4685,3 +4685,83 @@ async fn mission_uses_web_and_documents_then_reports() {
     .await;
     assert_eq!(inspected["executions"].as_array().unwrap().len(), 2);
 }
+
+#[tokio::test]
+async fn mission_recovery_refuses_to_replay_interrupted_task() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let mut mission = vexelyn_domain::mission::Mission::new(
+        state.workspace.id.clone(),
+        "Interrupted mission",
+        "must not replay",
+        vexelyn_domain::mission::MissionMode::Balanced,
+    );
+    mission.status = vexelyn_domain::mission::MissionStatus::Running;
+    state.db.upsert_mission(&mission).await.unwrap();
+    let execution_id = vexelyn_domain::ids::ExecutionId::new();
+    let task = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Interrupted work".to_owned(),
+        description: "was running at crash".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
+        status: vexelyn_domain::mission::TaskStatus::Running,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: Vec::new(),
+        inputs: serde_json::Value::Null,
+        expected_output: "result".to_owned(),
+        output: Some(serde_json::json!({"execution_id": execution_id})),
+        attempts: 1,
+        max_attempts: 2,
+        idempotent: false,
+        timeout_seconds: 60,
+        created_at: chrono::Utc::now(),
+        started_at: Some(chrono::Utc::now()),
+        completed_at: None,
+        error: None,
+    };
+    state.db.replace_tasks(&mission.id, &[task]).await.unwrap();
+    state
+        .db
+        .save_execution(
+            execution_id.as_str(),
+            Some(mission.id.as_str()),
+            None,
+            None,
+            "running",
+            &serde_json::json!({"status": "running"}),
+            None,
+        )
+        .await
+        .unwrap();
+    let (status, recovered) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{}/recover", mission.id),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{recovered}");
+    assert_eq!(recovered["status"], "failed", "{recovered}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{}", mission.id),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["tasks"][0]["status"], "uncertain");
+    assert!(
+        inspected["tasks"][0]["error"]
+            .as_str()
+            .unwrap()
+            .contains("refusing")
+    );
+}

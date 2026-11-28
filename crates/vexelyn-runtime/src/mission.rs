@@ -754,6 +754,102 @@ impl MissionExecutor {
         }
     }
 
+    /// Recover a mission after a process restart without replaying uncertain
+    /// work. Completed tasks are preserved; an execution that was still
+    /// running is marked Uncertain and blocks the mission for human review.
+    pub async fn recover(&self, mission_id: &MissionId) -> Result<MissionOutcome> {
+        let mut mission = self.db.get_mission(mission_id).await?;
+        if mission.status != MissionStatus::Running {
+            return Err(VexelynError::Conflict(format!(
+                "mission is {:?}, only a running mission can be recovered",
+                mission.status
+            )));
+        }
+        let mut tasks = self.db.list_tasks(mission_id).await?;
+        let mut uncertain = Vec::new();
+        let mut waiting = false;
+        for task in tasks.iter_mut() {
+            if task.status != TaskStatus::Running {
+                continue;
+            }
+            let execution_id = task
+                .output
+                .as_ref()
+                .and_then(|output| output.get("execution_id"))
+                .and_then(|value| value.as_str())
+                .map(ExecutionId::from);
+            let Some(execution_id) = execution_id else {
+                task.status = TaskStatus::Uncertain;
+                task.error = Some("task was running without a persisted execution".to_owned());
+                uncertain.push(task.title.clone());
+                continue;
+            };
+            let execution = match self.db.get_execution_data(execution_id.as_str()).await {
+                Ok(execution) => execution,
+                Err(_) => {
+                    task.status = TaskStatus::Uncertain;
+                    task.error = Some("execution record is missing".to_owned());
+                    uncertain.push(task.title.clone());
+                    continue;
+                }
+            };
+            match execution.get("status").and_then(|value| value.as_str()) {
+                Some("completed") => {
+                    task.status = TaskStatus::Completed;
+                    task.completed_at = Some(Utc::now());
+                    task.output = Some(serde_json::json!({
+                        "content": execution.get("final_content").cloned().unwrap_or_default(),
+                        "execution_id": execution_id,
+                        "recovered": true,
+                    }));
+                }
+                Some("failed") => {
+                    task.status = TaskStatus::Failed;
+                    task.error = execution
+                        .get("error")
+                        .and_then(|value| value.as_str())
+                        .map(str::to_owned)
+                        .or_else(|| Some("execution failed before restart".to_owned()));
+                }
+                Some("waiting_approval") => {
+                    task.status = TaskStatus::WaitingApproval;
+                    waiting = true;
+                }
+                _ => {
+                    task.status = TaskStatus::Uncertain;
+                    task.error = Some(
+                        "execution was interrupted mid-flight; refusing to replay a possibly non-idempotent action"
+                            .to_owned(),
+                    );
+                    uncertain.push(task.title.clone());
+                }
+            }
+        }
+        for task in &tasks {
+            self.db.upsert_task(task).await?;
+        }
+        if !uncertain.is_empty() {
+            mission.status = MissionStatus::Failed;
+            mission.completed_at = Some(Utc::now());
+            self.db.upsert_mission(&mission).await?;
+            return Ok(MissionOutcome::Failed {
+                mission_id: mission.id,
+                error: format!(
+                    "manual review required for interrupted task(s): {}",
+                    uncertain.join(", ")
+                ),
+            });
+        }
+        if waiting {
+            mission.status = MissionStatus::WaitingApproval;
+            self.db.upsert_mission(&mission).await?;
+            return self.run_ready_tasks(mission).await;
+        }
+        mission.status = MissionStatus::Running;
+        self.db.upsert_mission(&mission).await?;
+        self.run_ready_tasks(mission).await
+    }
+
     async fn build_report(&self, mission: &Mission, tasks: &[Task]) -> Result<MissionReport> {
         let outputs = tasks
             .iter()

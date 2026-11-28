@@ -51,7 +51,7 @@ Reused foundations:
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
 | Task budget accounting | OPERATIONAL (new) | Completed task usage is persisted and summed into the report |
 | Mission approval + resume | OPERATIONAL (new proof) | `mission_waits_for_approval_and_resumes_after_approval` |
-| Mission restart after process crash | UNVERIFIED | Approval resume is proven; crash/restart is not |
+| Mission restart after process crash | OPERATIONAL fail-closed | `mission_recovery_refuses_to_replay_interrupted_task`; no automatic replay |
 | Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
@@ -73,8 +73,8 @@ Reused foundations:
 
 ## Remaining risks
 
-- A resumed mission must not replay a non-idempotent external action; no
-  restart/resume E2E currently proves this.
+- Crash recovery preserves completed tasks and marks an in-flight execution
+  `uncertain`, refusing to replay it; this is safe but requires manual review.
 - Tasks now persist required capabilities, model and permission lists; runtime
   enforcement still uses the assigned agent, so audit visibility is improved
   without weakening the authorization source of truth.

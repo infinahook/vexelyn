@@ -208,7 +208,7 @@ async function openMission(id) {
       <div class="section-title">Tâches</div>
       <div class="list card">${tasks.length ? tasks.map((task) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(task.title)}</div><div class="list-sub">${esc(task.description || '')}</div><div class="row wrap mt">${badge(task.status)}${task.agent_id ? `<span class="badge mono">${shortId(task.agent_id)}</span>` : ''}${task.model ? `<span class="badge">${esc(task.model)}</span>` : ''}${task.required_capabilities?.length ? `<span class="badge">${esc(task.required_capabilities.join(', '))}</span>` : ''}${task.dependencies?.length ? `<span class="badge">${task.dependencies.length} dépendances</span>` : ''}</div></div><div class="list-actions"><button class="btn ghost small" onclick="S.openTaskOutput('${id}','${task.id}')">Sortie</button></div></div>`).join('') : emptyRow('Pas encore de plan', 'Planifiez la mission pour générer le graphe de tâches.')}</div>
       ${m.report ? `<div class="section-title">Rapport</div><div class="card pad"><div style="white-space:pre-wrap">${esc(m.report.summary)}</div></div>` : ''}`,
-    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${m.status === 'running' ? `<button class="btn" onclick="S.recoverMission('${id}')">Récupérer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
   });
 }
 async function openTaskOutput(missionId, taskId) {
@@ -228,6 +228,12 @@ async function resumeMission(id, executionId) {
   try { const result = await api(`/missions/${id}/resume`, { method: 'POST', body: { execution_id: executionId } }); toast('Mission reprise.', 'success'); closeModal(); await renderPage(); await openMission(id); }
   catch (error) { toast(error.message, 'error'); }
 }
+
+async function recoverMission(id) {
+  try { const result = await api(`/missions/${id}/recover`, { method: 'POST', body: {} }); toast(result.status === 'failed' ? 'Mission interrompue : revue manuelle requise.' : 'Mission récupérée.', result.status === 'failed' ? 'error' : 'success'); closeModal(); await renderPage(); await openMission(id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+
 async function cancelMission(id) {
   if (!(await ask('Annuler la mission', 'Les tâches en cours seront marquées annulées.', 'Annuler la mission', true))) return;
   try { await api(`/missions/${id}/cancel`, { method: 'POST', body: {} }); toast('Mission annulée.'); closeModal(); await renderPage(); }
