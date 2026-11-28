@@ -3099,6 +3099,53 @@ async fn connector_request_requires_and_consumes_approval() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{approved}");
+    let verify = format!("/api/v1/connectors/{id}/capabilities/verify");
+    let (status, _) = request(
+        &state,
+        "POST",
+        &verify,
+        Some(serde_json::json!({"method": "GET", "path": "/probe"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    let (_, pending) = request(
+        &state,
+        "GET",
+        "/api/v1/approvals?status=pending",
+        None,
+        true,
+    )
+    .await;
+    let approval_id = pending["approvals"][0]["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let (status, proof) = request(
+        &state,
+        "POST",
+        &verify,
+        Some(serde_json::json!({"method": "GET", "path": "/probe", "approval_id": approval_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{proof}");
+    assert_eq!(proof["verified"], true);
+    let (_, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{id}/capabilities"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(caps["capabilities"][0]["verified"], true, "{caps}");
+    assert_eq!(caps["capabilities"][0]["state"], "verified");
 }
 
 #[tokio::test]

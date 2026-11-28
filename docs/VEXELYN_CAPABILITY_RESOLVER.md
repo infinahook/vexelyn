@@ -303,3 +303,11 @@ Extension capability `tool.mcp.execute` now has a functional probe for the
 registered `mcp.call` gateway. Per-tool schema proofs remain enforced inside the
 gateway before any remote call, so certifying the gateway is not a blanket
 certification of every discovered MCP tool.
+
+
+## Connector functional proof v1.36
+
+`POST /connectors/{id}/capabilities/verify` executes the connector request under
+policy/approval, records a fingerprint-bound 24h proof, and the diagnostics
+endpoint reports `verified=true` only while the fingerprint/expiry match.
+Disabled/consent states still take precedence; `executable` remains false.

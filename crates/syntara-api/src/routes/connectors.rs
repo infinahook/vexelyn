@@ -2,6 +2,7 @@ use axum::extract::{Path, State};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Deserialize;
+use sha2::Digest;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 use syntara_connectors::manager::{ConnectorConfig, ConnectorKind, OAuthConfig};
@@ -18,6 +19,10 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/connectors/{id}/test", post(test))
         .route("/connectors/{id}/oauth/start", post(oauth_start))
         .route("/connectors/{id}/request", post(request))
+        .route(
+            "/connectors/{id}/capabilities/verify",
+            post(verify_capability),
+        )
         .route("/connectors/{id}/capabilities", get(capabilities))
 }
 
@@ -147,6 +152,14 @@ async fn request(
     Path(id): Path<String>,
     Json(request): Json<RequestBody>,
 ) -> ApiResult<Json<serde_json::Value>> {
+    execute_request(&state, &id, request).await.map(Json)
+}
+
+async fn execute_request(
+    state: &AppState,
+    id: &str,
+    request: RequestBody,
+) -> ApiResult<serde_json::Value> {
     let action = ActionRequest {
         action: "connector.request".to_owned(),
         tool: "connector.request".to_owned(),
@@ -157,7 +170,7 @@ async fn request(
             "connector": id, "method": request.method, "path": request.path,
             "query": request.query, "headers": request.headers, "body": request.body
         }),
-        target: Some(id.clone()),
+        target: Some(id.to_owned()),
         risk: RiskLevel::ExternalCommunication,
         idempotency_key: None,
         context: serde_json::Value::Null,
@@ -191,7 +204,7 @@ async fn request(
     let result = state
         .connectors
         .request(
-            &id,
+            id,
             &request.method,
             &request.path,
             request.query,
@@ -220,7 +233,7 @@ async fn request(
         };
     }
     let response = result?;
-    Ok(Json(serde_json::json!({ "response": response })))
+    Ok(serde_json::json!({ "response": response }))
 }
 
 async fn capabilities(
@@ -228,25 +241,71 @@ async fn capabilities(
     Path(id): Path<String>,
 ) -> ApiResult<Json<serde_json::Value>> {
     let connector = state.connectors.get(&id).await?;
-    let (state_name, reason, action) = if !connector.enabled {
-        ("blocked", "connector is disabled", None)
+    let fingerprint = format!(
+        "{:x}",
+        sha2::Sha256::digest(
+            serde_json::to_vec(&serde_json::json!({
+                "id": connector.id, "kind": connector.kind, "base_url": connector.base_url,
+                "auth_configured": connector.auth_configured,
+                "oauth_configured": connector.oauth_configured
+            }))
+            .unwrap_or_default()
+        )
+    );
+    let history = state
+        .db
+        .list_capability_history(
+            state.workspace.id.as_str(),
+            &format!("connector:{}", connector.id),
+            "connector.request",
+        )
+        .await?;
+    let matching = history
+        .first()
+        .is_some_and(|entry| entry["state"] == "verified" && entry["fingerprint"] == fingerprint);
+    let proof_expired = matching
+        && !history.first().is_some_and(|entry| {
+            entry["expires_at"]
+                .as_str()
+                .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
+                .is_some_and(|value| value > chrono::Utc::now())
+        });
+    let (state_name, reason, action, verified) = if !connector.enabled {
+        ("blocked", "connector is disabled".to_owned(), None, false)
     } else if connector.oauth_configured && !connector.oauth_connected {
         (
             "requires_user_action",
-            "OAuth consent is required",
+            "OAuth consent is required".to_owned(),
             Some("oauth"),
+            false,
+        )
+    } else if matching && !proof_expired {
+        (
+            "verified",
+            "functional connector probe succeeded; policy/approval still required".to_owned(),
+            None,
+            true,
+        )
+    } else if proof_expired {
+        (
+            "expired",
+            "functional connector proof expired; re-verification required".to_owned(),
+            None,
+            false,
         )
     } else if !connector.auth_configured {
         (
             "requires_user_action",
-            "authentication is not configured",
+            "authentication is not configured".to_owned(),
             Some("configure_auth"),
+            false,
         )
     } else {
         (
             "unknown",
-            "connector is configured but not functionally certified",
+            "connector is configured but not functionally certified".to_owned(),
             None,
+            false,
         )
     };
     Ok(Json(serde_json::json!({
@@ -258,10 +317,83 @@ async fn capabilities(
             "auth_configured": connector.auth_configured,
             "oauth_connected": connector.oauth_connected,
             "state": state_name,
-            "verified": false,
+            "fingerprint": fingerprint,
+            "verified": verified,
             "executable": false,
             "reason": reason,
             "required_action": action
         }]
+    })))
+}
+
+#[derive(Debug, Deserialize)]
+struct VerifyRequest {
+    #[serde(default = "default_method")]
+    method: String,
+    #[serde(default)]
+    path: String,
+    #[serde(default)]
+    query: BTreeMap<String, String>,
+    #[serde(default)]
+    headers: BTreeMap<String, String>,
+    #[serde(default)]
+    body: Option<String>,
+    #[serde(default)]
+    approval_id: Option<String>,
+}
+
+async fn verify_capability(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<VerifyRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let connector = state.connectors.get(&id).await?;
+    let fingerprint = format!(
+        "{:x}",
+        sha2::Sha256::digest(
+            serde_json::to_vec(&serde_json::json!({
+                "id": connector.id, "kind": connector.kind, "base_url": connector.base_url,
+                "auth_configured": connector.auth_configured,
+                "oauth_configured": connector.oauth_configured
+            }))
+            .unwrap_or_default()
+        )
+    );
+    let call = execute_request(
+        &state,
+        &id,
+        RequestBody {
+            method: request.method,
+            path: request.path,
+            query: request.query,
+            headers: request.headers,
+            body: request.body,
+            approval_id: request.approval_id,
+        },
+    )
+    .await?;
+    let expires = (chrono::Utc::now() + chrono::Duration::hours(24)).to_rfc3339();
+    state
+        .db
+        .append_capability_history(
+            state.workspace.id.as_str(),
+            &format!("connector:{id}"),
+            "connector.request",
+            "connector.request",
+            "functional",
+            true,
+            &fingerprint,
+            "connector-probe",
+            None,
+            Some(&expires),
+        )
+        .await?;
+    Ok(Json(serde_json::json!({
+        "capability": "connector.request",
+        "verified": true,
+        "state": "verified",
+        "fingerprint": fingerprint,
+        "expires_at": expires,
+        "result": call
     })))
 }

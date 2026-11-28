@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Connector functional proof
+
+### Added
+
+- Connector capability verification via a real policy/approval-gated request,
+  with fingerprint-bound 24h proof and verified-state diagnostics.
 ## [Unreleased] — MCP gateway capability certification
 
 ### Added
