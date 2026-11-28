@@ -36,6 +36,10 @@ pub fn router() -> Router<Arc<AppState>> {
             post(verify_capability),
         )
         .route(
+            "/ecosystem/extensions/{id}/capabilities/{capability}/history",
+            get(capability_history),
+        )
+        .route(
             "/ecosystem/extensions/{id}/permissions/request",
             post(request_permission),
         )
@@ -586,4 +590,28 @@ async fn extension_capabilities(
         }));
     }
     Ok(Json(serde_json::json!({ "capabilities": capabilities })))
+}
+
+async fn capability_history(
+    State(state): State<Arc<AppState>>,
+    Path((id, capability)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let extension = state
+        .db
+        .get_extension(state.workspace.id.as_str(), &id)
+        .await?;
+    if !extension
+        .manifest
+        .capabilities
+        .iter()
+        .any(|item| item == &capability)
+    {
+        return Err(ApiError::not_found(
+            "capability is not declared by this extension",
+        ));
+    }
+    Ok(Json(serde_json::json!({
+        "capability": capability,
+        "history": state.db.list_capability_history(state.workspace.id.as_str(), &id, &capability).await?
+    })))
 }

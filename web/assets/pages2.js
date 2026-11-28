@@ -357,3 +357,32 @@ async function saveProfile(id) {
 }
 async function duplicateProfile(id) { try { await api(`/model-profiles/${id}/duplicate`, { method: 'POST', body: {} }); toast('Profil dupliqué.', 'success'); await loadProfiles(); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
 async function deleteProfile(id) { if (!(await ask('Supprimer le profil', 'La suppression est refusée si des agents l’utilisent.', 'Supprimer', true))) return; try { await api(`/model-profiles/${id}`, { method: 'DELETE' }); toast('Profil supprimé.', 'success'); await loadProfiles(); await renderPage(); } catch (error) { toast(error.message, 'error'); } }
+
+
+async function renderCapabilities(root) {
+  const extensions = (await api('/ecosystem/extensions')).extensions || [];
+  const rows = [];
+  for (const extension of extensions) {
+    const data = await api(`/ecosystem/extensions/${extension.id}/capabilities`).catch(() => ({ capabilities: [] }));
+    for (const entry of data.capabilities || []) {
+      const verification = entry.verification;
+      rows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(entry.capability)}</div><div class="list-sub">${esc(extension.manifest.name)} · ${esc(extension.status)} · ${verification?.verified ? 'vérifiée' : 'non vérifiée'}${verification?.expires_at ? ' · expire ' + esc(verification.expires_at) : ''}${verification?.error ? ' · ' + esc(verification.error) : ''}</div></div><div class="list-actions"><button class="btn small" onclick="S.verifyCapability('${esc(extension.id)}','${esc(entry.capability)}')">Vérifier</button><button class="btn small" onclick="S.capabilityHistory('${esc(extension.id)}','${esc(entry.capability)}')">Historique</button></div></div>`);
+    }
+  }
+  root.innerHTML = `<div class="page-head"><div><h2>Capacités</h2><p>Capacités déclarées par les extensions, état de vérification et preuves persistées.</p></div></div><div class="card"><div class="list">${rows.length ? rows.join('') : emptyRow('Aucune capacité', 'Enregistrez une extension déclarant des capacités.')}</div></div>`;
+}
+function capabilityTool(capability) {
+  return { 'tool.files.read': 'fs.read', 'tool.files.write': 'fs.write', 'tool.files.list': 'fs.list', 'tool.files.delete': 'fs.delete', 'tool.terminal.exec': 'shell.exec', 'tool.network.access': 'http.fetch', 'tool.mcp.execute': 'mcp.call' }[capability] || '';
+}
+async function verifyCapability(extensionId, capability) {
+  const tool = capabilityTool(capability);
+  if (!tool) return toast('Aucun outil runtime associé à cette capacité.', 'error');
+  try { const result = await api(`/ecosystem/extensions/${extensionId}/capabilities/${capability}/verify`, { method: 'POST', body: { tool } }); toast(result.decision?.verified ? 'Capacité vérifiée.' : 'Vérification échouée.', result.decision?.verified ? 'success' : 'error'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function capabilityHistory(extensionId, capability) {
+  try { const data = await api(`/ecosystem/extensions/${extensionId}/capabilities/${capability}/history`); const rows = (data.history || []).map((entry) => `<tr><td>${esc(entry.state)}</td><td>${esc(entry.verification_type)}</td><td class="mono small">${esc(entry.verified_at)}</td><td class="small">${esc(entry.error || '—')}</td></tr>`).join(''); openModal(`Historique ${capability}`, `<div class="table-wrap"><table><thead><tr><th>État</th><th>Type</th><th>Date</th><th>Erreur</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Aucune vérification.</td></tr>'}</tbody></table></div>`); }
+  catch (error) { toast(error.message, 'error'); }
+}
+
+Object.assign(S, { renderCapabilities, verifyCapability, capabilityHistory });

@@ -76,16 +76,31 @@ impl<'a> CapabilityResolver<'a> {
             .any(|item| item == capability);
         let available = self.tools.get(tool).is_some();
         let active = extension.status == ExtensionStatus::Active;
-        let verified = declared && available && active;
-        let reason = if !declared {
-            "capability is not declared"
+        let mut verified = false;
+        let mut verification_type = "structural";
+        let reason: String;
+        if declared && active && available {
+            match functional_probe(capability, tool).await {
+                Some(Ok(())) => {
+                    verified = true;
+                    verification_type = "functional";
+                    reason = "functional probe succeeded".to_owned();
+                }
+                Some(Err(error)) => {
+                    reason = format!("functional probe failed: {error}");
+                    verification_type = "functional";
+                }
+                None => {
+                    reason = "no functional verifier for this tool category".to_owned();
+                }
+            }
+        } else if !declared {
+            reason = "capability is not declared".to_owned();
         } else if !active {
-            "extension is not active"
-        } else if !available {
-            "runtime tool is missing"
+            reason = "extension is not active".to_owned();
         } else {
-            "tool registered and extension active"
-        };
+            reason = "runtime tool is missing".to_owned();
+        }
         let fingerprint = capability_fingerprint(&extension, capability, tool);
         let expires_at =
             (chrono::Utc::now() + chrono::Duration::hours(VERIFICATION_TTL_HOURS)).to_rfc3339();
@@ -95,12 +110,26 @@ impl<'a> CapabilityResolver<'a> {
                 extension_id,
                 capability,
                 verified,
-                "runtime-registry",
-                (!verified).then_some(reason),
+                "functional-probe",
+                (!verified).then_some(reason.as_str()),
                 Some(syntara_domain::VERSION),
                 &fingerprint,
                 Some(&expires_at),
-                "structural",
+                verification_type,
+            )
+            .await?;
+        self.db
+            .append_capability_history(
+                self.workspace_id.as_str(),
+                extension_id,
+                capability,
+                tool,
+                verification_type,
+                verified,
+                &fingerprint,
+                "functional-probe",
+                (!verified).then_some(reason.as_str()),
+                Some(&expires_at),
             )
             .await?;
         Ok(CapabilityDecision {
@@ -279,6 +308,108 @@ pub fn resolve_model_capabilities(
         executable,
         reason: reason.to_owned(),
         source: format!("provider:{}", route.provider_name),
+    }
+}
+
+async fn functional_probe(
+    capability: &str,
+    _tool: &str,
+) -> Option<std::result::Result<(), String>> {
+    let result = match capability {
+        "tool.files.write" => probe_filesystem("write").await,
+        "tool.files.read" => probe_filesystem("read").await,
+        "tool.files.list" => probe_filesystem("list").await,
+        "tool.files.delete" => probe_filesystem("delete").await,
+        "tool.terminal.exec" => probe_terminal().await,
+        "tool.network.access" => probe_http().await,
+        _ => return None,
+    };
+    Some(result)
+}
+
+async fn probe_filesystem(operation: &str) -> std::result::Result<(), String> {
+    let root = std::env::temp_dir().join(format!("vexelyn-cap-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&root).map_err(|error| error.to_string())?;
+    let file = root.join("probe.txt");
+    let result = match operation {
+        "write" => std::fs::write(&file, b"vexelyn-probe")
+            .and_then(|_| std::fs::read(&file))
+            .map(|bytes| bytes == b"vexelyn-probe"),
+        "read" => std::fs::write(&file, b"vexelyn-probe")
+            .and_then(|_| std::fs::read(&file))
+            .map(|bytes| bytes == b"vexelyn-probe"),
+        "list" => std::fs::write(&file, b"x")
+            .and_then(|_| std::fs::read_dir(&root))
+            .map(|mut entries| entries.next().is_some()),
+        "delete" => std::fs::write(&file, b"x")
+            .and_then(|_| std::fs::remove_file(&file))
+            .map(|_| !file.exists()),
+        _ => Ok(false),
+    };
+    let _ = std::fs::remove_dir_all(&root);
+    match result {
+        Ok(true) => Ok(()),
+        Ok(false) => Err("unexpected filesystem probe result".to_owned()),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+async fn probe_terminal() -> std::result::Result<(), String> {
+    let output = tokio::time::timeout(
+        std::time::Duration::from_secs(5),
+        tokio::process::Command::new("sh")
+            .arg("-c")
+            .arg("printf vexelyn-probe")
+            .output(),
+    )
+    .await
+    .map_err(|_| "terminal probe timed out".to_owned())?
+    .map_err(|error| error.to_string())?;
+    if output.status.success() && output.stdout == b"vexelyn-probe" {
+        Ok(())
+    } else {
+        Err("terminal probe returned unexpected output".to_owned())
+    }
+}
+
+async fn probe_http() -> std::result::Result<(), String> {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .map_err(|error| error.to_string())?;
+    let address = listener.local_addr().map_err(|error| error.to_string())?;
+    tokio::spawn(async move {
+        if let Ok((mut socket, _)) = listener.accept().await {
+            let mut buffer = [0u8; 1024];
+            let _ = socket.read(&mut buffer).await;
+            let body = "vexelyn-probe";
+            let _ = socket
+                .write_all(
+                    format!(
+                        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                        body.len(),
+                        body
+                    )
+                    .as_bytes(),
+                )
+                .await;
+        }
+    });
+    let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(5))
+        .build()
+        .map_err(|error| error.to_string())?;
+    let response = client
+        .get(format!("http://{address}/probe"))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?;
+    if response.status().is_success()
+        && response.text().await.map_err(|error| error.to_string())? == "vexelyn-probe"
+    {
+        Ok(())
+    } else {
+        Err("HTTP probe returned unexpected response".to_owned())
     }
 }
 

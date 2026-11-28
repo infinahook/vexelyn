@@ -614,6 +614,50 @@ impl Database {
         Ok(())
     }
 
+    pub async fn append_capability_history(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+        tool: &str,
+        verification_type: &str,
+        verified: bool,
+        fingerprint: &str,
+        source: &str,
+        error: Option<&str>,
+        expires_at: Option<&str>,
+    ) -> Result<()> {
+        sqlx::query("INSERT INTO ecosystem_capability_history (id, workspace_id, extension_id, capability, tool, verification_type, state, fingerprint, source, error, verified_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+            .bind(uuid::Uuid::now_v7().to_string()).bind(workspace_id).bind(extension_id)
+            .bind(capability).bind(tool).bind(verification_type)
+            .bind(if verified { "verified" } else { "failed" })
+            .bind(fingerprint).bind(source).bind(error)
+            .bind(chrono::Utc::now().to_rfc3339()).bind(expires_at)
+            .execute(&self.pool).await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_capability_history(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+    ) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String, String, String, String, String, String, Option<String>, Option<String>, Option<String>, String, Option<String>)> = sqlx::query_as(
+            "SELECT tool, verification_type, state, source, fingerprint, id, error, expires_at, NULL, verified_at, NULL FROM ecosystem_capability_history WHERE workspace_id = ? AND extension_id = ? AND capability = ? ORDER BY verified_at DESC LIMIT 100"
+        ).bind(workspace_id).bind(extension_id).bind(capability).fetch_all(&self.pool).await.map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .map(|r| {
+                serde_json::json!({
+                    "id": r.5, "tool": r.0, "verification_type": r.1, "state": r.2,
+                    "source": r.3, "fingerprint": r.4, "error": r.6,
+                    "expires_at": r.7, "verified_at": r.9
+                })
+            })
+            .collect())
+    }
+
     pub async fn capability_verification(
         &self,
         workspace_id: &str,

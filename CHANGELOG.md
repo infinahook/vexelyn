@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — Functional probes and capability Studio
+
+### Added
+
+- Functional filesystem/terminal/local-HTTP probes for capability verification.
+- Persistent capability verification history table and API.
+- Studio Capabilities page with real backend verification and history actions.
+
+### Limits
+
+- Git/MCP/connector functional verifiers and fallback tests remain absent.
+- Filesystem probe does not exercise tool allowed roots.
 ## [Unreleased] — Capability TTL and diagnostics
 
 ### Added

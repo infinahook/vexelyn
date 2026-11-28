@@ -1862,6 +1862,16 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{verified}");
+    let (status, history) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/capabilities/tool.files.write/history",
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(history["history"][0]["state"], "verified");
     let (status, result) = request(
         &state,
         "POST",

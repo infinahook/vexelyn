@@ -62,3 +62,26 @@ encore branchée.
 
 Le test runtime force `expires_at` dans le passé après une vérification
 positive, supprime le fichier cible et prouve que le même agent est refusé.
+
+
+## Functional probes v1.4
+
+Implemented in `capability.rs`:
+
+- filesystem probe for `tool.files.read`, `write`, `list`, `delete` in a
+  temporary OS directory, with cleanup;
+- terminal probe: isolated `sh -c 'printf vexelyn-probe'`, 5s timeout;
+- HTTP probe: local loopback server, status/body validation.
+
+Categories without a probe (Git/MCP/connectors/plugins) are recorded as failed
+verification with `no functional verifier`, never as verified.
+
+### Limits
+
+- filesystem probe uses an OS temp directory, not the tool's configured
+  allowed roots; it proves OS I/O, not extension-root policy;
+- no traversal/symlink-specific probe;
+- no Git/MCP/connector/OAuth verifier;
+- no history retention policy or concurrency tests;
+- Studio panel displays declared/verification data and buttons, but no browser
+  E2E test was run.
