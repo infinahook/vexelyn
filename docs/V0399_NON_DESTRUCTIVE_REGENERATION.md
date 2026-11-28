@@ -49,3 +49,23 @@ La sélection d'une variante = sélection de branche :
 - pas de test migration pré-0006 ;
 - pas d'E2E navigateur ;
 - suppression de branche incomplète.
+
+
+## Migration historique pré-0006
+
+Test `legacy_conversation_is_assigned_to_initial_branch` :
+
+- schéma réel 0001–0005 appliqué à une base temporaire ;
+- workspace, conversation et deux messages historiques insérés ;
+- migrations du projet exécutées ;
+- branche `initial-c1` créée ;
+- `active_branch_id = initial-c1` ;
+- les deux messages sont associés à cette branche ;
+- historique relu après migration.
+
+## Continuation testée
+
+`deterministic_provider_regeneration_preserves_two_branches` sélectionne
+successivement la branche initiale et la variante, envoie un nouveau message,
+et vérifie le contexte réellement reçu par le provider : chaque branche ne voit
+que sa propre réponse.

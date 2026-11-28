@@ -973,4 +973,37 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
             .iter()
             .any(|message| message["content"] == "first deterministic response")
     );
+    let (status, continued_initial) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "continue initial", "conversation_id": conversation_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let response = continued_initial["content"].as_str().unwrap();
+    assert!(response.contains("first deterministic response"));
+    assert!(!response.contains("deterministic response 2"));
+    let (status, _) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/conversations/{conversation_id}/active-branch"),
+        Some(serde_json::json!({"branch_id": variant})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, continued_variant) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "continue variant", "conversation_id": conversation_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let response = continued_variant["content"].as_str().unwrap();
+    assert!(response.contains("deterministic response 2"));
+    assert!(!response.contains("first deterministic response"));
 }

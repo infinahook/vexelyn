@@ -748,8 +748,16 @@ impl ModelProvider for DeterministicProvider {
         let call = self.calls.fetch_add(1, Ordering::SeqCst);
         let content = if call == 0 {
             "first deterministic response".to_owned()
+        } else if call == 1 {
+            "deterministic response 2".to_owned()
         } else {
-            format!("deterministic response {}", call + 1)
+            let context = _request
+                .messages
+                .iter()
+                .map(|message| message.content.as_str())
+                .collect::<Vec<_>>()
+                .join(" || ");
+            format!("deterministic response {} | context={}", call + 1, context)
         };
         Ok(CompletionResponse {
             content,

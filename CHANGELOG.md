@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.39.9.1] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Deterministic context-aware provider responses allow verifying the exact
+  history sent by branch continuation.
+- Integration assertions: continuing on the initial branch contains the first
+  response and not the variant response; continuing on the variant contains the
+  variant response and not the first.
+- Legacy pre-0006 migration test: applies the real 0001–0005 schema, inserts a
+  conversation with two messages, runs the project migrations, and verifies the
+  initial branch, active branch, message association and readable history.
+
+### Tests
+
+- 102 tests total: 98 run by default, 4 ignored live tests.
 ## [0.39.9] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

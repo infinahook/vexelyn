@@ -299,4 +299,80 @@ mod tests {
             Some(serde_json::json!("dark"))
         );
     }
+    #[tokio::test]
+    async fn legacy_conversation_is_assigned_to_initial_branch() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("legacy.db");
+        let options = SqliteConnectOptions::new()
+            .filename(&path)
+            .create_if_missing(true)
+            .foreign_keys(true);
+        let pool = SqlitePool::connect_with(options).await.unwrap();
+        for sql in [
+            include_str!("../migrations/0001_init.sql"),
+            include_str!("../migrations/0002_notification_channels.sql"),
+            include_str!("../migrations/0003_notification_deliveries.sql"),
+            include_str!("../migrations/0004_agent_messages.sql"),
+            include_str!("../migrations/0005_attachments.sql"),
+        ] {
+            sqlx::raw_sql(sql).execute(&pool).await.unwrap();
+        }
+        let now = "2026-11-28T10:00:00Z";
+        sqlx::query(
+            "INSERT INTO workspaces (id,name,created_at,updated_at) VALUES ('w1','Legacy',?,?)",
+        )
+        .bind(now)
+        .bind(now)
+        .execute(&pool)
+        .await
+        .unwrap();
+        let conversation = serde_json::json!({
+            "id":"c1","workspace_id":"w1","agent_id":"a1","title":"Legacy conversation",
+            "created_at":now,"updated_at":now,"message_count":2
+        });
+        sqlx::query("INSERT INTO conversations (id,workspace_id,agent_id,title,data,created_at,updated_at) VALUES ('c1','w1','a1','Legacy conversation',?,?,?)")
+            .bind(conversation.to_string()).bind(now).bind(now).execute(&pool).await.unwrap();
+        for (id, role, content) in [
+            ("m1", "user", "legacy question"),
+            ("m2", "assistant", "legacy answer"),
+        ] {
+            let data = serde_json::json!({
+                "id":id,"conversation_id":"c1","role":role,"content":content,
+                "metadata":null,"created_at":now
+            });
+            sqlx::query("INSERT INTO messages (id,conversation_id,role,content,data,created_at) VALUES (?, 'c1', ?, ?, ?, ?)")
+                .bind(id).bind(role).bind(content).bind(data.to_string()).bind(now)
+                .execute(&pool).await.unwrap();
+        }
+        let db = Database { pool };
+        db.migrate().await.unwrap();
+        let initial: (String, String) =
+            sqlx::query_as("SELECT id, conversation_id FROM branches WHERE conversation_id = 'c1'")
+                .fetch_one(db.pool())
+                .await
+                .unwrap();
+        assert_eq!(initial.0, "initial-c1");
+        let active: (String,) =
+            sqlx::query_as("SELECT active_branch_id FROM conversations WHERE id = 'c1'")
+                .fetch_one(db.pool())
+                .await
+                .unwrap();
+        assert_eq!(active.0, "initial-c1");
+        let messages: Vec<(String, String)> = sqlx::query_as(
+            "SELECT id, branch_id FROM messages WHERE conversation_id = 'c1' ORDER BY created_at",
+        )
+        .fetch_all(db.pool())
+        .await
+        .unwrap();
+        assert_eq!(messages.len(), 2);
+        assert_eq!(messages[0].1, "initial-c1");
+        assert_eq!(messages[1].1, "initial-c1");
+        assert_eq!(
+            db.list_messages(&syntara_domain::ids::ConversationId::from("c1"), 10)
+                .await
+                .unwrap()
+                .len(),
+            2
+        );
+    }
 }
