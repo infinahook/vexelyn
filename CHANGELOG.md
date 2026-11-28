@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP proof enforcement in agent gateway
+
+### Added
+
+- `mcp.call` refuses execution without a valid, unexpired, fingerprint-matched
+  functional proof.
 ## [Unreleased] — Expired MCP proof reporting
 
 ### Added

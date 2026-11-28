@@ -3249,6 +3249,15 @@ async fn mcp_tool_verification_records_functional_proof() {
         true,
     )
     .await;
+    let gateway = state.tools.registry().get("mcp.call").unwrap();
+    let unverified = gateway
+        .invoke(serde_json::json!({"server": id, "tool": "echo", "arguments": {"text": "probe"}}))
+        .await
+        .unwrap();
+    assert!(matches!(
+        unverified,
+        syntara_domain::tool::ToolOutcome::Failure { .. }
+    ));
     let verify = format!("/api/v1/mcp/servers/{id}/capabilities/echo/verify");
     let (status, blocked) = request(
         &state,
@@ -3325,4 +3334,12 @@ async fn mcp_tool_verification_records_functional_proof() {
         .unwrap();
     assert_eq!(echo["verified"], false);
     assert_eq!(echo["state"], "expired");
+    let expired = gateway
+        .invoke(serde_json::json!({"server": id, "tool": "echo", "arguments": {"text": "probe"}}))
+        .await
+        .unwrap();
+    assert!(matches!(
+        expired,
+        syntara_domain::tool::ToolOutcome::Failure { .. }
+    ));
 }

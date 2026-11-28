@@ -287,3 +287,11 @@ still requires policy/approval.
 
 Expired MCP proofs are reported as `state=expired`, `verified=false`, with a
 re-verification reason; test coverage extends the functional-proof test.
+
+
+## MCP proof enforcement v1.34
+
+The agent-facing `mcp.call` gateway now requires a valid functional proof for
+the exact server/tool/schema fingerprint before invocation. Missing, stale or
+expired proofs fail closed. The test covers unverified refusal and post-expiry
+refusal through the real tool handler.

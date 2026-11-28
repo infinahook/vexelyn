@@ -181,6 +181,8 @@ pub async fn build_state_with_workspace(
     }
     tool_registry.register(std::sync::Arc::new(syntara_mcp::tool::McpCallTool::new(
         mcp.clone(),
+        db.clone(),
+        workspace.id.clone(),
     )));
     let tools = Arc::new(ToolExecutor::new(
         Arc::new(tool_registry),
