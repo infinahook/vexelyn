@@ -833,3 +833,144 @@ async fn editing_a_message_forks_a_preserved_branch() {
     .await;
     assert_eq!(active["messages"].as_array().unwrap().len(), 5);
 }
+
+#[tokio::test]
+async fn deterministic_provider_regeneration_preserves_two_branches() {
+    let state = test_state().await;
+    let (status, provider) = request(
+        &state,
+        "POST",
+        "/api/v1/providers",
+        Some(serde_json::json!({
+            "name": "Deterministic",
+            "kind": "ollama",
+            "base_url": "http://deterministic.invalid",
+            "default_model": "deterministic",
+            "capabilities": {"streaming": true, "tool_calling": true, "vision": true, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{provider}");
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    let (status, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Deterministic agent",
+            "role": "tester",
+            "provider_id": provider_id,
+            "model": "deterministic",
+            "tools": []
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, first) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "hello", "conversation_id": conversation_id})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{first}");
+    assert_eq!(first["content"], "first deterministic response", "{first}");
+    let initial_branch = first["conversation_id"].as_str().unwrap();
+    let _ = initial_branch;
+    let (_, branches) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches"),
+        None,
+        true,
+    )
+    .await;
+    let initial = branches["branches"][0]["id"].as_str().unwrap().to_owned();
+    let (status, regenerated) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/conversations/{conversation_id}/regenerate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(regenerated["content"], "deterministic response 2");
+    let variant = regenerated["branch_id"].as_str().unwrap().to_owned();
+    let (_, initial_messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{initial}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert!(
+        initial_messages["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|message| message["content"] == "first deterministic response")
+    );
+    let (_, variant_messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{variant}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert!(
+        variant_messages["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|message| message["content"] == "deterministic response 2")
+    );
+    let (status, _) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/conversations/{conversation_id}/active-branch"),
+        Some(serde_json::json!({"branch_id": initial})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, active_initial) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert!(
+        active_initial["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|message| message["content"] == "first deterministic response")
+    );
+}

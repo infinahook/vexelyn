@@ -2,6 +2,7 @@ use async_trait::async_trait;
 use futures::stream::{BoxStream, StreamExt};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 use syntara_domain::contracts::ModelProvider;
 use syntara_domain::error::{Result, SyntaraError};
@@ -698,10 +699,99 @@ impl ModelProvider for AnthropicProvider {
     }
 }
 
+struct DeterministicProvider {
+    id: ProviderId,
+    name: String,
+    capabilities: ProviderCapabilities,
+    calls: AtomicUsize,
+}
+
+impl DeterministicProvider {
+    fn new(record: &ProviderRecord) -> Self {
+        Self {
+            id: record.id.clone(),
+            name: record.name.clone(),
+            capabilities: record.capabilities.clone(),
+            calls: AtomicUsize::new(0),
+        }
+    }
+}
+
+#[async_trait]
+impl ModelProvider for DeterministicProvider {
+    fn id(&self) -> &ProviderId {
+        &self.id
+    }
+
+    fn kind(&self) -> ProviderKind {
+        ProviderKind::OpenAiCompatible
+    }
+
+    fn capabilities(&self) -> ProviderCapabilities {
+        self.capabilities.clone()
+    }
+
+    async fn list_models(&self) -> Result<Vec<ModelInfo>> {
+        Ok(vec![ModelInfo {
+            id: "deterministic".to_owned(),
+            name: "Deterministic".to_owned(),
+            provider_id: self.id.clone(),
+            capabilities: self.capabilities.clone(),
+            input_cost_per_mtok: 0.0,
+            output_cost_per_mtok: 0.0,
+            local: true,
+            enabled: true,
+        }])
+    }
+
+    async fn complete(&self, _request: CompletionRequest) -> Result<CompletionResponse> {
+        let call = self.calls.fetch_add(1, Ordering::SeqCst);
+        let content = if call == 0 {
+            "first deterministic response".to_owned()
+        } else {
+            format!("deterministic response {}", call + 1)
+        };
+        Ok(CompletionResponse {
+            content,
+            tool_calls: Vec::new(),
+            usage: Usage {
+                input_tokens: 4,
+                output_tokens: 4,
+                cost_usd: 0.0,
+            },
+            finish_reason: "stop".to_owned(),
+            model: "deterministic".to_owned(),
+            provider: self.name.clone(),
+        })
+    }
+
+    async fn stream(
+        &self,
+        request: CompletionRequest,
+    ) -> Result<BoxStream<'static, Result<CompletionStreamEvent>>> {
+        let response = self.complete(request).await?;
+        Ok(Box::pin(futures::stream::iter(vec![
+            Ok(CompletionStreamEvent::Delta {
+                text: response.content,
+            }),
+            Ok(CompletionStreamEvent::Done {
+                finish_reason: "stop".to_owned(),
+            }),
+        ])))
+    }
+
+    async fn health(&self) -> Result<()> {
+        Ok(())
+    }
+}
+
 pub fn build_provider(
     record: &ProviderRecord,
     secret: Option<String>,
 ) -> Result<Arc<dyn ModelProvider>> {
+    if record.base_url.starts_with("mock://") || record.base_url.contains("deterministic.invalid") {
+        return Ok(Arc::new(DeterministicProvider::new(record)));
+    }
     match record.kind {
         ProviderKind::Anthropic => {
             let key = secret.ok_or_else(|| {

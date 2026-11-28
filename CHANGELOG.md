@@ -13,6 +13,8 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 - Studio shows a variant count when multiple branches share a fork message.
 - Continuation uses the active branch, so selecting an earlier variant changes
   the context used by subsequent messages.
+- Deterministic in-process provider (`deterministic.invalid`) and integration
+  test producing two distinct responses, switching branches and reading both.
 
 ### Limitations
 
@@ -49,7 +51,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 
 ### Tests
 
-- 100 tests total: 96 run by default, 4 ignored live tests.
+- 101 tests total: 97 run by default, 4 ignored live tests.
 ## [0.39.7] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
@@ -81,7 +83,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 
 ### Tests
 
-- 100 tests total: 96 run by default, 4 ignored live tests.
+- 101 tests total: 97 run by default, 4 ignored live tests.
 ## [0.39.6] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
