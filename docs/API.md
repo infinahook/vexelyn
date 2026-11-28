@@ -116,6 +116,7 @@ All errors use:
 | DELETE | `/notification-channels/{id}` | remove |
 | POST | `/notification-channels/{id}/test` | send a test event |
 | GET | `/notification-deliveries` | delivery queue and errors |
+| POST | `/notification-deliveries/{id}/retry` | reset a delivery to pending |
 
 ## Plugins
 

@@ -112,6 +112,10 @@ async fn failed_delivery_is_retried_and_succeeds() {
     let first = manager.deliveries().await.unwrap();
     assert_eq!(first[0]["status"], "pending");
     assert_eq!(first[0]["attempts"], 1);
+    let id = first[0]["id"].as_str().unwrap().to_owned();
+    manager.retry_delivery(&id).await.unwrap();
+    let reset = manager.deliveries().await.unwrap();
+    assert_eq!(reset[0]["attempts"], 0);
     assert_eq!(manager.process_due().await.unwrap(), 1);
     let second = manager.deliveries().await.unwrap();
     assert_eq!(second[0]["status"], "sent");

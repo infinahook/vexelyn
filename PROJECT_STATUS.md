@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.21.0  
+**Version:** 0.22.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -59,7 +59,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Teams | CRUD and mission membership; inter-agent communication protocol is not implemented. |
 | Providers | Catalog UI and capabilities; live testing requires user credentials. No AWS Bedrock/Vertex SDK integration yet. |
 | Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
-| Notifications | Local center + webhook/Telegram/email channels, persistent queue, retry/backoff, Vault tokens, STARTTLS |
+| Notifications | Local center + channels, persistent queue, retry/backoff, delivery console with manual retry, Vault tokens, STARTTLS |
 
 ## Not available in v0.4.0
 

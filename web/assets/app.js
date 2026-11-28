@@ -43,7 +43,7 @@ const state = {
   mcp: { servers: [] },
   connectors: { items: [] },
   plugins: { items: [], keys: [], revoked: [] },
-  notifications: { channels: [], items: [] },
+  notifications: { channels: [], items: [], deliveries: [] },
   marketplace: { entries: [], root: '' },
   i18n: {
     fr: { dashboard: 'Tableau de bord', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Équipes', missions: 'Missions', workflows: 'Workflows', approvals: 'Approbations', scheduler: 'Planification', executions: 'Exécutions', providers: 'Providers', vault: 'Vault', memory: 'Mémoire', knowledge: 'Connaissances', usage: 'Consommation', settings: 'Réglages', audit: 'Audit', policies: 'Politiques' },

@@ -594,6 +594,25 @@ impl Database {
         Ok(())
     }
 
+    pub async fn retry_delivery(&self, id: &str) -> Result<()> {
+        let now = time(Utc::now());
+        let updated = sqlx::query(
+            "UPDATE notification_deliveries
+             SET status = 'pending', attempts = 0, next_attempt_at = ?, last_error = NULL, updated_at = ?
+             WHERE id = ?",
+        )
+        .bind(&now)
+        .bind(&now)
+        .bind(id)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        if updated.rows_affected() == 0 {
+            return Err(SyntaraError::NotFound(format!("delivery {id}")));
+        }
+        Ok(())
+    }
+
     pub async fn list_due_deliveries(
         &self,
         now: &str,

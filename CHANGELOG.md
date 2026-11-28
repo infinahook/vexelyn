@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.22.0] — 2026-11-28
+
+### Added
+
+- Delivery console in Notifications: event/channel, status, attempts, last error.
+- Manual retry endpoint `POST /notification-deliveries/{id}/retry` resets a
+  delivery to pending with a fresh attempt budget.
+- UI "Relancer" action.
+- Retry test asserts attempt reset.
+
+### Limitations
+
+- Per-channel retry policy is not configurable.
+- No bulk replay or dead-letter archive.
+
+### Tests
+
+- 78 tests total: 75 run by default, 3 ignored live tests.
+
 ## [0.21.0] — 2026-11-28
 
 ### Added
