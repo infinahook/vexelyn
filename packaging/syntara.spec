@@ -1,5 +1,5 @@
 Name:           syntara
-Version:        0.30.0
+Version:        0.31.0
 Release:        1%{?dist}
 Summary:        Local-first autonomous AI workspace
 License:        Apache-2.0
@@ -36,5 +36,5 @@ install -Dm644 %{_repo}/plugins/hello/plugin.json %{buildroot}/usr/share/syntara
 /usr/share/syntara/plugins/hello/plugin.json
 
 %changelog
-* Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.30.0-1
-- SYNTARA 0.30.0
+* Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.31.0-1
+- SYNTARA 0.31.0

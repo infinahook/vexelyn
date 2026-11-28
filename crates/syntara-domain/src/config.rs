@@ -107,6 +107,16 @@ pub struct ComputerConfig {
     pub terminal_shell: Option<String>,
     pub session_root: PathBuf,
     pub max_sessions: u32,
+    #[serde(default)]
+    pub remote_host: Option<String>,
+    #[serde(default)]
+    pub remote_user: Option<String>,
+    #[serde(default = "default_remote_port")]
+    pub remote_port: u16,
+}
+
+fn default_remote_port() -> u16 {
+    22
 }
 
 impl Default for ComputerConfig {
@@ -119,6 +129,9 @@ impl Default for ComputerConfig {
             terminal_shell: None,
             session_root: data.join("sessions"),
             max_sessions: 8,
+            remote_host: None,
+            remote_user: None,
+            remote_port: 22,
         }
     }
 }

@@ -88,6 +88,12 @@ syntara provider list
 syntara workflow list
 syntara memory search invoice
 syntara approval list
+# config.toml — remote computer
+[computer]
+remote_host = "example.lan"
+remote_user = "alice"
+remote_port = 22
+
 # config.toml
 [storage]
 backup_interval_hours = 24

@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.31.0] — 2026-11-28
+
+### Added
+
+- Remote SSH computer mode: starts Xvfb/Openbox/Chromium on a remote host,
+  forwards screenshots and xdotool actions over SSH, and kills remote PIDs.
+- `computer.remote_host`, `computer.remote_user`, `computer.remote_port`
+  configuration.
+- Studio remote mode option when configured.
+- Fake-SSH live test proving launch/screenshot/action/close plumbing.
+
+### Limitations
+
+- Requires passwordless SSH, host keys and remote dependencies.
+- Remote display numbers are randomized, not reserved.
+- No remote file transfer or X11 forwarding; only command execution.
+- Fake-SSH test is not a real remote host test.
+
+### Tests
+
+- 83 tests total: 79 run by default, 4 ignored live tests.
+
 ## [0.30.0] — 2026-11-28
 
 ### Added

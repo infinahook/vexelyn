@@ -85,7 +85,8 @@ async function renderComputer(root) {
 }
 function openComputerLaunch() {
   const host = state.computer.modes?.host;
-  openModal({ title: 'Nouvelle session Computer', body: `<div class="field"><label>URL (vide = page SYNTARA)</label><input class="input mono" id="computer-url" placeholder="https://example.com"></div><div class="field"><label>Mode</label><select class="select" id="computer-mode"><option value="local">Local Xvfb</option><option value="container">Container bubblewrap</option>${host ? '<option value="host">Host — DISPLAY actuel</option>' : ''}</select></div><div class="small muted">Host contrôle le bureau réel uniquement si host_computer_enabled est activé ; il est à utiliser avec prudence.</div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.launchComputer()">Lancer</button>` });
+  const remote = state.computer.modes?.remote;
+  openModal({ title: 'Nouvelle session Computer', body: `<div class="field"><label>URL (vide = page SYNTARA)</label><input class="input mono" id="computer-url" placeholder="https://example.com"></div><div class="field"><label>Mode</label><select class="select" id="computer-mode"><option value="local">Local Xvfb</option><option value="container">Container bubblewrap</option>${host ? '<option value="host">Host — DISPLAY actuel</option>' : ''}${remote ? '<option value="remote">Remote SSH</option>' : ''}</select></div><div class="small muted">Host contrôle le bureau réel si activé ; Remote exige computer.remote_host/remote_user et une clé SSH sans mot de passe.</div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.launchComputer()">Lancer</button>` });
 }
 async function launchComputer() {
   const url = $('#computer-url').value.trim();

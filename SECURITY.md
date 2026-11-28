@@ -89,6 +89,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   publisher keys are skipped and their installed plugins cannot start; revoked
   artifact checksums are refused at install and start. Unsigned plugins are
   marked as such.
+- Remote computer mode executes commands over SSH with the local SSH agent/key
+  and `BatchMode=yes`; no password is stored. Host key checking is
+  `accept-new`.
 - Host computer mode controls the real `DISPLAY`; it is disabled by default and
   requires explicit `host_computer_enabled` configuration. Treat it as the
   highest-risk computer mode.

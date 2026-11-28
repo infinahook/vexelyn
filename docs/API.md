@@ -150,9 +150,9 @@ start are separate explicit actions.
 ## Computer modes
 
 `POST /computer/sessions` accepts `{url, mode}` where mode is `local`,
-`container` or `host`. Container runs Chromium under bubblewrap; host uses the
-current `DISPLAY` and is disabled unless `security.host_computer_enabled` is
-true. Remote is not implemented.
+`container`, `host` or `remote`. Container runs Chromium under bubblewrap; host
+uses the current `DISPLAY` and is disabled unless `security.host_computer_enabled`
+is true. Remote uses SSH and requires `computer.remote_host`/`remote_user`.
 
 ## Connectors
 

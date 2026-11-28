@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.30.0  
+**Version:** 0.31.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -36,7 +36,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Files explorer | TESTED | API confinement test + Studio |
 | Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
-| Computer (Xvfb desktop) | INTEGRATED/TESTED | local Xvfb, bubblewrap Chromium container, opt-in host DISPLAY, screenshot/click/type/close |
+| Computer (Xvfb desktop) | INTEGRATED/TESTED | local, bubblewrap container, opt-in host, remote SSH via Xvfb; screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
 | MCP server mode | INTEGRATED | `syntara mcp serve` read-only stdio server exposing meta/agents/missions/workflows/approvals/memory/usage |
 | Backup & restore | INTEGRATED/TESTED | manual/automatic backups, retention, integrity validation, pre-restore safety copy, atomic replace, health check |
@@ -63,7 +63,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 
 ## Not available in v0.4.0
 
-- Computer remote SSH mode (host is opt-in; container is bubblewrap Chromium, not a full VM).
+- Computer remote SSH requires passwordless SSH and remote Xvfb/Openbox/Chromium/xdotool/ImageMagick; container is bubblewrap Chromium, not a full VM.
 - Persistent browser/computer profiles and per-agent ownership.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 82 tests (79 run by default, 3 live browser/computer/container tests ignored in CI).
+last run. Current suite: 83 tests (79 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 

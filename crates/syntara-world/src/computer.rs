@@ -20,6 +20,9 @@ pub struct ComputerConfig {
     pub height: u32,
     pub max_sessions: usize,
     pub allow_host: bool,
+    pub remote_host: Option<String>,
+    pub remote_user: Option<String>,
+    pub remote_port: u16,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -44,7 +47,38 @@ pub struct ComputerSession {
     pub created_at: DateTime<Utc>,
     xvfb: Mutex<Option<Child>>,
     openbox: Mutex<Option<Child>>,
-    chromium: Mutex<Child>,
+    chromium: Mutex<Option<Child>>,
+    remote: Option<RemoteSession>,
+}
+
+#[derive(Debug, Clone)]
+struct RemoteSession {
+    host: String,
+    user: String,
+    port: u16,
+    display: String,
+    pids: Vec<u32>,
+}
+
+async fn remote_ssh(remote: &RemoteSession, script: &str) -> Result<std::process::Output> {
+    Command::new("ssh")
+        .arg("-o")
+        .arg("BatchMode=yes")
+        .arg("-o")
+        .arg("StrictHostKeyChecking=accept-new")
+        .arg("-o")
+        .arg("ConnectTimeout=10")
+        .arg("-p")
+        .arg(remote.port.to_string())
+        .arg(format!("{}@{}", remote.user, remote.host))
+        .arg(script)
+        .output()
+        .await
+        .map_err(|error| SyntaraError::Tool(format!("cannot run ssh: {error}")))
+}
+
+fn shell_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "'\\''"))
 }
 
 impl ComputerSession {
@@ -61,6 +95,23 @@ impl ComputerSession {
     }
 
     pub async fn screenshot(&self) -> Result<Vec<u8>> {
+        if let Some(remote) = &self.remote {
+            let script = format!(
+                "DISPLAY={} import -window root png:-",
+                shell_quote(&remote.display)
+            );
+            let output = remote_ssh(remote, &script).await?;
+            if !output.status.success() {
+                return Err(SyntaraError::Tool(format!(
+                    "remote screenshot failed: {}",
+                    String::from_utf8_lossy(&output.stderr)
+                        .chars()
+                        .take(300)
+                        .collect::<String>()
+                )));
+            }
+            return Ok(output.stdout);
+        }
         let output = Command::new("import")
             .env("DISPLAY", &self.display)
             .args(["-window", "root", "png:-"])
@@ -147,6 +198,24 @@ impl ComputerSession {
     }
 
     async fn xdotool(&self, args: &[&str]) -> Result<()> {
+        if let Some(remote) = &self.remote {
+            let mut script = format!("DISPLAY={} xdotool", shell_quote(&remote.display));
+            for arg in args {
+                script.push(' ');
+                script.push_str(&shell_quote(arg));
+            }
+            let output = remote_ssh(remote, &script).await?;
+            if !output.status.success() {
+                return Err(SyntaraError::Tool(format!(
+                    "remote xdotool failed: {}",
+                    String::from_utf8_lossy(&output.stderr)
+                        .chars()
+                        .take(300)
+                        .collect::<String>()
+                )));
+            }
+            return Ok(());
+        }
         let output = Command::new("xdotool")
             .env("DISPLAY", &self.display)
             .args(args)
@@ -166,10 +235,23 @@ impl ComputerSession {
     }
 
     pub async fn close(&self) -> Result<()> {
-        let mut chromium = self.chromium.lock().await;
-        let _ = chromium.start_kill();
-        let _ = chromium.wait().await;
-        drop(chromium);
+        if let Some(remote) = &self.remote {
+            let mut script = String::new();
+            for pid in &remote.pids {
+                script.push_str(&format!("kill {pid} 2>/dev/null || true; "));
+            }
+            script.push_str(&format!(
+                "rm -f /tmp/.X{}-lock; rm -rf /tmp/syntara-{}",
+                remote.display.trim_start_matches(':'),
+                self.id
+            ));
+            let _ = remote_ssh(remote, &script).await;
+            return Ok(());
+        }
+        if let Some(mut chromium) = self.chromium.lock().await.take() {
+            let _ = chromium.start_kill();
+            let _ = chromium.wait().await;
+        }
         if let Some(mut openbox) = self.openbox.lock().await.take() {
             let _ = openbox.start_kill();
             let _ = openbox.wait().await;
@@ -230,7 +312,7 @@ impl ComputerManager {
         serde_json::json!({
             "local": true,
             "container": command_exists("bwrap"),
-            "remote": false,
+            "remote": self.config.remote_host.is_some(),
             "host": self.config.allow_host,
             "note": "Local is an isolated Xvfb display owned by SYNTARA. Container runs Chromium under bubblewrap. Host controls the current DISPLAY only when explicitly enabled."
         })
@@ -243,11 +325,17 @@ impl ComputerManager {
     ) -> Result<Arc<ComputerSession>> {
         if !matches!(
             mode,
-            ComputerMode::Local | ComputerMode::Container | ComputerMode::Host
+            ComputerMode::Local
+                | ComputerMode::Container
+                | ComputerMode::Host
+                | ComputerMode::Remote
         ) {
             return Err(SyntaraError::Unsupported(format!(
-                "computer mode {mode:?} is not available; use local, container or host"
+                "computer mode {mode:?} is not available; use local, container, host or remote"
             )));
+        }
+        if mode == ComputerMode::Remote {
+            return self.launch_remote(initial_url).await;
         }
         if mode == ComputerMode::Host {
             if !self.config.allow_host {
@@ -408,7 +496,101 @@ impl ComputerManager {
             created_at: Utc::now(),
             xvfb: Mutex::new(Some(xvfb)),
             openbox: Mutex::new(Some(openbox)),
-            chromium: Mutex::new(chromium),
+            chromium: Mutex::new(Some(chromium)),
+            remote: None,
+        });
+        self.sessions.write().await.insert(id, session.clone());
+        Ok(session)
+    }
+
+    async fn launch_remote(&self, initial_url: Option<&str>) -> Result<Arc<ComputerSession>> {
+        let host = self.config.remote_host.clone().ok_or_else(|| {
+            SyntaraError::Unsupported(
+                "remote computer mode requires computer.remote_host".to_owned(),
+            )
+        })?;
+        let user = self.config.remote_user.clone().ok_or_else(|| {
+            SyntaraError::Unsupported(
+                "remote computer mode requires computer.remote_user".to_owned(),
+            )
+        })?;
+        if !command_exists("ssh") {
+            return Err(SyntaraError::Unsupported(
+                "remote computer mode requires ssh on PATH".to_owned(),
+            ));
+        }
+        if host.is_empty()
+            || user.is_empty()
+            || host.starts_with('-')
+            || host.contains(char::is_whitespace)
+            || user.contains(char::is_whitespace)
+            || user.contains('@')
+        {
+            return Err(SyntaraError::Validation(
+                "invalid remote host or user".to_owned(),
+            ));
+        }
+        let initial_url = match initial_url {
+            Some(url) => Some(crate::browser::validate_url(url)?.to_string()),
+            None => None,
+        };
+        let id = uuid::Uuid::now_v7().to_string();
+        let profile = self.config.data_dir.join(&id);
+        tokio::fs::create_dir_all(&profile).await?;
+        let display = format!(":{}", 120 + (uuid::Uuid::now_v7().as_u128() % 50));
+        let url =
+            initial_url.unwrap_or_else(|| welcome_data_url(self.config.width, self.config.height));
+        let remote_dir = format!("/tmp/syntara-{id}");
+        let script = format!(
+            "set -e; mkdir -p {dir}; Xvfb {display} -screen 0 {w}x{h}x24 -nolisten tcp >{dir}/xvfb.log 2>&1 & echo xvfb:$!; DISPLAY={display} openbox >{dir}/openbox.log 2>&1 & echo openbox:$!; sleep 0.4; DISPLAY={display} chromium --disable-gpu --disable-dev-shm-usage --ozone-platform=x11 --user-data-dir={dir}/chrome --window-size={w},{h} --no-first-run --no-default-browser-check --disable-background-networking --app={url} >{dir}/chromium.log 2>&1 & echo chromium:$!; sleep 2",
+            dir = shell_quote(&remote_dir),
+            display = shell_quote(&display),
+            w = self.config.width,
+            h = self.config.height,
+            url = shell_quote(&url),
+        );
+        let remote = RemoteSession {
+            host,
+            user,
+            port: self.config.remote_port,
+            display: display.clone(),
+            pids: Vec::new(),
+        };
+        let output = remote_ssh(&remote, &script).await?;
+        if !output.status.success() {
+            return Err(SyntaraError::Tool(format!(
+                "remote setup failed: {}",
+                String::from_utf8_lossy(&output.stderr)
+                    .chars()
+                    .take(500)
+                    .collect::<String>()
+            )));
+        }
+        let pids: Vec<u32> = String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .filter_map(|line| {
+                line.split_once(':')
+                    .and_then(|(_, pid)| pid.trim().parse().ok())
+            })
+            .collect();
+        if pids.len() < 2 {
+            return Err(SyntaraError::Tool(
+                "remote Xvfb/Openbox did not start".to_owned(),
+            ));
+        }
+        let session = Arc::new(ComputerSession {
+            id: id.clone(),
+            display,
+            width: self.config.width,
+            height: self.config.height,
+            mode: ComputerMode::Remote,
+            profile,
+            url,
+            created_at: Utc::now(),
+            xvfb: Mutex::new(None),
+            openbox: Mutex::new(None),
+            chromium: Mutex::new(None),
+            remote: Some(RemoteSession { pids, ..remote }),
         });
         self.sessions.write().await.insert(id, session.clone());
         Ok(session)
@@ -473,7 +655,8 @@ impl ComputerManager {
             created_at: Utc::now(),
             xvfb: Mutex::new(None),
             openbox: Mutex::new(None),
-            chromium: Mutex::new(chromium),
+            chromium: Mutex::new(Some(chromium)),
+            remote: None,
         });
         self.sessions.write().await.insert(id, session.clone());
         Ok(session)
@@ -924,6 +1107,9 @@ mod tests {
             height: 700,
             max_sessions: 1,
             allow_host: false,
+            remote_host: None,
+            remote_user: None,
+            remote_port: 22,
         });
         let session = manager.launch(ComputerMode::Container, None).await.unwrap();
         assert_eq!(session.view().mode, ComputerMode::Container);
@@ -949,6 +1135,9 @@ mod tests {
             height: 700,
             max_sessions: 1,
             allow_host: false,
+            remote_host: None,
+            remote_user: None,
+            remote_port: 22,
         });
         let session = manager.launch(ComputerMode::Local, None).await.unwrap();
         let shot = session.screenshot().await.unwrap();
@@ -959,5 +1148,54 @@ mod tests {
             .unwrap();
         manager.close(&session.id).await.unwrap();
         let _ = std::fs::remove_dir_all(dir);
+    }
+    #[tokio::test]
+    #[ignore = "requires Xvfb, openbox, chromium, xdotool and ImageMagick; uses a fake ssh runner"]
+    async fn live_remote_session_with_fake_ssh() {
+        for tool in ["Xvfb", "openbox", "chromium", "xdotool", "import"] {
+            if !command_exists(tool) {
+                return;
+            }
+        }
+        let bin = std::env::temp_dir().join(format!("syntara-fake-ssh-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(&bin).unwrap();
+        let ssh = bin.join("ssh");
+        std::fs::write(
+            &ssh,
+            "#!/bin/sh\nwhile [ $# -gt 1 ]; do shift; done\nexec sh -c \"$1\"\n",
+        )
+        .unwrap();
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&ssh, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let old_path = std::env::var("PATH").unwrap_or_default();
+        unsafe {
+            std::env::set_var("PATH", format!("{}:{}", bin.display(), old_path));
+        }
+        let dir =
+            std::env::temp_dir().join(format!("syntara-remote-test-{}", uuid::Uuid::now_v7()));
+        let manager = ComputerManager::new(ComputerConfig {
+            data_dir: dir.clone(),
+            width: 800,
+            height: 600,
+            max_sessions: 1,
+            allow_host: false,
+            remote_host: Some("fake".to_owned()),
+            remote_user: Some("user".to_owned()),
+            remote_port: 22,
+        });
+        let session = manager.launch(ComputerMode::Remote, None).await.unwrap();
+        assert_eq!(session.view().mode, ComputerMode::Remote);
+        let shot = session.screenshot().await.unwrap();
+        assert!(shot.starts_with(b"\x89PNG"));
+        session
+            .action(&ComputerAction::Click { x: 5, y: 5 })
+            .await
+            .unwrap();
+        manager.close(&session.id).await.unwrap();
+        unsafe {
+            std::env::set_var("PATH", old_path);
+        }
+        let _ = std::fs::remove_dir_all(dir);
+        let _ = std::fs::remove_dir_all(bin);
     }
 }
