@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.36.0] — 2026-11-28
+
+### Added
+
+- Inbox prompt formatting capped at 12,000 characters and 2,000 characters per
+  message.
+- Pure `format_inbox` helper with boundary test.
+
+### Limitations
+
+- Messages beyond the budget are marked read and not shown.
+- No per-agent configurable inbox budget.
+
+### Tests
+
+- 87 tests total: 83 run by default, 4 ignored live tests.
+
 ## [0.35.0] — 2026-11-28
 
 ### Added

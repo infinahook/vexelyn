@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.35.0  
+**Version:** 0.36.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -56,7 +56,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Workflow AI generation | Draft only; validation happens, but complex prompts may produce invalid graphs and fail explicitly. |
 | Terminal | Real PTY, minimal ANSI rendering (not a full terminal emulator). One session per WebSocket. |
 | Files | Text files only in the preview; binary upload/download is not exposed. |
-| Teams | CRUD, mailbox, inbox injection before every step and on resume, team-restricted `agent.message`, live event. |
+| Teams | CRUD, mailbox, inbox injection with 12k budget before each step/resume, team-restricted messaging, live event. |
 | Providers | Catalog UI and capabilities; live testing requires user credentials. No AWS Bedrock/Vertex SDK integration yet. |
 | Scheduler | Mission templates supported through payload; no missed-run backfill UI. |
 | Notifications | Local center + channels, queue, per-channel retry, bulk replay, archive/dead-letter |
@@ -86,7 +86,7 @@ cargo build --workspace --release
 ```
 
 Test count is reported in `CHANGELOG.md` and the final delivery report after the
-last run. Current suite: 86 tests (82 run by default, 4 live browser/computer/container/remote tests ignored in CI).
+last run. Current suite: 87 tests (83 run by default, 4 live browser/computer/container/remote tests ignored in CI).
 
 ## Known operational constraints
 
