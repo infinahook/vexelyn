@@ -54,6 +54,7 @@ Reused foundations:
 | Mission restart after process crash | OPERATIONAL fail-closed | `mission_recovery_refuses_to_replay_interrupted_task`; no automatic replay |
 | Task explicit capability/model fields | OPERATIONAL (new proof) | Task now persists required capabilities, model and permissions |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
+| Studio live approval | OPERATIONAL (new proof) | `studio_approval_button_decides_pending_action` |
 | Workflows / scheduler | OPERATIONAL (new proof) | `workflow_runs_an_agent_node_end_to_end`; `workflow_waits_for_approval_and_resumes_after_approval` |
 | Scheduler in central scenario | PARTIAL | Scheduler engine exists; not exercised here |
 | Memory / workspace isolation | OPERATIONAL (new fix) | Search now filters by workspace; isolation test added |

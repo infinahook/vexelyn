@@ -5371,3 +5371,82 @@ async fn workflow_waits_for_approval_and_resumes_after_approval() {
     .await;
     assert_eq!(detail["run"]["status"], "completed", "{detail}");
 }
+
+#[tokio::test]
+async fn studio_approval_button_decides_pending_action() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let action = vexelyn_domain::policy::ActionRequest {
+        action: "shell.exec".to_owned(),
+        tool: "shell.exec".to_owned(),
+        agent_id: None,
+        mission_id: None,
+        task_id: None,
+        params: serde_json::json!({"program": "/usr/bin/true"}),
+        target: None,
+        risk: vexelyn_domain::policy::RiskLevel::Execute,
+        idempotency_key: None,
+        context: serde_json::Value::Null,
+    };
+    let approval = state
+        .approvals
+        .request(&state.workspace.id, &action, "studio approval test")
+        .await
+        .unwrap();
+    let app = vexelyn_api::router(state.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/approval_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "approval CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stored = state.approvals.get(&approval.id).await.unwrap();
+    assert_eq!(
+        stored.status,
+        vexelyn_domain::policy::ApprovalStatus::Approved
+    );
+}
