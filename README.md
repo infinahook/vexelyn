@@ -13,7 +13,7 @@ evidence ledger.
 </p>
 
 <p align="center">
-  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.40.1-6e56cf"></a>
+  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.40.2-6e56cf"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-000000">
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-2f81f7">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-2ea043">

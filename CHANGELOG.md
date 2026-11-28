@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.40.2] — 2026-11-28
+
+### Fixed
+
+- CDP tests resolve the browser through `VEXELYN_CHROMIUM`, then fall back to
+  `google-chrome`, `chromium` or `chromium-browser`.
+- CI sets `VEXELYN_CHROMIUM=google-chrome`, matching the browser available on
+  GitHub-hosted Ubuntu runners.
+
 ## [0.40.1] — 2026-11-28
 
 ### Fixed

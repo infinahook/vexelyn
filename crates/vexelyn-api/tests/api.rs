@@ -9,6 +9,23 @@ use vexelyn_domain::config::AppConfig;
 use vexelyn_domain::conversation::{ConversationMessage, MessageRole};
 use vexelyn_domain::ids::{ConversationId, MessageId};
 
+fn chromium_binary() -> String {
+    if let Ok(binary) = std::env::var("VEXELYN_CHROMIUM") {
+        return binary;
+    }
+    for candidate in ["google-chrome", "chromium", "chromium-browser"] {
+        if std::process::Command::new(candidate)
+            .arg("--version")
+            .output()
+            .map(|output| output.status.success())
+            .unwrap_or(false)
+        {
+            return candidate.to_owned();
+        }
+    }
+    "chromium".to_owned()
+}
+
 async fn test_state() -> Arc<AppState> {
     let dir = tempfile::tempdir().unwrap();
     let mut config = AppConfig::default();
@@ -3430,7 +3447,7 @@ async fn mcp_gateway_capability_is_certified_for_extensions() {
 
 #[tokio::test]
 async fn real_chromium_renders_capability_api_response() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -3468,7 +3485,7 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
     });
     let dom_path = dir.path().join("dom.html");
     let stdout = std::fs::File::create(&dom_path).unwrap();
-    let mut child = tokio::process::Command::new("chromium")
+    let mut child = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -3497,7 +3514,7 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
 
 #[tokio::test]
 async fn studio_assets_render_in_headless_chromium() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -3530,7 +3547,7 @@ async fn studio_assets_render_in_headless_chromium() {
     let dir = tempfile::tempdir().unwrap();
     let dom_path = dir.path().join("studio.html");
     let stdout = std::fs::File::create(&dom_path).unwrap();
-    let mut child = tokio::process::Command::new("chromium")
+    let mut child = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -3574,7 +3591,7 @@ async fn studio_root_serves_vexelyn_html() {
 
 #[tokio::test]
 async fn studio_capabilities_verify_click_via_chromium_cdp() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -3605,7 +3622,7 @@ async fn studio_capabilities_verify_click_via_chromium_cdp() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -3665,7 +3682,7 @@ async fn studio_capabilities_verify_click_via_chromium_cdp() {
 
 #[tokio::test]
 async fn terminal_clear_resets_display_via_chromium_cdp() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -3696,7 +3713,7 @@ async fn terminal_clear_resets_display_via_chromium_cdp() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -3736,7 +3753,7 @@ async fn terminal_clear_resets_display_via_chromium_cdp() {
 
 #[tokio::test]
 async fn studio_chat_modes_render_via_chromium_cdp() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -3767,7 +3784,7 @@ async fn studio_chat_modes_render_via_chromium_cdp() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -4069,7 +4086,7 @@ async fn media_capabilities_report_explicit_unsupported_states() {
 
 #[tokio::test]
 async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -4133,7 +4150,7 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -4303,7 +4320,7 @@ async fn mission_planner_executes_dependency_graph_end_to_end() {
 
 #[tokio::test]
 async fn studio_mission_graph_renders_via_chromium_cdp() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -4392,7 +4409,7 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",
@@ -5402,7 +5419,7 @@ async fn workflow_waits_for_approval_and_resumes_after_approval() {
 
 #[tokio::test]
 async fn studio_approval_button_decides_pending_action() {
-    if std::process::Command::new("chromium")
+    if std::process::Command::new(chromium_binary())
         .arg("--version")
         .output()
         .is_err()
@@ -5441,7 +5458,7 @@ async fn studio_approval_button_decides_pending_action() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         listener.local_addr().unwrap().port()
     };
-    let mut browser = tokio::process::Command::new("chromium")
+    let mut browser = tokio::process::Command::new(chromium_binary())
         .args([
             "--headless=new",
             "--no-sandbox",

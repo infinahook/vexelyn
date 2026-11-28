@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** VEXELYN  
-**Version:** 0.40.1  
+**Version:** 0.40.2  
 **Date:** 2026-11-28  
 **Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
