@@ -68,7 +68,7 @@ async fn marketplace_installs_only_signed_plugins() {
 async fn remote_catalog_requires_a_trusted_signature() {
     let signing = SigningKey::generate(&mut OsRng);
     let public = hex::encode(signing.verifying_key().to_bytes());
-    let catalog = br#"{"plugins":[{"id":"hello","name":"hello","version":"0.1.0","description":"remote","url":"http://127.0.0.1:9/hello.tar.gz","sha256":"0000000000000000000000000000000000000000000000000000000000000000"}]}"#;
+    let catalog = br#"{"plugins":[{"id":"hello","name":"hello","version":"0.1.0","description":"remote","url":"http://127.0.0.1:9/hello.tar.gz","sha256":"0000000000000000000000000000000000000000000000000000000000000000"}],"revocations":{"checksums":["1111111111111111111111111111111111111111111111111111111111111111"]}}"#;
     let signature =
         base64::engine::general_purpose::STANDARD.encode(signing.sign(catalog).to_bytes());
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -96,12 +96,26 @@ async fn remote_catalog_requires_a_trusted_signature() {
         data.clone(),
     ));
     plugins.trust_key(&public).await.unwrap();
-    let marketplace = MarketplaceManager::new(plugins, &data, true);
+    let marketplace = MarketplaceManager::new(plugins.clone(), &data, true);
     let count = marketplace
         .refresh_catalog(&format!("http://127.0.0.1:{port}/catalog.json"))
         .await
         .unwrap();
     assert_eq!(count, 1);
+    assert!(
+        marketplace
+            .list()
+            .await
+            .unwrap()
+            .iter()
+            .any(|entry| entry.id == "hello")
+    );
+    let revoked = plugins.revoked_checksums().await;
+    assert!(
+        revoked.contains(
+            &"1111111111111111111111111111111111111111111111111111111111111111".to_owned()
+        )
+    );
     server.await.unwrap();
     let _ = std::fs::remove_dir_all(data);
 }
@@ -130,7 +144,7 @@ async fn remote_catalog_without_signature_is_rejected() {
         workspace.id.to_string(),
         data.clone(),
     ));
-    let marketplace = MarketplaceManager::new(plugins, &data, true);
+    let marketplace = MarketplaceManager::new(plugins.clone(), &data, true);
     assert!(
         marketplace
             .refresh_catalog(&format!("http://127.0.0.1:{port}/catalog.json"))

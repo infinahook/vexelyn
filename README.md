@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.26.0 — AppImage release.** The core vertical slice works and is tested:
+**v0.27.0 — revocation propagation release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -66,7 +66,7 @@ simulated.
   filesystem read-only unless granted), explicit enable/start and
   approval-gated `plugin.call`, Ed25519 signatures, trusted publisher keys and
   a local and remote marketplace catalogue with publisher-key and artifact
-  revocation; remote catalogs require an Ed25519
+  revocation propagated from signed catalogs; remote catalogs require an Ed25519
   signature header, archives are checksummed/bounded and plugin signatures are
   verified.
 - **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
@@ -149,10 +149,10 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.26.0_amd64.deb`
-- `syntara-0.26.0-linux-x86_64.tar.gz`
-- `syntara-0.26.0-1.x86_64.rpm`
-- `syntara-0.26.0-x86_64.AppImage`
+- `syntara_0.27.0_amd64.deb`
+- `syntara-0.27.0-linux-x86_64.tar.gz`
+- `syntara-0.27.0-1.x86_64.rpm`
+- `syntara-0.27.0-x86_64.AppImage`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** SYNTARA  
-**Version:** 0.26.0  
+**Version:** 0.27.0  
 **Date:** 2026-11-27  
 **Repository:** `https://github.com/arbigenix/syntara`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
@@ -68,7 +68,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 - Native Gmail/Calendar/Slack/Notion action schemas beyond generic HTTP.
 - Per-provider OAuth presets (each provider still needs its client ID/secret).
 - MCP resources/prompts and mutating MCP tools (server is read-only).
-- Revocation propagation to remote catalogs.
+- Signed marketplace revocation revocation index and expiry.
 - Voice.
 - Bounded parallel mission scheduler and automatic rollback.
 - AppImage/RPM packages and Windows/macOS builds.

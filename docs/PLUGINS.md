@@ -60,7 +60,9 @@ If `bwrap` is unavailable, plugins refuse to start.
 
 Signed packages placed in `~/.local/share/syntara/marketplace/<id>/` appear in
 the Marketplace page. A remote catalogue can be loaded by URL; its response must include an
-`X-Syntara-Signature` Ed25519 header over the raw body. Archives are
+`X-Syntara-Signature` Ed25519 header over the raw body. It may include a
+`revocations` object; those entries are applied after signature verification.
+Archives are
 SHA-256 checked, bounded and extracted with traversal guards. Installing copies them through the normal plugin checksum
 and trust path. Unsigned packages are rejected; the catalogue is local and does
 not download remote code.

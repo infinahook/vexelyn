@@ -68,6 +68,8 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   are Vault references. Delivery is asynchronous and failures are logged.
 - Restore is destructive and requires `--yes`; it validates the backup, creates
   a pre-restore safety copy and only then atomically replaces the database.
+- A signed catalog can add publisher/artifact revocations; they are applied
+  only after signature verification and cannot un-revoke.
 - A remote catalog must carry an `X-Syntara-Signature` Ed25519 signature over
   the raw bytes, verified against a trusted plugin key before parsing.
 - Remote marketplace archives are size-limited, SHA-256 checked, extracted

@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.27.0] — 2026-11-28
+
+### Added
+
+- Signed catalogs may carry `revocations.keys` and `revocations.checksums`.
+- Revocations are applied only after catalog signature verification; they can
+  add revocations but never un-revoke.
+- Test verifies catalog checksum revocation propagation.
+
+### Limitations
+
+- No revocation expiry or catalog revocation index.
+- A trusted catalog can revoke other publishers; trust is transitive by design.
+
+### Tests
+
+- 80 tests total: 77 run by default, 3 ignored live tests.
+
 ## [0.26.0] — 2026-11-28
 
 ### Added

@@ -105,7 +105,7 @@ All errors use:
 | Method | Path | Description |
 |---|---|---|
 | GET | `/marketplace` | local + loaded remote catalogue |
-| POST | `/marketplace/catalog` | load remote catalogue `{url}`; requires `X-Syntara-Signature` |
+| POST | `/marketplace/catalog` | load remote catalogue `{url}`; requires `X-Syntara-Signature`; may carry `revocations` |
 | POST | `/marketplace/{id}/install` | install a signed local or remote package |
 
 ## Notification channels

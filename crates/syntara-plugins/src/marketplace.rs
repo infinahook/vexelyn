@@ -181,6 +181,21 @@ impl MarketplaceManager {
             })?;
         let value: serde_json::Value = serde_json::from_slice(&bytes)
             .map_err(|error| SyntaraError::Validation(format!("invalid catalog JSON: {error}")))?;
+        if let Some(revocations) = value.get("revocations") {
+            if let Some(keys) = revocations.get("keys").and_then(|value| value.as_array()) {
+                for key in keys.iter().filter_map(|value| value.as_str()) {
+                    self.plugins.revoke_key(key).await?;
+                }
+            }
+            if let Some(checksums) = revocations
+                .get("checksums")
+                .and_then(|value| value.as_array())
+            {
+                for checksum in checksums.iter().filter_map(|value| value.as_str()) {
+                    self.plugins.revoke_checksum(checksum).await?;
+                }
+            }
+        }
         let raw_entries = value
             .get("plugins")
             .and_then(|value| value.as_array())
