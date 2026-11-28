@@ -558,6 +558,74 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_notification_channel(
+        &self,
+        id: &str,
+        workspace_id: &str,
+        name: &str,
+        kind: &str,
+        enabled: bool,
+        data: &serde_json::Value,
+    ) -> Result<()> {
+        let now = time(Utc::now());
+        sqlx::query(
+            "INSERT INTO notification_channels (id, workspace_id, name, kind, enabled, data, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               name = excluded.name,
+               kind = excluded.kind,
+               enabled = excluded.enabled,
+               data = excluded.data,
+               updated_at = excluded.updated_at",
+        )
+        .bind(id)
+        .bind(workspace_id)
+        .bind(name)
+        .bind(kind)
+        .bind(enabled as i64)
+        .bind(data.to_string())
+        .bind(&now)
+        .bind(&now)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_notification_channels(&self) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String,)> =
+            sqlx::query_as("SELECT data FROM notification_channels ORDER BY updated_at DESC")
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(data,)| serde_json::from_str(&data).ok())
+            .collect())
+    }
+
+    pub async fn get_notification_channel(&self, id: &str) -> Result<serde_json::Value> {
+        let row: Option<(String,)> =
+            sqlx::query_as("SELECT data FROM notification_channels WHERE id = ?")
+                .bind(id)
+                .fetch_optional(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let (data,) =
+            row.ok_or_else(|| SyntaraError::NotFound(format!("notification channel {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid channel row: {error}")))
+    }
+
+    pub async fn delete_notification_channel(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM notification_channels WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
     pub async fn save_connector(
         &self,
         id: &str,

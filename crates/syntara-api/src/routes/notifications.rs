@@ -1,0 +1,84 @@
+use axum::extract::{Path, State};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::Deserialize;
+use std::sync::Arc;
+
+use crate::error::{ApiError, ApiResult};
+use crate::state::AppState;
+use syntara_notify::manager::{ChannelConfig, ChannelKind};
+
+pub fn router() -> Router<Arc<AppState>> {
+    Router::new()
+        .route("/notification-channels", get(list).post(create))
+        .route("/notification-channels/{id}", axum::routing::delete(delete))
+        .route("/notification-channels/{id}/test", post(test))
+}
+
+async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "channels": state.notifier.list().await? }),
+    ))
+}
+
+#[derive(Debug, Deserialize)]
+struct CreateChannel {
+    name: String,
+    kind: ChannelKind,
+    #[serde(default)]
+    url: String,
+    #[serde(default)]
+    token_ref: Option<String>,
+    #[serde(default)]
+    chat_id: Option<String>,
+    #[serde(default)]
+    events: Vec<String>,
+    #[serde(default = "default_enabled")]
+    enabled: bool,
+}
+
+fn default_enabled() -> bool {
+    true
+}
+
+async fn create(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<CreateChannel>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let channel = state
+        .notifier
+        .create(ChannelConfig {
+            id: String::new(),
+            name: request.name,
+            kind: request.kind,
+            url: request.url,
+            token_ref: request.token_ref,
+            chat_id: request.chat_id,
+            events: request.events,
+            enabled: request.enabled,
+        })
+        .await?;
+    Ok(Json(serde_json::json!({ "channel": channel })))
+}
+
+async fn delete(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.notifier.delete(&id).await?;
+    Ok(Json(serde_json::json!({ "deleted": true })))
+}
+
+async fn test(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let status = state.notifier.test(&id).await.map_err(|error| {
+        ApiError::new(
+            axum::http::StatusCode::BAD_GATEWAY,
+            "notification_test_failed",
+            error.to_string(),
+        )
+    })?;
+    Ok(Json(serde_json::json!({ "status": status })))
+}

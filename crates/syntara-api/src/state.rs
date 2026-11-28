@@ -11,6 +11,7 @@ use syntara_domain::error::Result;
 use syntara_domain::events::EventEnvelope;
 use syntara_domain::workspace::Workspace;
 use syntara_mcp::manager::McpManager;
+use syntara_notify::manager::NotificationManager;
 use syntara_plugins::manager::PluginManager;
 use syntara_runtime::agent::AgentRuntime;
 use syntara_runtime::mission::MissionExecutor;
@@ -42,6 +43,7 @@ pub struct AppState {
     pub mcp: Arc<McpManager>,
     pub connectors: Arc<ConnectorManager>,
     pub plugins: Arc<PluginManager>,
+    pub notifier: Arc<NotificationManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -54,7 +56,11 @@ impl AppState {
 
     pub async fn emit(&self, event: EventEnvelope) -> Result<()> {
         let stored = self.db.append_event(&event).await?;
-        let _ = self.events.send(stored);
+        let _ = self.events.send(stored.clone());
+        let notifier = self.notifier.clone();
+        tokio::spawn(async move {
+            notifier.dispatch(&stored).await;
+        });
         Ok(())
     }
 }
@@ -111,6 +117,12 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         db.clone(),
         workspace.id.to_string(),
         config.storage.data_dir.clone(),
+    ));
+    let notifier = Arc::new(NotificationManager::new(
+        db.clone(),
+        vault.clone(),
+        workspace.id.clone(),
+        config.security.allow_private_http,
     ));
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
@@ -186,6 +198,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         mcp,
         connectors,
         plugins,
+        notifier,
         events,
         token,
         started_at: Instant::now(),

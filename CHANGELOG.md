@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.13.0] — 2026-11-28
+
+### Added
+
+- External notification channels persisted in SQLite: webhook and Telegram.
+- Asynchronous event dispatch after local event append; delivery failures are
+  logged and never block the runtime.
+- Vault-backed channel tokens, event filters (`mission.*`, exact, `*`) and test
+  endpoint.
+- Notification Studio: local center, channel management, test action.
+- Mock webhook test.
+
+### Limitations
+
+- Email SMTP is not implemented.
+
+### Tests
+
+- 71 tests total: 69 run by default, two ignored live browser/computer tests.
+
 ## [0.12.0] — 2026-11-28
 
 ### Added

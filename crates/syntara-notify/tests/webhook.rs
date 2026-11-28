@@ -1,0 +1,51 @@
+use std::sync::Arc;
+use syntara_notify::manager::{ChannelConfig, ChannelKind, NotificationManager};
+use syntara_store::Database;
+use syntara_trust::VaultService;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpListener;
+
+#[tokio::test]
+async fn webhook_channel_delivers_an_event() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let server = tokio::spawn(async move {
+        let (mut socket, _) = listener.accept().await.unwrap();
+        let mut buffer = vec![0u8; 8192];
+        let read = socket.read(&mut buffer).await.unwrap();
+        let request = String::from_utf8_lossy(&buffer[..read]).to_string();
+        assert!(
+            request
+                .to_ascii_lowercase()
+                .contains("x-syntara-event: notification.test")
+        );
+        assert!(request.contains("SYNTARA"));
+        let body = r#"{"ok":true}"#;
+        let response = format!(
+            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+            body.len(),
+            body
+        );
+        socket.write_all(response.as_bytes()).await.unwrap();
+    });
+    let db = Database::connect_memory().await.unwrap();
+    let workspace = db.ensure_workspace("Test").await.unwrap();
+    let vault = Arc::new(VaultService::new(db.clone(), 15));
+    let manager = NotificationManager::new(db, vault, workspace.id, true);
+    let channel = manager
+        .create(ChannelConfig {
+            id: String::new(),
+            name: "local".to_owned(),
+            kind: ChannelKind::Webhook,
+            url: format!("http://127.0.0.1:{port}/hook"),
+            token_ref: None,
+            chat_id: None,
+            events: vec!["*".to_owned()],
+            enabled: true,
+        })
+        .await
+        .unwrap();
+    let status = manager.test(&channel.id).await.unwrap();
+    assert_eq!(status, 200);
+    server.await.unwrap();
+}

@@ -100,6 +100,14 @@ All errors use:
 | GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
 | POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
 
+## Notification channels
+
+| Method | Path | Description |
+|---|---|---|
+| GET/POST | `/notification-channels` | list/create `{name,kind,url,token_ref,chat_id,events}` |
+| DELETE | `/notification-channels/{id}` | remove |
+| POST | `/notification-channels/{id}/test` | send a test event |
+
 ## Plugins
 
 | Method | Path | Description |

@@ -43,6 +43,7 @@ const state = {
   mcp: { servers: [] },
   connectors: { items: [] },
   plugins: { items: [], keys: [] },
+  notifications: { channels: [], items: [] },
   i18n: {
     fr: { dashboard: 'Tableau de bord', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Équipes', missions: 'Missions', workflows: 'Workflows', approvals: 'Approbations', scheduler: 'Planification', executions: 'Exécutions', providers: 'Providers', vault: 'Vault', memory: 'Mémoire', knowledge: 'Connaissances', usage: 'Consommation', settings: 'Réglages', audit: 'Audit', policies: 'Politiques' },
     en: { dashboard: 'Dashboard', assistant: 'Assistant', conversations: 'Conversations', agents: 'Agents', teams: 'Teams', missions: 'Missions', workflows: 'Workflows', approvals: 'Approvals', scheduler: 'Scheduler', executions: 'Executions', providers: 'Providers', vault: 'Vault', memory: 'Memory', knowledge: 'Knowledge', usage: 'Usage', settings: 'Settings', audit: 'Audit', policies: 'Policies' },
@@ -130,7 +131,7 @@ function riskBadge(risk) {
 const NAV = [
   { group: 'Pilotage', items: [['dashboard', 'Tableau de bord', 'grid'], ['assistant', 'Assistant', 'spark'], ['conversations', 'Conversations', 'chat']] },
   { group: 'Intelligence', items: [['agents', 'Agents', 'bot'], ['teams', 'Équipes', 'users'], ['missions', 'Missions', 'flag']] },
-  { group: 'Automatisation', items: [['workflows', 'Workflows', 'flow'], ['scheduler', 'Planification', 'clock'], ['executions', 'Exécutions', 'activity']] },
+  { group: 'Automatisation', items: [['workflows', 'Workflows', 'flow'], ['scheduler', 'Planification', 'clock'], ['executions', 'Exécutions', 'activity'], ['notifications', 'Notifications', 'chat']] },
   { group: 'Ordinateur', items: [['computer', 'Computer', 'monitor'], ['browser', 'Navigateur', 'globe'], ['terminal', 'Terminal', 'terminal'], ['files', 'Fichiers', 'folder']] },
   { group: 'Données', items: [['connectors', 'Connecteurs', 'plug'], ['mcp', 'MCP', 'node'], ['memory', 'Mémoire', 'brain'], ['knowledge', 'Connaissances', 'book']] },
   { group: 'Confiance', items: [['approvals', 'Approbations', 'shield'], ['vault', 'Vault', 'lock'], ['audit', 'Audit', 'receipt'], ['policies', 'Politiques', 'scale']] },
@@ -253,6 +254,7 @@ async function renderPage() {
       case 'approvals': await renderApprovals(content); break;
       case 'scheduler': await renderScheduler(content); break;
       case 'executions': await renderExecutions(content); break;
+      case 'notifications': await renderNotifications(content); break;
       case 'files': await renderFiles(content); break;
       case 'terminal': await renderTerminal(content); break;
       case 'browser': await renderBrowser(content); break;
