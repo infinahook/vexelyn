@@ -3490,3 +3490,61 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
         "browser did not render API result: {dom}"
     );
 }
+
+#[tokio::test]
+async fn studio_assets_render_in_headless_chromium() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("python3")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let web = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web");
+    let mut server = std::process::Command::new("python3")
+        .args([
+            "-m",
+            "http.server",
+            &port.to_string(),
+            "--bind",
+            "127.0.0.1",
+        ])
+        .current_dir(&web)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    let dir = tempfile::tempdir().unwrap();
+    let dom_path = dir.path().join("studio.html");
+    let stdout = std::fs::File::create(&dom_path).unwrap();
+    let mut child = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            "--virtual-time-budget=3000",
+            "--dump-dom",
+            &format!("http://127.0.0.1:{port}/"),
+        ])
+        .stdout(stdout)
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    let _ = tokio::time::timeout(std::time::Duration::from_secs(10), child.wait()).await;
+    let _ = child.kill().await;
+    let _ = server.kill();
+    let _ = server.wait();
+    let dom = std::fs::read_to_string(&dom_path).unwrap_or_default();
+    assert!(dom.contains("VEXELYN"), "Studio did not render: {dom}");
+}

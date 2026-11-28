@@ -319,3 +319,9 @@ Disabled/consent states still take precedence; `executable` remains false.
 a page in headless Chromium, performs an authenticated same-origin capability
 API fetch, and asserts the DOM result. It does not click through the full Studio
 UI; it proves the browser/backend path.
+
+
+`studio_assets_render_in_headless_chromium` loads the real Studio assets in
+Chromium from a local static server and asserts VEXELYN renders. It does not
+exercise authenticated Studio navigation; the separate Chromium API test covers
+the real backend fetch.

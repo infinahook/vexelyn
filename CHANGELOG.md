@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — Studio browser smoke
+
+### Added
+
+- Headless Chromium smoke test loading the real Studio assets.
 ## [Unreleased] — Real Chromium API E2E
 
 ### Added
