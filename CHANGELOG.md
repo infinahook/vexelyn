@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] — openat2 for filesystem read/write
+
+### Added
+
+- Linux `openat2` confinement for fs.read/fs.write with RESOLVE_BENEATH,
+  NO_SYMLINKS and NO_MAGICLINKS.
+
+### Limits
+
+- fs.list/fs.delete remain path-based and not TOCTOU-atomic.
 ## [Unreleased] — Connector approval flow test
 
 ### Added

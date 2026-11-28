@@ -240,3 +240,11 @@ approval executed or failed.
 Test `connector_request_requires_and_consumes_approval` proves the connector
 request is blocked pending approval, then executes with the approved
 `approval_id` and consumes it.
+
+
+## Linux openat2 confinement v1.21
+
+`fs.read` and `fs.write` now open files with `openat2` using
+`RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS`, closing the
+validate-then-open race for those operations. `fs.list` and `fs.delete` still
+use path-based resolution and are not yet atomic; this limitation is explicit.

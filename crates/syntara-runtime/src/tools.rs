@@ -116,6 +116,80 @@ fn dirs_home() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
+#[cfg(target_os = "linux")]
+fn open_secure(root: &Path, relative: &Path, flags: i32, mode: u32) -> Result<std::fs::File> {
+    use std::ffi::CString;
+    use std::os::unix::ffi::OsStrExt;
+    use std::os::unix::io::{AsRawFd, FromRawFd};
+    if relative.is_absolute()
+        || relative
+            .components()
+            .any(|component| matches!(component, std::path::Component::ParentDir))
+    {
+        return Err(SyntaraError::Forbidden(
+            "secure open requires a confined relative path".to_owned(),
+        ));
+    }
+    let root_file = std::fs::File::open(root)
+        .map_err(|error| SyntaraError::Forbidden(format!("cannot open allowed root: {error}")))?;
+    let name = CString::new(relative.as_os_str().as_bytes())
+        .map_err(|_| SyntaraError::Validation("path contains a NUL byte".to_owned()))?;
+    #[repr(C)]
+    struct OpenHow {
+        flags: u64,
+        mode: u64,
+        resolve: u64,
+    }
+    const RESOLVE_NO_MAGICLINKS: u64 = 0x02;
+    const RESOLVE_NO_SYMLINKS: u64 = 0x04;
+    const RESOLVE_BENEATH: u64 = 0x08;
+    let how = OpenHow {
+        flags: flags as u64,
+        mode: mode as u64,
+        resolve: RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS,
+    };
+    let fd = unsafe {
+        libc::syscall(
+            libc::SYS_openat2,
+            root_file.as_raw_fd(),
+            name.as_ptr(),
+            &how as *const OpenHow,
+            std::mem::size_of::<OpenHow>(),
+        )
+    };
+    if fd < 0 {
+        return Err(SyntaraError::Forbidden(format!(
+            "secure open failed: {}",
+            std::io::Error::last_os_error()
+        )));
+    }
+    Ok(unsafe { std::fs::File::from_raw_fd(fd as i32) })
+}
+
+#[cfg(not(target_os = "linux"))]
+fn open_secure(root: &Path, relative: &Path, _flags: i32, _mode: u32) -> Result<std::fs::File> {
+    let path = root.join(relative);
+    std::fs::File::open(path).map_err(|error| SyntaraError::Forbidden(error.to_string()))
+}
+
+fn open_secure_absolute(
+    roots: &[PathBuf],
+    absolute: &Path,
+    flags: i32,
+    mode: u32,
+) -> Result<std::fs::File> {
+    for root in roots {
+        let Ok(canonical_root) = root.canonicalize() else {
+            continue;
+        };
+        if let Ok(relative) = absolute.strip_prefix(&canonical_root) {
+            return open_secure(&canonical_root, relative, flags, mode);
+        }
+    }
+    Err(SyntaraError::Forbidden(
+        "path is outside the allowed roots".to_owned(),
+    ))
+}
 pub struct GitTool {
     roots: Arc<Vec<PathBuf>>,
     operation: &'static str,
@@ -692,10 +766,15 @@ impl Tool for FsReadTool {
                 started,
             ));
         }
-        let bytes = match tokio::fs::read(&resolved).await {
-            Ok(bytes) => bytes,
+        let file = match open_secure_absolute(&self.roots, &resolved, libc::O_RDONLY, 0) {
+            Ok(file) => file,
             Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
+        let mut file = tokio::fs::File::from_std(file);
+        let mut bytes = Vec::new();
+        if let Err(error) = tokio::io::AsyncReadExt::read_to_end(&mut file, &mut bytes).await {
+            return Ok(tool_failure(error.to_string(), false, started));
+        }
         let content = match String::from_utf8(bytes) {
             Ok(content) => content,
             Err(_) => return Ok(tool_failure("file is not valid UTF-8", false, started)),
@@ -771,21 +850,24 @@ impl Tool for FsWriteTool {
             .get("append")
             .and_then(|value| value.as_bool())
             .unwrap_or(false);
-        let result = if append {
-            use tokio::io::AsyncWriteExt;
-            match tokio::fs::OpenOptions::new()
-                .create(true)
-                .append(true)
-                .open(&resolved)
-                .await
-            {
-                Ok(mut file) => file.write_all(content.as_bytes()).await,
-                Err(error) => Err(error),
-            }
-        } else {
-            tokio::fs::write(&resolved, content.as_bytes()).await
+        let flags = libc::O_WRONLY
+            | libc::O_CREAT
+            | if append {
+                libc::O_APPEND
+            } else {
+                libc::O_TRUNC
+            };
+        let file = match open_secure_absolute(&self.roots, &resolved, flags, 0o600) {
+            Ok(file) => file,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
         };
-        match result {
+        let mut file = tokio::fs::File::from_std(file);
+        let write_result = async {
+            tokio::io::AsyncWriteExt::write_all(&mut file, content.as_bytes()).await?;
+            tokio::io::AsyncWriteExt::flush(&mut file).await
+        }
+        .await;
+        match write_result {
             Ok(()) => Ok(tool_success(
                 serde_json::json!({ "path": resolved, "bytes": content.len() }),
                 started,
