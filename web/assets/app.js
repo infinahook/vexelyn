@@ -389,7 +389,7 @@ async function renderAssistant(root) {
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
-            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button>${state.chat.sending && state.chat.executionId ? `<button class="btn danger" onclick="S.stopChat()">Arrêter</button>` : ''}</div>
+            <div class="composer-row"><textarea class="textarea" id="chat-input" placeholder="Décrivez votre objectif… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)" ${!agent || state.chat.sending ? 'disabled' : ''}></textarea><input type="file" id="chat-files" accept="image/png,image/jpeg,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/*,.md,.json,.csv,.xml,.yaml,.yml,.rs,.py,.js,.ts,.tsx,.jsx,.toml,.sql,.docx,.xlsx,.pptx" multiple hidden onchange="S.addChatFiles(this.files)"><button class="btn" onclick="$('#chat-files').click()" ${!agent || state.chat.sending ? 'disabled' : ''} title="Joindre un fichier texte">📎</button><button class="btn primary" onclick="S.sendChat()" ${!agent || state.chat.sending ? 'disabled' : ''}>${state.chat.sending ? '…' : 'Envoyer'}</button>${state.chat.sending && state.chat.executionId ? `<button class="btn danger" onclick="S.stopChat()">Arrêter</button>` : ''}</div>
             <div class="small muted mt">Les événements du serveur sont diffusés en SSE. Les secrets ne sont jamais affichés ici.</div>
           </div>
         </div>
@@ -591,8 +591,9 @@ async function changeChatModel(value) {
 async function addChatFiles(files) {
   for (const file of Array.from(files || [])) {
     if (state.chat.attachments.length >= 5) { toast('Maximum 5 pièces jointes.', 'error'); break; }
-    if (file.size > 1_000_000) { toast(`${file.name} dépasse 1 Mo.`, 'error'); continue; }
     const type = file.type || '';
+    const officeTypes = ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'];
+    if (file.size > 1_000_000 && type !== 'application/pdf' && !officeTypes.includes(type)) { toast(`${file.name} dépasse 1 Mo.`, 'error'); continue; }
     if (type === 'image/png' || type === 'image/jpeg' || type === 'image/webp') {
       if (file.size > 4_000_000) { toast(`${file.name} dépasse 4 Mo.`, 'error'); continue; }
       if (state.chat.images.length >= 3) { toast('Maximum 3 images.', 'error'); break; }
@@ -600,14 +601,14 @@ async function addChatFiles(files) {
       state.chat.images.push({ name: file.name, media_type: type, size: file.size, data_base64: String(dataUrl).split(',')[1] || '', preview: dataUrl });
       continue;
     }
-    if (type === 'application/pdf') {
-      if (file.size > 10_000_000) { toast(`${file.name} dépasse 10 Mo.`, 'error'); continue; }
+    if (type === 'application/pdf' || officeTypes.includes(type)) {
+      if (file.size > 20_000_000) { toast(`${file.name} dépasse 20 Mo.`, 'error'); continue; }
       const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
       state.chat.attachments.push({ name: file.name, media_type: type, size: file.size, data_base64: String(dataUrl).split(',')[1] || '' });
       continue;
     }
     const supported = type.startsWith('text/') || ['application/json', 'application/xml', 'application/x-yaml', 'application/javascript', 'application/typescript', 'application/x-rust', 'application/sql', 'application/csv'].includes(type);
-    if (!supported) { toast(`${file.name} : type non pris en charge (texte, code, JSON, CSV, Markdown, images PNG/JPEG/WebP).`, 'error'); continue; }
+    if (!supported) { toast(`${file.name} : type non pris en charge (PDF, DOCX, XLSX, PPTX, texte, code, JSON, CSV, Markdown, images).`, 'error'); continue; }
     try {
       const content = await file.text();
       if (content.includes('\u0000')) { toast(`${file.name} semble binaire.`, 'error'); continue; }

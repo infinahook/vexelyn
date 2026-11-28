@@ -8,8 +8,24 @@ pub struct Extraction {
 }
 
 pub fn extract(media_type: &str, bytes: &[u8]) -> Result<Extraction, String> {
-    if bytes.contains(&0) && !media_type.starts_with("application/pdf") {
+    if bytes.contains(&0)
+        && !media_type.starts_with("application/pdf")
+        && !matches!(
+            media_type,
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                | "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        )
+    {
         return Err("binary document content is not supported".to_owned());
+    }
+    if matches!(
+        media_type,
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            | "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ) {
+        return extract_office(media_type, bytes);
     }
     match media_type {
         "application/pdf" => {
@@ -159,5 +175,232 @@ mod tests {
     fn returns_short_documents_whole() {
         let chunks = relevant_chunks("short document", "anything", 1000);
         assert_eq!(chunks, vec!["short document"]);
+    }
+}
+
+fn extract_office(media_type: &str, bytes: &[u8]) -> Result<Extraction, String> {
+    if bytes.len() > 20_000_000 {
+        return Err("Office document exceeds 20 MB".to_owned());
+    }
+    let reader = std::io::Cursor::new(bytes);
+    let mut archive =
+        zip::ZipArchive::new(reader).map_err(|error| format!("invalid Office archive: {error}"))?;
+    if media_type.ends_with("wordprocessingml.document") {
+        let xml = read_zip_text(&mut archive, "word/document.xml")?;
+        let text = office_xml_text(&xml, true);
+        return Ok(Extraction {
+            text,
+            pages: None,
+            status: "ready".to_owned(),
+        });
+    }
+    if media_type.ends_with("presentationml.presentation") {
+        let mut names = (1..=500)
+            .map(|index| format!("ppt/slides/slide{index}.xml"))
+            .filter(|name| archive.by_name(name).is_ok())
+            .collect::<Vec<_>>();
+        if names.is_empty() {
+            return Err("presentation contains no slides".to_owned());
+        }
+        names.sort();
+        let mut text = String::new();
+        for (index, name) in names.iter().enumerate() {
+            let xml = read_zip_text(&mut archive, name)?;
+            text.push_str(&format!(
+                "\n\n--- Slide {} ---\n{}",
+                index + 1,
+                office_xml_text(&xml, false)
+            ));
+        }
+        return Ok(Extraction {
+            text,
+            pages: Some(names.len()),
+            status: "ready".to_owned(),
+        });
+    }
+    let shared = archive
+        .by_name("xl/sharedStrings.xml")
+        .ok()
+        .and_then(|mut entry| {
+            let mut xml = String::new();
+            std::io::Read::read_to_string(&mut entry, &mut xml).ok()?;
+            Some(shared_strings(&xml))
+        })
+        .unwrap_or_default();
+    let sheet = read_zip_text(&mut archive, "xl/worksheets/sheet1.xml")?;
+    let rows = sheet_rows(&sheet, &shared);
+    if rows.is_empty() {
+        return Err("worksheet contains no readable rows".to_owned());
+    }
+    Ok(Extraction {
+        text: format!("--- Sheet 1 ---\n{}", rows.join("\n")),
+        pages: Some(rows.len()),
+        status: "ready".to_owned(),
+    })
+}
+
+fn read_zip_text(
+    archive: &mut zip::ZipArchive<std::io::Cursor<&[u8]>>,
+    name: &str,
+) -> Result<String, String> {
+    let mut entry = archive
+        .by_name(name)
+        .map_err(|_| format!("missing Office part {name}"))?;
+    let mut text = String::new();
+    std::io::Read::read_to_string(&mut entry, &mut text).map_err(|error| error.to_string())?;
+    Ok(text)
+}
+
+fn office_xml_text(xml: &str, word: bool) -> String {
+    let mut text = xml
+        .replace("</w:p>", "\n")
+        .replace("</w:tr>", "\n")
+        .replace("</w:tc>", "\t")
+        .replace("</a:p>", "\n");
+    if !word {
+        text = text.replace("</a:t>", " ");
+    }
+    let mut output = String::new();
+    let mut in_tag = false;
+    for character in text.chars() {
+        match character {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => output.push(character),
+            _ => {}
+        }
+    }
+    output
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .lines()
+        .map(|line| line.trim_end().to_owned())
+        .collect::<Vec<_>>()
+        .join("\n")
+        .trim()
+        .to_owned()
+}
+
+fn shared_strings(xml: &str) -> Vec<String> {
+    let mut values = Vec::new();
+    let mut rest = xml;
+    while let Some(start) = rest.find("<si>") {
+        rest = &rest[start + 4..];
+        let Some(end) = rest.find("</si>") else { break };
+        values.push(office_xml_text(&rest[..end], false));
+        rest = &rest[end + 5..];
+    }
+    values
+}
+
+fn sheet_rows(xml: &str, shared: &[String]) -> Vec<String> {
+    let mut rows = Vec::new();
+    let mut rest = xml;
+    while let Some(start) = rest.find("<row") {
+        rest = &rest[start..];
+        let Some(end) = rest.find("</row>") else {
+            break;
+        };
+        let row = &rest[..end];
+        let mut cells = Vec::new();
+        let mut cell_rest = row;
+        while let Some(cell_start) = cell_rest.find("<c ") {
+            cell_rest = &cell_rest[cell_start..];
+            let Some(cell_end) = cell_rest.find("</c>") else {
+                break;
+            };
+            let cell = &cell_rest[..cell_end];
+            let value = if let Some(start) = cell.find("<v>") {
+                cell[start + 3..]
+                    .split("</v>")
+                    .next()
+                    .unwrap_or("")
+                    .to_owned()
+            } else if let Some(start) = cell.find("<t>") {
+                cell[start + 3..]
+                    .split("</t>")
+                    .next()
+                    .unwrap_or("")
+                    .to_owned()
+            } else {
+                String::new()
+            };
+            let value = if cell.contains("t=\"s\"") {
+                value
+                    .parse::<usize>()
+                    .ok()
+                    .and_then(|index| shared.get(index).cloned())
+                    .unwrap_or_default()
+            } else {
+                value
+            };
+            cells.push(value);
+            cell_rest = &cell_rest[cell_end + 4..];
+        }
+        if !cells.iter().all(|cell| cell.trim().is_empty()) {
+            rows.push(cells.join("\t"));
+        }
+        rest = &rest[end + 6..];
+    }
+    rows
+}
+
+#[cfg(test)]
+mod office_tests {
+    use super::*;
+
+    #[test]
+    fn extracts_docx_paragraphs() {
+        use std::io::{Cursor, Write};
+        let mut buffer = Cursor::new(Vec::new());
+        {
+            let mut zip = zip::ZipWriter::new(&mut buffer);
+            zip.start_file(
+                "word/document.xml",
+                zip::write::SimpleFileOptions::default(),
+            )
+            .unwrap();
+            zip.write_all(br#"<w:document><w:body><w:p><w:r><w:t>Hello DOCX</w:t></w:r></w:p><w:p><w:r><w:t>Second line</w:t></w:r></w:p></w:body></w:document>"#).unwrap();
+            zip.finish().unwrap();
+        }
+        let extraction = extract(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            buffer.get_ref(),
+        )
+        .unwrap();
+        assert!(extraction.text.contains("Hello DOCX"));
+        assert!(extraction.text.contains("Second line"));
+    }
+
+    #[test]
+    fn extracts_xlsx_shared_strings() {
+        use std::io::{Cursor, Write};
+        let mut buffer = Cursor::new(Vec::new());
+        {
+            let mut zip = zip::ZipWriter::new(&mut buffer);
+            zip.start_file(
+                "xl/sharedStrings.xml",
+                zip::write::SimpleFileOptions::default(),
+            )
+            .unwrap();
+            zip.write_all(br#"<sst><si><t>Name</t></si><si><t>Ada</t></si></sst>"#)
+                .unwrap();
+            zip.start_file(
+                "xl/worksheets/sheet1.xml",
+                zip::write::SimpleFileOptions::default(),
+            )
+            .unwrap();
+            zip.write_all(br#"<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row></sheetData></worksheet>"#).unwrap();
+            zip.finish().unwrap();
+        }
+        let extraction = extract(
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            buffer.get_ref(),
+        )
+        .unwrap();
+        assert!(extraction.text.contains("Name\tAda"));
     }
 }

@@ -61,6 +61,12 @@ returns row counts and per-column numeric statistics. Both are read-only tools
 and use the existing ToolExecutor policy path.
 
 
+## Document formats
+
+PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV and Markdown are extracted before
+chunk retrieval. Office extraction is local (ZIP/XML), size-bounded and never
+fetches remote resources. Scanned PDFs are marked `needs_ocr`.
+
 ## Attachment retrieval
 
 Long attachments are split into page-aware chunks. The API scores chunks

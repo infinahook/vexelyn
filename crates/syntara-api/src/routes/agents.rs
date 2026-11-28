@@ -601,11 +601,16 @@ async fn run(
         if name.is_empty() || name.len() > 255 {
             return Err(ApiError::bad_request("invalid attachment name"));
         }
-        let bytes = if attachment.media_type == "application/pdf" {
-            let encoded = attachment
-                .data_base64
-                .as_deref()
-                .ok_or_else(|| ApiError::bad_request("PDF requires base64 content"))?;
+        let office = matches!(
+            attachment.media_type.as_str(),
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                | "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        );
+        let bytes = if attachment.media_type == "application/pdf" || office {
+            let encoded = attachment.data_base64.as_deref().ok_or_else(|| {
+                ApiError::bad_request("PDF/Office attachment requires base64 content")
+            })?;
             base64::engine::general_purpose::STANDARD
                 .decode(encoded)
                 .map_err(|_| ApiError::bad_request("invalid base64 PDF"))?
@@ -616,13 +621,14 @@ async fn run(
             attachment.content.as_bytes().to_vec()
         };
         total = total.saturating_add(bytes.len());
-        if bytes.len() > 1_000_000 && attachment.media_type != "application/pdf" {
+        if bytes.len() > 1_000_000 && attachment.media_type != "application/pdf" && !office {
             return Err(ApiError::bad_request("attachment is too large"));
         }
-        if bytes.len() > 10_000_000 || total > 12_000_000 {
+        if bytes.len() > 20_000_000 || total > 30_000_000 {
             return Err(ApiError::bad_request("attachment is too large"));
         }
         let supported = attachment.media_type == "application/pdf"
+            || office
             || attachment.media_type.starts_with("text/")
             || matches!(
                 attachment.media_type.as_str(),
@@ -636,7 +642,7 @@ async fn run(
             );
         if !supported {
             return Err(ApiError::bad_request(format!(
-                "unsupported attachment type '{}'; PDF, text, code, JSON, CSV and Markdown are accepted",
+                "unsupported attachment type '{}'; PDF, Office, text, code, JSON, CSV and Markdown are accepted",
                 attachment.media_type
             )));
         }
