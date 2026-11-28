@@ -3548,3 +3548,18 @@ async fn studio_assets_render_in_headless_chromium() {
     let dom = std::fs::read_to_string(&dom_path).unwrap_or_default();
     assert!(dom.contains("VEXELYN"), "Studio did not render: {dom}");
 }
+
+#[tokio::test]
+async fn studio_root_serves_vexelyn_html() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let app = syntara_api::router(state);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let response = reqwest::get(format!("http://{address}/")).await.unwrap();
+    assert_eq!(response.status(), reqwest::StatusCode::OK);
+    let body = response.text().await.unwrap();
+    assert!(body.contains("VEXELYN"));
+}

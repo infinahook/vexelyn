@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — Studio root response test
+
+### Added
+
+- HTTP test proving the axum root serves the VEXELYN Studio HTML.
 ## [Unreleased] — Studio browser smoke
 
 ### Added
