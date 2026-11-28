@@ -331,3 +331,10 @@ the real backend fetch.
 the authenticated Studio root, waits for the VEXELYN shell, invokes
 `S.nav('capabilities')`, and asserts the Capabilities page renders. It does not
 click verification/history controls.
+
+
+`studio_capabilities_verify_click_via_chromium_cdp` goes beyond navigation:
+with a real registered extension it clicks the Studio **Vérifier** button, waits
+for the verified state, and confirms the **Historique** button is present. This
+test caught and now covers the extension-id bug (`manifest.id` fallback) that
+previously left the panel empty.

@@ -363,10 +363,12 @@ async function renderCapabilities(root) {
   const extensions = (await api('/ecosystem/extensions')).extensions || [];
   const rows = [];
   for (const extension of extensions) {
-    const data = await api(`/ecosystem/extensions/${extension.id}/capabilities`).catch(() => ({ capabilities: [] }));
+    const extensionId = extension.id || extension.manifest?.id;
+    if (!extensionId) continue;
+    const data = await api(`/ecosystem/extensions/${extensionId}/capabilities`).catch(() => ({ capabilities: [] }));
     for (const entry of data.capabilities || []) {
       const verification = entry.verification;
-      rows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(entry.capability)}</div><div class="list-sub">${esc(extension.manifest.name)} · ${esc(extension.status)} · ${esc(entry.state || (verification?.verified ? 'verified' : 'unknown'))}${verification?.expires_at ? ' · expire ' + esc(verification.expires_at) : ''}${verification?.error ? ' · ' + esc(verification.error) : ''}</div></div><div class="list-actions"><button class="btn small" onclick="S.verifyCapability('${esc(extension.id)}','${esc(entry.capability)}')">Vérifier</button><button class="btn small" onclick="S.capabilityHistory('${esc(extension.id)}','${esc(entry.capability)}')">Historique</button></div></div>`);
+      rows.push(`<div class="list-row"><div class="list-main"><div class="list-title">${esc(entry.capability)}</div><div class="list-sub">${esc(extension.manifest.name)} · ${esc(extension.status)} · ${esc(entry.state || (verification?.verified ? 'verified' : 'unknown'))}${verification?.expires_at ? ' · expire ' + esc(verification.expires_at) : ''}${verification?.error ? ' · ' + esc(verification.error) : ''}</div></div><div class="list-actions"><button class="btn small" onclick="S.verifyCapability('${esc(extensionId)}','${esc(entry.capability)}')">Vérifier</button><button class="btn small" onclick="S.capabilityHistory('${esc(extensionId)}','${esc(entry.capability)}')">Historique</button></div></div>`);
     }
   }
   const mcpServers = (await api('/mcp/servers').catch(() => ({ servers: [] }))).servers || [];

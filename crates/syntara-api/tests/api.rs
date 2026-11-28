@@ -3565,7 +3565,7 @@ async fn studio_root_serves_vexelyn_html() {
 }
 
 #[tokio::test]
-async fn studio_navigation_works_via_chromium_cdp() {
+async fn studio_capabilities_verify_click_via_chromium_cdp() {
     if std::process::Command::new("chromium")
         .arg("--version")
         .output()
@@ -3612,6 +3612,26 @@ async fn studio_navigation_works_via_chromium_cdp() {
         .spawn()
         .unwrap();
     tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let client = reqwest::Client::new();
+    let extension = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.ui-verify", "name": "UI Verify",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.write"],
+        "permissions": ["files.write"]
+    });
+    let _ = client
+        .post(format!("http://{address}/api/v1/ecosystem/extensions"))
+        .json(&extension)
+        .send()
+        .await
+        .unwrap();
+    let _ = client
+        .post(format!(
+            "http://{address}/api/v1/ecosystem/extensions/com.example.ui-verify/activate"
+        ))
+        .json(&serde_json::json!({}))
+        .send()
+        .await
+        .unwrap();
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/studio_cdp.mjs");
     let output = tokio::process::Command::new("node")

@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — Studio verify click E2E
+
+### Fixed
+
+- Capabilities UI used a non-existent top-level extension id; it now falls back
+  to `manifest.id`.
+
+### Added
+
+- Chromium CDP test clicking Vérifier and checking the verified state/history
+  button.
 ## [Unreleased] — Studio navigation via CDP
 
 ### Added

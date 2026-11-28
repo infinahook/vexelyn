@@ -34,5 +34,16 @@ await sleep(1000);
 result = await call('Runtime.evaluate', { expression: 'document.body.innerText', returnByValue: true });
 text = result.result?.result?.value || '';
 if (!text.includes('Capacités')) throw new Error(`Capabilities page missing: ${text}`);
+if (!text.includes('Vérifier')) throw new Error(`verify button missing: ${text}`);
+const clicked = await call('Runtime.evaluate', {
+  expression: `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.includes('Vérifier')); if (!b) return 'missing'; b.click(); return 'clicked'; })()`,
+  returnByValue: true,
+});
+if (clicked.result?.result?.value !== 'clicked') throw new Error('verify click failed');
+await sleep(2000);
+result = await call('Runtime.evaluate', { expression: 'document.body.innerText', returnByValue: true });
+text = result.result?.result?.value || '';
+if (!text.includes('vérifiée')) throw new Error(`verification result missing: ${text}`);
+if (!text.includes('Historique')) throw new Error('history button missing');
 console.log('CDP_STUDIO_OK');
 socket.close();
