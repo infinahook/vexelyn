@@ -34,7 +34,7 @@ const state = {
   route: 'dashboard',
   theme: localStorage.getItem('syntara.theme') || 'dark',
   lang: localStorage.getItem('syntara.lang') || 'fr',
-  chat: { agentId: null, conversationId: null, providerId: null, model: null, executionId: null, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
+  chat: { agentId: null, conversationId: null, providerId: null, model: null, executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
   term: { ws: null, lines: [], current: '', connected: false },
@@ -363,6 +363,7 @@ async function renderAssistant(root) {
       state.chat.providerId = data.conversation?.provider_id || null;
       state.chat.model = data.conversation?.model || null;
       state.chat.storedAttachments = (await api(`/conversations/${state.chat.conversationId}/attachments`)).attachments || [];
+      await loadBranches();
     } catch { state.chat.conversationId = null; }
   }
   const agent = state.agents.find((a) => a.id === state.chat.agentId);
@@ -380,7 +381,7 @@ async function renderAssistant(root) {
           ${conversations.length ? conversations.slice(0, 40).map((c) => `<div class="item ${c.id === state.chat.conversationId ? 'active' : ''}" onclick="S.openConversation('${c.id}')"><div class="row"><div class="title">${esc(c.title)}</div><div class="spacer"></div><button class="btn danger small" onclick="event.stopPropagation();S.deleteConversation('${c.id}')">×</button></div><div class="sub">${relTime(c.updated_at)} · ${c.message_count || 0} messages</div></div>`).join('') : `<div class="empty" style="padding:24px 8px"><p>Aucune conversation.</p></div>`}
         </div>
         <div class="chat-main">
-          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
+          ${state.chat.storedAttachments?.length ? `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border)">${state.chat.storedAttachments.map((a) => `<a class="badge" href="/api/v1/attachments/${a.id}" target="_blank" rel="noopener">${esc(a.original_name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</a>`).join('')}</div>` : ''}${renderBranchBar()}<div class="chat-head">${agent ? `<div class="avatar" style="width:28px;height:28px;border-radius:8px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:600">${esc(agent.avatar || 'S')}</div><div><div style="font-weight:600">${esc(agent.name)}</div><div class="small muted">${esc(agent.role)} · ${esc(agent.model || 'route automatique')}</div></div>` : '<div class="muted">Aucun agent configuré</div>'}<div class="spacer"></div>${agent ? badge(agent.status) : ''}<select class="select" id="chat-model" style="max-width:260px" onchange="S.changeChatModel(this.value)">${modelOptions}</select></div>
           <div class="chat-log" id="chat-log">${renderMessages()}</div>
           <div class="composer" ondragover="event.preventDefault()" ondrop="S.dropChatFiles(event)">
             <div id="chat-attachments" class="row wrap" style="padding:0 0 8px"></div>
@@ -396,6 +397,80 @@ async function renderAssistant(root) {
   scrollChat();
 }
 
+async function loadBranches() {
+  if (!state.chat.conversationId) { state.chat.branches = []; state.chat.branchId = null; return; }
+  try {
+    const data = await api(`/conversations/${state.chat.conversationId}/branches`);
+    state.chat.branches = data.branches || [];
+    const conversation = await api(`/conversations/${state.chat.conversationId}`);
+    state.chat.branchId = conversation.conversation?.active_branch_id || null;
+  } catch (error) { state.chat.branches = []; toast(error.message, 'error'); }
+}
+function renderBranchBar() {
+  const branches = state.chat.branches || [];
+  if (!state.chat.conversationId || !branches.length) return '';
+  const options = branches.map((b) => `<option value="${esc(b.id)}" ${b.id === state.chat.branchId ? 'selected' : ''}>${b.parent_branch_id ? 'Bifurcation' : 'Initiale'} · ${shortId(b.id)}${b.archived ? ' (archivée)' : ''}</option>`).join('');
+  const active = branches.find((b) => b.id === state.chat.branchId);
+  return `<div class="row wrap" style="padding:8px 16px;border-bottom:1px solid var(--border);gap:8px">
+    <span class="badge">Branche</span><select class="select" id="chat-branch" style="max-width:300px" onchange="S.changeBranch(this.value)" ${state.chat.branchBusy ? 'disabled' : ''}>${options}</select>
+    <span class="small muted">${branches.length} branche(s)${active?.parent_branch_id ? ' · dérivée de ' + shortId(active.parent_branch_id) : ''}</span>
+    <div class="spacer"></div>
+    ${active && !active.archived ? `<button class="btn small" onclick="S.archiveBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Archiver</button>` : ''}
+    ${active?.archived ? `<button class="btn small" onclick="S.restoreBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Restaurer</button>` : ''}
+    <button class="btn small" onclick="S.compareBranches()" ${branches.length < 2 ? 'disabled' : ''}>Comparer</button>
+  </div>`;
+}
+async function changeBranch(branchId) {
+  if (!state.chat.conversationId || branchId === state.chat.branchId) return;
+  state.chat.branchBusy = true;
+  const conversationId = state.chat.conversationId;
+  try {
+    await api(`/conversations/${conversationId}/active-branch`, { method: 'PUT', body: { branch_id: branchId } });
+    if (state.chat.conversationId !== conversationId) return;
+    state.chat.branchId = branchId;
+    const data = await api(`/conversations/${conversationId}`);
+    if (state.chat.conversationId !== conversationId) return;
+    state.chat.messages = data.messages || [];
+    await loadBranches();
+    await renderPage();
+    toast('Branche sélectionnée.', 'success');
+  } catch (error) { toast(error.message, 'error'); }
+  finally { state.chat.branchBusy = false; }
+}
+async function archiveBranch(branchId) {
+  if (!state.chat.conversationId) return;
+  state.chat.branchBusy = true;
+  try { await api(`/conversations/${state.chat.conversationId}/branches/${branchId}/archive`, { method: 'POST', body: {} }); await loadBranches(); await renderPage(); toast('Branche archivée.', 'success'); }
+  catch (error) { toast(error.message, 'error'); }
+  finally { state.chat.branchBusy = false; }
+}
+async function restoreBranch(branchId) {
+  if (!state.chat.conversationId) return;
+  state.chat.branchBusy = true;
+  try { await api(`/conversations/${state.chat.conversationId}/branches/${branchId}/restore`, { method: 'POST', body: {} }); await loadBranches(); await renderPage(); toast('Branche restaurée.', 'success'); }
+  catch (error) { toast(error.message, 'error'); }
+  finally { state.chat.branchBusy = false; }
+}
+async function compareBranches() {
+  if (!state.chat.conversationId) return;
+  const active = state.chat.branches.find((b) => b.id === state.chat.branchId);
+  const parentId = active?.parent_branch_id;
+  if (!parentId) { toast('Sélectionnez une branche dérivée pour comparer.', 'error'); return; }
+  try {
+    const [a, b] = await Promise.all([
+      api(`/conversations/${state.chat.conversationId}/branches/${parentId}/messages`),
+      api(`/conversations/${state.chat.conversationId}/branches/${state.chat.branchId}/messages`),
+    ]);
+    const am = a.messages || [], bm = b.messages || [];
+    let common = 0;
+    while (common < am.length && common < bm.length && (am[common].content || '') === (bm[common].content || '')) common += 1;
+    const rows = Array.from({ length: Math.max(am.length, bm.length) - common }, (_, offset) => {
+      const i = common + offset;
+      return `<tr><td class="mono small">${i + 1}</td><td class="small">${esc((am[i]?.content || '—').slice(0, 220))}</td><td class="small">${esc((bm[i]?.content || '—').slice(0, 220))}</td></tr>`;
+    }).join('');
+    openModal(`Bifurcation ${shortId(parentId)} → ${shortId(state.chat.branchId)}`, `<p class="small muted">${common} message(s) commun(s) avant la bifurcation.</p><div class="table-wrap"><table><thead><tr><th>#</th><th>Branche parente</th><th>Branche active</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+  } catch (error) { toast(error.message, 'error'); }
+}
 function renderMessages() {
   const messages = state.chat.messages || [];
   if (!messages.length && !state.chat.live) {
@@ -519,7 +594,7 @@ async function selectChatAgent(id) {
   state.chat.messages = [];
   await renderPage();
 }
-async function newChat() { state.chat.conversationId = null; state.chat.messages = []; state.chat.attachments = []; state.chat.images = []; state.chat.live = ''; await renderPage(); }
+async function newChat() { state.chat.conversationId = null; state.chat.branchId = null; state.chat.branches = []; state.chat.messages = []; state.chat.attachments = []; state.chat.images = []; state.chat.live = ''; await renderPage(); }
 async function openConversation(id) {
   state.chat.conversationId = id;
   await renderPage();

@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.39.8] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Studio branch bar: active branch selector, branch count, parent/fork
+  indication, archive/restore controls and a branch comparison modal.
+- Branch selection calls `PUT /active-branch`, reloads branch messages and
+  preserves active selection after reload.
+- Comparison uses the common message prefix before the fork instead of
+  positional comparison of unrelated arrays.
+- Archiving the active branch moves the active pointer to its parent/initial
+  branch before archiving.
+- Studio edit reloads the new forked branch created by the backend.
+
+### Limitations
+
+- No Playwright/browser E2E test.
+- No pre-0006 migration test on a hand-built database.
+- Branch deletion UI remains unavailable; backend deletion still leaves branch
+  messages.
+- Response variants/regeneration branching absent.
+- DOCX/XLSX/PPTX/OCR absent.
+
+### Tests
+
+- 100 tests total: 96 run by default, 4 ignored live tests.
 ## [0.39.7] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

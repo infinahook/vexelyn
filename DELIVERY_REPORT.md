@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.2 installed. v0.39.7 local branch adds persisted conversation branches and non-destructive edit forking. Response variants, branch UI, deletion rules, E2E and restart recovery remain pending.
+Status: v0.38.2 installed. v0.39.8 local branch adds a Studio branch bar, switching, archive/restore and fork comparison. Response variants, deletion cleanup, E2E and restart tests remain pending.
 
 Changes in this branch:
 
