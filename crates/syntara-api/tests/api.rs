@@ -1842,6 +1842,26 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     )
     .await;
     let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, unverified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write before verify"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(unverified["status"], "failed", "{unverified}");
+    assert!(!std::path::Path::new(&target).exists());
+    let (status, verified) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/capabilities/tool.files.write/verify",
+        Some(serde_json::json!({"tool": "fs.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
     let (status, result) = request(
         &state,
         "POST",
@@ -1856,6 +1876,22 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
         std::fs::read_to_string(&target).unwrap(),
         "written by agent"
     );
+    sqlx::query("UPDATE ecosystem_extensions SET version = '1.0.1', data = json_set(data, '$.manifest.version', '1.0.1') WHERE id = 'com.example.writer-tool'")
+        .execute(state.db.pool())
+        .await
+        .unwrap();
+    std::fs::remove_file(&target).unwrap();
+    let (status, invalidated) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write after version change"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(invalidated["status"], "failed", "{invalidated}");
+    assert!(!std::path::Path::new(&target).exists());
     let (_, permissions) = request(
         &state,
         "GET",
@@ -1876,7 +1912,7 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
         true,
     )
     .await;
-    std::fs::remove_file(&target).unwrap();
+    let _ = std::fs::remove_file(&target);
     let (status, revoked_run) = request(
         &state,
         "POST",
@@ -2172,6 +2208,15 @@ async fn ecosystem_runtime_fails_closed_when_permission_storage_is_unavailable()
         true,
     )
     .await;
+    let (status, verified) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.fail-closed/capabilities/tool.files.write/verify",
+        Some(serde_json::json!({"tool": "fs.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
     let (_, agent) = request(
         &state,
         "POST",
@@ -2280,6 +2325,15 @@ async fn ecosystem_runtime_prevents_cross_workspace_extension_and_permission_use
     )
     .await;
     assert_eq!(status, StatusCode::OK);
+    let (status, verified) = request(
+        &state_a,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.runtime-a/capabilities/tool.files.write/verify",
+        Some(serde_json::json!({"tool": "fs.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
 
     let (_, providers_a) = request(&state_a, "GET", "/api/v1/providers", None, true).await;
     let provider_a = providers_a["providers"][0]["id"]

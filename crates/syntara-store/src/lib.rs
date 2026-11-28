@@ -38,6 +38,18 @@ pub struct BranchRecord {
     pub updated_at: chrono::DateTime<chrono::Utc>,
 }
 
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct CapabilityVerification {
+    pub verified: bool,
+    pub verified_at: Option<String>,
+    pub source: Option<String>,
+    pub error: Option<String>,
+    pub version: Option<String>,
+    pub fingerprint: Option<String>,
+    pub expires_at: Option<String>,
+    pub verification_type: Option<String>,
+}
+
 pub use db::Database;
 pub use models::*;
 pub use syntara_domain::agent::ModelProfile;

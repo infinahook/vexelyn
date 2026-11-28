@@ -28,6 +28,10 @@ pub fn router() -> Router<Arc<AppState>> {
         )
         .route("/ecosystem/extensions/{id}/permissions", get(permissions))
         .route(
+            "/ecosystem/extensions/{id}/capabilities",
+            get(extension_capabilities),
+        )
+        .route(
             "/ecosystem/extensions/{id}/capabilities/{capability}/verify",
             post(verify_capability),
         )
@@ -558,4 +562,28 @@ async fn verify_capability(
         )
         .await?;
     Ok(Json(serde_json::json!({ "decision": decision })))
+}
+
+async fn extension_capabilities(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let extension = state
+        .db
+        .get_extension(state.workspace.id.as_str(), &id)
+        .await?;
+    let mut capabilities = Vec::new();
+    for capability in &extension.manifest.capabilities {
+        let verification = state
+            .db
+            .capability_verification(state.workspace.id.as_str(), &id, capability)
+            .await?;
+        capabilities.push(serde_json::json!({
+            "capability": capability,
+            "declared": true,
+            "verification": verification,
+            "extension_status": extension.status
+        }));
+    }
+    Ok(Json(serde_json::json!({ "capabilities": capabilities })))
 }

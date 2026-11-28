@@ -1,5 +1,6 @@
 use crate::provider::Route;
 use crate::tools::ToolRegistry;
+use sha2::{Digest, Sha256};
 use syntara_domain::agent::Agent;
 use syntara_domain::ecosystem::ExtensionStatus;
 use syntara_domain::error::{Result, SyntaraError};
@@ -17,6 +18,30 @@ pub struct CapabilityDecision {
     pub executable: bool,
     pub reason: String,
     pub source: String,
+}
+
+const VERIFICATION_TTL_HOURS: i64 = 24;
+
+fn capability_fingerprint(
+    extension: &syntara_domain::ecosystem::ExtensionRecord,
+    capability: &str,
+    tool: &str,
+) -> String {
+    let canonical = serde_json::json!({
+        "extension_id": extension.manifest.id,
+        "extension_version": extension.manifest.version,
+        "manifest_version": extension.manifest.manifest_version,
+        "capability": capability,
+        "tool": tool,
+        "runtime_version": syntara_domain::VERSION,
+        "capabilities": extension.manifest.capabilities,
+        "permissions": extension.manifest.permissions,
+        "dependencies": extension.manifest.dependencies,
+    });
+    format!(
+        "{:x}",
+        Sha256::digest(serde_json::to_vec(&canonical).unwrap_or_default())
+    )
 }
 
 pub struct CapabilityResolver<'a> {
@@ -61,6 +86,9 @@ impl<'a> CapabilityResolver<'a> {
         } else {
             "tool registered and extension active"
         };
+        let fingerprint = capability_fingerprint(&extension, capability, tool);
+        let expires_at =
+            (chrono::Utc::now() + chrono::Duration::hours(VERIFICATION_TTL_HOURS)).to_rfc3339();
         self.db
             .record_capability_verification(
                 self.workspace_id.as_str(),
@@ -70,6 +98,9 @@ impl<'a> CapabilityResolver<'a> {
                 "runtime-registry",
                 (!verified).then_some(reason),
                 Some(syntara_domain::VERSION),
+                &fingerprint,
+                Some(&expires_at),
+                "structural",
             )
             .await?;
         Ok(CapabilityDecision {
@@ -142,16 +173,20 @@ impl<'a> CapabilityResolver<'a> {
                         .map(|value| value > chrono::Utc::now())
                         .unwrap_or(true)
             });
-        let mut verified = self
+        let current_fingerprint = capability_fingerprint(&extension, capability, tool);
+        let verification = self
             .db
-            .capability_verified(self.workspace_id.as_str(), extension_id, capability)
+            .capability_verification(self.workspace_id.as_str(), extension_id, capability)
             .await?;
-        if !verified && declared && available && extension.status == ExtensionStatus::Active {
-            self.db
-                .set_capability_verified(self.workspace_id.as_str(), extension_id, capability, true)
-                .await?;
-            verified = true;
-        }
+        let verified = verification.as_ref().is_some_and(|record| {
+            record.verified
+                && record.fingerprint.as_deref() == Some(current_fingerprint.as_str())
+                && record.expires_at.as_deref().is_some_and(|expires| {
+                    chrono::DateTime::parse_from_rfc3339(expires)
+                        .map(|value| value > chrono::Utc::now())
+                        .unwrap_or(false)
+                })
+        });
         let executable = extension.status == ExtensionStatus::Active
             && declared
             && verified

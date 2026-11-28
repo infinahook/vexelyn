@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — Capability verification invalidation
+
+### Added
+
+- SHA-256 capability fingerprint over extension manifest/version/tool/runtime,
+  24h TTL and invalidation test via extension version change.
+- `verified_at`, `expires_at`, `fingerprint`, `verification_type` storage.
+- Explicit capability verification API metadata and extension capability
+  diagnostics endpoint.
+- Runtime test proving unverified capability refusal and post-version-change
+  invalidation.
 ## [Unreleased] — Capability verification and model pre-filtering
 
 ### Added
