@@ -357,3 +357,36 @@ code, pre, .mono { font-family: var(--mono); }
   .console-list { max-height: 260px; }
   .terminal-shell { height: 64vh; min-height: 380px; }
 }
+
+/* Dark, unobtrusive scrollbars everywhere (no white native bars). */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+* { scrollbar-width: thin; scrollbar-color: rgba(170, 182, 202, .32) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(170, 182, 202, .28); border: 3px solid transparent; background-clip: content-box; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(170, 182, 202, .48); background-clip: content-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+.chat-log { overflow-x: hidden; }
+.msg, .msg > div { min-width: 0; }
+.msg .bubble { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Collapsible sources: compact by default, full detail on demand. */
+.msg-sources { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.018); overflow: hidden; max-width: 100%; }
+.msg-sources summary { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; list-style: none; user-select: none; }
+.msg-sources summary::-webkit-details-marker { display: none; }
+.msg-sources summary:hover { background: rgba(255,255,255,.025); }
+.source-summary-label { font-size: 11px; color: var(--ink-3); letter-spacing: .03em; }
+.source-chevron { margin-left: auto; color: var(--ink-3); transition: transform .18s ease; font-size: 14px; line-height: 1; }
+.msg-sources[open] .source-chevron { transform: rotate(180deg); }
+.sources-list { max-height: 260px; overflow-y: auto; overflow-x: hidden; border-top: 1px solid var(--line); }
+.source-item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.source-item:last-child { border-bottom: 0; }
+.source-index { font-family: var(--mono); font-size: 10px; color: var(--accent); padding-top: 2px; }
+.source-body { min-width: 0; }
+.source-title { font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.source-title a { color: var(--ink); text-decoration: none; }
+.source-title a:hover { color: var(--accent); text-decoration: underline; }
+.source-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; font-size: 10px; color: var(--ink-3); }
+.source-host { color: var(--violet); font-family: var(--mono); }
+.source-snippet { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1 1 100%; }

@@ -496,12 +496,28 @@ async function compareBranches() {
     openModal(`Bifurcation ${shortId(parentId)} → ${shortId(state.chat.branchId)}`, `<p class="small muted">${common} message(s) commun(s) avant la bifurcation.</p><div class="table-wrap"><table><thead><tr><th>#</th><th>Branche parente</th><th>Branche active</th></tr></thead><tbody>${rows}</tbody></table></div>`);
   } catch (error) { toast(error.message, 'error'); }
 }
+function sourceHost(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return 'source'; }
+}
+
+function renderSources(sources) {
+  const items = sources.map((source, index) => {
+    const label = source.title || source.url || source.path || 'Source';
+    const meta = source.url ? sourceHost(source.url) : [source.path, source.line ? ':' + source.line : ''].join('');
+    const link = source.url
+      ? `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+      : `<span class="mono">${esc(label)}</span>`;
+    return `<div class="source-item"><div class="source-index">${String(index + 1).padStart(2, '0')}</div><div class="source-body"><div class="source-title">${link}</div><div class="source-meta"><span class="source-host">${esc(meta)}</span>${source.snippet ? `<span class="source-snippet">${esc(source.snippet)}</span>` : ''}</div></div></div>`;
+  }).join('');
+  return `<details class="msg-sources"><summary><span class="source-summary-label">Sources consultées</span><span class="badge">${sources.length}</span><span class="source-chevron">⌄</span></summary><div class="sources-list">${items}</div></details>`;
+}
+
 function renderMessages() {
   const messages = state.chat.messages || [];
   if (!messages.length && !state.chat.live) {
     return `<div class="empty"><div class="icon">✦</div><h3>Commencez par un objectif</h3><p>« Analyse ce dossier et prépare un plan d’action » ou « Résume mes notes récentes ».</p></div>`;
   }
-  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}${m.metadata?.sources?.length ? `<div class="sources mt"><div class="small muted">Sources consultées</div>${m.metadata.sources.map((source, index) => `<div class="list-row"><div class="list-main">${source.url ? `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" class="list-title">[${index + 1}] ${esc(source.title || source.url)}</a>` : `<div class="list-title mono">[${index + 1}] ${esc(source.path || source.title)}${source.line ? ':' + esc(String(source.line)) : ''}</div>`}<div class="list-sub">${esc(source.snippet || '')}</div></div></div>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`}${m.metadata?.mode === 'research' && m.metadata?.execution_id ? ` <button class="btn small" onclick="S.openResearch('${m.metadata.execution_id}')">Recherche</button>` : ''} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
+  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}${m.metadata?.sources?.length ? renderSources(m.metadata.sources) : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`}${m.metadata?.mode === 'research' && m.metadata?.execution_id ? ` <button class="btn small" onclick="S.openResearch('${m.metadata.execution_id}')">Recherche</button>` : ''} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
     (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
 }
 

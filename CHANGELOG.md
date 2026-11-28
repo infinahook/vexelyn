@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.41.2] — 2026-11-29
+
+### Changed
+
+- Chat sources are now a compact, collapsed disclosure: one summary line with
+  the source count, expandable in place with a bounded scroll area. Long source
+  titles and snippets no longer take over the conversation.
+
+### Fixed
+
+- Replaced native white scrollbars with dark, translucent scrollbars across the
+  Studio, including the chat log and sources list.
+- Contained long source links and snippets so they cannot create a horizontal
+  scrollbar.
+
 ## [0.41.1] — 2026-11-29
 
 ### Fixed

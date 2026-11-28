@@ -25,13 +25,21 @@ await call('Runtime.evaluate', { expression: "(async () => { await S.nav('assist
 await sleep(1200);
 await call('Runtime.evaluate', { expression: `(async () => { await S.openConversation(${JSON.stringify(conversationId)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
 await sleep(1500);
+const collapsed = await call('Runtime.evaluate', {
+  expression: `(() => { const details = document.querySelector('#chat-log .msg-sources'); return JSON.stringify({ present: !!details, open: details?.open === true }); })()`,
+  returnByValue: true,
+});
+const before = JSON.parse(collapsed.result?.result?.value || '{}');
+if (!before.present || before.open) throw new Error('sources are not collapsed by default: ' + JSON.stringify(before));
+await call('Runtime.evaluate', { expression: `document.querySelector('#chat-log .msg-sources summary').click()`, returnByValue: true });
+await sleep(250);
 const result = await call('Runtime.evaluate', {
   expression: `(() => { const log = document.querySelector('#chat-log'); const link = log?.querySelector('a[href="https://example.com/source"]'); return JSON.stringify({ text: log?.innerText || '', link: !!link }); })()`,
   returnByValue: true,
 });
 const value = JSON.parse(result.result?.result?.value || '{}');
 if (!value.text.includes('Source title') || !value.link) {
-  throw new Error('source rendering missing: ' + JSON.stringify(value));
+  throw new Error('source rendering missing after expansion: ' + JSON.stringify(value));
 }
 console.log('CDP_SOURCES_OK');
 socket.close();

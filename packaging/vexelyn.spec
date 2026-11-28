@@ -1,5 +1,5 @@
 Name:           vexelyn
-Version:        0.41.1
+Version:        0.41.2
 Release:        1%{?dist}
 Summary:        Local-first autonomous AI workspace
 License:        Apache-2.0
@@ -36,6 +36,9 @@ install -Dm644 %{_repo}/plugins/hello/plugin.json %{buildroot}/usr/share/vexelyn
 /usr/share/vexelyn/plugins/hello/plugin.json
 
 %changelog
+* Sat Nov 29 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.41.2-1
+- VEXELYN 0.41.2 compact sources and dark scrollbars
+
 * Sat Nov 28 2026 ArbiGenix <arbigenix@users.noreply.github.com> - 0.41.1-1
 - VEXELYN 0.41.1 CI browser test hardening
 
