@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.40.1] — 2026-11-28
+
+### Fixed
+
+- Chromium CDP tests now launch each browser with an isolated
+  `--user-data-dir`. Parallel tests no longer race on Chromium's default
+  profile, which caused the GitHub Actions test job to fail with refused
+  DevTools connections.
+
 ## [0.40.0] — 2026-11-28
 
 Autonomous orchestration base: the existing engines now execute through one

@@ -3474,6 +3474,10 @@ fetch('/api/v1/ecosystem/extensions',{{headers:{{Authorization:'Bearer {token}'}
             "--no-sandbox",
             "--disable-gpu",
             "--virtual-time-budget=4000",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             "--dump-dom",
             &format!("http://{address}/e2e"),
         ])
@@ -3533,6 +3537,10 @@ async fn studio_assets_render_in_headless_chromium() {
             "--disable-gpu",
             "--disable-dev-shm-usage",
             "--virtual-time-budget=3000",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             "--dump-dom",
             &format!("http://127.0.0.1:{port}/"),
         ])
@@ -3603,6 +3611,10 @@ async fn studio_capabilities_verify_click_via_chromium_cdp() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
@@ -3690,6 +3702,10 @@ async fn terminal_clear_resets_display_via_chromium_cdp() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
@@ -3757,6 +3773,10 @@ async fn studio_chat_modes_render_via_chromium_cdp() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
@@ -4060,7 +4080,7 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
     {
         return;
     }
-    let (state, _dir) = ecosystem_runtime_state().await;
+    let (state, dir) = ecosystem_runtime_state().await;
     let (_, agent) = request(
         &state,
         "POST",
@@ -4119,6 +4139,10 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
@@ -4290,7 +4314,7 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
     {
         return;
     }
-    let (state, _dir) = ecosystem_runtime_state().await;
+    let (state, dir) = ecosystem_runtime_state().await;
     let mission = vexelyn_domain::mission::Mission::new(
         state.workspace.id.clone(),
         "Studio mission",
@@ -4374,6 +4398,10 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
@@ -5385,7 +5413,7 @@ async fn studio_approval_button_decides_pending_action() {
     {
         return;
     }
-    let (state, _dir) = ecosystem_runtime_state().await;
+    let (state, dir) = ecosystem_runtime_state().await;
     let action = vexelyn_domain::policy::ActionRequest {
         action: "shell.exec".to_owned(),
         tool: "shell.exec".to_owned(),
@@ -5419,6 +5447,10 @@ async fn studio_approval_button_decides_pending_action() {
             "--no-sandbox",
             "--disable-gpu",
             "--disable-dev-shm-usage",
+            &format!(
+                "--user-data-dir={}",
+                dir.path().join("chromium-profile").display()
+            ),
             &format!("--remote-debugging-port={debug_port}"),
             "about:blank",
         ])
