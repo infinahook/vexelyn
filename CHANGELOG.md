@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.17.0] — 2026-11-28
+
+### Added
+
+- Opt-in host computer mode using the current `DISPLAY`; disabled unless
+  `security.host_computer_enabled = true`.
+- Studio launch modal with local/container/host choices.
+- Mode-aware session lifecycle (host has no Xvfb/Openbox children).
+- Host mode screenshot verified against a dedicated Xvfb display.
+
+### Limitations
+
+- Remote SSH mode remains unavailable.
+- Host mode controls a real desktop; it is high-risk and opt-in.
+
+### Tests
+
+- 74 tests total: 71 run by default, 3 ignored live tests.
+
 ## [0.16.0] — 2026-11-28
 
 ### Added

@@ -103,6 +103,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         width: 1280,
         height: 800,
         max_sessions: config.computer.max_sessions as usize,
+        allow_host: config.security.host_computer_enabled,
     }));
     let mcp = Arc::new(McpManager::new(
         db.clone(),

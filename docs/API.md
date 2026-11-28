@@ -132,9 +132,10 @@ start are separate explicit actions.
 
 ## Computer modes
 
-`POST /computer/sessions` accepts `{url, mode}` where mode is `local` or
-`container`. Container runs Chromium under bubblewrap; the Xvfb desktop and
-input tools remain local.
+`POST /computer/sessions` accepts `{url, mode}` where mode is `local`,
+`container` or `host`. Container runs Chromium under bubblewrap; host uses the
+current `DISPLAY` and is disabled unless `security.host_computer_enabled` is
+true. Remote is not implemented.
 
 ## Connectors
 

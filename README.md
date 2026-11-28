@@ -24,12 +24,11 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.16.0 — email notifications release.** The core vertical slice works and is tested:
+**v0.17.0 — host computer release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
-Chromium container mode, and an explicit MCP client are available. Remote and
-host desktop modes are not shipped. See
+Chromium container mode, opt-in host desktop control, and an explicit MCP client are available. Remote desktop mode is not shipped. See
 [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
 [`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
 simulated.
@@ -147,8 +146,8 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.16.0_amd64.deb`
-- `syntara-0.16.0-linux-x86_64.tar.gz`
+- `syntara_0.17.0_amd64.deb`
+- `syntara-0.17.0-linux-x86_64.tar.gz`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

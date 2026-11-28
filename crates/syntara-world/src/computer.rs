@@ -19,6 +19,7 @@ pub struct ComputerConfig {
     pub width: u32,
     pub height: u32,
     pub max_sessions: usize,
+    pub allow_host: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -41,8 +42,8 @@ pub struct ComputerSession {
     pub profile: PathBuf,
     pub url: String,
     pub created_at: DateTime<Utc>,
-    xvfb: Mutex<Child>,
-    openbox: Mutex<Child>,
+    xvfb: Mutex<Option<Child>>,
+    openbox: Mutex<Option<Child>>,
     chromium: Mutex<Child>,
 }
 
@@ -169,14 +170,15 @@ impl ComputerSession {
         let _ = chromium.start_kill();
         let _ = chromium.wait().await;
         drop(chromium);
-        let mut openbox = self.openbox.lock().await;
-        let _ = openbox.start_kill();
-        let _ = openbox.wait().await;
-        drop(openbox);
-        let mut xvfb = self.xvfb.lock().await;
-        let _ = xvfb.start_kill();
-        let _ = xvfb.wait().await;
-        let _ = tokio::fs::remove_file(format!("/tmp/.X{}-lock", &self.display[1..])).await;
+        if let Some(mut openbox) = self.openbox.lock().await.take() {
+            let _ = openbox.start_kill();
+            let _ = openbox.wait().await;
+        }
+        if let Some(mut xvfb) = self.xvfb.lock().await.take() {
+            let _ = xvfb.start_kill();
+            let _ = xvfb.wait().await;
+            let _ = tokio::fs::remove_file(format!("/tmp/.X{}-lock", &self.display[1..])).await;
+        }
         Ok(())
     }
 }
@@ -229,8 +231,8 @@ impl ComputerManager {
             "local": true,
             "container": command_exists("bwrap"),
             "remote": false,
-            "host": false,
-            "note": "Local is an isolated Xvfb display owned by SYNTARA. Container runs Chromium under bubblewrap; host desktop control remains disabled."
+            "host": self.config.allow_host,
+            "note": "Local is an isolated Xvfb display owned by SYNTARA. Container runs Chromium under bubblewrap. Host controls the current DISPLAY only when explicitly enabled."
         })
     }
 
@@ -239,10 +241,22 @@ impl ComputerManager {
         mode: ComputerMode,
         initial_url: Option<&str>,
     ) -> Result<Arc<ComputerSession>> {
-        if !matches!(mode, ComputerMode::Local | ComputerMode::Container) {
+        if !matches!(
+            mode,
+            ComputerMode::Local | ComputerMode::Container | ComputerMode::Host
+        ) {
             return Err(SyntaraError::Unsupported(format!(
-                "computer mode {mode:?} is not available; use local or container"
+                "computer mode {mode:?} is not available; use local, container or host"
             )));
+        }
+        if mode == ComputerMode::Host {
+            if !self.config.allow_host {
+                return Err(SyntaraError::Forbidden(
+                    "host computer control is disabled; set SYNTARA_HOST_COMPUTER_ENABLED=true to opt in"
+                        .to_owned(),
+                ));
+            }
+            return self.launch_host(initial_url).await;
         }
         if mode == ComputerMode::Container && !command_exists("bwrap") {
             return Err(SyntaraError::Unsupported(
@@ -392,8 +406,73 @@ impl ComputerManager {
             profile,
             url,
             created_at: Utc::now(),
-            xvfb: Mutex::new(xvfb),
-            openbox: Mutex::new(openbox),
+            xvfb: Mutex::new(Some(xvfb)),
+            openbox: Mutex::new(Some(openbox)),
+            chromium: Mutex::new(chromium),
+        });
+        self.sessions.write().await.insert(id, session.clone());
+        Ok(session)
+    }
+
+    async fn launch_host(&self, initial_url: Option<&str>) -> Result<Arc<ComputerSession>> {
+        let display = std::env::var("DISPLAY").map_err(|_| {
+            SyntaraError::Unsupported(
+                "host computer mode requires DISPLAY to point at the current desktop".to_owned(),
+            )
+        })?;
+        for tool in ["chromium", "xdotool", "import"] {
+            if !command_exists(tool) {
+                return Err(SyntaraError::Unsupported(format!(
+                    "host computer mode requires '{tool}' on PATH"
+                )));
+            }
+        }
+        let initial_url = match initial_url {
+            Some(url) => Some(crate::browser::validate_url(url)?.to_string()),
+            None => None,
+        };
+        let id = uuid::Uuid::now_v7().to_string();
+        let profile = self.config.data_dir.join(&id);
+        tokio::fs::create_dir_all(&profile).await?;
+        let url =
+            initial_url.unwrap_or_else(|| welcome_data_url(self.config.width, self.config.height));
+        let log = std::fs::File::create(profile.join("chromium.log"))?;
+        let log_err = log.try_clone()?;
+        let chromium = Command::new("chromium")
+            .env("DISPLAY", &display)
+            .env("WAYLAND_DISPLAY", "")
+            .env("XDG_SESSION_TYPE", "x11")
+            .arg("--disable-gpu")
+            .arg("--disable-dev-shm-usage")
+            .arg("--ozone-platform=x11")
+            .arg(format!(
+                "--user-data-dir={}",
+                profile.join("chrome").display()
+            ))
+            .arg(format!(
+                "--window-size={},{}",
+                self.config.width, self.config.height
+            ))
+            .arg("--no-first-run")
+            .arg("--no-default-browser-check")
+            .arg("--disable-background-networking")
+            .arg(format!("--app={url}"))
+            .stdout(std::process::Stdio::from(log))
+            .stderr(std::process::Stdio::from(log_err))
+            .spawn()
+            .map_err(|error| SyntaraError::Tool(format!("cannot start Chromium: {error}")))?;
+        tokio::time::sleep(Duration::from_millis(1800)).await;
+        let session = Arc::new(ComputerSession {
+            id: id.clone(),
+            display,
+            width: self.config.width,
+            height: self.config.height,
+            mode: ComputerMode::Host,
+            profile,
+            url,
+            created_at: Utc::now(),
+            xvfb: Mutex::new(None),
+            openbox: Mutex::new(None),
             chromium: Mutex::new(chromium),
         });
         self.sessions.write().await.insert(id, session.clone());
@@ -844,6 +923,7 @@ mod tests {
             width: 1024,
             height: 700,
             max_sessions: 1,
+            allow_host: false,
         });
         let session = manager.launch(ComputerMode::Container, None).await.unwrap();
         assert_eq!(session.view().mode, ComputerMode::Container);
@@ -868,6 +948,7 @@ mod tests {
             width: 1024,
             height: 700,
             max_sessions: 1,
+            allow_host: false,
         });
         let session = manager.launch(ComputerMode::Local, None).await.unwrap();
         let shot = session.screenshot().await.unwrap();

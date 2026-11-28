@@ -66,27 +66,31 @@ async function closeBrowser() {
 async function renderComputer(root) {
   const data = await api('/computer/sessions');
   state.computer.sessions = data.sessions || [];
+  state.computer.modes = data.modes || {};
   if (!state.computer.current || !state.computer.sessions.some((s) => s.id === state.computer.current)) {
     state.computer.current = state.computer.sessions[0]?.id || null;
   }
   const current = state.computer.sessions.find((s) => s.id === state.computer.current);
-  root.innerHTML = `<div class="page-head"><div><h2>Computer</h2><p>Bureau Xvfb isolé, propriété de SYNTARA. Le bureau hôte n’est jamais touché. Chromium peut être lancé sous bubblewrap (container) ; les actions passent par xdotool dans ce display uniquement.</p></div><div class="page-actions"><button class="btn" onclick="S.launchComputer()">Nouvelle session</button>${current ? `<button class="btn danger" onclick="S.closeComputer()">Fermer</button>` : ''}</div></div>
+  root.innerHTML = `<div class="page-head"><div><h2>Computer</h2><p>Bureau Xvfb isolé, propriété de SYNTARA. Le bureau hôte n’est jamais touché. Chromium peut être lancé sous bubblewrap (container) ; les actions passent par xdotool dans ce display uniquement.</p></div><div class="page-actions"><button class="btn" onclick="S.openComputerLaunch()">Nouvelle session</button>${current ? `<button class="btn danger" onclick="S.closeComputer()">Fermer</button>` : ''}</div></div>
     <div class="grid" style="grid-template-columns:260px minmax(0,1fr)">
-      <div class="card"><div class="card-header"><h3>Sessions</h3><span class="sub">${state.computer.sessions.length}</span></div><div class="list">${state.computer.sessions.length ? state.computer.sessions.map((s) => `<div class="list-row pointer ${s.id === state.computer.current ? 'active' : ''}" onclick="S.selectComputer('${s.id}')"><div class="list-main"><div class="list-title mono small">${esc(s.display)}</div><div class="list-sub">${s.width}×${s.height} · ${shortId(s.id)}</div></div></div>`).join('') : `<div class="empty"><p>Aucune session.</p><button class="btn primary small mt" onclick="S.launchComputer()">Lancer Xvfb</button></div>`}</div></div>
+      <div class="card"><div class="card-header"><h3>Sessions</h3><span class="sub">${state.computer.sessions.length}</span></div><div class="list">${state.computer.sessions.length ? state.computer.sessions.map((s) => `<div class="list-row pointer ${s.id === state.computer.current ? 'active' : ''}" onclick="S.selectComputer('${s.id}')"><div class="list-main"><div class="list-title mono small">${esc(s.display)}</div><div class="list-sub">${s.width}×${s.height} · ${shortId(s.id)}</div></div></div>`).join('') : `<div class="empty"><p>Aucune session.</p><button class="btn primary small mt" onclick="S.openComputerLaunch()">Lancer Xvfb</button></div>`}</div></div>
       <div class="card">${current ? `<div class="card-header" style="gap:8px;flex-wrap:wrap"><span class="badge success">Xvfb ${esc(current.display)}</span><span class="badge mono">${shortId(current.id)}</span><div class="spacer"></div><button class="btn small" onclick="S.computerShot()">Rafraîchir</button></div>
         <div style="background:#05070d;min-height:480px;display:grid;place-items:center;overflow:auto"><img id="computer-shot" alt="Bureau isolé" style="max-width:100%;height:auto;display:block" src="/api/v1/computer/sessions/${current.id}/screenshot?t=${Date.now()}"></div>
         <div class="card-body"><div class="grid cols-3"><div class="field"><label>Cliquer (x, y)</label><div class="row"><input class="input" id="pc-x" type="number" value="640" style="width:90px"><input class="input" id="pc-y" type="number" value="400" style="width:90px"><button class="btn small" onclick="S.computerClick()">Clic</button></div></div><div class="field"><label>Taper du texte</label><div class="row"><input class="input" id="pc-text" placeholder="texte"><button class="btn small" onclick="S.computerType()">Taper</button></div></div><div class="field"><label>Touche</label><div class="row"><input class="input mono" id="pc-key" placeholder="Return / ctrl+l"><button class="btn small" onclick="S.computerKey()">Envoyer</button></div></div></div>
           <div class="small muted mt">Astuce : <span class="mono">ctrl+l</span> puis taper une URL et <span class="mono">Return</span> pour naviguer dans Chromium.</div>
-        </div>` : `<div class="empty" style="padding:80px 20px"><div class="icon">▣</div><h3>Aucun bureau isolé</h3><p>Lancez Xvfb + Openbox + Chromium dans un display dédié. Les dépendances sont détectées au démarrage.</p><button class="btn primary mt" onclick="S.launchComputer()">Lancer le bureau</button></div>`}</div>
+        </div>` : `<div class="empty" style="padding:80px 20px"><div class="icon">▣</div><h3>Aucun bureau isolé</h3><p>Lancez Xvfb + Openbox + Chromium dans un display dédié. Les dépendances sont détectées au démarrage.</p><button class="btn primary mt" onclick="S.openComputerLaunch()">Lancer le bureau</button></div>`}</div>
     </div>`;
   const image = $('#computer-shot');
   if (image) image.onerror = () => { image.replaceWith(Object.assign(document.createElement('div'), { className: 'empty', innerHTML: '<h3>Capture indisponible</h3><p>La session a peut-être été fermée.</p>' })); };
 }
+function openComputerLaunch() {
+  const host = state.computer.modes?.host;
+  openModal({ title: 'Nouvelle session Computer', body: `<div class="field"><label>URL (vide = page SYNTARA)</label><input class="input mono" id="computer-url" placeholder="https://example.com"></div><div class="field"><label>Mode</label><select class="select" id="computer-mode"><option value="local">Local Xvfb</option><option value="container">Container bubblewrap</option>${host ? '<option value="host">Host — DISPLAY actuel</option>' : ''}</select></div><div class="small muted">Host contrôle le bureau réel uniquement si host_computer_enabled est activé ; il est à utiliser avec prudence.</div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.launchComputer()">Lancer</button>` });
+}
 async function launchComputer() {
-  const url = prompt('URL à ouvrir dans le bureau (vide = page SYNTARA)', '');
-  if (url === null) return;
-  const mode = confirm('Utiliser le mode container bubblewrap pour Chromium ?\nOK = container, Annuler = local') ? 'container' : 'local';
-  try { const data = await api('/computer/sessions', { method: 'POST', body: { url: url || null, mode } }); state.computer.current = data.session.id; toast('Bureau isolé lancé.', 'success'); await renderPage(); }
+  const url = $('#computer-url').value.trim();
+  const mode = $('#computer-mode').value;
+  try { const data = await api('/computer/sessions', { method: 'POST', body: { url: url || null, mode } }); state.computer.current = data.session.id; closeModal(); toast('Bureau lancé.', 'success'); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }
 }
 async function selectComputer(id) { state.computer.current = id; await renderPage(); }
@@ -151,7 +155,7 @@ async function callMcp(id) {
   try { const result = await api(`/mcp/servers/${id}/call`, { method: 'POST', body: { tool: $('#mcp-tool').value, arguments: args } }); openModal({ title: 'Résultat MCP', body: `<div class="small muted">Données externes non fiables.</div><div class="code mt">${esc(JSON.stringify(result.result, null, 2))}</div>`, footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>` }); }
   catch (error) { toast(error.message, 'error'); }
 }
-Object.assign(S, { openMcpModal, createMcp, connectMcp, disconnectMcp, deleteMcp, openMcpCall, callMcp });
+Object.assign(S, { openComputerLaunch, launchComputer, openMcpModal, createMcp, connectMcp, disconnectMcp, deleteMcp, openMcpCall, callMcp });
 
 
 // ---------------------------------------------------------------- connectors

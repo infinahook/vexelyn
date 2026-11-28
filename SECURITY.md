@@ -68,6 +68,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
 - Plugin signatures are Ed25519 over the manifest+entrypoint digest. A signed
   plugin is refused unless its publisher key is explicitly trusted; unsigned
   plugins are marked as such.
+- Host computer mode controls the real `DISPLAY`; it is disabled by default and
+  requires explicit `host_computer_enabled` configuration. Treat it as the
+  highest-risk computer mode.
 - Computer container mode runs Chromium under bubblewrap with no home, a
   writable profile bind, read-only system paths and an explicit X11 socket.
   It is not a full VM isolation boundary.
