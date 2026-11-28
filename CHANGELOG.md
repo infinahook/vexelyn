@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.14.0] — 2026-11-28
+
+### Added
+
+- Local signed marketplace under `<data>/marketplace/<id>`.
+- Catalogue lists name/version/description/signature/installed state.
+- Install refuses unsigned packages and uses the checksum/trusted-key plugin
+  installer; path traversal is rejected.
+- Marketplace Studio page and authenticated API.
+- Marketplace test for signed install and unsigned rejection.
+
+### Limitations
+
+- No remote marketplace download or revocation list; the catalogue is local.
+
+### Tests
+
+- 72 tests total: 70 run by default, two ignored live browser/computer tests.
+
 ## [0.13.0] — 2026-11-28
 
 ### Added

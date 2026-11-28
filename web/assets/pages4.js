@@ -121,7 +121,6 @@ const UNAVAILABLE = {
   connectors: ['Connecteurs', 'Les connecteurs OAuth (Gmail, Calendar, GitHub…) et le connecteur HTTP universel sont spécifiés mais ne sont pas livrés dans cette build.'],
   mcp: ['MCP', 'Le client/serveur MCP n’est pas encore actif. Les outils MCP seront traités comme des capacités externes non fiables.'],
   plugins: ['Plugins', 'Le système de plugins signés et isolés n’est pas encore livré. Aucun plugin ne peut être exécuté.'],
-  marketplace: ['Marketplace', 'Le catalogue local et la marketplace signée sont planifiés. Aucune installation distante n’est simulée.'],
 };
 function renderUnavailable(root, route) {
   const [title, text] = UNAVAILABLE[route] || [route, 'Cette section n’est pas disponible dans cette build.'];

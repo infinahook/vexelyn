@@ -259,4 +259,20 @@ async function testChannel(id) { try { const data = await api(`/notification-cha
 async function deleteChannel(id) { if (!(await ask('Supprimer le canal', 'Le canal ne recevra plus d’événements.', 'Supprimer', true))) return; await api(`/notification-channels/${id}`, { method: 'DELETE' }); toast('Canal supprimé.'); await renderPage(); }
 Object.assign(S, { openChannelModal, createChannel, testChannel, deleteChannel });
 
+
+// ---------------------------------------------------------------- marketplace
+async function renderMarketplace(root) {
+  const data = await api('/marketplace');
+  state.marketplace.entries = data.entries || [];
+  state.marketplace.root = data.root || '';
+  root.innerHTML = `<div class="page-head"><div><h2>Marketplace</h2><p>Catalogue local signé. Seuls les plugins avec une signature Ed25519 et une clé éditeur approuvée sont installables.</p></div></div>
+    <div class="card"><div class="card-header"><h3>Dépôt local</h3><div class="spacer"></div><span class="badge mono">${esc(state.marketplace.root)}</span></div><div class="card-body"><p class="small muted">Déposez un dossier signé dans ce répertoire : <code>plugin.json</code>, entrypoint et <code>plugin.sig</code>. Il apparaîtra ici après rafraîchissement.</p></div></div>
+    <div class="grid cols-2 mt">${state.marketplace.entries.length ? state.marketplace.entries.map((e) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(e.name)} <span class="badge mono">v${esc(e.version)}</span></div><div class="spacer"></div>${badge(e.installed ? 'installé' : e.signed ? 'signé' : 'non signé', e.installed ? 'success' : e.signed ? 'success' : 'warning')}</div><p class="small muted">${esc(e.description)}</p><div class="row mt"><button class="btn primary small" onclick="S.installMarketplaceEntry('${esc(e.id)}')" ${e.installed ? 'disabled' : ''}>${e.installed ? 'Déjà installé' : 'Installer'}</button><div class="spacer"></div><span class="small muted mono">${esc(e.id)}</span></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">▤</div><h3>Catalogue vide</h3><p>Ajoutez un dossier signé dans le dépôt local. Aucun téléchargement distant n’est effectué.</p></div></div>`}</div>`;
+}
+async function installMarketplaceEntry(id) {
+  try { await api(`/marketplace/${id}/install`, { method: 'POST', body: {} }); toast('Plugin signé installé.', 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+Object.assign(S, { installMarketplaceEntry });
+
 boot();

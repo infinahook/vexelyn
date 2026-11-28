@@ -61,6 +61,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   are Vault references. Delivery is asynchronous and failures are logged.
 - Restore is destructive and requires `--yes`; it validates the backup, creates
   a pre-restore safety copy and only then atomically replaces the database.
+- The local marketplace accepts only signed packages with a trusted publisher
+  key; unsigned packages are rejected and entries cannot escape the
+  marketplace root.
 - Plugin signatures are Ed25519 over the manifest+entrypoint digest. A signed
   plugin is refused unless its publisher key is explicitly trusted; unsigned
   plugins are marked as such.

@@ -13,6 +13,7 @@ use syntara_domain::workspace::Workspace;
 use syntara_mcp::manager::McpManager;
 use syntara_notify::manager::NotificationManager;
 use syntara_plugins::manager::PluginManager;
+use syntara_plugins::marketplace::MarketplaceManager;
 use syntara_runtime::agent::AgentRuntime;
 use syntara_runtime::mission::MissionExecutor;
 use syntara_runtime::provider::{ModelRouter, ProviderRegistry};
@@ -44,6 +45,7 @@ pub struct AppState {
     pub connectors: Arc<ConnectorManager>,
     pub plugins: Arc<PluginManager>,
     pub notifier: Arc<NotificationManager>,
+    pub marketplace: Arc<MarketplaceManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -117,6 +119,10 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         db.clone(),
         workspace.id.to_string(),
         config.storage.data_dir.clone(),
+    ));
+    let marketplace = Arc::new(MarketplaceManager::new(
+        plugins.clone(),
+        &config.storage.data_dir,
     ));
     let notifier = Arc::new(NotificationManager::new(
         db.clone(),
@@ -199,6 +205,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         connectors,
         plugins,
         notifier,
+        marketplace,
         events,
         token,
         started_at: Instant::now(),

@@ -2,7 +2,9 @@
 //! stdio server. Installation is explicit, checksummed, and never auto-runs.
 
 pub mod manager;
+pub mod marketplace;
 pub mod tools;
 
 pub use manager::{PluginManager, PluginManifest, PluginView};
+pub use marketplace::{MarketplaceEntry, MarketplaceManager};
 pub use tools::plugin_tools;

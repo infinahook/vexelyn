@@ -9,7 +9,7 @@ cd "$ROOT"
 echo "==> Build release"
 export PATH="${HOME}/.cargo/bin:${PATH}"
 cargo build --release -p syntara-server -p syntara-cli -p syntara-desktop
-mkdir -p "$BIN_DIR" "$APP_DIR" "$ICON_DIR" "$UNIT_DIR"
+mkdir -p "$BIN_DIR" "$APP_DIR" "$ICON_DIR" "$UNIT_DIR" "${XDG_DATA_HOME:-$HOME/.local/share}/syntara/marketplace"
 install -m 0755 target/release/syntara "$BIN_DIR/syntara"
 install -m 0755 target/release/syntara-server "$BIN_DIR/syntara-server"
 install -m 0755 target/release/syntara-desktop "$BIN_DIR/syntara-desktop"

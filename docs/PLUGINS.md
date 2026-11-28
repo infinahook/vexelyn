@@ -56,6 +56,13 @@ Every plugin runs under bubblewrap:
 
 If `bwrap` is unavailable, plugins refuse to start.
 
+## Local marketplace
+
+Signed packages placed in `~/.local/share/syntara/marketplace/<id>/` appear in
+the Marketplace page. Installing copies them through the normal plugin checksum
+and trust path. Unsigned packages are rejected; the catalogue is local and does
+not download remote code.
+
 ## Signatures
 
 A `plugin.sig` file contains a base64 Ed25519 signature over the digest. A

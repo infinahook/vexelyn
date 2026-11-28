@@ -56,6 +56,7 @@ async fn meta(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::
             "notifications": true,
             "connectors": true,
             "plugins": true,
+            "marketplace": true,
         }
     })))
 }

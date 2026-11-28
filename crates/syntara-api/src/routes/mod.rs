@@ -5,6 +5,7 @@ pub mod connectors;
 pub mod core;
 pub mod files;
 pub mod knowledge;
+pub mod marketplace;
 pub mod mcp;
 pub mod missions;
 pub mod notifications;
@@ -29,6 +30,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(oauth::router())
         .merge(plugins::router())
         .merge(notifications::router())
+        .merge(marketplace::router())
         .merge(files::router())
         .merge(agents::router())
         .merge(browser::router())

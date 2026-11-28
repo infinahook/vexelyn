@@ -100,6 +100,13 @@ All errors use:
 | GET | `/computer/sessions/{id}/screenshot` | PNG desktop capture |
 | POST | `/computer/sessions/{id}/action` | `{type:"click"|"double_click"|"move"|"type"|"key"|"scroll"|"wait", ...}` |
 
+## Marketplace
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/marketplace` | local signed catalogue |
+| POST | `/marketplace/{id}/install` | install a signed local package |
+
 ## Notification channels
 
 | Method | Path | Description |
