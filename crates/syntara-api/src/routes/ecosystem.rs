@@ -28,6 +28,10 @@ pub fn router() -> Router<Arc<AppState>> {
         )
         .route("/ecosystem/extensions/{id}/permissions", get(permissions))
         .route(
+            "/ecosystem/extensions/{id}/capabilities/{capability}/verify",
+            post(verify_capability),
+        )
+        .route(
             "/ecosystem/extensions/{id}/permissions/request",
             post(request_permission),
         )
@@ -504,4 +508,54 @@ pub async fn grant_permission_from_approval(
         )
         .await?;
     Ok(Some(permission))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct VerifyCapabilityRequest {
+    tool: String,
+}
+
+async fn verify_capability(
+    State(state): State<Arc<AppState>>,
+    Path((id, capability)): Path<(String, String)>,
+    Json(request): Json<VerifyCapabilityRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let extension = state
+        .db
+        .get_extension(state.workspace.id.as_str(), &id)
+        .await?;
+    if !extension
+        .manifest
+        .capabilities
+        .iter()
+        .any(|item| item == &capability)
+    {
+        return Err(ApiError::bad_request(
+            "capability is not declared by this extension",
+        ));
+    }
+    let resolver = syntara_runtime::capability::CapabilityResolver::new(
+        &state.db,
+        &state.workspace.id,
+        state.tools.registry(),
+    );
+    let decision = resolver
+        .verify_tool_capability(&id, &capability, &request.tool)
+        .await?;
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "capability.verification",
+            "ecosystem",
+            &capability,
+            Some(&id),
+            Some(if decision.verified {
+                "verified"
+            } else {
+                "failed"
+            }),
+            serde_json::json!({"tool": request.tool, "reason": decision.reason}),
+        )
+        .await?;
+    Ok(Json(serde_json::json!({ "decision": decision })))
 }

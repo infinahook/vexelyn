@@ -952,6 +952,9 @@ pub fn agent_route_requirements(
         model: fixed.then(|| agent.model.clone()).flatten(),
         needs_tools,
         needs_vision,
+        needs_streaming: false,
+        needs_embeddings: false,
+        needs_structured_output: false,
         min_context,
         prefer_local: agent
             .required_capabilities
@@ -963,6 +966,9 @@ pub fn agent_route_requirements(
         match capability.as_str() {
             "vision" | "image_input" => requirements.needs_vision = true,
             "tools" | "tool_calling" => requirements.needs_tools = true,
+            "streaming" => requirements.needs_streaming = true,
+            "embeddings" => requirements.needs_embeddings = true,
+            "structured_output" | "json_mode" => requirements.needs_structured_output = true,
             "long_context" => requirements.min_context = requirements.min_context.max(32_768),
             "local" => requirements.prefer_local = true,
             _ => {}
@@ -977,6 +983,9 @@ pub struct RouteRequirements {
     pub model: Option<String>,
     pub needs_tools: bool,
     pub needs_vision: bool,
+    pub needs_streaming: bool,
+    pub needs_embeddings: bool,
+    pub needs_structured_output: bool,
     pub min_context: u64,
     pub prefer_local: bool,
     pub max_cost_per_mtok: Option<f64>,
@@ -1054,6 +1063,15 @@ impl ModelRouter {
                     continue;
                 }
                 if requirements.needs_vision && !info.capabilities.vision {
+                    continue;
+                }
+                if requirements.needs_streaming && !info.capabilities.streaming {
+                    continue;
+                }
+                if requirements.needs_embeddings && !info.capabilities.embeddings {
+                    continue;
+                }
+                if requirements.needs_structured_output && !info.capabilities.structured_output {
                     continue;
                 }
                 if info.capabilities.max_context_tokens < requirements.min_context {
@@ -1250,5 +1268,34 @@ mod tests {
         let constrained = agent_route_requirements(&agent, false, false, 0);
         assert!(constrained.needs_vision);
         assert_eq!(constrained.min_context, 32_768);
+    }
+    #[tokio::test]
+    async fn router_rejects_models_missing_streaming_or_structured_output() {
+        let registry = Arc::new(ProviderRegistry::new());
+        let record = record();
+        registry
+            .register(build_provider(&record, None).unwrap(), record.clone())
+            .await;
+        let router = ModelRouter::new(registry);
+        assert!(
+            router
+                .route(&RouteRequirements {
+                    needs_streaming: true,
+                    ..Default::default()
+                })
+                .await
+                .is_ok()
+        );
+        let error = match router
+            .route(&RouteRequirements {
+                needs_structured_output: true,
+                ..Default::default()
+            })
+            .await
+        {
+            Ok(_) => panic!("structured output should be rejected"),
+            Err(error) => error,
+        };
+        assert!(error.to_string().contains("no provider/model"));
     }
 }

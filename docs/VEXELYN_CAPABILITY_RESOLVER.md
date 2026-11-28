@@ -8,9 +8,9 @@ d'un outil par un agent lié à une extension.
 États exposés dans `CapabilityDecision` :
 
 - `declared` : capacité ou permission déclarée dans le manifeste ;
-- `verified` : persistée dans `ecosystem_capabilities.verified` après
-  vérification que l'outil existe dans le `ToolRegistry` et que l'extension est
-  active ;
+- `verified` : persistée dans `ecosystem_capabilities.verified` uniquement après
+  appel de `POST /api/v1/ecosystem/extensions/{id}/capabilities/{capability}/verify`
+  qui vérifie outil enregistré + extension active + capacité déclarée ;
 - `available` : outil présent dans le registre runtime ;
 - `authorized` : permission persistée `granted` non expirée ;
 - `executable` : extension active + déclarée + vérifiée + disponible + autorisée.
@@ -28,12 +28,18 @@ responsable de la sélection.
 
 ## Limites
 
-- la vérification est effectuée de manière implicite au premier usage ; il
-  n'existe pas encore d'endpoint de vérification explicite ;
+- la vérification est explicite et horodatée (source/version) ;
 - une capacité peut être marquée vérifiée sans test fonctionnel du provider,
   uniquement par présence de l'outil ;
-- pas d'API de résolution/consultation ;
+- endpoint de vérification ajouté ; pas encore d'API de résolution/consultation complète ;
 - pas d'affichage Studio ;
 - le ModelRouter ne consulte pas encore un registre de capacités vérifiées
   persistant ;
 - pas de tests unitaires de `resolve_model_capabilities`.
+
+
+## ModelRouter pré-sélection
+
+`RouteRequirements` transporte désormais `needs_streaming`, `needs_embeddings`
+et `needs_structured_output`. Le routeur élimine ces modèles avant le scoring.
+La validation post-sélection reste une défense supplémentaire.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — Capability verification and model pre-filtering
+
+### Added
+
+- Explicit capability verification endpoint with timestamp/source/version.
+- `verified` is no longer set by tool registration alone.
+- RouteRequirements streaming/embeddings/structured-output pre-filters and test.
+
+### Not delivered
+
+- Full capability resolution API/UI, provider functional probes, direct model
+  capability persistence.
 ## [Unreleased] — CapabilityResolver v1
 
 ### Added

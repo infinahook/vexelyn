@@ -591,6 +591,45 @@ impl Database {
         Ok(())
     }
 
+    pub async fn record_capability_verification(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+        verified: bool,
+        source: &str,
+        error: Option<&str>,
+        version: Option<&str>,
+    ) -> Result<()> {
+        sqlx::query("UPDATE ecosystem_capabilities SET verified = ?, verified_at = ?, verification_source = ?, verification_error = ?, verification_version = ? WHERE workspace_id = ? AND extension_id = ? AND capability = ?")
+            .bind(if verified {1} else {0})
+            .bind(if verified { Some(chrono::Utc::now().to_rfc3339()) } else { None })
+            .bind(source).bind(error).bind(version)
+            .bind(workspace_id).bind(extension_id).bind(capability)
+            .execute(&self.pool).await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn capability_verification(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+    ) -> Result<
+        Option<(
+            bool,
+            Option<String>,
+            Option<String>,
+            Option<String>,
+            Option<String>,
+        )>,
+    > {
+        let row: Option<(i64, Option<String>, Option<String>, Option<String>, Option<String>)> = sqlx::query_as(
+            "SELECT verified, verified_at, verification_source, verification_error, verification_version FROM ecosystem_capabilities WHERE workspace_id = ? AND extension_id = ? AND capability = ?"
+        ).bind(workspace_id).bind(extension_id).bind(capability).fetch_optional(&self.pool).await.map_err(db_err)?;
+        Ok(row.map(|r| (r.0 != 0, r.1, r.2, r.3, r.4)))
+    }
+
     pub async fn set_capability_verified(
         &self,
         workspace_id: &str,

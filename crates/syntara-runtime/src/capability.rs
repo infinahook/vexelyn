@@ -6,7 +6,7 @@ use syntara_domain::error::{Result, SyntaraError};
 use syntara_domain::ids::WorkspaceId;
 use syntara_store::Database;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize)]
 pub struct CapabilityDecision {
     pub capability: String,
     pub permission: String,
@@ -32,6 +32,59 @@ impl<'a> CapabilityResolver<'a> {
             workspace_id,
             tools,
         }
+    }
+
+    pub async fn verify_tool_capability(
+        &self,
+        extension_id: &str,
+        capability: &str,
+        tool: &str,
+    ) -> Result<CapabilityDecision> {
+        let extension = self
+            .db
+            .get_extension(self.workspace_id.as_str(), extension_id)
+            .await?;
+        let declared = extension
+            .manifest
+            .capabilities
+            .iter()
+            .any(|item| item == capability);
+        let available = self.tools.get(tool).is_some();
+        let active = extension.status == ExtensionStatus::Active;
+        let verified = declared && available && active;
+        let reason = if !declared {
+            "capability is not declared"
+        } else if !active {
+            "extension is not active"
+        } else if !available {
+            "runtime tool is missing"
+        } else {
+            "tool registered and extension active"
+        };
+        self.db
+            .record_capability_verification(
+                self.workspace_id.as_str(),
+                extension_id,
+                capability,
+                verified,
+                "runtime-registry",
+                (!verified).then_some(reason),
+                Some(syntara_domain::VERSION),
+            )
+            .await?;
+        Ok(CapabilityDecision {
+            capability: capability.to_owned(),
+            permission: tool_capability(tool)
+                .map(|(_, p)| p.to_owned())
+                .unwrap_or_else(|| "tool.use".to_owned()),
+            declared,
+            verified,
+            available,
+            authorized: false,
+            executable: false,
+            reason: reason.to_owned(),
+            source: format!("extension:{extension_id}"),
+        })
     }
 
     pub async fn resolve_tool(&self, agent: &Agent, tool: &str) -> Result<CapabilityDecision> {
