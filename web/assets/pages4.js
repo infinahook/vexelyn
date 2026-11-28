@@ -295,6 +295,20 @@ function termResize() {
   state.term.ws.send(JSON.stringify({ type: 'resize', cols, rows }));
 }
 function appendTerm(text) {
+  if (/\x1b\[(2|3)J/.test(text)) {
+    state.term.lines = [];
+    state.term.current = '';
+  }
+  if (/\x1b\[\?(1049|1047|47)h/.test(text)) {
+    state.term.saved = { lines: state.term.lines, current: state.term.current };
+    state.term.lines = [];
+    state.term.current = '';
+  }
+  if (/\x1b\[\?(1049|1047|47)l/.test(text)) {
+    state.term.lines = state.term.saved?.lines || [];
+    state.term.current = state.term.saved?.current || '';
+    state.term.saved = null;
+  }
   const clean = text.replace(/\x1b\][^\x07]*\x07/g, '').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '').replace(/\x1b[()][A-Z0-9]/g, '');
   for (const char of clean) {
     if (char === '\r') { state.term.current = ''; }

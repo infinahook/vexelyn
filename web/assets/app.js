@@ -38,7 +38,7 @@ const state = {
   chat: { agentId: null, conversationId: null, providerId: null, model: null, executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', sending: false, loading: false },
   lastEvents: [],
   filePath: null,
-  term: { ws: null, lines: [], current: '', connected: false },
+  term: { ws: null, lines: [], current: '', saved: null, connected: false },
   browser: { sessions: [], current: null, observation: null },
   computer: { sessions: [], current: null },
   mcp: { servers: [] },
