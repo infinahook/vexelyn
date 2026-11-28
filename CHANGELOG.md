@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP approval consumption
+
+### Added
+
+- MCP call accepts an approved `approval_id`, validates fingerprint/workspace,
+  executes, then marks the approval executed or failed.
 ## [Unreleased] — Durable MCP approval request
 
 ### Added

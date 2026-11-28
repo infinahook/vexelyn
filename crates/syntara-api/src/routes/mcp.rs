@@ -125,6 +125,8 @@ struct CallRequest {
     tool: String,
     #[serde(default)]
     arguments: serde_json::Value,
+    #[serde(default)]
+    approval_id: Option<String>,
 }
 
 async fn call(
@@ -160,22 +162,48 @@ async fn call(
             return Err(ApiError::forbidden(reason));
         }
         PolicyDecision::RequireApproval { reason, .. } => {
-            let approval = state
-                .approvals
-                .request(&state.workspace.id, &action, reason.clone())
-                .await?;
-            return Err(ApiError::new(
-                axum::http::StatusCode::CONFLICT,
-                "approval_required",
-                format!("{reason}; approval_id={}", approval.id),
-            ));
+            if let Some(approval_id) = request.approval_id.as_deref() {
+                let approval_id = syntara_domain::ids::ApprovalId::from(approval_id);
+                let approval = state
+                    .approvals
+                    .authorize_execution(&approval_id, &action)
+                    .await?;
+                if approval.workspace_id != state.workspace.id {
+                    return Err(ApiError::forbidden("approval belongs to another workspace"));
+                }
+            } else {
+                let approval = state
+                    .approvals
+                    .request(&state.workspace.id, &action, reason.clone())
+                    .await?;
+                return Err(ApiError::new(
+                    axum::http::StatusCode::CONFLICT,
+                    "approval_required",
+                    format!("{reason}; approval_id={}", approval.id),
+                ));
+            }
         }
         PolicyDecision::Allow => {}
     }
-    let result = state
-        .mcp
-        .call(&id, &request.tool, request.arguments)
-        .await?;
+    let result = state.mcp.call(&id, &request.tool, request.arguments).await;
+    if let Some(approval_id) = request.approval_id.as_deref() {
+        let approval_id = syntara_domain::ids::ApprovalId::from(approval_id);
+        match &result {
+            Ok(value) => {
+                state
+                    .approvals
+                    .mark_executed(&approval_id, value.clone())
+                    .await?
+            }
+            Err(error) => {
+                state
+                    .approvals
+                    .mark_failed(&approval_id, &error.to_string())
+                    .await?
+            }
+        };
+    }
+    let result = result?;
     Ok(Json(serde_json::json!({ "result": result })))
 }
 
