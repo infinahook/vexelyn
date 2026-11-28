@@ -9,8 +9,8 @@
 
 ### Added
 
-- Chromium CDP test clicking Vérifier and checking the verified state/history
-  button.
+- Chromium CDP test clicking Vérifier, checking the verified state, clicking
+  Historique and confirming the modal opens.
 ## [Unreleased] — Studio navigation via CDP
 
 ### Added

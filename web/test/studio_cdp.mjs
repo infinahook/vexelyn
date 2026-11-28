@@ -45,5 +45,13 @@ result = await call('Runtime.evaluate', { expression: 'document.body.innerText',
 text = result.result?.result?.value || '';
 if (!text.includes('vérifiée')) throw new Error(`verification result missing: ${text}`);
 if (!text.includes('Historique')) throw new Error('history button missing');
+const history = await call('Runtime.evaluate', {
+  expression: `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.includes('Historique')); if (!b) return 'missing'; b.click(); return 'clicked'; })()`,
+  returnByValue: true,
+});
+if (history.result?.result?.value !== 'clicked') throw new Error('history click failed');
+await sleep(1200);
+const modal = await call('Runtime.evaluate', { expression: "!!document.querySelector('#modal-overlay')", returnByValue: true });
+if (modal.result?.result?.value !== true) throw new Error('history modal did not open');
 console.log('CDP_STUDIO_OK');
 socket.close();
