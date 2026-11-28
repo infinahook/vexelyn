@@ -42,6 +42,7 @@ pub fn router() -> Router<Arc<AppState>> {
                 .delete(delete_conversation),
         )
         .route("/conversations/{id}/messages", get(conversation_messages))
+        .route("/research/{id}", get(research_task))
         .route("/conversations/{id}/regenerate", post(regenerate_response))
         .route(
             "/messages/{id}",
@@ -1014,6 +1015,46 @@ async fn delete_conversation(
         .delete_conversation(&ConversationId::from(id.to_owned()))
         .await?;
     Ok(Json(serde_json::json!({ "deleted": true, "id": id })))
+}
+
+async fn research_task(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let data = state.db.get_execution_data(&id).await?;
+    let messages = data
+        .get("messages")
+        .and_then(|value| value.as_array())
+        .cloned()
+        .unwrap_or_default();
+    let steps = messages
+        .iter()
+        .filter_map(|message| {
+            let calls = message.get("tool_calls")?.as_array()?;
+            Some(
+                calls
+                    .iter()
+                    .map(|call| {
+                        serde_json::json!({
+                            "tool": call.get("name").and_then(|value| value.as_str()),
+                            "arguments": call.get("arguments"),
+                        })
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        })
+        .flatten()
+        .collect::<Vec<_>>();
+    Ok(Json(serde_json::json!({
+        "id": id,
+        "status": data.get("status"),
+        "step": data.get("step"),
+        "report": data.get("final_content"),
+        "sources": data.get("sources").cloned().unwrap_or(serde_json::json!([])),
+        "steps": steps,
+        "model": data.get("model_snapshot"),
+        "error": data.get("error"),
+    })))
 }
 
 async fn conversation_messages(

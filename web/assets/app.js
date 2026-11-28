@@ -303,7 +303,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.S = {
-  nav, renderPage, toggleTheme, closeModal, _resolveAsk, setChatMode,
+  nav, renderPage, toggleTheme, closeModal, _resolveAsk, setChatMode, openResearch,
   state, api, toast, openModal, ask, fmtDate, relTime, esc, badge, riskBadge,
 };
 
@@ -497,7 +497,7 @@ function renderMessages() {
   if (!messages.length && !state.chat.live) {
     return `<div class="empty"><div class="icon">✦</div><h3>Commencez par un objectif</h3><p>« Analyse ce dossier et prépare un plan d’action » ou « Résume mes notes récentes ».</p></div>`;
   }
-  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}${m.metadata?.sources?.length ? `<div class="sources mt"><div class="small muted">Sources consultées</div>${m.metadata.sources.map((source, index) => `<div class="list-row"><div class="list-main"><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" class="list-title">[${index + 1}] ${esc(source.title || source.url)}</a><div class="list-sub">${esc(source.snippet || '')}</div></div></div>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
+  return messages.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : ''}"><div class="avatar">${m.role === 'user' ? 'V' : 'S'}</div><div><div class="bubble">${formatMessage(m.content)}</div>${m.metadata?.attachments?.length ? `<div class="row wrap mt">${m.metadata.attachments.map((a) => `<span class="badge mono">${esc(a.name)} · ${Math.ceil((a.size || 0) / 1024)} Ko</span>`).join('')}</div>` : ''}${m.metadata?.sources?.length ? `<div class="sources mt"><div class="small muted">Sources consultées</div>${m.metadata.sources.map((source, index) => `<div class="list-row"><div class="list-main"><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" class="list-title">[${index + 1}] ${esc(source.title || source.url)}</a><div class="list-sub">${esc(source.snippet || '')}</div></div></div>`).join('')}</div>` : ''}<div class="meta">${m.role === 'user' ? 'vous' : 'agent'}${m.metadata?.model ? ' · ' + esc(m.metadata.model) : ''} · ${fmtDate(m.created_at)} <button class="btn small" style="padding:0 5px" onclick="S.copyMessage('${m.id}')">Copier</button>${m.role === 'user' ? ` <button class="btn small" onclick="S.editMessage('${m.id}')">Modifier</button>` : ` <button class="btn small" onclick="S.regenerateMessage('${m.id}')">Régénérer</button>`}${m.metadata?.mode === 'research' && m.metadata?.execution_id ? ` <button class="btn small" onclick="S.openResearch('${m.metadata.execution_id}')">Recherche</button>` : ''} <button class="btn danger small" onclick="S.deleteMessage('${m.id}')">Supprimer</button></div></div></div>`).join('') +
     (state.chat.live ? `<div class="msg" id="live-bubble"><div class="avatar">S</div><div><div class="bubble">${formatMessage(state.chat.live)}</div><div class="meta">en direct</div></div></div>` : '');
 }
 
@@ -508,6 +508,23 @@ function formatMessage(text) {
   safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   safe = safe.replace(/\n/g, '<br>');
   return safe;
+}
+
+
+async function openResearch(id) {
+  try {
+    const report = await api(`/research/${encodeURIComponent(id)}`);
+    const steps = (report.steps || []).map((step, index) => `<div class="list-row"><div class="list-main"><div class="list-title">${index + 1}. ${esc(step.tool || 'outil')}</div><div class="list-sub mono">${esc(JSON.stringify(step.arguments || {}).slice(0, 400))}</div></div></div>`).join('');
+    const sources = (report.sources || []).map((source, index) => `<div class="list-row"><div class="list-main"><a class="list-title" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">[${index + 1}] ${esc(source.title || source.url)}</a></div></div>`).join('');
+    openModal({
+      title: 'Recherche approfondie',
+      wide: true,
+      body: `<div class="small muted">Statut : ${esc(report.status || 'inconnu')} · étape ${esc(String(report.step ?? '—'))}</div>
+        <h3 style="margin-top:16px">Étapes</h3><div class="list">${steps || '<div class="muted">Aucune étape enregistrée.</div>'}</div>
+        <h3 style="margin-top:16px">Sources</h3><div class="list">${sources || '<div class="muted">Aucune source.</div>'}</div>
+        <h3 style="margin-top:16px">Rapport</h3><div class="bubble" style="max-height:45vh;overflow:auto">${formatMessage(report.report || 'Rapport non disponible.')}</div>`,
+    });
+  } catch (error) { toast(error.message, 'error'); }
 }
 
 async function copyMessage(id) {
