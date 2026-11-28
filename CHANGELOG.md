@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Deterministic revocation test
+
+### Added
+
+- Gated-provider integration test proving revocation between run start and
+  tool execution blocks fs.write.
 ## [Unreleased] — HTTP tool certification and symlink fix
 
 ### Added

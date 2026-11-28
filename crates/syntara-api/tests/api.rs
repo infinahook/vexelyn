@@ -2646,3 +2646,174 @@ async fn concurrent_terminal_verifications_are_serialized_safely() {
     .await;
     assert!(history["history"].as_array().unwrap().len() >= 2);
 }
+
+async fn spawn_gated_tool_call_server(
+    path: String,
+    content: String,
+    started: tokio::sync::oneshot::Sender<()>,
+    release: tokio::sync::oneshot::Receiver<()>,
+) -> std::net::SocketAddr {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let mut started = Some(started);
+        let mut release = Some(release);
+        loop {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 4096];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"tool completed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                if let Some(tx) = started.take() {
+                    let _ = tx.send(());
+                }
+                if let Some(rx) = release.take() {
+                    let _ = rx.await;
+                }
+                let arguments = serde_json::json!({"path": path, "content": content}).to_string();
+                format!(
+                    r#"{{"choices":[{{"message":{{"content":"","tool_calls":[{{"id":"call-1","type":"function","function":{{"name":"fs__write","arguments":{}}}}}]}},"finish_reason":"tool_calls"}}],"usage":{{"prompt_tokens":4,"completion_tokens":2}}}}"#,
+                    serde_json::to_string(&arguments).unwrap()
+                )
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", response.len(), response).as_bytes()).await;
+        }
+    });
+    address
+}
+
+#[tokio::test]
+async fn permission_revoked_during_execution_blocks_next_tool_call() {
+    let (state, dir) = ecosystem_runtime_state().await;
+    let target = dir
+        .path()
+        .join("revoked-during-run.txt")
+        .to_string_lossy()
+        .to_string();
+    let (started_tx, started_rx) = tokio::sync::oneshot::channel();
+    let (release_tx, release_rx) = tokio::sync::oneshot::channel();
+    let address = spawn_gated_tool_call_server(
+        target.clone(),
+        "must not write".to_owned(),
+        started_tx,
+        release_rx,
+    )
+    .await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Gated", "kind": "ollama", "base_url": format!("http://{address}"), "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let id = "com.example.gated";
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "Gated", "version": "1.0.0", "type": "tool",
+            "capabilities": ["tool.files.write"], "permissions": ["files.write"]
+        })),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/permissions/request"),
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.files.write/verify"),
+        Some(serde_json::json!({"tool": "fs.write"})),
+        true,
+    )
+    .await;
+    let (_, agent) = request(&state, "POST", "/api/v1/agents", Some(serde_json::json!({
+        "name": "Gated agent", "role": "tester", "provider_id": provider_id, "model": "http-model",
+        "model_mode": "fixed", "tools": ["fs.write"], "ecosystem_extension_id": id
+    })), true).await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, permissions) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/extensions/{id}/permissions"),
+        None,
+        true,
+    )
+    .await;
+    let permission_id = permissions["permissions"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let run = tokio::spawn({
+        let state = state.clone();
+        let agent_id = agent_id.clone();
+        async move {
+            request(
+                &state,
+                "POST",
+                &format!("/api/v1/agents/{agent_id}/run"),
+                Some(serde_json::json!({"prompt": "write"})),
+                true,
+            )
+            .await
+        }
+    });
+    started_rx.await.unwrap();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/permissions/{permission_id}/revoke"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = release_tx.send(());
+    let (status, result) = run.await.unwrap();
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result["status"], "failed", "{result}");
+    assert!(!std::path::Path::new(&target).exists());
+}

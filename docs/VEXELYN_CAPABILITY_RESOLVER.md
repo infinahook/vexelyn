@@ -149,3 +149,20 @@ capability decision response.
   structured-output/context requirements; test
   `fallbacks_preserve_capability_requirements`.
 - Capability history is pruned after 90 days on append.
+
+
+## Deterministic revocation concurrency
+
+`permission_revoked_during_execution_blocks_next_tool_call` gates the local
+provider after the agent run starts, revokes the persisted permission, then
+releases the provider. The tool call is refused and the target file is absent.
+
+## Still absent
+
+- Git/MCP/connector functional verifiers: no registered native tool/protocol
+  verifier exists in this architecture;
+- PolicyEngine/approval decisions are enforced by `ToolExecutor` after the
+  resolver; the returned capability decision does not yet include them;
+- TOCTOU between path validation and file open remains theoretical; only
+  symlink/containment is fixed;
+- browser E2E is not available in the environment.
