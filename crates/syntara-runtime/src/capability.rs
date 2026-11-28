@@ -718,6 +718,10 @@ mod tests {
             tool_capability("mcp.call"),
             Some(("tool.mcp.execute", "tool.use"))
         );
+        assert_eq!(
+            tool_capability("git.commit"),
+            Some(("tool.git.write", "git.write"))
+        );
         assert_eq!(tool_capability("unknown.tool"), None);
     }
 }
