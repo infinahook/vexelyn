@@ -4046,3 +4046,104 @@ async fn media_capabilities_report_explicit_unsupported_states() {
     assert_eq!(body["image_generation"]["available"], false);
     assert!(body["audio_transcription"]["reason"].as_str().is_some());
 }
+
+#[tokio::test]
+async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Source UI agent", "role": "tester", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({
+            "agent_id": agent_id, "title": "Sources"
+        })),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let stored = state
+        .db
+        .get_conversation(&ConversationId::from(conversation_id.clone()))
+        .await
+        .unwrap();
+    let branch_id = stored.active_branch_id.clone();
+    let message = ConversationMessage {
+        id: MessageId::new(),
+        conversation_id: ConversationId::from(conversation_id.clone()),
+        role: MessageRole::Assistant,
+        content: "Answer with a citation.".to_owned(),
+        metadata: serde_json::json!({
+            "sources": [{"title": "Source title", "url": "https://example.com/source", "snippet": "Source snippet"}]
+        }),
+        branch_id,
+        parent_message_id: None,
+        version_of_message_id: None,
+        created_at: chrono::Utc::now(),
+    };
+    state.db.insert_message(&message).await.unwrap();
+    let app = syntara_api::router(state);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/test/chat_sources_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .arg(conversation_id)
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "sources CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_SOURCES_OK"));
+}
