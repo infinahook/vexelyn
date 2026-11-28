@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — Runtime tool permission proof
+
+### Added
+
+- Integration test traversing AgentRuntime, ecosystem enforcement, ToolExecutor
+  and a real `fs.write` handler with a local HTTP provider tool call.
+- Authorized file effect, denied file absence and same-agent revocation proof.
+
+### Not verified
+
+- Disabled extension during execution, multi-workspace isolation, SQLite read
+  failure.
 ## [Unreleased] — Permission approval verification
 
 ### Added

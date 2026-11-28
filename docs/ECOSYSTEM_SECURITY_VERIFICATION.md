@@ -6,8 +6,8 @@
 | Aucun droit avant décision | même test | PASS | liste permissions vide avant approbation |
 | Approbation positive accorde le droit exact | même test | PASS | `ecosystem_permission.permission = files.write` |
 | Révocation persiste après reconstruction | même test | PASS | statut `revoked` après `build_state` |
-| Révocation runtime immédiate | non testé | NON EXÉCUTÉ | — |
-| Outil réel autorisé / refusé avant effet de bord | non testé | NON EXÉCUTÉ | — |
+| Révocation runtime immédiate | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, fichier supprimé, seconde exécution refusée |
+| Outil réel autorisé / refusé avant effet de bord | même test | PASS | `fs.write` réel, fichier autorisé écrit, fichier refusé absent |
 | Extension désactivée pendant exécution | non testé | NON EXÉCUTÉ | — |
 | Multi-workspace | non testé | NON EXÉCUTÉ | — |
 | Erreur de stockage → refus | non testé | NON EXÉCUTÉ | — |
@@ -15,3 +15,18 @@
 Le test d'approbation a révélé et fait corriger un défaut réel :
 `ON CONFLICT` mettait à jour le statut mais pas le JSON `data`, donc une
 révocation n'était pas relue après reconstruction.
+
+
+## Runtime tool test
+
+`ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` traverse
+`AgentRuntime → enforce_ecosystem_tool → ToolExecutor → fs.write` avec un
+provider HTTP local qui émet un `tool_call`.
+
+- agent autorisé : fichier `allowed.txt` réellement écrit ;
+- permission révoquée : même agent, fichier supprimé, seconde exécution
+  refusée, fichier absent ;
+- agent sans permission : exécution refusée, `denied.txt` absent.
+
+Aucun test ne prouve encore l'extension désactivée, les deux workspaces ou
+l'erreur SQLite.

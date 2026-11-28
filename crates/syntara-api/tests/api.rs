@@ -1645,3 +1645,244 @@ async fn ecosystem_permission_requires_persistent_approval_then_grants() {
     .await;
     assert_eq!(after_rebuild["permissions"][0]["status"], "revoked");
 }
+
+async fn spawn_tool_call_server(path: String, content: String) -> std::net::SocketAddr {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 4096];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let path_line = headers.lines().next().unwrap_or_default();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if path_line.contains("/models") {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"tool completed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                let arguments = serde_json::json!({"path": path, "content": content}).to_string();
+                format!(
+                    r#"{{"choices":[{{"message":{{"content":"","tool_calls":[{{"id":"call-1","type":"function","function":{{"name":"fs__write","arguments":{}}}}}]}},"finish_reason":"tool_calls"}}],"usage":{{"prompt_tokens":4,"completion_tokens":2}}}}"#,
+                    serde_json::to_string(&arguments).unwrap()
+                )
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", response.len(), response).as_bytes()).await;
+        }
+    });
+    address
+}
+
+async fn ecosystem_runtime_state() -> (Arc<AppState>, tempfile::TempDir) {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    let state = build_state(config).await.unwrap();
+    (state, dir)
+}
+
+#[tokio::test]
+async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
+    let (state, dir) = ecosystem_runtime_state().await;
+    let target = dir.path().join("allowed.txt").to_string_lossy().to_string();
+    let denied_target = dir.path().join("denied.txt").to_string_lossy().to_string();
+    let address = spawn_tool_call_server(target.clone(), "written by agent".to_owned()).await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Tool HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let manifest = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.writer-tool", "name": "Writer Tool",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.write"],
+        "permissions": ["files.write"]
+    });
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest.clone()),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Authorized tool agent", "role": "tester", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["fs.write"],
+            "ecosystem_extension_id": "com.example.writer-tool"
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["status"], "completed", "{result}");
+    assert_eq!(
+        std::fs::read_to_string(&target).unwrap(),
+        "written by agent"
+    );
+    let (_, permissions) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/permissions",
+        None,
+        true,
+    )
+    .await;
+    let permission_id = permissions["permissions"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/permissions/{permission_id}/revoke"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    std::fs::remove_file(&target).unwrap();
+    let (status, revoked_run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write after revoke"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(revoked_run["status"], "failed", "{revoked_run}");
+    assert!(!std::path::Path::new(&target).exists());
+
+    let target2 = denied_target.clone();
+    let address2 = spawn_tool_call_server(target2, "must not exist".to_owned()).await;
+    let (_, provider2) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Tool HTTP denied", "kind": "ollama", "base_url": format!("http://{address2}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider2_id = provider2["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider2_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let manifest2 = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.writer-denied", "name": "Writer Denied",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.write"],
+        "permissions": ["files.write"]
+    });
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest2),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-denied/activate",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let (_, denied_agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Denied tool agent", "role": "tester", "provider_id": provider2_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["fs.write"],
+            "ecosystem_extension_id": "com.example.writer-denied"
+        })),
+        true,
+    )
+    .await;
+    let denied_id = denied_agent["id"].as_str().unwrap().to_owned();
+    let (status, denied) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{denied_id}/run"),
+        Some(serde_json::json!({"prompt": "write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(denied["status"], "failed", "{denied}");
+    assert!(!std::path::Path::new(&denied_target).exists());
+}
