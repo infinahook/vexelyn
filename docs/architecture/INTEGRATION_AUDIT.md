@@ -56,7 +56,7 @@ Reused foundations:
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
 | Memory / workspace isolation | OPERATIONAL (new fix) | Search now filters by workspace; isolation test added |
-| Result verification | PARTIAL | Report records verified/unverified/failed per task; independent cross-check still absent |
+| Result verification | OPERATIONAL (ledger-based) | Report compares task output with persisted execution status/final content |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
 | E2E multi-component mission | OPERATIONAL (new proof) | `mission_uses_web_and_documents_then_reports` |
 | Fully unified central scenario incl. approval | OPERATIONAL (new proof) | `central_scenario_web_change_approval_and_verification` |

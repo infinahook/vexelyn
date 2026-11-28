@@ -881,33 +881,63 @@ impl MissionExecutor {
             output_tokens: 0,
             cost_usd: tasks.iter().map(|task| task.budget_used_usd).sum(),
         };
-        let verification = tasks
-            .iter()
-            .map(|task| {
-                let content = task
-                    .output
-                    .as_ref()
-                    .and_then(|output| output.get("content"))
-                    .and_then(|value| value.as_str())
-                    .unwrap_or("");
-                let (state, reason) = match task.status {
-                    TaskStatus::Completed if !content.trim().is_empty() => {
-                        (VerificationState::Verified, "non-empty persisted result")
+        let mut verification = Vec::new();
+        for task in tasks {
+            let content = task
+                .output
+                .as_ref()
+                .and_then(|output| output.get("content"))
+                .and_then(|value| value.as_str())
+                .unwrap_or("");
+            let (state, reason) = match task.status {
+                TaskStatus::Completed if content.trim().is_empty() => (
+                    VerificationState::Unverified,
+                    "completed with an empty result",
+                ),
+                TaskStatus::Completed => {
+                    let execution_id = task
+                        .output
+                        .as_ref()
+                        .and_then(|output| output.get("execution_id"))
+                        .and_then(|value| value.as_str());
+                    let verified = match execution_id {
+                        Some(execution_id) => {
+                            match self.db.get_execution_data(execution_id).await {
+                                Ok(execution) => {
+                                    let status =
+                                        execution.get("status").and_then(|value| value.as_str());
+                                    let final_content = execution
+                                        .get("final_content")
+                                        .and_then(|value| value.as_str())
+                                        .unwrap_or("");
+                                    status == Some("completed") && final_content == content
+                                }
+                                Err(_) => false,
+                            }
+                        }
+                        None => false,
+                    };
+                    if verified {
+                        (
+                            VerificationState::Verified,
+                            "matches persisted execution ledger",
+                        )
+                    } else {
+                        (
+                            VerificationState::Unverified,
+                            "execution ledger does not confirm the result",
+                        )
                     }
-                    TaskStatus::Completed => (
-                        VerificationState::Unverified,
-                        "completed with an empty result",
-                    ),
-                    TaskStatus::Failed => (VerificationState::Failed, "task failed"),
-                    _ => (VerificationState::Unverified, "task is not completed"),
-                };
-                TaskVerification {
-                    task_id: task.id.clone(),
-                    state,
-                    reason: reason.to_owned(),
                 }
-            })
-            .collect::<Vec<_>>();
+                TaskStatus::Failed => (VerificationState::Failed, "task failed"),
+                _ => (VerificationState::Unverified, "task is not completed"),
+            };
+            verification.push(TaskVerification {
+                task_id: task.id.clone(),
+                state,
+                reason: reason.to_owned(),
+            });
+        }
         let mut warnings = Vec::new();
         for item in &verification {
             if item.state != VerificationState::Verified {
