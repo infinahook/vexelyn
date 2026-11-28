@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] — Runtime disable and approval refusal proofs
+
+### Added
+
+- Same-agent runtime test after extension disable.
+- Approval rejection and already-processed approval reuse tests.
+
+### Not verified
+
+- Multi-workspace isolation and SQLite read failure.
 ## [Unreleased] — Runtime tool permission proof
 
 ### Added

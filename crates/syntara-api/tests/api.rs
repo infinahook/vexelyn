@@ -1644,6 +1644,71 @@ async fn ecosystem_permission_requires_persistent_approval_then_grants() {
     )
     .await;
     assert_eq!(after_rebuild["permissions"][0]["status"], "revoked");
+    let (status, rejected_request) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{rejected_request}");
+    let rejected_approval = rejected_request["approval"]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{rejected_approval}/reject"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, after_reject) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions",
+        None,
+        true,
+    )
+    .await;
+    assert!(
+        after_reject["permissions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|permission| permission["status"] != "granted")
+    );
+    let (status, reusable) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let approval_id = reusable["approval"]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert!(status.is_client_error(), "approval was reusable: {status}");
 }
 
 async fn spawn_tool_call_server(path: String, content: String) -> std::net::SocketAddr {
@@ -1822,6 +1887,35 @@ async fn ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized() {
     .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(revoked_run["status"], "failed", "{revoked_run}");
+    assert!(!std::path::Path::new(&target).exists());
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/permissions/request",
+        Some(serde_json::json!({"permission": "files.write"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.writer-tool/disable",
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = std::fs::remove_file(&target);
+    let (status, disabled_run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "write after disable"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(disabled_run["status"], "failed", "{disabled_run}");
     assert!(!std::path::Path::new(&target).exists());
 
     let target2 = denied_target.clone();

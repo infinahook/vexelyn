@@ -7,8 +7,10 @@
 | Approbation positive accorde le droit exact | même test | PASS | `ecosystem_permission.permission = files.write` |
 | Révocation persiste après reconstruction | même test | PASS | statut `revoked` après `build_state` |
 | Révocation runtime immédiate | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, fichier supprimé, seconde exécution refusée |
+| Approbation refusée sans droit | `ecosystem_permission_requires_persistent_approval_then_grants` | PASS | rejet, aucune permission granted |
+| Demande déjà traitée non réutilisable | même test | PASS | second approve rejeté |
 | Outil réel autorisé / refusé avant effet de bord | même test | PASS | `fs.write` réel, fichier autorisé écrit, fichier refusé absent |
-| Extension désactivée pendant exécution | non testé | NON EXÉCUTÉ | — |
+| Extension désactivée pendant exécution | `ecosystem_runtime_executes_authorized_tool_and_blocks_unauthorized` | PASS | même agent, extension désactivée, fichier absent |
 | Multi-workspace | non testé | NON EXÉCUTÉ | — |
 | Erreur de stockage → refus | non testé | NON EXÉCUTÉ | — |
 
@@ -30,3 +32,10 @@ provider HTTP local qui émet un `tool_call`.
 
 Aucun test ne prouve encore l'extension désactivée, les deux workspaces ou
 l'erreur SQLite.
+
+
+## Extension désactivée
+
+Le test runtime réactive une permission puis désactive l'extension via l'API.
+La même exécution est refusée et le fichier cible reste absent : le statut
+`granted` ne contourne pas la désactivation.
