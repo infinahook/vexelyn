@@ -68,6 +68,14 @@ function filterAgentModels() {
 }
 async function saveAgent(id) {
   const tools = $$('.agent-tool:checked').map((node) => node.value);
+  const currentAgent = id ? state.agents.find((a) => a.id === id) : null;
+  const selectedProfile = (state.profiles || []).find((p) => p.id === ($('#agent-profile')?.value || ''));
+  const parameterPayload = AgentModelForm.serialize(
+    selectedProfile?.parameters,
+    agentParameters(),
+    agentOverrides(),
+    currentAgent?.parameters_explicit && !(currentAgent?.parameter_overrides || []).length,
+  );
   const payload = {
     name: $('#agent-name').value.trim(),
     role: $('#agent-role').value.trim() || 'assistant',
@@ -80,12 +88,11 @@ async function saveAgent(id) {
     fallback_models: [],
     required_capabilities: [],
     tools,
-    parameter_overrides: agentOverrides(),
-    parameters_explicit: agentOverrides().length > 0,
+    parameter_overrides: parameterPayload.parameter_overrides,
+    parameters_explicit: parameterPayload.parameters_explicit,
     limits: { max_steps: Number($('#agent-steps').value) || 24, max_tool_calls: 40, max_tokens: 200000, max_cost_usd: 2, timeout_seconds: 900, autonomy: 'balanced' },
   };
-  if (agentOverrides().length) payload.parameters = agentParameters();
-  else delete payload.parameters;
+  if (parameterPayload.parameters) payload.parameters = parameterPayload.parameters;
   if (!payload.name) return toast('Le nom est requis.', 'error');
   try {
     if (id) await api(`/agents/${id}`, { method: 'PUT', body: payload });
@@ -343,8 +350,7 @@ async function openProfileModal(id = null) {
 }
 async function saveProfile(id) {
   const payload = { name: $('#profile-name').value.trim(), display_name: $('#profile-display').value.trim(), description: $('#profile-description').value.trim(), mode: $('#profile-mode').value, provider_id: $('#profile-provider').value || null, model: $('#profile-model').value.trim() || null, required_capabilities: $('#profile-caps').value.split(',').map((v) => v.trim()).filter(Boolean), fallback_models: [], min_context: 0, prefer_local: false, parameters: $('#profile-temperature').value || $('#profile-top-p').value || $('#profile-max-tokens').value ? { temperature: Number($('#profile-temperature').value || 0.3), top_p: Number($('#profile-top-p').value || 1), max_tokens: Number($('#profile-max-tokens').value || 4096), frequency_penalty: 0, presence_penalty: 0 } : null };
-  if (agentOverrides().length) payload.parameters = agentParameters();
-  else delete payload.parameters;
+  if (parameterPayload.parameters) payload.parameters = parameterPayload.parameters;
   if (!payload.name) return toast('Le nom est requis.', 'error');
   try { if (id) await api(`/model-profiles/${id}`, { method: 'PUT', body: payload }); else await api('/model-profiles', { method: 'POST', body: payload }); closeModal(); toast('Profil enregistré.', 'success'); await loadProfiles(); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }

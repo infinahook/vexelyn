@@ -61,9 +61,11 @@ l'exécution et lu par `GET /executions/{id}`.
 ## Tests
 
 - `profile_parameters_reach_the_http_provider_payload` : serveur HTTP local réel,
-  capture du corps OpenAI-compatible, vérification de `temperature`, `top_p`,
-  `max_tokens`, `frequency_penalty`, `presence_penalty`, `reasoning_effort`, et
-  comparaison des paramètres du snapshot avec le payload.
+  capture de deux requêtes (profil seul puis surcharges agent), vérification de
+  `temperature`, `top_p`, `max_tokens`, `frequency_penalty`, `presence_penalty`,
+  `reasoning_effort`, et comparaison snapshot/payload.
+- Tests frontend `web/test/agent-form.test.cjs` (6 scénarios) sur le module
+  réellement utilisé par le formulaire Studio.
 - `model_profile_crud_and_duplicate` ;
 - `deterministic_provider_regeneration_preserves_two_branches` crée un profil
   fixe, l'affecte à un agent sans provider/modèle, exécute le runtime et vérifie

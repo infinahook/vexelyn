@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] — HTTP overrides and frontend serialization tests
+
+### Added
+
+- Agent override HTTP capture in the local-provider integration test.
+- `web/assets/agent-form.js`, used by Studio, with explicit/inherited
+  serialization.
+- Six Node frontend tests covering inheritance, single/multiple overrides,
+  return to inheritance, legacy explicit agents and profile changes.
+
+### Limitations
+
+- No DOM/browser E2E test; frontend tests cover the serialization module used by
+  the form, not rendered controls.
 ## [Unreleased] — Studio inheritance and snapshot/payload
 
 ### Added

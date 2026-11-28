@@ -1237,9 +1237,8 @@ async fn profile_parameters_reach_the_http_provider_payload() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
-    let (capture_tx, capture_rx) = tokio::sync::oneshot::channel::<String>();
+    let (capture_tx, mut capture_rx) = tokio::sync::mpsc::unbounded_channel::<String>();
     tokio::spawn(async move {
-        let mut capture_tx = Some(capture_tx);
         loop {
             let (mut socket, _) = listener.accept().await.unwrap();
             let mut buffer = Vec::new();
@@ -1276,9 +1275,7 @@ async fn profile_parameters_reach_the_http_provider_payload() {
                 let body = r#"{"data":[{"id":"http-model"}]}"#;
                 let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).as_bytes()).await;
             } else {
-                if let Some(tx) = capture_tx.take() {
-                    let _ = tx.send(String::from_utf8_lossy(&buffer[header_end..]).to_string());
-                }
+                let _ = capture_tx.send(String::from_utf8_lossy(&buffer[header_end..]).to_string());
                 let body = r#"{"choices":[{"message":{"content":"http answer"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2}}"#;
                 let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).as_bytes()).await;
             }
@@ -1347,7 +1344,7 @@ async fn profile_parameters_reach_the_http_provider_payload() {
     .await;
     assert_eq!(status, StatusCode::OK, "{result}");
     assert_eq!(result["content"], "http answer");
-    let body = capture_rx.await.unwrap();
+    let body = capture_rx.recv().await.unwrap();
     let payload: Value = serde_json::from_str(&body).unwrap();
     assert!((payload["temperature"].as_f64().unwrap() - 0.35).abs() < 0.0001);
     assert!((payload["top_p"].as_f64().unwrap() - 0.82).abs() < 0.0001);
@@ -1375,4 +1372,39 @@ async fn profile_parameters_reach_the_http_provider_payload() {
         (effective["top_p"].as_f64().unwrap() - payload["top_p"].as_f64().unwrap()).abs() < 0.0001
     );
     assert_eq!(effective["max_tokens"], payload["max_tokens"]);
+
+    let (status, override_agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Override agent",
+            "role": "tester",
+            "model_profile_id": profile_id,
+            "tools": [],
+            "parameters": {"temperature": 0.7, "top_p": 0.82, "max_tokens": 500, "frequency_penalty": 0.15, "presence_penalty": 0.25, "reasoning_effort": "low"},
+            "parameter_overrides": ["temperature", "max_tokens"]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{override_agent}");
+    let override_agent_id = override_agent["id"].as_str().unwrap().to_owned();
+    let (status, overridden) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{override_agent_id}/run"),
+        Some(serde_json::json!({"prompt": "hello"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{overridden}");
+    let override_body = capture_rx.recv().await.unwrap();
+    let override_payload: Value = serde_json::from_str(&override_body).unwrap();
+    assert!((override_payload["temperature"].as_f64().unwrap() - 0.7).abs() < 0.0001);
+    assert_eq!(override_payload["max_tokens"], 500);
+    assert!((override_payload["top_p"].as_f64().unwrap() - 0.82).abs() < 0.0001);
+    assert!((override_payload["frequency_penalty"].as_f64().unwrap() - 0.15).abs() < 0.0001);
+    assert!((override_payload["presence_penalty"].as_f64().unwrap() - 0.25).abs() < 0.0001);
+    assert_eq!(override_payload["reasoning_effort"], "low");
 }
