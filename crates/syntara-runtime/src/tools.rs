@@ -1549,6 +1549,119 @@ async fn media_provider(
     None
 }
 
+pub struct AgentDelegateTool {
+    db: Database,
+    runtime: Arc<std::sync::OnceLock<Arc<crate::agent::AgentRuntime>>>,
+}
+
+impl AgentDelegateTool {
+    pub fn new(
+        db: Database,
+        runtime: Arc<std::sync::OnceLock<Arc<crate::agent::AgentRuntime>>>,
+    ) -> Self {
+        Self { db, runtime }
+    }
+}
+
+#[async_trait]
+impl Tool for AgentDelegateTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-agent-delegate"))
+    }
+    fn name(&self) -> &str {
+        "agent.delegate"
+    }
+    fn description(&self) -> &str {
+        "Delegate a focused subtask to another configured agent and return its structured result."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "agent_id": {"type": "string"},
+                "prompt": {"type": "string"},
+            }),
+            vec!["agent_id", "prompt"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Execute
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let agent_id = match absolute_arg(&arguments, "agent_id") {
+            Ok(value) => value,
+            Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+        };
+        let prompt = match absolute_arg(&arguments, "prompt") {
+            Ok(value) if !value.trim().is_empty() => value,
+            _ => return Ok(tool_failure("prompt must not be empty", false, started)),
+        };
+        let Some(runtime) = self.runtime.get() else {
+            return Ok(tool_failure("agent runtime is not ready", true, started));
+        };
+        if self
+            .db
+            .get_agent(&AgentId::from(agent_id.clone()))
+            .await
+            .is_err()
+        {
+            return Ok(tool_failure(
+                "delegated agent does not exist",
+                false,
+                started,
+            ));
+        }
+        match runtime
+            .start(&AgentId::from(agent_id), &prompt, None, None)
+            .await
+        {
+            Ok(crate::agent::AgentRunOutcome::Completed {
+                execution_id,
+                content,
+                sources,
+                ..
+            }) => Ok(tool_success(
+                serde_json::json!({
+                    "status": "completed",
+                    "execution_id": execution_id,
+                    "content": content,
+                    "sources": sources,
+                }),
+                started,
+                false,
+            )),
+            Ok(crate::agent::AgentRunOutcome::WaitingApproval {
+                execution_id,
+                approval,
+                partial,
+            }) => Ok(tool_success(
+                serde_json::json!({
+                    "status": "waiting_approval",
+                    "execution_id": execution_id,
+                    "approval": approval,
+                    "partial": partial,
+                }),
+                started,
+                false,
+            )),
+            Ok(crate::agent::AgentRunOutcome::Failed { error, .. }) => Ok(tool_failure(
+                format!("delegated agent failed: {error}"),
+                true,
+                started,
+            )),
+            Err(error) => Ok(tool_failure(
+                format!("delegation failed: {error}"),
+                true,
+                started,
+            )),
+        }
+    }
+}
+
 pub struct ChartTool {
     roots: Arc<Vec<PathBuf>>,
 }

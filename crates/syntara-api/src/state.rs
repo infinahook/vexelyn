@@ -214,6 +214,10 @@ pub async fn build_state_with_workspace(
     for tool in syntara_plugins::plugin_tools(plugins.clone()) {
         tool_registry.register(tool);
     }
+    let delegate_handle = Arc::new(std::sync::OnceLock::new());
+    tool_registry.register(std::sync::Arc::new(
+        syntara_runtime::tools::AgentDelegateTool::new(db.clone(), delegate_handle.clone()),
+    ));
     tool_registry.register(std::sync::Arc::new(syntara_mcp::tool::McpCallTool::new(
         mcp.clone(),
         db.clone(),
@@ -234,6 +238,7 @@ pub async fn build_state_with_workspace(
         workspace.id.clone(),
         events.clone(),
     ));
+    let _ = delegate_handle.set(agents.clone());
     let missions = Arc::new(MissionExecutor::new(
         db.clone(),
         router.clone(),

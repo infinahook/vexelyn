@@ -68,6 +68,13 @@ Studio research panel.
 `data.chart` renders a bounded bar/line SVG chart under `<workspace>/charts` and
 returns its path. It is a write-risk tool and does not execute arbitrary code.
 
+## Delegation
+
+`agent.delegate` lets a chat agent hand a focused subtask to another configured
+agent. It calls the same AgentRuntime, so the delegated run keeps its own
+permissions, approvals, audit and execution record; the parent receives a
+structured result or approval state.
+
 ## Media
 
 Providers can advertise `audio` and `image_generation` capabilities. When one is
