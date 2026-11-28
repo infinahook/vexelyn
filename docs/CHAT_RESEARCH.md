@@ -50,3 +50,11 @@ streaming paths are unchanged.
 language model. `data.csv_summary` reads a CSV inside the allowed roots and
 returns row counts and per-column numeric statistics. Both are read-only tools
 and use the existing ToolExecutor policy path.
+
+
+## Attachment retrieval
+
+Long attachments are split into page-aware chunks. The API scores chunks
+against the user prompt and sends only the best chunks within an 8,000
+character budget per file. `retrieved_chunks` is recorded in attachment
+metadata. Short documents are still sent whole.

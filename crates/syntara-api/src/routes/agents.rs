@@ -641,9 +641,13 @@ async fn run(
         }
         let extraction = crate::extract::extract(&attachment.media_type, &bytes)
             .map_err(ApiError::bad_request)?;
+        let chunks = crate::extract::relevant_chunks(&extraction.text, &request.prompt, 8_000);
         attachment_context.push_str(&format!(
             "\n\n[Attached file: {} ({}) | status: {}]\n{}",
-            name, attachment.media_type, extraction.status, extraction.text
+            name,
+            attachment.media_type,
+            extraction.status,
+            chunks.join("\n")
         ));
         attachment_metadata.push(serde_json::json!({
             "name": name,
@@ -651,6 +655,7 @@ async fn run(
             "size": bytes.len(),
             "extraction_status": extraction.status,
             "pages": extraction.pages,
+            "retrieved_chunks": chunks.len(),
         }));
         prepared_attachments.push((
             name.to_owned(),
