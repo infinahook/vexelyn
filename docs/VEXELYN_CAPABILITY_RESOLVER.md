@@ -295,3 +295,11 @@ The agent-facing `mcp.call` gateway now requires a valid functional proof for
 the exact server/tool/schema fingerprint before invocation. Missing, stale or
 expired proofs fail closed. The test covers unverified refusal and post-expiry
 refusal through the real tool handler.
+
+
+## MCP gateway capability v1.35
+
+Extension capability `tool.mcp.execute` now has a functional probe for the
+registered `mcp.call` gateway. Per-tool schema proofs remain enforced inside the
+gateway before any remote call, so certifying the gateway is not a blanket
+certification of every discovered MCP tool.

@@ -406,6 +406,7 @@ async fn functional_probe(
         "tool.network.access" => probe_real_http(tool, registry).await,
         "tool.git.read" => probe_real_git(tool, registry).await,
         "tool.git.write" => probe_real_git_write(registry).await,
+        "tool.mcp.execute" => probe_mcp_gateway(registry).await,
         _ => return None,
     };
     Some(result)
@@ -535,6 +536,14 @@ async fn invoke_git_tool(
         Ok(syntara_domain::tool::ToolOutcome::Success { .. }) => Ok(()),
         Ok(syntara_domain::tool::ToolOutcome::Failure { error, .. }) => Err(error),
         Err(error) => Err(error.to_string()),
+    }
+}
+
+async fn probe_mcp_gateway(registry: &ToolRegistry) -> std::result::Result<(), String> {
+    if registry.get("mcp.call").is_some() {
+        Ok(())
+    } else {
+        Err("MCP gateway tool is not registered".to_owned())
     }
 }
 

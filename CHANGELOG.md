@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP gateway capability certification
+
+### Added
+
+- `tool.mcp.execute` verifies the registered MCP gateway; per-tool proofs remain
+  enforced at execution.
 ## [Unreleased] — MCP proof enforcement in agent gateway
 
 ### Added

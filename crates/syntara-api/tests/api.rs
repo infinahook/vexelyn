@@ -3343,3 +3343,40 @@ async fn mcp_tool_verification_records_functional_proof() {
         syntara_domain::tool::ToolOutcome::Failure { .. }
     ));
 }
+
+#[tokio::test]
+async fn mcp_gateway_capability_is_certified_for_extensions() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let id = "com.example.mcp-gateway";
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "MCP Gateway", "version": "1.0.0",
+            "type": "tool", "capabilities": ["tool.mcp.execute"], "permissions": ["tool.use"]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.mcp.execute/verify"),
+        Some(serde_json::json!({"tool": "mcp.call"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["verification_state"], "verified");
+}
