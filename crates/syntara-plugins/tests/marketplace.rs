@@ -47,7 +47,7 @@ async fn marketplace_installs_only_signed_plugins() {
         data.clone(),
     ));
     plugins.trust_key(&public).await.unwrap();
-    let marketplace = MarketplaceManager::new(plugins.clone(), &data);
+    let marketplace = MarketplaceManager::new(plugins.clone(), &data, true);
     let entries = marketplace.list().await.unwrap();
     assert_eq!(entries.len(), 2);
     assert!(

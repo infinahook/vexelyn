@@ -270,14 +270,21 @@ async function renderMarketplace(root) {
   const data = await api('/marketplace');
   state.marketplace.entries = data.entries || [];
   state.marketplace.root = data.root || '';
-  root.innerHTML = `<div class="page-head"><div><h2>Marketplace</h2><p>Catalogue local signé. Seuls les plugins avec une signature Ed25519 et une clé éditeur approuvée sont installables.</p></div></div>
+  root.innerHTML = `<div class="page-head"><div><h2>Marketplace</h2><p>Catalogue local ou distant signé. Seuls les plugins avec une signature Ed25519 et une clé éditeur approuvée sont installables.</p></div><div class="page-actions"><button class="btn" onclick="S.openCatalogModal()">Charger un catalogue</button></div></div>
     <div class="card"><div class="card-header"><h3>Dépôt local</h3><div class="spacer"></div><span class="badge mono">${esc(state.marketplace.root)}</span></div><div class="card-body"><p class="small muted">Déposez un dossier signé dans ce répertoire : <code>plugin.json</code>, entrypoint et <code>plugin.sig</code>. Il apparaîtra ici après rafraîchissement.</p></div></div>
-    <div class="grid cols-2 mt">${state.marketplace.entries.length ? state.marketplace.entries.map((e) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(e.name)} <span class="badge mono">v${esc(e.version)}</span></div><div class="spacer"></div>${badge(e.installed ? 'installé' : e.signed ? 'signé' : 'non signé', e.installed ? 'success' : e.signed ? 'success' : 'warning')}</div><p class="small muted">${esc(e.description)}</p><div class="row mt"><button class="btn primary small" onclick="S.installMarketplaceEntry('${esc(e.id)}')" ${e.installed ? 'disabled' : ''}>${e.installed ? 'Déjà installé' : 'Installer'}</button><div class="spacer"></div><span class="small muted mono">${esc(e.id)}</span></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">▤</div><h3>Catalogue vide</h3><p>Ajoutez un dossier signé dans le dépôt local. Aucun téléchargement distant n’est effectué.</p></div></div>`}</div>`;
+    <div class="grid cols-2 mt">${state.marketplace.entries.length ? state.marketplace.entries.map((e) => `<div class="card pad"><div class="row"><div style="font-weight:600">${esc(e.name)} <span class="badge mono">v${esc(e.version)}</span></div><div class="spacer"></div>${badge(e.installed ? 'installé' : e.remote ? 'distant' : e.signed ? 'signé' : 'non signé', e.installed ? 'success' : e.remote ? 'violet' : e.signed ? 'success' : 'warning')}</div><p class="small muted">${esc(e.description)}</p><div class="row mt"><button class="btn primary small" onclick="S.installMarketplaceEntry('${esc(e.id)}')" ${e.installed ? 'disabled' : ''}>${e.installed ? 'Déjà installé' : 'Installer'}</button><div class="spacer"></div><span class="small muted mono">${esc(e.id)}</span></div></div>`).join('') : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="icon">▤</div><h3>Catalogue vide</h3><p>Ajoutez un dossier signé dans le dépôt local. Aucun téléchargement distant n’est effectué.</p></div></div>`}</div>`;
+}
+function openCatalogModal() {
+  openModal({ title: 'Charger un catalogue distant', body: `<p class="small muted">URL JSON d’un catalogue signé. Les archives doivent être signées et leurs clés approuvées. Aucun code n’est exécuté avant installation.</p><div class="field"><label>URL du catalogue</label><input class="input mono" id="catalog-url" placeholder="https://…/catalog.json"></div>`, footer: `<button class="btn" onclick="S.closeModal()">Annuler</button><button class="btn primary" onclick="S.refreshMarketplace()">Charger</button>` });
+}
+async function refreshMarketplace() {
+  try { const data = await api('/marketplace/catalog', { method: 'POST', body: { url: $('#catalog-url').value.trim() } }); closeModal(); toast(`${data.count} entrée(s) distante(s) chargée(s).`, 'success'); await renderPage(); }
+  catch (error) { toast(error.message, 'error'); }
 }
 async function installMarketplaceEntry(id) {
   try { await api(`/marketplace/${id}/install`, { method: 'POST', body: {} }); toast('Plugin signé installé.', 'success'); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }
 }
-Object.assign(S, { installMarketplaceEntry });
+Object.assign(S, { installMarketplaceEntry, openCatalogModal, refreshMarketplace });
 
 boot();

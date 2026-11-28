@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.18.0] — 2026-11-28
+
+### Added
+
+- Remote marketplace catalogues (`{plugins:[...]}`) with pinned HTTP fetch and
+  1 MiB limit.
+- Remote plugin archive install: 20 MiB download limit, SHA-256 verification,
+  gzip/tar extraction with traversal/link/entry/size limits and signed-plugin
+  requirement.
+- Studio "Charger un catalogue" action and remote/local badges.
+- End-to-end remote marketplace test with a local HTTP catalog and signed
+  archive.
+
+### Limitations
+
+- No signed catalog index or revocation list; plugin signatures are still the
+  trust anchor.
+- No download resume/cache beyond the in-memory catalogue.
+
+### Tests
+
+- 74 tests total: 71 run by default, 3 ignored live tests.
+
 ## [0.17.0] — 2026-11-28
 
 ### Added

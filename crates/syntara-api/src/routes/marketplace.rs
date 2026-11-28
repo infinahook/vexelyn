@@ -9,6 +9,7 @@ use crate::state::AppState;
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
         .route("/marketplace", get(list))
+        .route("/marketplace/catalog", post(refresh_catalog))
         .route("/marketplace/{id}/install", post(install))
 }
 
@@ -18,6 +19,19 @@ async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::
         "root": state.marketplace.root(),
         "notice": "Local catalogue; only signed plugins with a trusted key can be installed."
     })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct CatalogRequest {
+    url: String,
+}
+
+async fn refresh_catalog(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<CatalogRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let count = state.marketplace.refresh_catalog(&request.url).await?;
+    Ok(Json(serde_json::json!({ "count": count })))
 }
 
 async fn install(

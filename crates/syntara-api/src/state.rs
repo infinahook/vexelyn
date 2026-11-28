@@ -124,6 +124,7 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
     let marketplace = Arc::new(MarketplaceManager::new(
         plugins.clone(),
         &config.storage.data_dir,
+        config.security.allow_private_http,
     ));
     let notifier = Arc::new(NotificationManager::new(
         db.clone(),
