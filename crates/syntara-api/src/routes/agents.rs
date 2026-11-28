@@ -54,6 +54,30 @@ pub fn router() -> Router<Arc<AppState>> {
             "/attachments/{id}",
             get(download_attachment).delete(delete_attachment),
         )
+        .route(
+            "/conversations/{id}/branches",
+            get(list_branches).post(create_branch),
+        )
+        .route(
+            "/conversations/{id}/branches/{branch_id}/messages",
+            get(branch_messages),
+        )
+        .route(
+            "/conversations/{id}/active-branch",
+            axum::routing::put(set_active_branch),
+        )
+        .route(
+            "/conversations/{id}/branches/{branch_id}/archive",
+            post(archive_branch),
+        )
+        .route(
+            "/conversations/{id}/branches/{branch_id}/restore",
+            post(restore_branch),
+        )
+        .route(
+            "/conversations/{id}/branches/{branch_id}",
+            axum::routing::delete(delete_branch),
+        )
 }
 
 #[derive(Debug, Deserialize)]
@@ -388,7 +412,10 @@ async fn run(
     let agent = state.db.get_agent(&agent_id).await?;
     let conversation = match request.conversation_id {
         Some(id) if !id.is_empty() => {
-            let conversation = state.db.get_conversation(&ConversationId::from(id)).await?;
+            let conversation = state
+                .db
+                .get_conversation(&ConversationId::from(id.to_owned()))
+                .await?;
             if conversation.agent_id != agent.id {
                 return Err(ApiError::bad_request(
                     "conversation belongs to a different agent",
@@ -408,12 +435,29 @@ async fn run(
                 message_count: 0,
                 provider_id: None,
                 model: None,
+                active_branch_id: None,
             };
             state.db.create_conversation(&conversation).await?;
+            ensure_initial_branch(&state, &conversation).await?;
+            let mut conversation = conversation;
+            conversation.active_branch_id = Some(format!("initial-{}", conversation.id));
             conversation
         }
     };
-    let previous = state.db.list_messages(&conversation.id, 40).await?;
+    let previous = match conversation.active_branch_id.as_deref() {
+        Some(branch_id) => state
+            .db
+            .list_messages_for_branch(conversation.id.as_str(), branch_id)
+            .await?
+            .into_iter()
+            .rev()
+            .take(40)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect(),
+        None => state.db.list_messages(&conversation.id, 40).await?,
+    };
     let history: Vec<ChatMessage> = previous
         .iter()
         .filter_map(|message| match message.role {
@@ -566,6 +610,9 @@ async fn run(
         } else {
             serde_json::json!({ "attachments": attachment_metadata })
         },
+        branch_id: conversation.active_branch_id.clone(),
+        parent_message_id: None,
+        version_of_message_id: None,
         created_at: Utc::now(),
     };
     state.db.insert_message(&user_message).await?;
@@ -676,6 +723,9 @@ async fn run(
                 "provider_id": selected_provider,
                 "model": selected_model,
             }),
+            branch_id: conversation.active_branch_id.clone(),
+            parent_message_id: None,
+            version_of_message_id: None,
             created_at: Utc::now(),
         };
         state.db.insert_message(&assistant).await?;
@@ -726,8 +776,10 @@ async fn create_conversation(
         message_count: 0,
         provider_id: None,
         model: None,
+        active_branch_id: None,
     };
     state.db.create_conversation(&conversation).await?;
+    ensure_initial_branch(&state, &conversation).await?;
     Ok(Json(conversation))
 }
 
@@ -737,12 +789,22 @@ async fn inspect_conversation(
 ) -> ApiResult<Json<serde_json::Value>> {
     let conversation = state
         .db
-        .get_conversation(&ConversationId::from(id.clone()))
+        .get_conversation(&ConversationId::from(id.to_owned()))
         .await?;
-    let messages = state
-        .db
-        .list_messages(&ConversationId::from(id), 500)
-        .await?;
+    let messages = match conversation.active_branch_id.as_deref() {
+        Some(branch_id) => {
+            state
+                .db
+                .list_messages_for_branch(conversation.id.as_str(), branch_id)
+                .await?
+        }
+        None => {
+            state
+                .db
+                .list_messages(&ConversationId::from(id), 500)
+                .await?
+        }
+    };
     Ok(Json(serde_json::json!({
         "conversation": conversation,
         "messages": messages,
@@ -763,7 +825,10 @@ async fn rename_conversation(
     if title.is_empty() || title.len() > 200 {
         return Err(ApiError::bad_request("title must be 1..200 characters"));
     }
-    let mut conversation = state.db.get_conversation(&ConversationId::from(id)).await?;
+    let mut conversation = state
+        .db
+        .get_conversation(&ConversationId::from(id.to_owned()))
+        .await?;
     conversation.title = title.to_owned();
     conversation.updated_at = Utc::now();
     state.db.update_conversation(&conversation).await?;
@@ -787,7 +852,7 @@ async fn delete_conversation(
     }
     state
         .db
-        .delete_conversation(&ConversationId::from(id.clone()))
+        .delete_conversation(&ConversationId::from(id.to_owned()))
         .await?;
     Ok(Json(serde_json::json!({ "deleted": true, "id": id })))
 }
@@ -796,10 +861,24 @@ async fn conversation_messages(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,
 ) -> ApiResult<Json<serde_json::Value>> {
-    let messages = state
+    let conversation = state
         .db
-        .list_messages(&ConversationId::from(id), 500)
+        .get_conversation(&ConversationId::from(id.to_owned()))
         .await?;
+    let messages = match conversation.active_branch_id.as_deref() {
+        Some(branch_id) => {
+            state
+                .db
+                .list_messages_for_branch(conversation.id.as_str(), branch_id)
+                .await?
+        }
+        None => {
+            state
+                .db
+                .list_messages(&ConversationId::from(id), 500)
+                .await?
+        }
+    };
     Ok(Json(serde_json::json!({ "messages": messages })))
 }
 
@@ -864,7 +943,7 @@ async fn conversation_attachments(
 ) -> ApiResult<Json<serde_json::Value>> {
     let conversation = state
         .db
-        .get_conversation(&ConversationId::from(id.clone()))
+        .get_conversation(&ConversationId::from(id.to_owned()))
         .await?;
     if conversation.workspace_id != state.workspace.id {
         return Err(ApiError::forbidden(
@@ -956,7 +1035,7 @@ async fn edit_message(
     if content.is_empty() || content.len() > 20_000 {
         return Err(ApiError::bad_request("message must be 1..20000 characters"));
     }
-    let mut message = state.db.get_message(&MessageId::from(id.clone())).await?;
+    let message = state.db.get_message(&MessageId::from(id.clone())).await?;
     if message.role != MessageRole::User {
         return Err(ApiError::bad_request("only user messages can be edited"));
     }
@@ -964,32 +1043,67 @@ async fn edit_message(
     if conversation.workspace_id != state.workspace.id {
         return Err(ApiError::forbidden("message belongs to another workspace"));
     }
-    let mut later: Vec<_> = state
-        .db
-        .list_messages(&conversation.id, 500)
-        .await?
-        .into_iter()
-        .filter(|candidate| candidate.created_at > message.created_at)
-        .collect();
-    later.sort_by_key(|candidate| candidate.created_at);
-    message.content = content.to_owned();
-    message.metadata = serde_json::json!({
-        "edited_at": Utc::now(),
-        "superseded": true,
-    });
-    state.db.update_message(&message).await?;
-    for candidate in &later {
-        state.db.delete_message(&candidate.id).await?;
+    let parent_branch_id = message
+        .branch_id
+        .clone()
+        .or_else(|| conversation.active_branch_id.clone())
+        .ok_or_else(|| ApiError::conflict("conversation has no branch"))?;
+    let branch = state.db.get_branch(&parent_branch_id).await?;
+    if branch.conversation_id != conversation.id.to_string() {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
     }
-    cleanup_message_attachments(
-        &state,
-        later.iter().map(|message| message.id.to_string()).collect(),
-    )
-    .await?;
+    let messages = state
+        .db
+        .list_messages_for_branch(conversation.id.as_str(), &parent_branch_id)
+        .await?;
+    let Some(index) = messages
+        .iter()
+        .position(|candidate| candidate.id == message.id)
+    else {
+        return Err(ApiError::not_found("message is not in its branch"));
+    };
+    let new_branch_id = format!("branch-{}", uuid::Uuid::now_v7());
+    state
+        .db
+        .create_branch(&syntara_store::BranchRecord {
+            id: new_branch_id.clone(),
+            conversation_id: conversation.id.to_string(),
+            parent_branch_id: Some(parent_branch_id.clone()),
+            fork_message_id: Some(message.id.to_string()),
+            archived: false,
+            created_at: Utc::now(),
+            updated_at: Utc::now(),
+        })
+        .await?;
+    for prior in &messages[..index] {
+        let mut copy = prior.clone();
+        copy.id = MessageId::new();
+        copy.branch_id = Some(new_branch_id.clone());
+        copy.parent_message_id = Some(prior.id.to_string());
+        copy.created_at = Utc::now();
+        state.db.insert_message(&copy).await?;
+    }
+    let mut edited = message.clone();
+    edited.id = MessageId::new();
+    edited.branch_id = Some(new_branch_id.clone());
+    edited.parent_message_id = Some(message.id.to_string());
+    edited.version_of_message_id = Some(message.id.to_string());
+    edited.content = content.to_owned();
+    edited.metadata = serde_json::json!({ "edited_at": Utc::now(), "forked_from": message.id });
+    edited.created_at = Utc::now();
+    state.db.insert_message(&edited).await?;
+    state
+        .db
+        .set_active_branch(conversation.id.as_str(), &new_branch_id)
+        .await?;
     refresh_message_count(&state, &conversation.id).await?;
-    Ok(Json(
-        serde_json::json!({ "message": message, "removed_after": later.len() }),
-    ))
+    Ok(Json(serde_json::json!({
+        "message": edited,
+        "branch_id": new_branch_id,
+        "parent_branch_id": parent_branch_id,
+    })))
 }
 
 async fn delete_message(
@@ -1028,7 +1142,7 @@ async fn regenerate_response(
 ) -> ApiResult<Json<serde_json::Value>> {
     let conversation = state
         .db
-        .get_conversation(&ConversationId::from(id.clone()))
+        .get_conversation(&ConversationId::from(id.to_owned()))
         .await?;
     if conversation.workspace_id != state.workspace.id {
         return Err(ApiError::forbidden(
@@ -1116,6 +1230,9 @@ async fn regenerate_response(
                 "provider_id": conversation.provider_id,
                 "model": conversation.model,
             }),
+            branch_id: conversation.active_branch_id.clone(),
+            parent_message_id: None,
+            version_of_message_id: None,
             created_at: Utc::now(),
         })
         .await?;
@@ -1190,4 +1307,190 @@ async fn refresh_message_count(
     conversation.updated_at = Utc::now();
     state.db.update_conversation(&conversation).await?;
     Ok(())
+}
+
+async fn ensure_initial_branch(state: &AppState, conversation: &Conversation) -> ApiResult<()> {
+    let id = format!("initial-{}", conversation.id);
+    if state.db.get_branch(&id).await.is_err() {
+        state
+            .db
+            .create_branch(&syntara_store::BranchRecord {
+                id: id.clone(),
+                conversation_id: conversation.id.to_string(),
+                parent_branch_id: None,
+                fork_message_id: None,
+                archived: false,
+                created_at: Utc::now(),
+                updated_at: Utc::now(),
+            })
+            .await?;
+    }
+    state
+        .db
+        .set_active_branch(conversation.id.as_str(), &id)
+        .await?;
+    Ok(())
+}
+
+async fn owned_conversation(state: &AppState, id: &str) -> ApiResult<Conversation> {
+    let conversation = state
+        .db
+        .get_conversation(&ConversationId::from(id.to_owned()))
+        .await?;
+    if conversation.workspace_id != state.workspace.id {
+        return Err(ApiError::forbidden(
+            "conversation belongs to another workspace",
+        ));
+    }
+    Ok(conversation)
+}
+
+async fn list_branches(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    Ok(Json(
+        serde_json::json!({ "branches": state.db.list_branches(&id).await? }),
+    ))
+}
+
+#[derive(Debug, Deserialize)]
+struct CreateBranchRequest {
+    parent_branch_id: String,
+    fork_message_id: Option<String>,
+}
+
+async fn create_branch(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<CreateBranchRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    let parent = state.db.get_branch(&request.parent_branch_id).await?;
+    if parent.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "parent branch belongs to another conversation",
+        ));
+    }
+    let branch_id = format!("branch-{}", uuid::Uuid::now_v7());
+    state
+        .db
+        .create_branch(&syntara_store::BranchRecord {
+            id: branch_id.clone(),
+            conversation_id: id.clone(),
+            parent_branch_id: Some(request.parent_branch_id),
+            fork_message_id: request.fork_message_id,
+            archived: false,
+            created_at: Utc::now(),
+            updated_at: Utc::now(),
+        })
+        .await?;
+    state.db.set_active_branch(&id, &branch_id).await?;
+    Ok(Json(serde_json::json!({ "branch_id": branch_id })))
+}
+
+async fn branch_messages(
+    State(state): State<Arc<AppState>>,
+    Path((id, branch_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    let branch = state.db.get_branch(&branch_id).await?;
+    if branch.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
+    }
+    Ok(Json(serde_json::json!({
+        "messages": state.db.list_messages_for_branch(&id, &branch_id).await?
+    })))
+}
+
+#[derive(Debug, Deserialize)]
+struct ActiveBranchRequest {
+    branch_id: String,
+}
+
+async fn set_active_branch(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<ActiveBranchRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    let branch = state.db.get_branch(&request.branch_id).await?;
+    if branch.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
+    }
+    state.db.set_active_branch(&id, &branch.id).await?;
+    Ok(Json(serde_json::json!({ "active_branch_id": branch.id })))
+}
+
+async fn archive_branch(
+    State(state): State<Arc<AppState>>,
+    Path((id, branch_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    let branch = state.db.get_branch(&branch_id).await?;
+    if branch.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
+    }
+    state.db.set_branch_archived(&branch_id, true).await?;
+    Ok(Json(
+        serde_json::json!({ "archived": true, "branch_id": branch_id }),
+    ))
+}
+
+async fn restore_branch(
+    State(state): State<Arc<AppState>>,
+    Path((id, branch_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    owned_conversation(&state, &id).await?;
+    let branch = state.db.get_branch(&branch_id).await?;
+    if branch.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
+    }
+    state.db.set_branch_archived(&branch_id, false).await?;
+    Ok(Json(
+        serde_json::json!({ "archived": false, "branch_id": branch_id }),
+    ))
+}
+
+async fn delete_branch(
+    State(state): State<Arc<AppState>>,
+    Path((id, branch_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let conversation = owned_conversation(&state, &id).await?;
+    let branch = state.db.get_branch(&branch_id).await?;
+    if branch.conversation_id != id {
+        return Err(ApiError::forbidden(
+            "branch belongs to another conversation",
+        ));
+    }
+    if branch.parent_branch_id.is_none() {
+        return Err(ApiError::bad_request(
+            "the initial branch cannot be deleted",
+        ));
+    }
+    if conversation.active_branch_id.as_deref() == Some(branch_id.as_str()) {
+        return Err(ApiError::bad_request("cannot delete the active branch"));
+    }
+    if state
+        .db
+        .list_branches(&id)
+        .await?
+        .iter()
+        .any(|candidate| candidate.parent_branch_id.as_deref() == Some(branch_id.as_str()))
+    {
+        return Err(ApiError::conflict("branch has child branches"));
+    }
+    state.db.delete_branch(&branch_id).await?;
+    Ok(Json(
+        serde_json::json!({ "deleted": true, "branch_id": branch_id }),
+    ))
 }

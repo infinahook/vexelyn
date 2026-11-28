@@ -724,3 +724,112 @@ async fn attachment_and_conversation_survive_state_rebuild() {
         64
     );
 }
+
+#[tokio::test]
+async fn editing_a_message_forks_a_preserved_branch() {
+    let state = test_state().await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Branch agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (_, branches) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches"),
+        None,
+        true,
+    )
+    .await;
+    let initial = branches["branches"][0]["id"].as_str().unwrap().to_owned();
+    for index in 0..5 {
+        let (status, _) = request(
+            &state,
+            "POST",
+            &format!("/api/v1/agents/{agent_id}/run"),
+            Some(serde_json::json!({"prompt": format!("message {index}"), "conversation_id": conversation_id})),
+            true,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+    }
+    let (_, messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{initial}/messages"),
+        None,
+        true,
+    )
+    .await;
+    let (_, all) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/messages"),
+        None,
+        true,
+    )
+    .await;
+    println!("ALL={all}");
+    println!("MSGS={messages}");
+    let second = messages["messages"][1]["id"].as_str().unwrap().to_owned();
+    let (status, edited) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/messages/{second}"),
+        Some(serde_json::json!({"content": "edited second"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let new_branch = edited["branch_id"].as_str().unwrap().to_owned();
+    let (_, initial_messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{initial}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(initial_messages["messages"].as_array().unwrap().len(), 5);
+    let (_, new_messages) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{new_branch}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(new_messages["messages"].as_array().unwrap().len(), 2);
+    assert_eq!(new_messages["messages"][1]["content"], "edited second");
+    let (status, _) = request(
+        &state,
+        "PUT",
+        &format!("/api/v1/conversations/{conversation_id}/active-branch"),
+        Some(serde_json::json!({"branch_id": initial})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, active) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/messages"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(active["messages"].as_array().unwrap().len(), 5);
+}

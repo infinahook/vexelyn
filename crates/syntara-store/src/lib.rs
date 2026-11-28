@@ -27,5 +27,16 @@ pub struct AttachmentRecord {
     pub created_at: chrono::DateTime<chrono::Utc>,
 }
 
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct BranchRecord {
+    pub id: String,
+    pub conversation_id: String,
+    pub parent_branch_id: Option<String>,
+    pub fork_message_id: Option<String>,
+    pub archived: bool,
+    pub created_at: chrono::DateTime<chrono::Utc>,
+    pub updated_at: chrono::DateTime<chrono::Utc>,
+}
+
 pub use db::Database;
 pub use models::*;

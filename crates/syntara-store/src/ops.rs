@@ -375,14 +375,22 @@ impl Database {
         &self,
         id: &syntara_domain::ids::ConversationId,
     ) -> Result<syntara_domain::conversation::Conversation> {
-        let row: Option<(String,)> = sqlx::query_as("SELECT data FROM conversations WHERE id = ?")
-            .bind(id.as_str())
-            .fetch_optional(&self.pool)
-            .await
-            .map_err(db_err)?;
-        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("conversation {id}")))?;
-        serde_json::from_str(&data)
-            .map_err(|error| SyntaraError::Storage(format!("invalid conversation row: {error}")))
+        let row: Option<(String, Option<String>)> =
+            sqlx::query_as("SELECT data, active_branch_id FROM conversations WHERE id = ?")
+                .bind(id.as_str())
+                .fetch_optional(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let (data, active_branch_id) =
+            row.ok_or_else(|| SyntaraError::NotFound(format!("conversation {id}")))?;
+        let mut conversation: syntara_domain::conversation::Conversation =
+            serde_json::from_str(&data).map_err(|error| {
+                SyntaraError::Storage(format!("invalid conversation row: {error}"))
+            })?;
+        if active_branch_id.is_some() {
+            conversation.active_branch_id = active_branch_id;
+        }
+        Ok(conversation)
     }
 
     pub async fn list_conversations(
@@ -544,6 +552,11 @@ impl Database {
         id: &syntara_domain::ids::ConversationId,
     ) -> Result<()> {
         let mut tx = self.pool.begin().await.map_err(db_err)?;
+        sqlx::query("DELETE FROM branches WHERE conversation_id = ?")
+            .bind(id.as_str())
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
         sqlx::query("DELETE FROM messages WHERE conversation_id = ?")
             .bind(id.as_str())
             .execute(&mut *tx)
@@ -559,6 +572,103 @@ impl Database {
         }
         tx.commit().await.map_err(db_err)?;
         Ok(())
+    }
+
+    pub async fn create_branch(&self, branch: &crate::BranchRecord) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO branches (id, conversation_id, parent_branch_id, fork_message_id, archived, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(&branch.id).bind(&branch.conversation_id).bind(&branch.parent_branch_id)
+        .bind(&branch.fork_message_id).bind(if branch.archived { 1 } else { 0 })
+        .bind(time(branch.created_at)).bind(time(branch.updated_at))
+        .execute(&self.pool).await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_branch(&self, id: &str) -> Result<crate::BranchRecord> {
+        let row: Option<(String,String,Option<String>,Option<String>,i64,String,String)> = sqlx::query_as(
+            "SELECT id, conversation_id, parent_branch_id, fork_message_id, archived, created_at, updated_at FROM branches WHERE id = ?"
+        ).bind(id).fetch_optional(&self.pool).await.map_err(db_err)?;
+        row.map(|r| crate::BranchRecord {
+            id: r.0,
+            conversation_id: r.1,
+            parent_branch_id: r.2,
+            fork_message_id: r.3,
+            archived: r.4 != 0,
+            created_at: parse_time(&r.5).unwrap_or_else(|_| chrono::Utc::now()),
+            updated_at: parse_time(&r.6).unwrap_or_else(|_| chrono::Utc::now()),
+        })
+        .ok_or_else(|| SyntaraError::NotFound(format!("branch {id}")))
+    }
+
+    pub async fn list_branches(&self, conversation_id: &str) -> Result<Vec<crate::BranchRecord>> {
+        let rows: Vec<(String,String,Option<String>,Option<String>,i64,String,String)> = sqlx::query_as(
+            "SELECT id, conversation_id, parent_branch_id, fork_message_id, archived, created_at, updated_at FROM branches WHERE conversation_id = ? ORDER BY created_at ASC"
+        ).bind(conversation_id).fetch_all(&self.pool).await.map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .map(|r| crate::BranchRecord {
+                id: r.0,
+                conversation_id: r.1,
+                parent_branch_id: r.2,
+                fork_message_id: r.3,
+                archived: r.4 != 0,
+                created_at: parse_time(&r.5).unwrap_or_else(|_| chrono::Utc::now()),
+                updated_at: parse_time(&r.6).unwrap_or_else(|_| chrono::Utc::now()),
+            })
+            .collect())
+    }
+
+    pub async fn set_active_branch(&self, conversation_id: &str, branch_id: &str) -> Result<()> {
+        let result = sqlx::query("UPDATE conversations SET active_branch_id = ? WHERE id = ?")
+            .bind(branch_id)
+            .bind(conversation_id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        if result.rows_affected() == 0 {
+            return Err(SyntaraError::NotFound(format!(
+                "conversation {conversation_id}"
+            )));
+        }
+        Ok(())
+    }
+
+    pub async fn set_branch_archived(&self, id: &str, archived: bool) -> Result<()> {
+        sqlx::query("UPDATE branches SET archived = ?, updated_at = ? WHERE id = ?")
+            .bind(if archived { 1 } else { 0 })
+            .bind(time(chrono::Utc::now()))
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn delete_branch(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM branches WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_messages_for_branch(
+        &self,
+        conversation_id: &str,
+        branch_id: &str,
+    ) -> Result<Vec<syntara_domain::conversation::ConversationMessage>> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT data FROM messages WHERE conversation_id = ? AND branch_id = ? ORDER BY created_at ASC"
+        ).bind(conversation_id).bind(branch_id).fetch_all(&self.pool).await.map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data)
+                    .map_err(|error| SyntaraError::Storage(format!("invalid message row: {error}")))
+            })
+            .collect()
     }
 
     pub async fn get_message(
@@ -607,14 +717,15 @@ impl Database {
     ) -> Result<()> {
         let role = format!("{:?}", message.role).to_lowercase();
         sqlx::query(
-            "INSERT INTO messages (id, conversation_id, role, content, data, created_at)
-             VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO messages (id, conversation_id, role, content, data, branch_id, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(message.id.as_str())
         .bind(message.conversation_id.as_str())
         .bind(role)
         .bind(&message.content)
         .bind(serde_json::to_string(message)?)
+        .bind(&message.branch_id)
         .bind(time(message.created_at))
         .execute(&self.pool)
         .await

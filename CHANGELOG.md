@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.39.7] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- SQLite migration `0006_branches.sql`: `branches` table, `messages.branch_id`,
+  `conversations.active_branch_id`, initial branch for every existing
+  conversation, message association and active branch.
+- Branch store operations: create/get/list, set active, archive/restore, delete,
+  branch-scoped message listing.
+- Branch API: list/create branches, branch messages, active branch, archive,
+  restore, delete.
+- Editing a user message now creates a new branch, copies the preceding context,
+  inserts a new message version and keeps the original branch untouched.
+- Conversation/message reads and prompt history use the active branch.
+- Integration test proving original branch retains five messages and the fork
+  contains the two-message context.
+
+### Limitations
+
+- Regeneration still replaces the last response; no response variants yet.
+- No frontend branch navigation UI.
+- Branch deletion does not yet remove its messages; deletion rules need
+  completion.
+- Migration has not been tested against a hand-built pre-0006 database.
+- No browser E2E, no isolated process restart.
+- DOCX/XLSX/PPTX/OCR absent.
+
+### Tests
+
+- 100 tests total: 96 run by default, 4 ignored live tests.
 ## [0.39.6] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

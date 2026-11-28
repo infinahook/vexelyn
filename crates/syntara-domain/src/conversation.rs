@@ -26,6 +26,8 @@ pub struct Conversation {
     pub provider_id: Option<ProviderId>,
     #[serde(default)]
     pub model: Option<String>,
+    #[serde(default)]
+    pub active_branch_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -35,5 +37,11 @@ pub struct ConversationMessage {
     pub role: MessageRole,
     pub content: String,
     pub metadata: serde_json::Value,
+    #[serde(default)]
+    pub branch_id: Option<String>,
+    #[serde(default)]
+    pub parent_message_id: Option<String>,
+    #[serde(default)]
+    pub version_of_message_id: Option<String>,
     pub created_at: DateTime<Utc>,
 }
