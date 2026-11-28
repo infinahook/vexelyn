@@ -173,3 +173,25 @@ pub fn validate_manifest(manifest: &ExtensionManifest) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PermissionStatus {
+    Granted,
+    Denied,
+    Revoked,
+    PendingApproval,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExtensionPermission {
+    pub id: String,
+    pub workspace_id: String,
+    pub extension_id: String,
+    pub permission: String,
+    pub status: PermissionStatus,
+    pub scope: String,
+    pub reason: String,
+    pub created_at: DateTime<Utc>,
+    pub expires_at: Option<DateTime<Utc>>,
+}

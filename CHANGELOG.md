@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Ecosystem Tranche B (partial)
+
+### Added
+
+- `ecosystem_permissions` migration and storage.
+- Permission request endpoint using the existing PolicyEngine.
+- Grant/deny/approval-required outcomes, revocation and audit events.
+- API to list extension permissions.
+
+### Not delivered
+
+- Capability verification/resolver, AgentRuntime/tool/ModelRouter enforcement,
+  permission scopes, persistent approval flow, Studio/CLI.
 ## [Unreleased] — Ecosystem Foundation Tranche A
 
 ### Added

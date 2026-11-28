@@ -574,6 +574,53 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_extension_permission(
+        &self,
+        permission: &syntara_domain::ecosystem::ExtensionPermission,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO ecosystem_permissions (id, workspace_id, extension_id, permission, status, scope, reason, data, created_at, expires_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET status=excluded.status, reason=excluded.reason, expires_at=excluded.expires_at",
+        )
+        .bind(&permission.id).bind(&permission.workspace_id).bind(&permission.extension_id)
+        .bind(&permission.permission).bind(format!("{:?}", permission.status).to_lowercase()).bind(&permission.scope)
+        .bind(&permission.reason).bind(serde_json::to_string(permission)?).bind(permission.created_at.to_rfc3339())
+        .bind(permission.expires_at.map(|value| value.to_rfc3339()))
+        .execute(&self.pool).await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_extension_permissions(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+    ) -> Result<Vec<syntara_domain::ecosystem::ExtensionPermission>> {
+        let rows: Vec<(String,)> = sqlx::query_as("SELECT data FROM ecosystem_permissions WHERE workspace_id = ? AND extension_id = ? ORDER BY created_at DESC")
+            .bind(workspace_id).bind(extension_id).fetch_all(&self.pool).await.map_err(db_err)?;
+        rows.into_iter()
+            .map(|(data,)| {
+                serde_json::from_str(&data)
+                    .map_err(|error| SyntaraError::Storage(format!("invalid permission: {error}")))
+            })
+            .collect()
+    }
+
+    pub async fn get_extension_permission(
+        &self,
+        id: &str,
+    ) -> Result<syntara_domain::ecosystem::ExtensionPermission> {
+        let row: Option<(String,)> =
+            sqlx::query_as("SELECT data FROM ecosystem_permissions WHERE id = ?")
+                .bind(id)
+                .fetch_optional(&self.pool)
+                .await
+                .map_err(db_err)?;
+        let (data,) = row.ok_or_else(|| SyntaraError::NotFound(format!("permission {id}")))?;
+        serde_json::from_str(&data)
+            .map_err(|error| SyntaraError::Storage(format!("invalid permission: {error}")))
+    }
+
     pub async fn save_extension(
         &self,
         record: &syntara_domain::ecosystem::ExtensionRecord,

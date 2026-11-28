@@ -1503,3 +1503,43 @@ async fn ecosystem_rejects_missing_dependency_and_invalid_manifest() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 }
+
+#[tokio::test]
+async fn ecosystem_permission_is_granted_by_policy_and_revoked() {
+    let state = test_state().await;
+    let manifest = serde_json::json!({
+        "manifest_version": "1", "id": "com.example.reader", "name": "Reader",
+        "version": "1.0.0", "type": "tool", "capabilities": ["tool.files.read"],
+        "permissions": ["files.read"]
+    });
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(manifest),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, permission) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions/com.example.reader/permissions/request",
+        Some(serde_json::json!({"permission": "files.read", "scope": "workspace"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{permission}");
+    assert_eq!(permission["status"], "granted");
+    let permission_id = permission["id"].as_str().unwrap().to_owned();
+    let (status, revoked) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/permissions/{permission_id}/revoke"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(revoked["status"], "revoked");
+}

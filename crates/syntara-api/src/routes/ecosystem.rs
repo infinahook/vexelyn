@@ -5,8 +5,11 @@ use chrono::Utc;
 use std::collections::HashSet;
 use std::sync::Arc;
 use syntara_domain::ecosystem::{
-    ExtensionDependency, ExtensionManifest, ExtensionRecord, ExtensionStatus, validate_manifest,
+    ExtensionDependency, ExtensionManifest, ExtensionPermission, ExtensionRecord, ExtensionStatus,
+    PermissionStatus, validate_manifest,
 };
+use syntara_domain::policy::{ActionRequest, PolicyDecision, RiskLevel};
+use syntara_trust::audit::AuditService;
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
@@ -22,6 +25,15 @@ pub fn router() -> Router<Arc<AppState>> {
         .route(
             "/ecosystem/capabilities/{capability}/providers",
             get(capability_providers),
+        )
+        .route("/ecosystem/extensions/{id}/permissions", get(permissions))
+        .route(
+            "/ecosystem/extensions/{id}/permissions/request",
+            post(request_permission),
+        )
+        .route(
+            "/ecosystem/permissions/{id}/revoke",
+            post(revoke_permission),
         )
 }
 
@@ -263,4 +275,139 @@ fn default_dependency(id: &str) -> ExtensionDependency {
         version: None,
         required: true,
     }
+}
+
+async fn permissions(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state
+        .db
+        .get_extension(state.workspace.id.as_str(), &id)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "permissions": state.db.list_extension_permissions(state.workspace.id.as_str(), &id).await?
+    })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct PermissionRequest {
+    permission: String,
+    #[serde(default = "default_scope")]
+    scope: String,
+}
+
+fn default_scope() -> String {
+    "workspace".to_owned()
+}
+
+async fn request_permission(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<PermissionRequest>,
+) -> ApiResult<Json<ExtensionPermission>> {
+    let extension = state
+        .db
+        .get_extension(state.workspace.id.as_str(), &id)
+        .await?;
+    if !extension.manifest.permissions.contains(&request.permission) {
+        return Err(ApiError::bad_request(
+            "permission is not declared by this extension manifest",
+        ));
+    }
+    let risk = match request.permission.as_str() {
+        "files.read" | "memory.read" | "network.search" => RiskLevel::Read,
+        "files.write" | "memory.write" | "workspace.access" => RiskLevel::Write,
+        "terminal.exec" => RiskLevel::Execute,
+        "network.access" | "external.resource" => RiskLevel::ExternalCommunication,
+        "browser.access" | "provider.use" | "tool.use" => RiskLevel::Execute,
+        "mission.execute" => RiskLevel::Execute,
+        _ => RiskLevel::Modify,
+    };
+    let action = ActionRequest {
+        action: "ecosystem.permission".to_owned(),
+        tool: format!("ecosystem.{}", request.permission),
+        agent_id: None,
+        mission_id: None,
+        task_id: None,
+        params: serde_json::json!({"extension_id": id, "permission": request.permission}),
+        target: Some(id.clone()),
+        risk,
+        idempotency_key: None,
+        context: serde_json::json!({"source": "ecosystem"}),
+    };
+    let decision = state.policy.evaluate_detailed(&action).await?;
+    let now = Utc::now();
+    let (status, reason) = match decision {
+        PolicyDecision::Allow => (PermissionStatus::Granted, "policy allowed".to_owned()),
+        PolicyDecision::Deny { reason } => {
+            let permission = ExtensionPermission {
+                id: uuid::Uuid::now_v7().to_string(),
+                workspace_id: state.workspace.id.to_string(),
+                extension_id: id,
+                permission: request.permission,
+                status: PermissionStatus::Denied,
+                scope: request.scope,
+                reason: reason.clone(),
+                created_at: now,
+                expires_at: None,
+            };
+            state.db.save_extension_permission(&permission).await?;
+            return Err(ApiError::forbidden(reason));
+        }
+        PolicyDecision::RequireApproval { reason, .. } => {
+            return Err(ApiError::conflict(format!("approval required: {reason}")));
+        }
+    };
+    let permission = ExtensionPermission {
+        id: uuid::Uuid::now_v7().to_string(),
+        workspace_id: state.workspace.id.to_string(),
+        extension_id: id,
+        permission: request.permission,
+        status,
+        scope: request.scope,
+        reason: reason.clone(),
+        created_at: now,
+        expires_at: None,
+    };
+    state.db.save_extension_permission(&permission).await?;
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "permission.granted",
+            "ecosystem",
+            "permission.granted",
+            Some(&permission.id),
+            Some("allowed"),
+            serde_json::json!({"extension_id": permission.extension_id, "permission": permission.permission, "reason": reason}),
+        )
+        .await?;
+    Ok(Json(permission))
+}
+
+async fn revoke_permission(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<ExtensionPermission>> {
+    let mut permission = state.db.get_extension_permission(&id).await?;
+    if permission.workspace_id != state.workspace.id.to_string() {
+        return Err(ApiError::forbidden(
+            "permission belongs to another workspace",
+        ));
+    }
+    permission.status = PermissionStatus::Revoked;
+    permission.reason = "revoked by operator".to_owned();
+    state.db.save_extension_permission(&permission).await?;
+    AuditService::new(state.db.clone())
+        .record(
+            &state.workspace.id,
+            "permission.revoked",
+            "ecosystem",
+            "permission.revoked",
+            Some(&permission.id),
+            Some("allowed"),
+            serde_json::json!({"extension_id": permission.extension_id, "permission": permission.permission}),
+        )
+        .await?;
+    Ok(Json(permission))
 }
