@@ -108,7 +108,9 @@ The handler rejects agents outside the active workspace.
 - filesystem/terminal/HTTP probes still execute standalone OS operations rather
   than the real `ToolExecutor` tool handlers;
 - no symlink/traversal test on the actual filesystem tool;
-- no HTTP/Git/MCP/connector functional verifiers through their registered tools;
+- Git/MCP/connector functional verifiers are absent (no registered native Git/MCP tool);
+- PolicyEngine/approval results are enforced by ToolExecutor and are not yet
+  embedded in the resolver decision;
 - no approval/policy evaluation inside the resolver context API;
 - no fallback compatibility tests;
 - no browser E2E test for the Studio page;
@@ -125,10 +127,25 @@ tool handlers, not an independent OS write.
 
 Terminal certification now invokes the real registered `shell.exec` tool with
 an allowlisted `/usr/bin/printf` command and verifies that `sh` is refused.
-HTTP certification still uses an isolated local-loopback operation rather than
-the registered HTTP tool. Git, MCP and connectors have no functional
+HTTP certification now invokes the registered `http.fetch` tool against a local
+loopback server when private HTTP is enabled; otherwise it fails closed. Git, MCP and connectors have no functional
 verifier and remain non-verified.
 
 Permission, PolicyEngine and approval decisions are still enforced by
 `ToolExecutor`/AgentRuntime after the resolver; they are not yet folded into the
 capability decision response.
+
+
+## Security corrections v1.8
+
+- Absolute-path validation now canonicalizes the nearest existing ancestor and
+  re-checks containment, fixing a symlink escape where an absolute symlink in an
+  allowed root could read outside the root.
+- Traversal and symlink escape are covered by
+  `filesystem_tool_blocks_traversal_and_symlink_escape`.
+- Concurrent verifications are covered by
+  `concurrent_terminal_verifications_are_serialized_safely`.
+- Fallback candidate filtering now applies tools/vision/streaming/embeddings/
+  structured-output/context requirements; test
+  `fallbacks_preserve_capability_requirements`.
+- Capability history is pruned after 90 days on append.

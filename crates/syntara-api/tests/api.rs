@@ -2499,3 +2499,150 @@ async fn ecosystem_terminal_capability_uses_real_tool_probe() {
     assert_eq!(verified["decision"]["verification_state"], "verified");
     assert_eq!(verified["decision"]["reason"], "functional probe succeeded");
 }
+
+#[tokio::test]
+async fn ecosystem_http_capability_uses_real_http_tool() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    let state = syntara_api::build_state(config).await.unwrap();
+    let id = "com.example.http-probe";
+    let (status, _) = request(&state, "POST", "/api/v1/ecosystem/extensions", Some(serde_json::json!({
+        "manifest_version": "1", "id": id, "name": "HTTP Probe", "version": "1.0.0",
+        "type": "tool", "capabilities": ["tool.network.access"], "permissions": ["network.access"]
+    })), true).await;
+    assert_eq!(status, StatusCode::OK);
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/permissions/request"),
+        Some(serde_json::json!({"permission": "network.access"})),
+        true,
+    )
+    .await;
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.network.access/verify"),
+        Some(serde_json::json!({"tool": "http.fetch"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["decision"]["verified"], true);
+    assert_eq!(verified["decision"]["reason"], "functional probe succeeded");
+}
+
+#[tokio::test]
+async fn filesystem_tool_blocks_traversal_and_symlink_escape() {
+    let (state, dir) = ecosystem_runtime_state().await;
+    let inside = dir.path().join("inside.txt");
+    std::fs::write(&inside, "inside").unwrap();
+    let outside = dir
+        .path()
+        .parent()
+        .unwrap()
+        .join(format!("vexelyn-outside-{}.txt", std::process::id()));
+    std::fs::write(&outside, "must-not-leak").unwrap();
+    let registry = state.tools.registry();
+    let tool = registry.get("fs.read").unwrap();
+    let traversal = tool
+        .invoke(serde_json::json!({"path": "../vexelyn-outside.txt"}))
+        .await
+        .unwrap();
+    assert!(matches!(
+        traversal,
+        syntara_domain::tool::ToolOutcome::Failure { .. }
+    ));
+    let link = dir.path().join("escape-link");
+    let _ = std::fs::remove_file(&link);
+    std::os::unix::fs::symlink(&outside, &link).unwrap();
+    let via_link = tool
+        .invoke(serde_json::json!({"path": link.to_string_lossy()}))
+        .await
+        .unwrap();
+    match via_link {
+        syntara_domain::tool::ToolOutcome::Failure { .. } => {}
+        syntara_domain::tool::ToolOutcome::Success { output, .. } => {
+            assert!(!output.to_string().contains("must-not-leak"));
+        }
+    }
+    let _ = std::fs::remove_file(&link);
+    let _ = std::fs::remove_file(&outside);
+}
+
+#[tokio::test]
+async fn concurrent_terminal_verifications_are_serialized_safely() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let id = "com.example.concurrent-probe";
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "Concurrent Probe", "version": "1.0.0",
+            "type": "tool", "capabilities": ["tool.terminal.exec"], "permissions": ["terminal.exec"]
+        })),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/permissions/request"),
+        Some(serde_json::json!({"permission": "terminal.exec"})),
+        true,
+    )
+    .await;
+    let path = format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.terminal.exec/verify");
+    let first = request(
+        &state,
+        "POST",
+        &path,
+        Some(serde_json::json!({"tool": "shell.exec"})),
+        true,
+    );
+    let second = request(
+        &state,
+        "POST",
+        &path,
+        Some(serde_json::json!({"tool": "shell.exec"})),
+        true,
+    );
+    let ((status_a, body_a), (status_b, body_b)) = tokio::join!(first, second);
+    assert_eq!(status_a, StatusCode::OK, "{body_a}");
+    assert_eq!(status_b, StatusCode::OK, "{body_b}");
+    assert_eq!(body_a["decision"]["verified"], true);
+    assert_eq!(body_b["decision"]["verified"], true);
+    let (_, history) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.terminal.exec/history"),
+        None,
+        true,
+    )
+    .await;
+    assert!(history["history"].as_array().unwrap().len() >= 2);
+}

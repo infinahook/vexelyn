@@ -634,6 +634,11 @@ impl Database {
             .bind(fingerprint).bind(source).bind(error)
             .bind(chrono::Utc::now().to_rfc3339()).bind(expires_at)
             .execute(&self.pool).await.map_err(db_err)?;
+        let cutoff = (chrono::Utc::now() - chrono::Duration::days(90)).to_rfc3339();
+        let _ = sqlx::query("DELETE FROM ecosystem_capability_history WHERE verified_at < ?")
+            .bind(cutoff)
+            .execute(&self.pool)
+            .await;
         Ok(())
     }
 

@@ -1143,6 +1143,24 @@ impl ModelRouter {
                 if requirements.model.as_ref() == Some(&model) {
                     continue;
                 }
+                if requirements.needs_tools && !record.capabilities.tool_calling {
+                    continue;
+                }
+                if requirements.needs_vision && !record.capabilities.vision {
+                    continue;
+                }
+                if requirements.needs_streaming && !record.capabilities.streaming {
+                    continue;
+                }
+                if requirements.needs_embeddings && !record.capabilities.embeddings {
+                    continue;
+                }
+                if requirements.needs_structured_output && !record.capabilities.structured_output {
+                    continue;
+                }
+                if record.capabilities.max_context_tokens < requirements.min_context {
+                    continue;
+                }
                 routes.push(Route {
                     provider: provider.clone(),
                     model,
@@ -1297,5 +1315,30 @@ mod tests {
             Err(error) => error,
         };
         assert!(error.to_string().contains("no provider/model"));
+    }
+    #[tokio::test]
+    async fn fallbacks_preserve_capability_requirements() {
+        let registry = Arc::new(ProviderRegistry::new());
+        let first = record();
+        registry
+            .register(build_provider(&first, None).unwrap(), first.clone())
+            .await;
+        let mut second = record();
+        second.name = "No streaming".to_owned();
+        second.default_model = Some("no-stream".to_owned());
+        second.capabilities.streaming = false;
+        registry
+            .register(build_provider(&second, None).unwrap(), second.clone())
+            .await;
+        let router = ModelRouter::new(registry);
+        let routes = router
+            .fallbacks(&RouteRequirements {
+                needs_streaming: true,
+                ..Default::default()
+            })
+            .await
+            .unwrap();
+        assert!(!routes.is_empty());
+        assert!(routes.iter().all(|route| route.info.capabilities.streaming));
     }
 }

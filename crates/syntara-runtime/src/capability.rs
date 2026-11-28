@@ -395,7 +395,7 @@ async fn functional_probe(
         "tool.files.list" => probe_real_filesystem(tool, registry, "list").await,
         "tool.files.delete" => probe_real_filesystem(tool, registry, "delete").await,
         "tool.terminal.exec" => probe_real_terminal(tool, registry).await,
-        "tool.network.access" => probe_http().await,
+        "tool.network.access" => probe_real_http(tool, registry).await,
         _ => return None,
     };
     Some(result)
@@ -513,8 +513,14 @@ async fn probe_real_terminal(
     }
 }
 
-async fn probe_http() -> std::result::Result<(), String> {
+async fn probe_real_http(
+    tool_name: &str,
+    registry: &ToolRegistry,
+) -> std::result::Result<(), String> {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let tool = registry
+        .get(tool_name)
+        .ok_or_else(|| "tool is not registered".to_owned())?;
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
         .await
         .map_err(|error| error.to_string())?;
@@ -536,21 +542,19 @@ async fn probe_http() -> std::result::Result<(), String> {
                 .await;
         }
     });
-    let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(5))
-        .build()
-        .map_err(|error| error.to_string())?;
-    let response = client
-        .get(format!("http://{address}/probe"))
-        .send()
+    let outcome = tool
+        .invoke(serde_json::json!({"url": format!("http://{address}/probe")}))
         .await
         .map_err(|error| error.to_string())?;
-    if response.status().is_success()
-        && response.text().await.map_err(|error| error.to_string())? == "vexelyn-probe"
-    {
-        Ok(())
-    } else {
-        Err("HTTP probe returned unexpected response".to_owned())
+    match outcome {
+        syntara_domain::tool::ToolOutcome::Success { output, .. } => {
+            if output.to_string().contains("vexelyn-probe") {
+                Ok(())
+            } else {
+                Err("HTTP probe returned unexpected body".to_owned())
+            }
+        }
+        syntara_domain::tool::ToolOutcome::Failure { error, .. } => Err(error),
     }
 }
 

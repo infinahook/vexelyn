@@ -202,7 +202,35 @@ pub fn safe_path(roots: &[PathBuf], requested: &str) -> Result<PathBuf> {
         for root in roots {
             if let Ok(canonical_root) = root.canonicalize() {
                 if relative.starts_with(&canonical_root) {
-                    return validate_sensitive(&canonical_root, relative);
+                    let mut existing = relative;
+                    let mut tail = Vec::new();
+                    while !existing.exists() {
+                        if let Some(parent) = existing.parent() {
+                            if let Some(name) = existing.file_name() {
+                                tail.push(name.to_os_string());
+                            }
+                            existing = parent;
+                        } else {
+                            break;
+                        }
+                    }
+                    let mut resolved = existing.canonicalize().map_err(|_| {
+                        SyntaraError::Forbidden("path cannot be resolved".to_owned())
+                    })?;
+                    for part in tail.iter().rev() {
+                        if part == ".." {
+                            return Err(SyntaraError::Forbidden(
+                                "path traversal is not allowed".to_owned(),
+                            ));
+                        }
+                        resolved.push(part);
+                    }
+                    if !resolved.starts_with(&canonical_root) {
+                        return Err(SyntaraError::Forbidden(
+                            "path resolves outside the allowed roots".to_owned(),
+                        ));
+                    }
+                    return validate_sensitive(&canonical_root, &resolved);
                 }
             }
         }

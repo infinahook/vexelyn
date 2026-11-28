@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased] — HTTP tool certification and symlink fix
+
+### Added
+
+- HTTP capability verification through the real `http.fetch` tool.
+- Traversal/symlink escape regression test and 90-day capability-history retention.
+- Fallback candidate capability filtering and test.
+- Concurrent verification integration test.
+
+### Fixed
+
+- Absolute-path validation canonicalized only lexically, allowing a symlink
+  inside an allowed root to read outside it.
+
+### Limits
+
+- Git/MCP/connectors still have no functional verifier; PolicyEngine/approval
+  state is not embedded in resolver decisions; browser E2E not run.
 ## [Unreleased] — Real terminal certification
 
 ### Added
