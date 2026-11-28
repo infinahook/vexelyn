@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.38.2 installed. v0.39.5 local branch adds client execution IDs and per-execution cancellation for streaming/local work. Branch versioning, physical provider abort, browser E2E and restart tests remain pending.
+Status: v0.38.2 installed. v0.39.6 local branch adds an AppState rebuild persistence test for conversations/attachments. Conversation branching, browser E2E and full restart recovery remain pending.
 
 Changes in this branch:
 

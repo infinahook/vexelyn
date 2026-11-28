@@ -655,3 +655,72 @@ async fn user_message_can_be_edited_and_deleted() {
     .await;
     assert!(messages["messages"].as_array().unwrap().is_empty());
 }
+
+#[tokio::test]
+async fn attachment_and_conversation_survive_state_rebuild() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.ui.open_browser = false;
+    let state = build_state(config.clone()).await.unwrap();
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "Restart agent", "role": "tester", "tools": ["time.now"]})),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, conversation) = request(
+        &state,
+        "POST",
+        "/api/v1/conversations",
+        Some(serde_json::json!({"agent_id": agent_id})),
+        true,
+    )
+    .await;
+    let conversation_id = conversation["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({
+            "prompt": "persist me",
+            "conversation_id": conversation_id,
+            "attachments": [{"name": "restart.txt", "media_type": "text/plain", "content": "survives"}]
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    drop(state);
+
+    let state = build_state(config).await.unwrap();
+    let (status, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/attachments"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(listed["attachments"][0]["original_name"], "restart.txt");
+    assert_eq!(
+        listed["attachments"][0]["sha256"].as_str().unwrap().len(),
+        64
+    );
+}

@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.39.5 — chat runtime branch.** The core vertical slice works and is tested:
+**v0.39.6 — persistence validation branch.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -157,10 +157,10 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.39.5_amd64.deb`
-- `syntara-0.39.5-linux-x86_64.tar.gz`
-- `syntara-0.39.5-1.x86_64.rpm`
-- `syntara-0.39.5-x86_64.AppImage`
+- `syntara_0.39.6_amd64.deb`
+- `syntara-0.39.6-linux-x86_64.tar.gz`
+- `syntara-0.39.6-1.x86_64.rpm`
+- `syntara-0.39.6-x86_64.AppImage`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

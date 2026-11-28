@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.39.6] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Integration test rebuilding `AppState` against the same temporary data
+  directory: conversation and durable attachment survive the rebuild, SHA-256
+  is preserved.
+
+### Not delivered
+
+- No branch/version schema: edit/delete still remove later messages.
+- No real browser E2E suite.
+- No isolated server process restart test or execution recovery after crash.
+- Multimodal regeneration remains incomplete.
+- DOCX/XLSX/PPTX/OCR remain absent.
+
+### Tests
+
+- 99 tests total: 95 run by default, 4 ignored live tests.
 ## [0.39.5] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
