@@ -599,6 +599,9 @@ pub fn native_registry(
         idempotent: false,
     }));
     registry.register(Arc::new(MathTool));
+    registry.register(Arc::new(ChartTool {
+        roots: config.allowed_roots.clone().into(),
+    }));
     registry.register(Arc::new(DocumentSearchTool {
         roots: config.allowed_roots.clone().into(),
         max_bytes: config.max_read_bytes,
@@ -1217,6 +1220,183 @@ impl Tool for ShellTool {
             truncated,
         ))
     }
+}
+
+pub struct ChartTool {
+    roots: Arc<Vec<PathBuf>>,
+}
+
+#[async_trait]
+impl Tool for ChartTool {
+    fn id(&self) -> &ToolId {
+        static ID: std::sync::OnceLock<ToolId> = std::sync::OnceLock::new();
+        ID.get_or_init(|| ToolId::from("tool-data-chart"))
+    }
+    fn name(&self) -> &str {
+        "data.chart"
+    }
+    fn description(&self) -> &str {
+        "Render a simple bar or line chart as an SVG file under the workspace."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        schema(
+            serde_json::json!({
+                "title": {"type": "string"},
+                "kind": {"type": "string", "enum": ["bar", "line"]},
+                "labels": {"type": "array", "items": {"type": "string"}},
+                "values": {"type": "array", "items": {"type": "number"}},
+            }),
+            vec!["values"],
+        )
+    }
+    fn risk(&self) -> RiskLevel {
+        RiskLevel::Write
+    }
+    fn idempotent(&self) -> bool {
+        false
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let Some(values) = arguments.get("values").and_then(|value| value.as_array()) else {
+            return Ok(tool_failure("values must be an array", false, started));
+        };
+        let values = values
+            .iter()
+            .filter_map(|value| value.as_f64())
+            .filter(|value| value.is_finite())
+            .take(200)
+            .collect::<Vec<_>>();
+        if values.len() < 2 {
+            return Ok(tool_failure(
+                "at least two numeric values are required",
+                false,
+                started,
+            ));
+        }
+        let title = arguments
+            .get("title")
+            .and_then(|value| value.as_str())
+            .unwrap_or("Chart");
+        let kind = arguments
+            .get("kind")
+            .and_then(|value| value.as_str())
+            .unwrap_or("bar");
+        let labels = arguments
+            .get("labels")
+            .and_then(|value| value.as_array())
+            .map(|labels| {
+                labels
+                    .iter()
+                    .filter_map(|value| value.as_str())
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        let Some(root) = self.roots.first() else {
+            return Ok(tool_failure("no writable workspace root", false, started));
+        };
+        let directory = root.join("charts");
+        if let Err(error) = std::fs::create_dir_all(&directory) {
+            return Ok(tool_failure(
+                format!("cannot create charts directory: {error}"),
+                false,
+                started,
+            ));
+        }
+        let path = directory.join(format!("{}.svg", uuid::Uuid::now_v7()));
+        let svg = render_chart_svg(title, kind, &labels, &values);
+        if let Err(error) = std::fs::write(&path, svg) {
+            return Ok(tool_failure(
+                format!("cannot write chart: {error}"),
+                false,
+                started,
+            ));
+        }
+        Ok(tool_success(
+            serde_json::json!({
+                "path": path.display().to_string(),
+                "format": "svg",
+                "points": values.len(),
+                "kind": kind,
+            }),
+            started,
+            false,
+        ))
+    }
+}
+
+fn render_chart_svg(title: &str, kind: &str, labels: &[String], values: &[f64]) -> String {
+    let width = 800.0;
+    let height = 420.0;
+    let left = 50.0;
+    let bottom = 60.0;
+    let top = 40.0;
+    let right = 20.0;
+    let plot_width = width - left - right;
+    let plot_height = height - top - bottom;
+    let min = values
+        .iter()
+        .copied()
+        .fold(f64::INFINITY, f64::min)
+        .min(0.0);
+    let max = values
+        .iter()
+        .copied()
+        .fold(f64::NEG_INFINITY, f64::max)
+        .max(1.0);
+    let span = (max - min).max(1e-9);
+    let x = |index: usize| left + plot_width * (index as f64 + 0.5) / values.len() as f64;
+    let y = |value: f64| top + plot_height * (1.0 - (value - min) / span);
+    let mut body = String::new();
+    if kind == "line" {
+        let points = values
+            .iter()
+            .enumerate()
+            .map(|(index, value)| format!("{:.1},{:.1}", x(index), y(*value)))
+            .collect::<Vec<_>>()
+            .join(" ");
+        body.push_str(&format!(
+            "<polyline fill='none' stroke='#ff7a59' stroke-width='3' points='{points}'/>"
+        ));
+    } else {
+        let bar_width = plot_width / values.len() as f64 * 0.7;
+        for (index, value) in values.iter().enumerate() {
+            let top_y = y((*value).max(min));
+            body.push_str(&format!(
+                "<rect x='{:.1}' y='{:.1}' width='{:.1}' height='{:.1}' fill='#ff7a59'/>",
+                x(index) - bar_width / 2.0,
+                top_y,
+                bar_width,
+                (top + plot_height - top_y).max(0.0)
+            ));
+        }
+    }
+    let mut label_svg = String::new();
+    for (index, label) in labels.iter().take(values.len()).enumerate() {
+        label_svg.push_str(&format!(
+            "<text x='{:.1}' y='{:.1}' font-size='10' text-anchor='middle' fill='#888'>{}</text>",
+            x(index),
+            height - 30.0,
+            escape_svg(label)
+        ));
+    }
+    format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'><rect width='100%' height='100%' fill='#0b0f16'/><text x='{left}' y='24' font-size='16' fill='#eee'>{}</text><line x1='{left}' y1='{:.1}' x2='{:.1}' y2='{:.1}' stroke='#444'/><line x1='{left}' y1='{top}' x2='{left}' y2='{:.1}' stroke='#444'/>{body}{label_svg}</svg>",
+        escape_svg(title),
+        top + plot_height,
+        width - right,
+        top + plot_height,
+        top + plot_height
+    )
+}
+
+fn escape_svg(value: &str) -> String {
+    value
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('\'', "&#39;")
+        .replace('"', "&quot;")
 }
 
 pub struct DocumentSearchTool {
@@ -3850,6 +4030,29 @@ mod tests {
                 );
             }
             other => panic!("document search failed: {other:?}"),
+        }
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[tokio::test]
+    async fn chart_tool_writes_svg() {
+        let root = std::env::temp_dir().join(format!("syntara-chart-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(&root).unwrap();
+        let tool = ChartTool {
+            roots: Arc::new(vec![root.clone()]),
+        };
+        let outcome = tool
+            .invoke(serde_json::json!({"title":"Sales","values":[3,7,5],"labels":["A","B","C"]}))
+            .await
+            .unwrap();
+        match outcome {
+            ToolOutcome::Success { output, .. } => {
+                let path = std::path::PathBuf::from(output["path"].as_str().unwrap());
+                let svg = std::fs::read_to_string(&path).unwrap();
+                assert!(svg.contains("<svg"));
+                assert!(svg.contains("Sales"));
+            }
+            other => panic!("chart failed: {other:?}"),
         }
         let _ = std::fs::remove_dir_all(root);
     }

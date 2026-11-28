@@ -1032,6 +1032,8 @@ fn collect_sources(outcome: &ToolOutcome, sources: &mut Vec<serde_json::Value>) 
                     "url": url,
                     "title": row.get("title").and_then(|value| value.as_str()).unwrap_or(url),
                     "snippet": row.get("snippet").and_then(|value| value.as_str()),
+                    "text": row.get("text").and_then(|value| value.as_str()),
+                    "query": row.get("query").and_then(|value| value.as_str()),
                     "provider": output.get("source").and_then(|value| value.as_str()),
                 }));
             } else if let Some(path) = row.get("path").and_then(|value| value.as_str()) {
@@ -1196,7 +1198,7 @@ mod tests {
             output: serde_json::json!({
                 "source": "searxng",
                 "results": [
-                    {"title": "One", "url": "https://example.com/a", "snippet": "A"},
+                    {"title": "One", "url": "https://example.com/a", "snippet": "A", "query": "q1"},
                     {"title": "One again", "url": "https://example.com/a", "snippet": "A"},
                     {"title": "Two", "url": "https://example.com/b", "snippet": "B"}
                 ]

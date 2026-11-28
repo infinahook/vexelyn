@@ -530,6 +530,7 @@ async function openResearch(id) {
       title: 'Recherche approfondie',
       wide: true,
       body: `<div class="row wrap"><span class="small muted">Statut : ${esc(report.status || 'inconnu')} · étape ${esc(String(report.step ?? '—'))}</span><div class="spacer"></div><button class="btn small" onclick="S.researchResume('${esc(id)}')">Reprendre</button><button class="btn danger small" onclick="S.researchCancel('${esc(id)}')">Arrêter</button></div>
+        <h3 style="margin-top:16px">Plan de recherche</h3><div class="list">${(report.queries || []).length ? report.queries.map((query, index) => `<div class="list-row"><div class="list-main"><div class="list-title">${index + 1}. ${esc(query)}</div></div></div>`).join('') : '<div class="muted">Aucune requête enregistrée.</div>'}</div>
         <h3 style="margin-top:16px">Étapes</h3><div class="list">${steps || '<div class="muted">Aucune étape enregistrée.</div>'}</div>
         <h3 style="margin-top:16px">Sources</h3><div class="list">${sources || '<div class="muted">Aucune source.</div>'}</div>
         <h3 style="margin-top:16px">Rapport</h3><div class="bubble" style="max-height:45vh;overflow:auto">${formatMessage(report.report || 'Rapport non disponible.')}</div>`,

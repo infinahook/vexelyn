@@ -484,6 +484,7 @@ fn default_tools() -> Vec<String> {
         "research.gather".to_owned(),
         "data.python".to_owned(),
         "documents.search".to_owned(),
+        "data.chart".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),
@@ -1063,8 +1064,21 @@ async fn research_task(
         })
         .flatten()
         .collect::<Vec<_>>();
+    let queries = data
+        .get("sources")
+        .and_then(|value| value.as_array())
+        .map(|sources| {
+            let mut seen = std::collections::HashSet::new();
+            sources
+                .iter()
+                .filter_map(|source| source.get("query").and_then(|value| value.as_str()))
+                .filter(|query| seen.insert((*query).to_owned()))
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
     Ok(Json(serde_json::json!({
         "id": id,
+        "queries": queries,
         "status": data.get("status"),
         "step": data.get("step"),
         "report": data.get("final_content"),

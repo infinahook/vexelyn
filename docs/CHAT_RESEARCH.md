@@ -56,6 +56,9 @@ sources, report contradictions and cite only consulted URLs. The execution state
 (including this tool's sources) is exposed through `GET /research/{id}` and the
 Studio research panel.
 
+`data.chart` renders a bounded bar/line SVG chart under `<workspace>/charts` and
+returns its path. It is a write-risk tool and does not execute arbitrary code.
+
 ## Python sandbox
 
 `data.python` runs a bounded script in bubblewrap: all namespaces unshared, no
