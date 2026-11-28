@@ -1,6 +1,7 @@
 //! VEXELYN runtime: model providers, tools, agent turns and mission execution.
 
 pub mod agent;
+pub mod capability;
 pub mod mission;
 pub mod provider;
 pub mod tools;

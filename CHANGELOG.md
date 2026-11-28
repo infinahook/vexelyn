@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased] — CapabilityResolver v1
+
+### Added
+
+- Central CapabilityResolver for agent tools with declared/verified/available/
+  authorized/executable decisions.
+- Verified capability persistence in `ecosystem_capabilities`.
+- AgentRuntime tool enforcement uses the resolver before ToolExecutor.
+- ModelRouter post-resolution capability validation (tools, vision, streaming).
+- Tool capability mapping tests.
+
+### Not delivered
+
+- Capability resolution API and Studio view.
+- Explicit verification endpoint/provider probes.
+- Persisted verified model capability registry in ModelRouter.
 ## [Unreleased] — VEXELYN identity
 
 ### Changed

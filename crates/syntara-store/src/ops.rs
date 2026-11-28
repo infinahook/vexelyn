@@ -591,6 +591,30 @@ impl Database {
         Ok(())
     }
 
+    pub async fn set_capability_verified(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+        verified: bool,
+    ) -> Result<()> {
+        sqlx::query("UPDATE ecosystem_capabilities SET verified = ? WHERE workspace_id = ? AND extension_id = ? AND capability = ?")
+            .bind(if verified {1} else {0}).bind(workspace_id).bind(extension_id).bind(capability)
+            .execute(&self.pool).await.map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn capability_verified(
+        &self,
+        workspace_id: &str,
+        extension_id: &str,
+        capability: &str,
+    ) -> Result<bool> {
+        let value: Option<i64> = sqlx::query_scalar("SELECT verified FROM ecosystem_capabilities WHERE workspace_id = ? AND extension_id = ? AND capability = ?")
+            .bind(workspace_id).bind(extension_id).bind(capability).fetch_optional(&self.pool).await.map_err(db_err)?;
+        Ok(value.unwrap_or(0) != 0)
+    }
+
     pub async fn list_extension_permissions(
         &self,
         workspace_id: &str,

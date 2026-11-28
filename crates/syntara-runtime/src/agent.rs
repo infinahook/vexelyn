@@ -330,6 +330,18 @@ impl AgentRuntime {
                 Ok(route) => route,
                 Err(error) => return self.fail(state, &error.to_string()).await,
             };
+            let model_decision = crate::capability::resolve_model_capabilities(
+                &effective_agent,
+                &route,
+                !tool_definitions.is_empty(),
+                state
+                    .messages
+                    .iter()
+                    .any(|message| !message.images.is_empty()),
+            );
+            if !model_decision.executable {
+                return self.fail(state, &model_decision.reason).await;
+            }
             state.model_snapshot = Some(serde_json::json!({
                 "provider_id": route.provider.id().to_string(),
                 "provider": route.provider_name,
@@ -778,81 +790,27 @@ impl AgentRuntime {
         tool: &str,
         execution_id: &ExecutionId,
     ) -> Result<()> {
-        let Some(extension_id) = agent.ecosystem_extension_id.as_deref() else {
+        if agent.ecosystem_extension_id.is_none() {
             return Ok(());
-        };
-        let extension = self
-            .db
-            .get_extension(self.workspace_id.as_str(), extension_id)
-            .await
-            .map_err(|_| {
-                SyntaraError::Forbidden("agent ecosystem extension is not registered".to_owned())
-            })?;
-        if extension.status != syntara_domain::ecosystem::ExtensionStatus::Active {
-            self.audit_ecosystem_denial(agent, tool, None, "extension is not active", execution_id)
-                .await;
-            return Err(SyntaraError::Forbidden(
-                "agent ecosystem extension is not active".to_owned(),
-            ));
         }
-        let permission = if tool.starts_with("fs.read") || tool.starts_with("fs.list") {
-            "files.read"
-        } else if tool.starts_with("fs.write") || tool.starts_with("fs.delete") {
-            "files.write"
-        } else if tool == "shell.exec" {
-            "terminal.exec"
-        } else if tool.starts_with("http.") || tool == "connector.request" {
-            "network.access"
-        } else if tool.starts_with("mcp.") || tool.starts_with("plugin.") {
-            "tool.use"
-        } else {
+        let resolver = crate::capability::CapabilityResolver::new(
+            &self.db,
+            &self.workspace_id,
+            self.tools.registry(),
+        );
+        let decision = resolver.resolve_tool(agent, tool).await?;
+        if decision.executable {
             return Ok(());
-        };
-        if !extension
-            .manifest
-            .permissions
-            .iter()
-            .any(|item| item == permission)
-        {
-            self.audit_ecosystem_denial(
-                agent,
-                tool,
-                Some(permission),
-                "permission is not declared",
-                execution_id,
-            )
-            .await;
-            return Err(SyntaraError::Forbidden(format!(
-                "extension does not declare permission '{permission}'"
-            )));
         }
-        let granted = self
-            .db
-            .list_extension_permissions(self.workspace_id.as_str(), extension_id)
-            .await?
-            .into_iter()
-            .any(|record| {
-                record.permission == permission
-                    && record.status == syntara_domain::ecosystem::PermissionStatus::Granted
-                    && record
-                        .expires_at
-                        .map(|value| value > Utc::now())
-                        .unwrap_or(true)
-            });
-        if !granted {
-            self.audit_ecosystem_denial(
-                agent,
-                tool,
-                Some(permission),
-                "permission is not granted",
-                execution_id,
-            )
-            .await;
-            return Err(SyntaraError::Forbidden(format!(
-                "extension permission '{permission}' is not granted"
-            )));
-        }
-        Ok(())
+        self.audit_ecosystem_denial(
+            agent,
+            tool,
+            Some(&decision.permission),
+            &decision.reason,
+            execution_id,
+        )
+        .await;
+        crate::capability::require_executable(&decision)
     }
 
     async fn complete_with_fallback(
