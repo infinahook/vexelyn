@@ -5450,3 +5450,52 @@ async fn studio_approval_button_decides_pending_action() {
         vexelyn_domain::policy::ApprovalStatus::Approved
     );
 }
+
+#[tokio::test]
+async fn scheduler_fires_a_workflow() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, workflow) = request(&state, "POST", "/api/v1/workflows", Some(serde_json::json!({
+        "name": "Scheduled workflow",
+        "nodes": [
+            {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+            {"id": "set", "kind": "set", "name": "Set", "config": {"values": {"scheduled": true}}}
+        ],
+        "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "set", "target_port": "main"}],
+        "activate": true
+    })), true).await;
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let now = chrono::Utc::now();
+    let schedule = vexelyn_domain::schedule::Schedule {
+        id: vexelyn_domain::ids::ScheduleId::new(),
+        workspace_id: state.workspace.id.clone(),
+        name: "Run workflow once".to_owned(),
+        kind: vexelyn_domain::schedule::ScheduleKind::Once,
+        expression: (now - chrono::Duration::seconds(1)).to_rfc3339(),
+        timezone: "UTC".to_owned(),
+        enabled: true,
+        target_kind: "workflow".to_owned(),
+        target_id: workflow_id.clone(),
+        payload: serde_json::json!({"input": {}}),
+        next_run_at: Some(now - chrono::Duration::seconds(1)),
+        last_run_at: None,
+        last_status: None,
+        created_at: now,
+        updated_at: now,
+    };
+    state.db.upsert_schedule(&schedule).await.unwrap();
+    let processed = state.scheduler.tick().await.unwrap();
+    assert_eq!(processed, 1);
+    let runs = state
+        .db
+        .list_workflow_runs(&vexelyn_domain::ids::WorkflowId::from(workflow_id), 10)
+        .await
+        .unwrap();
+    assert_eq!(runs.len(), 1);
+    assert_eq!(
+        runs[0].status,
+        vexelyn_domain::workflow::WorkflowRunStatus::Completed
+    );
+    let stored = state.db.get_schedule(&schedule.id).await.unwrap();
+    assert!(!stored.enabled);
+    assert!(stored.next_run_at.is_none());
+}
