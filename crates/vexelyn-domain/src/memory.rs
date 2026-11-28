@@ -147,6 +147,7 @@ pub struct SearchHit {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MemoryQuery {
+    pub workspace_id: crate::ids::WorkspaceId,
     pub text: String,
     #[serde(default)]
     pub kinds: Vec<MemoryKind>,

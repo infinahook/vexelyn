@@ -4147,3 +4147,1355 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_SOURCES_OK"));
 }
+
+#[tokio::test]
+async fn mission_planner_executes_dependency_graph_end_to_end() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"two dependent tasks\",\"tasks\":[{\"title\":\"Gather\",\"description\":\"collect evidence\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Synthesize\",\"description\":\"use the evidence\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"report\",\"idempotent\":true,\"priority\":\"normal\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"task output"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Mission HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": true, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Mission worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Dependent mission", "objective": "gather then synthesize",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let tasks = created["tasks"].as_array().unwrap();
+    assert_eq!(tasks.len(), 2);
+    assert_eq!(tasks[1]["dependencies"][0], tasks[0]["id"]);
+    assert_eq!(tasks[0]["model"], "http-model");
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "completed", "{started}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    assert!(
+        inspected["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|task| task["status"] == "completed")
+    );
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 2);
+}
+
+#[tokio::test]
+async fn studio_mission_graph_renders_via_chromium_cdp() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let mission = vexelyn_domain::mission::Mission::new(
+        state.workspace.id.clone(),
+        "Studio mission",
+        "prove the task graph",
+        vexelyn_domain::mission::MissionMode::Balanced,
+    );
+    state.db.upsert_mission(&mission).await.unwrap();
+    let now = chrono::Utc::now();
+    let first = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Gather evidence".to_owned(),
+        description: "collect".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
+        status: vexelyn_domain::mission::TaskStatus::Completed,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: Vec::new(),
+        inputs: serde_json::Value::Null,
+        expected_output: "evidence".to_owned(),
+        output: None,
+        attempts: 1,
+        max_attempts: 2,
+        idempotent: true,
+        timeout_seconds: 60,
+        created_at: now,
+        started_at: None,
+        completed_at: Some(now),
+        error: None,
+    };
+    let second = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Synthesize".to_owned(),
+        description: "report".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
+        status: vexelyn_domain::mission::TaskStatus::Pending,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: vec![first.id.clone()],
+        inputs: serde_json::Value::Null,
+        expected_output: "report".to_owned(),
+        output: None,
+        attempts: 0,
+        max_attempts: 2,
+        idempotent: true,
+        timeout_seconds: 60,
+        created_at: now,
+        started_at: None,
+        completed_at: None,
+        error: None,
+    };
+    state
+        .db
+        .replace_tasks(&mission.id, &[first, second])
+        .await
+        .unwrap();
+    let app = vexelyn_api::router(state);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/mission_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .arg(mission.id.to_string())
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "mission CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_MISSION_OK"));
+}
+
+#[tokio::test]
+async fn mission_waits_for_approval_and_resumes_after_approval() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"one approved task\",\"tasks\":[{\"title\":\"Write approval marker\",\"description\":\"touch a file\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"marker\",\"idempotent\":false,\"priority\":\"high\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"approval task done"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"approved.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    let policy = vexelyn_domain::policy::PolicyRule {
+        id: vexelyn_domain::ids::PolicyId::from("policy-test-shell-approval"),
+        workspace_id: state.workspace.id.clone(),
+        name: "Approve shell".to_owned(),
+        description: "test".to_owned(),
+        priority: 50_000,
+        enabled: true,
+        effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+        risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+        tools: vec!["shell.exec".to_owned()],
+        agents: Vec::new(),
+        targets: Vec::new(),
+        conditions: serde_json::Value::Null,
+        builtin: false,
+        expires_at: None,
+        created_at: now,
+        updated_at: now,
+    };
+    state.db.upsert_policy(&policy).await.unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Approval HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Approval worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["shell.exec"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Approval mission", "objective": "touch after approval",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "waiting_approval", "{started}");
+    let approval_id = started["approval_id"].as_str().unwrap().to_owned();
+    assert!(!dir.path().join("approved.txt").exists());
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert!(dir.path().join("approved.txt").exists(), "{approved}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    assert!(
+        inspected["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|task| task["status"] == "completed")
+    );
+}
+
+#[tokio::test]
+async fn mission_uses_web_and_documents_then_reports() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let request_line = headers.lines().next().unwrap_or_default().to_owned();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if request_line.contains("/models") {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if request_line.contains("/search") {
+                format!(
+                    r#"{{"results":[{{"title":"Best practice","url":"http://{address}/page","content":"Use checked boundaries"}}]}}"#
+                )
+            } else if request_line.contains("/page") {
+                "<html><title>Best practice</title><body>Use checked boundaries and tests.</body></html>".to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"research then analyze\",\"tasks\":[{\"title\":\"Research\",\"description\":\"search web\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Analyze\",\"description\":\"search documents\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"report\",\"idempotent\":true,\"priority\":\"normal\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"research evidence"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Analyze") {
+                r#"{"choices":[{"message":{"content":"analysis report"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":"{\"query\":\"checked boundaries\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":"{\"path\":\".\",\"query\":\"evidence\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    std::fs::write(
+        dir.path().join("notes.md"),
+        "VEXELYN evidence and checked boundaries.",
+    )
+    .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Central HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(&state, "POST", "/api/v1/agents", Some(serde_json::json!({
+        "name": "Central worker", "role": "researcher", "provider_id": provider_id,
+        "model": "http-model", "model_mode": "fixed", "tools": ["web.search", "documents.search"]
+    })), true).await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Central mission", "objective": "research and analyze evidence",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true,
+            "metadata": {"test": "web-documents"}
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "completed", "{started}");
+    let outputs = started["report"]["outputs"].as_array().unwrap();
+    assert_eq!(outputs[0]["output"]["content"], "research evidence");
+    assert_eq!(outputs[1]["output"]["content"], "analysis report");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 2);
+}
+
+#[tokio::test]
+async fn mission_recovery_refuses_to_replay_interrupted_task() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let mut mission = vexelyn_domain::mission::Mission::new(
+        state.workspace.id.clone(),
+        "Interrupted mission",
+        "must not replay",
+        vexelyn_domain::mission::MissionMode::Balanced,
+    );
+    mission.status = vexelyn_domain::mission::MissionStatus::Running;
+    state.db.upsert_mission(&mission).await.unwrap();
+    let execution_id = vexelyn_domain::ids::ExecutionId::new();
+    let task = vexelyn_domain::mission::Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: state.workspace.id.clone(),
+        parent_id: None,
+        agent_id: None,
+        title: "Interrupted work".to_owned(),
+        description: "was running at crash".to_owned(),
+        required_capabilities: Vec::new(),
+        model: None,
+        permissions: Vec::new(),
+        budget_used_usd: 0.0,
+        status: vexelyn_domain::mission::TaskStatus::Running,
+        priority: vexelyn_domain::mission::TaskPriority::Normal,
+        dependencies: Vec::new(),
+        inputs: serde_json::Value::Null,
+        expected_output: "result".to_owned(),
+        output: Some(serde_json::json!({"execution_id": execution_id})),
+        attempts: 1,
+        max_attempts: 2,
+        idempotent: false,
+        timeout_seconds: 60,
+        created_at: chrono::Utc::now(),
+        started_at: Some(chrono::Utc::now()),
+        completed_at: None,
+        error: None,
+    };
+    state.db.replace_tasks(&mission.id, &[task]).await.unwrap();
+    state
+        .db
+        .save_execution(
+            execution_id.as_str(),
+            Some(mission.id.as_str()),
+            None,
+            None,
+            "running",
+            &serde_json::json!({"status": "running"}),
+            None,
+        )
+        .await
+        .unwrap();
+    let (status, recovered) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{}/recover", mission.id),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{recovered}");
+    assert_eq!(recovered["status"], "failed", "{recovered}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{}", mission.id),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["tasks"][0]["status"], "uncertain");
+    assert!(
+        inspected["tasks"][0]["error"]
+            .as_str()
+            .unwrap()
+            .contains("refusing")
+    );
+}
+
+#[tokio::test]
+async fn central_scenario_web_change_approval_and_verification() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let first = headers.lines().next().unwrap_or_default();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if first.contains("/models") {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if first.contains("/search") {
+                format!(
+                    r#"{{"results":[{{"title":"Practice","url":"http://{address}/page","content":"Verify changes"}}]}}"#
+                )
+            } else if first.contains("/page") {
+                "<html><title>Practice</title><body>Verify changes with tests.</body></html>"
+                    .to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"research, change, verify\",\"tasks\":[{\"title\":\"Research\",\"description\":\"search web\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Change\",\"description\":\"touch marker\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"change\",\"idempotent\":false,\"priority\":\"high\"},{\"title\":\"Verify\",\"description\":\"search documents\",\"agent_index\":0,\"depends_on\":[1],\"expected_output\":\"verification\",\"idempotent\":true,\"priority\":\"high\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"research evidence"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Change") {
+                r#"{"choices":[{"message":{"content":"change applied"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Verify") {
+                r#"{"choices":[{"message":{"content":"verification passed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":"{\"query\":\"verify changes\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Change") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"central-marker.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":"{\"path\":\".\",\"query\":\"change\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    std::fs::write(dir.path().join("change.txt"), "change applied and verified").unwrap();
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-central-shell"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Central approval".to_owned(),
+            description: "shell requires approval".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["shell.exec".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Central full", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Central specialist", "role": "researcher", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed",
+            "tools": ["web.search", "shell.exec", "documents.search"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Central scenario", "objective": "research, change, verify",
+            "mode": "deep", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (_, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(started["status"], "waiting_approval", "{started}");
+    assert!(!dir.path().join("central-marker.txt").exists());
+    let approval_id = started["approval_id"].as_str().unwrap().to_owned();
+    let (_, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(approved["resumed"]["kind"], "execution", "{approved}");
+    assert!(dir.path().join("central-marker.txt").exists(), "{approved}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    let outputs = inspected["mission"]["report"]["outputs"]
+        .as_array()
+        .unwrap();
+    let content = |title: &str| {
+        outputs
+            .iter()
+            .find(|output| output["title"] == title)
+            .unwrap()["output"]["content"]
+            .as_str()
+            .unwrap()
+    };
+    assert_eq!(content("Research"), "research evidence");
+    assert_eq!(content("Change"), "change applied");
+    assert_eq!(content("Verify"), "verification passed");
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 3);
+    assert_eq!(
+        inspected["mission"]["report"]["verification"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|item| item["state"] == "verified")
+            .count(),
+        3
+    );
+}
+
+#[tokio::test]
+async fn chat_agent_delegates_to_another_agent() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("You are Worker") {
+                r#"{"choices":[{"message":{"content":"worker result"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"supervisor final"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                let worker_id = body
+                    .split("worker id: ")
+                    .nth(1)
+                    .and_then(|rest| rest.get(..36))
+                    .unwrap_or_default();
+                let arguments =
+                    serde_json::json!({"agent_id": worker_id, "prompt": "child task"}).to_string();
+                format!(
+                    r#"{{"choices":[{{"message":{{"content":"","tool_calls":[{{"id":"call-1","type":"function","function":{{"name":"agent__delegate","arguments":{}}}}}]}},"finish_reason":"tool_calls"}}],"usage":{{"prompt_tokens":4,"completion_tokens":2}}}}"#,
+                    serde_json::to_string(&arguments).unwrap()
+                )
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-test-delegation"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Allow delegation".to_owned(),
+            description: "test".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::Allow,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["agent.delegate".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Delegation HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, worker) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let worker_id = worker["id"].as_str().unwrap().to_owned();
+    let (_, supervisor) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Supervisor", "role": "supervisor", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["agent.delegate"],
+            "instructions": format!("worker id: {worker_id}")
+        })),
+        true,
+    )
+    .await;
+    let supervisor_id = supervisor["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{supervisor_id}/run"),
+        Some(serde_json::json!({"prompt": "delegate this"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["status"], "completed", "{result}");
+    assert_eq!(result["content"], "supervisor final");
+    let executions = state.db.list_executions(100).await.unwrap();
+    let worker_runs = executions
+        .iter()
+        .filter(|execution| {
+            execution.get("agent_id").and_then(|value| value.as_str()) == Some(worker_id.as_str())
+        })
+        .count();
+    assert_eq!(worker_runs, 1, "delegated worker execution missing");
+    let supervisor_runs = executions
+        .iter()
+        .filter(|execution| {
+            execution.get("agent_id").and_then(|value| value.as_str())
+                == Some(supervisor_id.as_str())
+        })
+        .count();
+    assert_eq!(supervisor_runs, 1);
+}
+
+#[tokio::test]
+async fn workflow_runs_an_agent_node_end_to_end() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"workflow agent result"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Workflow HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Workflow agent", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": []
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, workflow) = request(&state, "POST", "/api/v1/workflows", Some(serde_json::json!({
+        "name": "Agent workflow",
+        "nodes": [
+            {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+            {"id": "agent", "kind": "ai_agent", "name": "Agent", "config": {"agent_id": agent_id, "prompt": "run"}}
+        ],
+        "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "agent", "target_port": "main"}],
+        "activate": true
+    })), true).await;
+    assert_eq!(status, StatusCode::OK, "{workflow}");
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/workflows/{workflow_id}/run"),
+        Some(serde_json::json!({"input": {}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "completed", "{run}");
+    assert_eq!(run["output"]["content"], "workflow agent result");
+}
+
+#[tokio::test]
+async fn workflow_waits_for_approval_and_resumes_after_approval() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"workflow changed"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"workflow-marker.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    state
+        .db
+        .upsert_policy(&vexelyn_domain::policy::PolicyRule {
+            id: vexelyn_domain::ids::PolicyId::from("policy-workflow-shell"),
+            workspace_id: state.workspace.id.clone(),
+            name: "Workflow approval".to_owned(),
+            description: "shell requires approval".to_owned(),
+            priority: 50_000,
+            enabled: true,
+            effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+            risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+            tools: vec!["shell.exec".to_owned()],
+            agents: Vec::new(),
+            targets: Vec::new(),
+            conditions: serde_json::Value::Null,
+            builtin: false,
+            expires_at: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await
+        .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Workflow approval HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Workflow approval agent", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["shell.exec"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, workflow) = request(&state, "POST", "/api/v1/workflows", Some(serde_json::json!({
+        "name": "Workflow approval",
+        "nodes": [
+            {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+            {"id": "agent", "kind": "ai_agent", "name": "Agent", "config": {"agent_id": agent_id, "prompt": "change"}}
+        ],
+        "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "agent", "target_port": "main"}],
+        "activate": true
+    })), true).await;
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/workflows/{workflow_id}/run"),
+        Some(serde_json::json!({"input": {}})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "waiting_approval", "{run}");
+    let approval_id = run["approval"]["id"].as_str().unwrap().to_owned();
+    let run_id = run["run"]["id"].as_str().unwrap().to_owned();
+    assert!(!dir.path().join("workflow-marker.txt").exists());
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert!(
+        dir.path().join("workflow-marker.txt").exists(),
+        "{approved}"
+    );
+    let (_, detail) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/workflows/runs/{run_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(detail["run"]["status"], "completed", "{detail}");
+}
+
+#[tokio::test]
+async fn studio_approval_button_decides_pending_action() {
+    if std::process::Command::new("chromium")
+        .arg("--version")
+        .output()
+        .is_err()
+        || std::process::Command::new("node")
+            .arg("--version")
+            .output()
+            .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let action = vexelyn_domain::policy::ActionRequest {
+        action: "shell.exec".to_owned(),
+        tool: "shell.exec".to_owned(),
+        agent_id: None,
+        mission_id: None,
+        task_id: None,
+        params: serde_json::json!({"program": "/usr/bin/true"}),
+        target: None,
+        risk: vexelyn_domain::policy::RiskLevel::Execute,
+        idempotency_key: None,
+        context: serde_json::Value::Null,
+    };
+    let approval = state
+        .approvals
+        .request(&state.workspace.id, &action, "studio approval test")
+        .await
+        .unwrap();
+    let app = vexelyn_api::router(state.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        let _ = axum::serve(listener, app).await;
+    });
+    let debug_port = {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let mut browser = tokio::process::Command::new("chromium")
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            &format!("--remote-debugging-port={debug_port}"),
+            "about:blank",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .unwrap();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let script =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/approval_cdp.mjs");
+    let output = tokio::process::Command::new("node")
+        .arg(script)
+        .arg(debug_port.to_string())
+        .arg(format!("http://{address}/"))
+        .output()
+        .await
+        .unwrap();
+    let _ = browser.kill().await;
+    assert!(
+        output.status.success(),
+        "approval CDP failed: {}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stored = state.approvals.get(&approval.id).await.unwrap();
+    assert_eq!(
+        stored.status,
+        vexelyn_domain::policy::ApprovalStatus::Approved
+    );
+}
+
+#[tokio::test]
+async fn scheduler_fires_a_workflow() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (_, workflow) = request(&state, "POST", "/api/v1/workflows", Some(serde_json::json!({
+        "name": "Scheduled workflow",
+        "nodes": [
+            {"id": "start", "kind": "manual_trigger", "name": "Start", "config": {}},
+            {"id": "set", "kind": "set", "name": "Set", "config": {"values": {"scheduled": true}}}
+        ],
+        "edges": [{"id": "e1", "source": "start", "source_port": "main", "target": "set", "target_port": "main"}],
+        "activate": true
+    })), true).await;
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+    let now = chrono::Utc::now();
+    let schedule = vexelyn_domain::schedule::Schedule {
+        id: vexelyn_domain::ids::ScheduleId::new(),
+        workspace_id: state.workspace.id.clone(),
+        name: "Run workflow once".to_owned(),
+        kind: vexelyn_domain::schedule::ScheduleKind::Once,
+        expression: (now - chrono::Duration::seconds(1)).to_rfc3339(),
+        timezone: "UTC".to_owned(),
+        enabled: true,
+        target_kind: "workflow".to_owned(),
+        target_id: workflow_id.clone(),
+        payload: serde_json::json!({"input": {}}),
+        next_run_at: Some(now - chrono::Duration::seconds(1)),
+        last_run_at: None,
+        last_status: None,
+        created_at: now,
+        updated_at: now,
+    };
+    state.db.upsert_schedule(&schedule).await.unwrap();
+    let processed = state.scheduler.tick().await.unwrap();
+    assert_eq!(processed, 1);
+    let runs = state
+        .db
+        .list_workflow_runs(&vexelyn_domain::ids::WorkflowId::from(workflow_id), 10)
+        .await
+        .unwrap();
+    assert_eq!(runs.len(), 1);
+    assert_eq!(
+        runs[0].status,
+        vexelyn_domain::workflow::WorkflowRunStatus::Completed
+    );
+    let stored = state.db.get_schedule(&schedule.id).await.unwrap();
+    assert!(!stored.enabled);
+    assert!(stored.next_run_at.is_none());
+}

@@ -18,6 +18,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/missions/{id}/plan", post(plan))
         .route("/missions/{id}/start", post(start))
         .route("/missions/{id}/resume", post(resume))
+        .route("/missions/{id}/recover", post(recover))
         .route("/missions/{id}/cancel", post(cancel))
 }
 
@@ -169,6 +170,14 @@ async fn start(
     Path(id): Path<String>,
 ) -> ApiResult<Json<serde_json::Value>> {
     let outcome = state.missions.start(&MissionId::from(id)).await?;
+    Ok(Json(outcome_value(outcome)))
+}
+
+async fn recover(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let outcome = state.missions.recover(&MissionId::from(id)).await?;
     Ok(Json(outcome_value(outcome)))
 }
 

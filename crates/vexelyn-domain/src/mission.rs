@@ -183,6 +183,14 @@ pub struct Task {
     pub agent_id: Option<AgentId>,
     pub title: String,
     pub description: String,
+    #[serde(default)]
+    pub required_capabilities: Vec<String>,
+    #[serde(default)]
+    pub model: Option<String>,
+    #[serde(default)]
+    pub permissions: Vec<String>,
+    #[serde(default)]
+    pub budget_used_usd: f64,
     pub status: TaskStatus,
     pub priority: TaskPriority,
     pub dependencies: Vec<TaskId>,
@@ -221,11 +229,28 @@ pub struct MissionPlan {
     pub estimated_cost_usd: f64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VerificationState {
+    Verified,
+    Unverified,
+    Failed,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaskVerification {
+    pub task_id: TaskId,
+    pub state: VerificationState,
+    pub reason: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MissionReport {
     pub summary: String,
     pub outputs: Vec<TaskReport>,
     pub warnings: Vec<String>,
+    #[serde(default)]
+    pub verification: Vec<TaskVerification>,
     pub usage: crate::provider::Usage,
     pub completed_at: DateTime<Utc>,
 }
@@ -382,6 +407,10 @@ mod tests {
             agent_id: None,
             title: name.to_owned(),
             description: String::new(),
+            required_capabilities: Vec::new(),
+            model: None,
+            permissions: Vec::new(),
+            budget_used_usd: 0.0,
             status: TaskStatus::Pending,
             priority: TaskPriority::Normal,
             dependencies: deps,

@@ -8,7 +8,7 @@ use vexelyn_domain::events::{EventEnvelope, EventLevel, kind};
 use vexelyn_domain::ids::{AgentId, ExecutionId, MissionId, TaskId};
 use vexelyn_domain::mission::{
     Mission, MissionReport, MissionStatus, Task, TaskPriority, TaskReport, TaskStatus,
-    validate_task_graph,
+    TaskVerification, VerificationState, validate_task_graph,
 };
 use vexelyn_domain::provider::{ChatMessage, CompletionRequest, Usage};
 use vexelyn_domain::untrusted::wrap_for_prompt;
@@ -306,6 +306,10 @@ impl MissionExecutor {
                 agent_id: Some(agents[planned.agent_index].id.clone()),
                 title: planned.title.clone(),
                 description: planned.description.clone(),
+                required_capabilities: agents[planned.agent_index].required_capabilities.clone(),
+                model: agents[planned.agent_index].model.clone(),
+                permissions: agents[planned.agent_index].permissions.clone(),
+                budget_used_usd: 0.0,
                 status: TaskStatus::Pending,
                 priority,
                 dependencies: planned
@@ -498,6 +502,7 @@ impl MissionExecutor {
                     Ok(TaskExecution::Completed {
                         content,
                         execution_id,
+                        usage,
                     }) => {
                         let mut task = self.db.get_task(&task.id).await?;
                         task.status = TaskStatus::Completed;
@@ -505,7 +510,9 @@ impl MissionExecutor {
                         task.output = Some(serde_json::json!({
                             "content": content,
                             "execution_id": execution_id,
+                            "usage": usage,
                         }));
+                        task.budget_used_usd += usage.cost_usd;
                         task.attempts += 1;
                         self.db.upsert_task(&task).await?;
                         self.emit(
@@ -649,10 +656,12 @@ impl MissionExecutor {
             AgentRunOutcome::Completed {
                 execution_id,
                 content,
+                usage,
                 ..
             } => TaskExecution::Completed {
                 content,
                 execution_id,
+                usage,
             },
             AgentRunOutcome::WaitingApproval {
                 execution_id,
@@ -692,14 +701,16 @@ impl MissionExecutor {
             .cloned()
             .ok_or_else(|| VexelynError::NotFound("task for execution".to_owned()))?;
         match outcome {
-            AgentRunOutcome::Completed { content, .. } => {
+            AgentRunOutcome::Completed { content, usage, .. } => {
                 let mut task = task;
                 task.status = TaskStatus::Completed;
                 task.completed_at = Some(Utc::now());
                 task.output = Some(serde_json::json!({
                     "content": content,
                     "execution_id": execution_id,
+                    "usage": usage,
                 }));
+                task.budget_used_usd += usage.cost_usd;
                 task.attempts += 1;
                 self.db.upsert_task(&task).await?;
                 mission.status = MissionStatus::Running;
@@ -743,6 +754,102 @@ impl MissionExecutor {
         }
     }
 
+    /// Recover a mission after a process restart without replaying uncertain
+    /// work. Completed tasks are preserved; an execution that was still
+    /// running is marked Uncertain and blocks the mission for human review.
+    pub async fn recover(&self, mission_id: &MissionId) -> Result<MissionOutcome> {
+        let mut mission = self.db.get_mission(mission_id).await?;
+        if mission.status != MissionStatus::Running {
+            return Err(VexelynError::Conflict(format!(
+                "mission is {:?}, only a running mission can be recovered",
+                mission.status
+            )));
+        }
+        let mut tasks = self.db.list_tasks(mission_id).await?;
+        let mut uncertain = Vec::new();
+        let mut waiting = false;
+        for task in tasks.iter_mut() {
+            if task.status != TaskStatus::Running {
+                continue;
+            }
+            let execution_id = task
+                .output
+                .as_ref()
+                .and_then(|output| output.get("execution_id"))
+                .and_then(|value| value.as_str())
+                .map(ExecutionId::from);
+            let Some(execution_id) = execution_id else {
+                task.status = TaskStatus::Uncertain;
+                task.error = Some("task was running without a persisted execution".to_owned());
+                uncertain.push(task.title.clone());
+                continue;
+            };
+            let execution = match self.db.get_execution_data(execution_id.as_str()).await {
+                Ok(execution) => execution,
+                Err(_) => {
+                    task.status = TaskStatus::Uncertain;
+                    task.error = Some("execution record is missing".to_owned());
+                    uncertain.push(task.title.clone());
+                    continue;
+                }
+            };
+            match execution.get("status").and_then(|value| value.as_str()) {
+                Some("completed") => {
+                    task.status = TaskStatus::Completed;
+                    task.completed_at = Some(Utc::now());
+                    task.output = Some(serde_json::json!({
+                        "content": execution.get("final_content").cloned().unwrap_or_default(),
+                        "execution_id": execution_id,
+                        "recovered": true,
+                    }));
+                }
+                Some("failed") => {
+                    task.status = TaskStatus::Failed;
+                    task.error = execution
+                        .get("error")
+                        .and_then(|value| value.as_str())
+                        .map(str::to_owned)
+                        .or_else(|| Some("execution failed before restart".to_owned()));
+                }
+                Some("waiting_approval") => {
+                    task.status = TaskStatus::WaitingApproval;
+                    waiting = true;
+                }
+                _ => {
+                    task.status = TaskStatus::Uncertain;
+                    task.error = Some(
+                        "execution was interrupted mid-flight; refusing to replay a possibly non-idempotent action"
+                            .to_owned(),
+                    );
+                    uncertain.push(task.title.clone());
+                }
+            }
+        }
+        for task in &tasks {
+            self.db.upsert_task(task).await?;
+        }
+        if !uncertain.is_empty() {
+            mission.status = MissionStatus::Failed;
+            mission.completed_at = Some(Utc::now());
+            self.db.upsert_mission(&mission).await?;
+            return Ok(MissionOutcome::Failed {
+                mission_id: mission.id,
+                error: format!(
+                    "manual review required for interrupted task(s): {}",
+                    uncertain.join(", ")
+                ),
+            });
+        }
+        if waiting {
+            mission.status = MissionStatus::WaitingApproval;
+            self.db.upsert_mission(&mission).await?;
+            return self.run_ready_tasks(mission).await;
+        }
+        mission.status = MissionStatus::Running;
+        self.db.upsert_mission(&mission).await?;
+        self.run_ready_tasks(mission).await
+    }
+
     async fn build_report(&self, mission: &Mission, tasks: &[Task]) -> Result<MissionReport> {
         let outputs = tasks
             .iter()
@@ -772,8 +879,71 @@ impl MissionExecutor {
         let usage = Usage {
             input_tokens: 0,
             output_tokens: 0,
-            cost_usd: 0.0,
+            cost_usd: tasks.iter().map(|task| task.budget_used_usd).sum(),
         };
+        let mut verification = Vec::new();
+        for task in tasks {
+            let content = task
+                .output
+                .as_ref()
+                .and_then(|output| output.get("content"))
+                .and_then(|value| value.as_str())
+                .unwrap_or("");
+            let (state, reason) = match task.status {
+                TaskStatus::Completed if content.trim().is_empty() => (
+                    VerificationState::Unverified,
+                    "completed with an empty result",
+                ),
+                TaskStatus::Completed => {
+                    let execution_id = task
+                        .output
+                        .as_ref()
+                        .and_then(|output| output.get("execution_id"))
+                        .and_then(|value| value.as_str());
+                    let verified = match execution_id {
+                        Some(execution_id) => {
+                            match self.db.get_execution_data(execution_id).await {
+                                Ok(execution) => {
+                                    let status =
+                                        execution.get("status").and_then(|value| value.as_str());
+                                    let final_content = execution
+                                        .get("final_content")
+                                        .and_then(|value| value.as_str())
+                                        .unwrap_or("");
+                                    status == Some("completed") && final_content == content
+                                }
+                                Err(_) => false,
+                            }
+                        }
+                        None => false,
+                    };
+                    if verified {
+                        (
+                            VerificationState::Verified,
+                            "matches persisted execution ledger",
+                        )
+                    } else {
+                        (
+                            VerificationState::Unverified,
+                            "execution ledger does not confirm the result",
+                        )
+                    }
+                }
+                TaskStatus::Failed => (VerificationState::Failed, "task failed"),
+                _ => (VerificationState::Unverified, "task is not completed"),
+            };
+            verification.push(TaskVerification {
+                task_id: task.id.clone(),
+                state,
+                reason: reason.to_owned(),
+            });
+        }
+        let mut warnings = Vec::new();
+        for item in &verification {
+            if item.state != VerificationState::Verified {
+                warnings.push(format!("task {}: {}", item.task_id, item.reason));
+            }
+        }
         Ok(MissionReport {
             summary,
             outputs: tasks
@@ -786,7 +956,8 @@ impl MissionExecutor {
                     error: task.error.clone(),
                 })
                 .collect(),
-            warnings: Vec::new(),
+            warnings,
+            verification,
             usage,
             completed_at: Utc::now(),
         })
@@ -860,6 +1031,7 @@ enum TaskExecution {
     Completed {
         content: String,
         execution_id: ExecutionId,
+        usage: Usage,
     },
     WaitingApproval {
         execution_id: ExecutionId,
@@ -928,6 +1100,10 @@ mod tests {
             agent_id: None,
             title: title.to_owned(),
             description: String::new(),
+            required_capabilities: Vec::new(),
+            model: None,
+            permissions: Vec::new(),
+            budget_used_usd: 0.0,
             status: TaskStatus::Pending,
             priority: TaskPriority::Normal,
             dependencies: deps,

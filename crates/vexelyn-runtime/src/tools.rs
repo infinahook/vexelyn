@@ -1552,6 +1552,7 @@ async fn media_provider(
 pub struct AgentDelegateTool {
     db: Database,
     runtime: Arc<std::sync::OnceLock<Arc<crate::agent::AgentRuntime>>>,
+    active: Arc<std::sync::atomic::AtomicUsize>,
 }
 
 impl AgentDelegateTool {
@@ -1559,7 +1560,11 @@ impl AgentDelegateTool {
         db: Database,
         runtime: Arc<std::sync::OnceLock<Arc<crate::agent::AgentRuntime>>>,
     ) -> Self {
-        Self { db, runtime }
+        Self {
+            db,
+            runtime,
+            active: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+        }
     }
 }
 
@@ -1615,10 +1620,24 @@ impl Tool for AgentDelegateTool {
                 started,
             ));
         }
-        match runtime
+        let active = self
+            .active
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        if active >= 4 {
+            self.active
+                .fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+            return Ok(tool_failure(
+                "delegation concurrency limit reached (4 active)",
+                true,
+                started,
+            ));
+        }
+        let outcome = runtime
             .start(&AgentId::from(agent_id), &prompt, None, None)
-            .await
-        {
+            .await;
+        self.active
+            .fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+        match outcome {
             Ok(crate::agent::AgentRunOutcome::Completed {
                 execution_id,
                 content,
@@ -3819,6 +3838,7 @@ impl Tool for MemorySearchTool {
         let hits = self
             .db
             .search_memories(&MemoryQuery {
+                workspace_id: self.workspace_id.clone(),
                 text,
                 kinds: vec![],
                 tags: vec![],
