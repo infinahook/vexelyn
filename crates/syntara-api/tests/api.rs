@@ -1229,3 +1229,130 @@ async fn model_profile_crud_and_duplicate() {
     .await;
     assert_eq!(status, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn profile_parameters_reach_the_http_provider_payload() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let (capture_tx, capture_rx) = tokio::sync::oneshot::channel::<String>();
+    tokio::spawn(async move {
+        let mut capture_tx = Some(capture_tx);
+        loop {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 4096];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|window| window == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let path = headers.lines().next().unwrap_or_default();
+            if path.contains("/models") {
+                let body = r#"{"data":[{"id":"http-model"}]}"#;
+                let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).as_bytes()).await;
+            } else {
+                if let Some(tx) = capture_tx.take() {
+                    let _ = tx.send(String::from_utf8_lossy(&buffer[header_end..]).to_string());
+                }
+                let body = r#"{"choices":[{"message":{"content":"http answer"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2}}"#;
+                let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).as_bytes()).await;
+            }
+        }
+    });
+
+    let state = test_state().await;
+    let (status, provider) = request(
+        &state,
+        "POST",
+        "/api/v1/providers",
+        Some(serde_json::json!({
+            "name": "HTTP deterministic",
+            "kind": "ollama",
+            "base_url": format!("http://{address}"),
+            "default_model": "http-model",
+            "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{provider}");
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    let (status, profile) = request(
+        &state,
+        "POST",
+        "/api/v1/model-profiles",
+        Some(serde_json::json!({
+            "name": "http-profile",
+            "mode": "fixed",
+            "provider_id": provider_id,
+            "model": "http-model",
+            "parameters": {"temperature": 0.35, "top_p": 0.82, "max_tokens": 1200, "frequency_penalty": 0.15, "presence_penalty": 0.25, "reasoning_effort": "low"}
+        })),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{profile}");
+    let profile_id = profile["id"].as_str().unwrap().to_owned();
+    let (status, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({"name": "HTTP agent", "role": "tester", "model_profile_id": profile_id, "tools": []})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{agent}");
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "hello"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["content"], "http answer");
+    let body = capture_rx.await.unwrap();
+    let payload: Value = serde_json::from_str(&body).unwrap();
+    assert!((payload["temperature"].as_f64().unwrap() - 0.35).abs() < 0.0001);
+    assert!((payload["top_p"].as_f64().unwrap() - 0.82).abs() < 0.0001);
+    assert_eq!(payload["max_tokens"], 1200);
+    assert!((payload["frequency_penalty"].as_f64().unwrap() - 0.15).abs() < 0.0001);
+    assert!((payload["presence_penalty"].as_f64().unwrap() - 0.25).abs() < 0.0001);
+    assert_eq!(payload["reasoning_effort"], "low");
+}

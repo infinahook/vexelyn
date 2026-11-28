@@ -352,12 +352,12 @@ impl AgentRuntime {
                 model: route.model.clone(),
                 messages: state.messages.clone(),
                 tools: tool_definitions.clone(),
-                temperature: agent.parameters.temperature,
-                top_p: agent.parameters.top_p,
-                max_tokens: agent.parameters.max_tokens,
-                frequency_penalty: agent.parameters.frequency_penalty,
-                presence_penalty: agent.parameters.presence_penalty,
-                reasoning_effort: agent.parameters.reasoning_effort.clone(),
+                temperature: effective_agent.parameters.temperature,
+                top_p: effective_agent.parameters.top_p,
+                max_tokens: effective_agent.parameters.max_tokens,
+                frequency_penalty: effective_agent.parameters.frequency_penalty,
+                presence_penalty: effective_agent.parameters.presence_penalty,
+                reasoning_effort: effective_agent.parameters.reasoning_effort.clone(),
                 stream: route.info.capabilities.streaming,
                 json_schema: None,
             };
@@ -792,8 +792,28 @@ impl AgentRuntime {
                 .push("long_context".to_owned());
         }
         if let Some(parameters) = &profile.parameters {
-            if !agent.parameters_explicit {
-                effective.parameters = parameters.clone();
+            let all_explicit = agent.parameters_explicit && agent.parameter_overrides.is_empty();
+            if !all_explicit {
+                let explicit =
+                    |name: &str| agent.parameter_overrides.iter().any(|item| item == name);
+                if !explicit("temperature") {
+                    effective.parameters.temperature = parameters.temperature;
+                }
+                if !explicit("top_p") {
+                    effective.parameters.top_p = parameters.top_p;
+                }
+                if !explicit("max_tokens") {
+                    effective.parameters.max_tokens = parameters.max_tokens;
+                }
+                if !explicit("frequency_penalty") {
+                    effective.parameters.frequency_penalty = parameters.frequency_penalty;
+                }
+                if !explicit("presence_penalty") {
+                    effective.parameters.presence_penalty = parameters.presence_penalty;
+                }
+                if !explicit("reasoning_effort") {
+                    effective.parameters.reasoning_effort = parameters.reasoning_effort.clone();
+                }
             }
         }
         if profile.prefer_local

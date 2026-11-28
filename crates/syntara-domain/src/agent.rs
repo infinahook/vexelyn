@@ -191,6 +191,8 @@ pub struct Agent {
     pub model_profile_id: Option<String>,
     #[serde(default)]
     pub parameters_explicit: bool,
+    #[serde(default)]
+    pub parameter_overrides: Vec<String>,
     pub parameters: ModelParameters,
     pub tools: Vec<String>,
     pub connectors: Vec<String>,
@@ -229,6 +231,7 @@ impl Agent {
             required_capabilities: Vec::new(),
             model_profile_id: None,
             parameters_explicit: false,
+            parameter_overrides: Vec::new(),
             parameters: ModelParameters::default(),
             tools: Vec::new(),
             connectors: Vec::new(),

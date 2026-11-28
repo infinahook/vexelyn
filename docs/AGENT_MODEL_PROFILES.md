@@ -60,6 +60,9 @@ l'exécution et lu par `GET /executions/{id}`.
 
 ## Tests
 
+- `profile_parameters_reach_the_http_provider_payload` : serveur HTTP local réel,
+  capture du corps OpenAI-compatible, vérification de `temperature`, `top_p`,
+  `max_tokens`, `frequency_penalty`, `presence_penalty` et `reasoning_effort`.
 - `model_profile_crud_and_duplicate` ;
 - `deterministic_provider_regeneration_preserves_two_branches` crée un profil
   fixe, l'affecte à un agent sans provider/modèle, exécute le runtime et vérifie
@@ -70,8 +73,9 @@ l'exécution et lu par `GET /executions/{id}`.
 
 - fallback non exécuté ;
 - profils « quality/speed/economy » : pas d'algorithme de classement ;
-- paramètres de génération du profil fusionnés uniquement si l'agent n'a pas de
-  paramètres explicites (`parameters_explicit`) ;
+- fusion champ par champ via `parameter_overrides` ; si l'agent a
+  `parameters_explicit` sans liste d'overrides, tous les champs sont considérés
+  explicites (compatibilité UI actuelle) ;
 - pas de test inter-workspace multi-base ;
 - pas d'E2E navigateur ;
 - suppression non transactionnelle avec réaffectation automatique (refusée).

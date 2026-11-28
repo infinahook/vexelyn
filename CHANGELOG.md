@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased] — Profile → provider payload proof
+
+### Added
+
+- HTTP capture integration test proving profile generation parameters reach the
+  OpenAI-compatible request body.
+- Per-field `parameter_overrides` on agents; runtime merges profile fields
+  individually when not overridden.
+- `reasoning_effort` forwarded to the OpenAI-compatible payload.
+
+### Limitations
+
+- Agent Studio form still sends full parameters, so profile inheritance is
+  bypassed for agents saved through the form unless overrides are supplied by
+  API clients.
+- No agent-override HTTP test and no provider compatibility matrix test.
 ## [Unreleased] — Profile parameters and resolution audit
 
 ### Added

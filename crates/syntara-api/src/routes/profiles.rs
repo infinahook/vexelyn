@@ -182,7 +182,7 @@ async fn create(
         required_capabilities: request.required_capabilities,
         min_context: request.min_context,
         prefer_local: request.prefer_local,
-        parameters: None,
+        parameters: request.parameters,
         created_at: now,
         updated_at: now,
     };
