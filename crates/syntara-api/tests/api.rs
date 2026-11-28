@@ -832,6 +832,33 @@ async fn editing_a_message_forks_a_preserved_branch() {
     )
     .await;
     assert_eq!(active["messages"].as_array().unwrap().len(), 5);
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{new_branch}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, remaining) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/conversations/{conversation_id}/branches"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(remaining["branches"].as_array().unwrap().len(), 1);
+    let (status, _) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/conversations/{conversation_id}/branches/{initial}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
 }
 
 #[tokio::test]
@@ -1006,4 +1033,18 @@ async fn deterministic_provider_regeneration_preserves_two_branches() {
     let response = continued_variant["content"].as_str().unwrap();
     assert!(response.contains("deterministic response 2"));
     assert!(!response.contains("first deterministic response"));
+}
+
+#[tokio::test]
+async fn orphan_attachment_gc_is_idempotent() {
+    let state = test_state().await;
+    let directory = state.config.storage.data_dir.join("attachments");
+    std::fs::create_dir_all(&directory).unwrap();
+    std::fs::write(directory.join("orphan.bin"), b"orphan").unwrap();
+    let (status, first) = request(&state, "POST", "/api/v1/storage/gc", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(first["removed"], 1);
+    let (status, second) = request(&state, "POST", "/api/v1/storage/gc", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(second["removed"], 0);
 }

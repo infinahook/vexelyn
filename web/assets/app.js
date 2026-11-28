@@ -418,6 +418,7 @@ function renderBranchBar() {
     <div class="spacer"></div>
     ${active && !active.archived ? `<button class="btn small" onclick="S.archiveBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Archiver</button>` : ''}
     ${active?.archived ? `<button class="btn small" onclick="S.restoreBranch('${active.id}')" ${state.chat.branchBusy ? 'disabled' : ''}>Restaurer</button>` : ''}
+    <button class="btn danger small" onclick="S.deleteBranch('${active?.id || ''}')" ${branches.length < 2 || state.chat.branchBusy ? 'disabled' : ''}>Supprimer</button>
     <button class="btn small" onclick="S.compareBranches()" ${branches.length < 2 ? 'disabled' : ''}>Comparer</button>
   </div>`;
 }
@@ -450,6 +451,21 @@ async function restoreBranch(branchId) {
   state.chat.branchBusy = true;
   try { await api(`/conversations/${state.chat.conversationId}/branches/${branchId}/restore`, { method: 'POST', body: {} }); await loadBranches(); await renderPage(); toast('Branche restaurée.', 'success'); }
   catch (error) { toast(error.message, 'error'); }
+  finally { state.chat.branchBusy = false; }
+}
+async function deleteBranch(branchId) {
+  if (!state.chat.conversationId || !branchId) return;
+  const branch = state.chat.branches.find((b) => b.id === branchId);
+  const hasChildren = state.chat.branches.some((b) => b.parent_branch_id === branchId);
+  if (hasChildren) { toast('Cette branche a des enfants ; supprimez-les d’abord.', 'error'); return; }
+  if (!(await ask('Supprimer la branche', 'Les messages et pièces jointes propres à cette branche seront supprimés. Les autres branches sont conservées. Continuer ?', 'Supprimer', true))) return;
+  state.chat.branchBusy = true;
+  try {
+    await api(`/conversations/${state.chat.conversationId}/branches/${branchId}`, { method: 'DELETE' });
+    state.chat.branchId = null;
+    await renderPage();
+    toast('Branche supprimée.', 'success');
+  } catch (error) { toast(error.message, 'error'); }
   finally { state.chat.branchBusy = false; }
 }
 async function compareBranches() {

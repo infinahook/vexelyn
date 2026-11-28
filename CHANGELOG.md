@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.39.10] — 2026-11-28
+
+Branch: `feat/v0.39-product-experience` (local; not pushed or released)
+
+### Added
+
+- Transactional branch deletion removing branch-scoped messages and attachment
+  rows, with active-branch fallback.
+- Refusal to delete the last branch, a branch with children, or a branch from
+  another conversation.
+- Studio delete action with explicit consequences and confirmation.
+- Orphan attachment garbage collector (`POST /storage/gc`) and per-file reference
+  count check before physical deletion.
+- API test for deleting a fork, preserving the initial branch, and refusing to
+  delete the last branch.
+- Idempotent orphan GC test.
+
+### Limitations
+
+- No explicit attachment GC test for shared/orphan/missing/hash-error cases.
+- No filesystem failure injection or transaction interruption test.
+- Branch deletion is not cascading: children must be removed first.
+- No browser E2E or restart process test.
+- Multimodal regeneration and DOCX/XLSX/PPTX/OCR remain pending.
 ## [0.39.9.1] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
@@ -17,7 +41,7 @@ Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 
 ### Tests
 
-- 102 tests total: 98 run by default, 4 ignored live tests.
+- 103 tests total: 99 run by default, 4 ignored live tests.
 ## [0.39.9] — 2026-11-28
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)

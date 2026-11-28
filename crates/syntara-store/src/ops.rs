@@ -646,6 +646,94 @@ impl Database {
         Ok(())
     }
 
+    pub async fn delete_branch_data(
+        &self,
+        conversation_id: &str,
+        branch_id: &str,
+        fallback_branch: Option<&str>,
+    ) -> Result<Vec<crate::AttachmentRecord>> {
+        let mut tx = self.pool.begin().await.map_err(db_err)?;
+        let rows: Vec<(
+            String,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+            i64,
+            String,
+            String,
+            Option<String>,
+            String,
+            String,
+        )> = sqlx::query_as(
+            "SELECT a.id, a.workspace_id, a.conversation_id, a.message_id, a.original_name,
+             a.media_type, a.size, a.sha256, a.storage_name, a.extracted_text,
+             a.extraction_status, a.created_at
+             FROM attachments a JOIN messages m ON m.id = a.message_id
+             WHERE m.branch_id = ? AND m.conversation_id = ?",
+        )
+        .bind(branch_id)
+        .bind(conversation_id)
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        sqlx::query("DELETE FROM attachments WHERE message_id IN (SELECT id FROM messages WHERE branch_id = ? AND conversation_id = ?)")
+            .bind(branch_id).bind(conversation_id).execute(&mut *tx).await.map_err(db_err)?;
+        sqlx::query("DELETE FROM messages WHERE branch_id = ? AND conversation_id = ?")
+            .bind(branch_id)
+            .bind(conversation_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        sqlx::query("DELETE FROM branches WHERE id = ? AND conversation_id = ?")
+            .bind(branch_id)
+            .bind(conversation_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        if let Some(fallback) = fallback_branch {
+            sqlx::query("UPDATE conversations SET active_branch_id = ? WHERE id = ? AND active_branch_id = ?")
+                .bind(fallback).bind(conversation_id).bind(branch_id).execute(&mut *tx).await.map_err(db_err)?;
+        }
+        tx.commit().await.map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .map(|r| crate::AttachmentRecord {
+                id: r.0,
+                workspace_id: r.1,
+                conversation_id: r.2,
+                message_id: r.3,
+                original_name: r.4,
+                media_type: r.5,
+                size: r.6,
+                sha256: r.7,
+                storage_name: r.8,
+                extracted_text: r.9,
+                extraction_status: r.10,
+                created_at: parse_time(&r.11).unwrap_or_else(|_| chrono::Utc::now()),
+            })
+            .collect())
+    }
+
+    pub async fn list_attachment_storage_names(&self) -> Result<Vec<String>> {
+        let rows: Vec<(String,)> = sqlx::query_as("SELECT storage_name FROM attachments")
+            .fetch_all(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(rows.into_iter().map(|row| row.0).collect())
+    }
+
+    pub async fn attachment_storage_ref_count(&self, storage_name: &str) -> Result<i64> {
+        let count: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM attachments WHERE storage_name = ?")
+                .bind(storage_name)
+                .fetch_one(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(count)
+    }
+
     pub async fn delete_branch(&self, id: &str) -> Result<()> {
         sqlx::query("DELETE FROM branches WHERE id = ?")
             .bind(id)

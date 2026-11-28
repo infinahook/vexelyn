@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.39.7 installed (prior explicit request). v0.39.9.1 local branch verifies branch-aware continuation and a real pre-0006 migration. Multimodal regeneration, deletion cleanup and browser E2E remain pending.
+Status: v0.39.7 installed (prior explicit request). v0.39.10 local branch adds transactional branch deletion with active fallback and orphan attachment GC. Shared/error filesystem cases and browser E2E remain pending.
 
 Changes in this branch:
 

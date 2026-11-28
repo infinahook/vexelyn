@@ -46,6 +46,7 @@ pub fn router() -> Router<Arc<AppState>> {
             axum::routing::put(edit_message).delete(delete_message),
         )
         .route("/executions/{id}/cancel", post(cancel_execution))
+        .route("/storage/gc", post(gc_attachments))
         .route(
             "/conversations/{id}/attachments",
             get(conversation_attachments),
@@ -1503,25 +1504,93 @@ async fn delete_branch(
             "branch belongs to another conversation",
         ));
     }
-    if branch.parent_branch_id.is_none() {
-        return Err(ApiError::bad_request(
-            "the initial branch cannot be deleted",
-        ));
+    let branches = state.db.list_branches(&id).await?;
+    if branches.len() <= 1 {
+        return Err(ApiError::bad_request("cannot delete the last branch"));
     }
-    if conversation.active_branch_id.as_deref() == Some(branch_id.as_str()) {
-        return Err(ApiError::bad_request("cannot delete the active branch"));
-    }
-    if state
-        .db
-        .list_branches(&id)
-        .await?
+    if branches
         .iter()
         .any(|candidate| candidate.parent_branch_id.as_deref() == Some(branch_id.as_str()))
     {
-        return Err(ApiError::conflict("branch has child branches"));
+        return Err(ApiError::conflict(
+            "branch has child branches; delete or archive children first",
+        ));
     }
-    state.db.delete_branch(&branch_id).await?;
+    let fallback = if conversation.active_branch_id.as_deref() == Some(branch_id.as_str()) {
+        branch.parent_branch_id.clone().or_else(|| {
+            branches
+                .iter()
+                .find(|candidate| candidate.id != branch_id && !candidate.archived)
+                .map(|candidate| candidate.id.clone())
+        })
+    } else {
+        None
+    };
+    if conversation.active_branch_id.as_deref() == Some(branch_id.as_str()) && fallback.is_none() {
+        return Err(ApiError::conflict("no valid fallback branch"));
+    }
+    let attachments = state
+        .db
+        .delete_branch_data(&id, &branch_id, fallback.as_deref())
+        .await?;
+    for attachment in &attachments {
+        if state
+            .db
+            .attachment_storage_ref_count(&attachment.storage_name)
+            .await?
+            == 0
+        {
+            let path = state
+                .config
+                .storage
+                .data_dir
+                .join("attachments")
+                .join(&attachment.storage_name);
+            let _ = tokio::fs::remove_file(path).await;
+        }
+    }
+    Ok(Json(serde_json::json!({
+        "deleted": true,
+        "branch_id": branch_id,
+        "fallback_branch_id": fallback,
+        "messages_removed": true,
+        "attachments_checked": attachments.len(),
+    })))
+}
+
+async fn gc_attachments(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let directory = state.config.storage.data_dir.join("attachments");
+    let known: std::collections::HashSet<String> = state
+        .db
+        .list_attachment_storage_names()
+        .await?
+        .into_iter()
+        .collect();
+    let mut removed = 0usize;
+    let mut missing = 0usize;
+    let mut entries = match tokio::fs::read_dir(&directory).await {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(Json(serde_json::json!({ "removed": 0, "missing": 0 })));
+        }
+        Err(error) => return Err(error.into()),
+    };
+    while let Some(entry) = entries.next_entry().await? {
+        let name = entry.file_name().to_string_lossy().to_string();
+        if !known.contains(&name) {
+            let path = entry.path();
+            if path.is_file() {
+                tokio::fs::remove_file(path).await?;
+                removed += 1;
+            }
+        }
+    }
+    for name in known {
+        if !directory.join(&name).exists() {
+            missing += 1;
+        }
+    }
     Ok(Json(
-        serde_json::json!({ "deleted": true, "branch_id": branch_id }),
+        serde_json::json!({ "removed": removed, "missing": missing }),
     ))
 }
