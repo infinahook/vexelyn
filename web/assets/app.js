@@ -38,7 +38,7 @@ const state = {
   chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', activity: [], sending: false, loading: false },
   lastEvents: [],
   filePath: null,
-  term: { ws: null, lines: [], current: '', saved: null, connected: false },
+  term: { ws: null, term: null, fit: null, ro: null, decoder: null, tab: 'pty', connected: false, fontSize: 13, executions: [], selected: null, loading: false, live: [] },
   browser: { sessions: [], current: null, observation: null },
   computer: { sessions: [], current: null },
   mcp: { servers: [] },
@@ -238,10 +238,13 @@ async function nav(route) {
 async function renderPage() {
   const content = $('#content');
   if (!content) return;
-  if (state.term.ws && state.route !== 'terminal') {
-    try { state.term.ws.close(); } catch {}
-    state.term.ws = null;
-    state.term.connected = false;
+  if (state.route !== 'terminal' && (state.term.ws || state.term.term)) {
+    if (typeof S.termDispose === 'function') S.termDispose();
+    else {
+      try { state.term.ws?.close(); } catch {}
+      state.term.ws = null;
+      state.term.connected = false;
+    }
   }
   setLoading(content);
   try {
@@ -730,6 +733,9 @@ function connectChatEvents() {
       if (state.route === 'assistant') {
         renderChatActivity();
         renderChatWitness();
+      }
+      if (typeof window.__vexTerminalEvent === 'function') {
+        window.__vexTerminalEvent(type, payload, data);
       }
     } catch {}
   };

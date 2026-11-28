@@ -3507,6 +3507,7 @@ dependencies = [
  "chrono-tz",
  "futures",
  "hex",
+ "libc",
  "mime_guess",
  "pdf-extract",
  "portable-pty",

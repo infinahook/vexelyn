@@ -521,6 +521,9 @@ impl AgentRuntime {
                         kind::TOOL_STARTED,
                         serde_json::json!({
                             "execution_id": state.id,
+                            "agent_id": agent.id,
+                            "mission_id": state.mission_id,
+                            "task_id": state.task_id,
                             "tool": call.name,
                             "arguments": call.arguments,
                         }),
@@ -548,6 +551,9 @@ impl AgentRuntime {
                                 kind::TOOL_COMPLETED,
                                 serde_json::json!({
                                     "execution_id": state.id,
+                                    "agent_id": agent.id,
+                                    "mission_id": state.mission_id,
+                                    "task_id": state.task_id,
                                     "tool": call.name,
                                     "outcome": outcome,
                                 }),

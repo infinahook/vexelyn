@@ -99,6 +99,8 @@ unverified result as verified.
 | **Security** | PolicyEngine, risk levels, one-use fingerprint-bound approvals, encrypted Vault, hash-chained audit |
 | **Capabilities** | Resolution, permission enforcement, functional verification, fingerprints, expiry and revocation |
 | **Tools** | Confined filesystem, shell/PTY, Git, HTTP, browser, MCP, plugins and connectors |
+| **Terminal** | xterm.js PTY, ANSI/Unicode, dynamic resize, reconnect, process-tree cleanup |
+| **Agent console** | Live SSE tool activity plus persisted executions, outputs, exit codes and errors |
 | **Research** | Web search, page extraction, Deep Research, citations, persisted sources and evidence |
 | **Documents** | PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV, Markdown; page-aware RAG |
 | **Data** | Deterministic calculations, CSV statistics, charts and an isolated Python sandbox |
