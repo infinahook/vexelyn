@@ -24,6 +24,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/usage", get(usage))
         .route("/resources", get(resources))
         .route("/metrics", get(metrics))
+        .route("/media/capabilities", get(media_capabilities))
         .route("/notifications", get(notifications))
         .route("/notifications/{id}/read", post(read_notification))
         .route("/openapi.json", get(openapi))
@@ -179,6 +180,35 @@ async fn stream(
         }
     };
     Sse::new(stream).keep_alive(axum::response::sse::KeepAlive::default())
+}
+
+async fn media_capabilities(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    let models = state.registry.models().await;
+    let vision = models
+        .iter()
+        .filter(|model| model.enabled && model.capabilities.vision)
+        .map(|model| {
+            serde_json::json!({
+                "provider_id": model.provider_id,
+                "model": model.id,
+            })
+        })
+        .collect::<Vec<_>>();
+    Json(serde_json::json!({
+        "vision": {"available": !vision.is_empty(), "models": vision},
+        "audio_transcription": {
+            "available": false,
+            "reason": "no configured provider advertises an audio transcription adapter"
+        },
+        "image_generation": {
+            "available": false,
+            "reason": "no configured provider advertises an image generation adapter"
+        },
+        "tts": {
+            "available": false,
+            "reason": "no configured provider advertises speech synthesis"
+        }
+    }))
 }
 
 async fn usage(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {

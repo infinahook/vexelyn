@@ -4036,3 +4036,13 @@ async fn deep_research_end_to_end_persists_report_and_plan() {
     assert_eq!(task["queries"][0], "vexelyn research");
     assert_eq!(task["sources"][0]["url"], format!("http://{address}/page"));
 }
+
+#[tokio::test]
+async fn media_capabilities_report_explicit_unsupported_states() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let (status, body) = request(&state, "GET", "/api/v1/media/capabilities", None, true).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["audio_transcription"]["available"], false);
+    assert_eq!(body["image_generation"]["available"], false);
+    assert!(body["audio_transcription"]["reason"].as_str().is_some());
+}
