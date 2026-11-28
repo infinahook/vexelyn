@@ -63,6 +63,10 @@ network, read-only `/usr`/`/lib`, a private `/tmp`, and only the script director
 bound writable. `prlimit` caps CPU and address space; the host process also has
 a hard timeout. The tool is `execute` risk and is not a general host shell.
 
+The research panel can resume a persisted execution or cancel it through
+`POST /research/{id}/resume` and `/cancel`, using the existing AgentRuntime
+resume/cancel controls.
+
 ## Deterministic calculation
 
 `math.calculate` evaluates arithmetic, powers and basic functions without a

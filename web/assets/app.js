@@ -303,7 +303,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.S = {
-  nav, renderPage, toggleTheme, closeModal, _resolveAsk, setChatMode, openResearch,
+  nav, renderPage, toggleTheme, closeModal, _resolveAsk, setChatMode, openResearch, researchResume, researchCancel,
   state, api, toast, openModal, ask, fmtDate, relTime, esc, badge, riskBadge,
 };
 
@@ -511,6 +511,16 @@ function formatMessage(text) {
 }
 
 
+
+async function researchResume(id) {
+  try { await api(`/research/${encodeURIComponent(id)}/resume`, { method: 'POST' }); toast('Recherche reprise.'); await openResearch(id); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function researchCancel(id) {
+  try { await api(`/research/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: { reason: 'cancelled from Studio' } }); toast('Recherche arrêtée.'); closeModal(); }
+  catch (error) { toast(error.message, 'error'); }
+}
+
 async function openResearch(id) {
   try {
     const report = await api(`/research/${encodeURIComponent(id)}`);
@@ -519,7 +529,7 @@ async function openResearch(id) {
     openModal({
       title: 'Recherche approfondie',
       wide: true,
-      body: `<div class="small muted">Statut : ${esc(report.status || 'inconnu')} · étape ${esc(String(report.step ?? '—'))}</div>
+      body: `<div class="row wrap"><span class="small muted">Statut : ${esc(report.status || 'inconnu')} · étape ${esc(String(report.step ?? '—'))}</span><div class="spacer"></div><button class="btn small" onclick="S.researchResume('${esc(id)}')">Reprendre</button><button class="btn danger small" onclick="S.researchCancel('${esc(id)}')">Arrêter</button></div>
         <h3 style="margin-top:16px">Étapes</h3><div class="list">${steps || '<div class="muted">Aucune étape enregistrée.</div>'}</div>
         <h3 style="margin-top:16px">Sources</h3><div class="list">${sources || '<div class="muted">Aucune source.</div>'}</div>
         <h3 style="margin-top:16px">Rapport</h3><div class="bubble" style="max-height:45vh;overflow:auto">${formatMessage(report.report || 'Rapport non disponible.')}</div>`,

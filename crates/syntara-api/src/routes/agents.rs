@@ -43,6 +43,8 @@ pub fn router() -> Router<Arc<AppState>> {
         )
         .route("/conversations/{id}/messages", get(conversation_messages))
         .route("/research/{id}", get(research_task))
+        .route("/research/{id}/resume", post(research_resume))
+        .route("/research/{id}/cancel", post(research_cancel))
         .route("/conversations/{id}/regenerate", post(regenerate_response))
         .route(
             "/messages/{id}",
@@ -1070,6 +1072,68 @@ async fn research_task(
         "model": data.get("model_snapshot"),
         "error": data.get("error"),
     })))
+}
+
+async fn research_resume(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let outcome = state
+        .agents
+        .resume(&syntara_domain::ids::ExecutionId::from(id))
+        .await?;
+    let task = match outcome {
+        syntara_runtime::agent::AgentRunOutcome::Completed {
+            execution_id,
+            content,
+            steps,
+            sources,
+            ..
+        } => serde_json::json!({
+            "status": "completed",
+            "execution_id": execution_id,
+            "content": content,
+            "steps": steps,
+            "sources": sources,
+        }),
+        syntara_runtime::agent::AgentRunOutcome::WaitingApproval {
+            execution_id,
+            approval,
+            partial,
+        } => serde_json::json!({
+            "status": "waiting_approval",
+            "execution_id": execution_id,
+            "content": partial,
+            "approval": approval,
+        }),
+        syntara_runtime::agent::AgentRunOutcome::Failed {
+            execution_id,
+            error,
+        } => serde_json::json!({
+            "status": "failed",
+            "execution_id": execution_id,
+            "error": error,
+        }),
+    };
+    Ok(Json(task))
+}
+
+async fn research_cancel(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<serde_json::Value>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state
+        .agents
+        .cancel(
+            &syntara_domain::ids::ExecutionId::from(id.clone()),
+            request
+                .get("reason")
+                .and_then(|value| value.as_str())
+                .unwrap_or("cancelled by user"),
+        )
+        .await?;
+    Ok(Json(serde_json::json!({"cancelled": true, "id": id})))
 }
 
 async fn conversation_messages(
