@@ -15,6 +15,7 @@ use syntara_domain::policy::{ActionRequest, Approval, RiskLevel};
 use syntara_domain::provider::{
     ChatMessage, CompletionRequest, CompletionStreamEvent, ToolCall, ToolDefinition, Usage,
 };
+use syntara_domain::tool::ToolOutcome;
 use syntara_domain::untrusted::wrap_for_prompt;
 use syntara_store::Database;
 use syntara_trust::ApprovalService;
@@ -48,6 +49,8 @@ pub struct ExecutionState {
     pub error: Option<String>,
     #[serde(default)]
     pub model_snapshot: Option<serde_json::Value>,
+    #[serde(default)]
+    pub sources: Vec<serde_json::Value>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -60,6 +63,7 @@ pub enum AgentRunOutcome {
         content: String,
         usage: Usage,
         steps: u32,
+        sources: Vec<serde_json::Value>,
     },
     WaitingApproval {
         execution_id: ExecutionId,
@@ -205,6 +209,7 @@ impl AgentRuntime {
             final_content: None,
             model_snapshot: None,
             error: None,
+            sources: Vec::new(),
             created_at: Utc::now(),
             updated_at: Utc::now(),
         };
@@ -504,6 +509,7 @@ impl AgentRuntime {
                     content: response.content,
                     usage: state.usage,
                     steps: state.step,
+                    sources: state.sources,
                 });
             }
             for call in &response.tool_calls {
@@ -531,6 +537,7 @@ impl AgentRuntime {
                     .await
                 {
                     Ok(ToolExecution::Completed(outcome)) => {
+                        collect_sources(&outcome, &mut state.sources);
                         state.messages.push(ChatMessage::tool(
                             tool_result_content(&outcome),
                             call.id.clone(),
@@ -1014,6 +1021,39 @@ impl AgentRuntime {
     }
 }
 
+fn collect_sources(outcome: &ToolOutcome, sources: &mut Vec<serde_json::Value>) {
+    let ToolOutcome::Success { output, .. } = outcome else {
+        return;
+    };
+    if let Some(results) = output.get("results").and_then(|value| value.as_array()) {
+        for row in results {
+            if let Some(url) = row.get("url").and_then(|value| value.as_str()) {
+                sources.push(serde_json::json!({
+                    "url": url,
+                    "title": row.get("title").and_then(|value| value.as_str()).unwrap_or(url),
+                    "snippet": row.get("snippet").and_then(|value| value.as_str()),
+                    "provider": output.get("source").and_then(|value| value.as_str()),
+                }));
+            }
+        }
+    }
+    if let Some(url) = output.get("url").and_then(|value| value.as_str()) {
+        sources.push(serde_json::json!({
+            "url": url,
+            "title": output.get("title").and_then(|value| value.as_str()).unwrap_or(url),
+            "snippet": output.get("text").and_then(|value| value.as_str()).map(|text| text.chars().take(240).collect::<String>()),
+            "provider": "web.open",
+        }));
+    }
+    let mut seen = std::collections::HashSet::new();
+    sources.retain(
+        |source| match source.get("url").and_then(|value| value.as_str()) {
+            Some(url) => seen.insert(url.to_owned()),
+            None => false,
+        },
+    );
+}
+
 fn tool_result_content(outcome: &syntara_domain::tool::ToolOutcome) -> String {
     match outcome {
         syntara_domain::tool::ToolOutcome::Success {
@@ -1103,6 +1143,7 @@ mod tests {
             final_content: None,
             error: None,
             model_snapshot: None,
+            sources: Vec::new(),
             created_at: Utc::now(),
             updated_at: Utc::now(),
         };
@@ -1139,5 +1180,25 @@ mod tests {
         assert!(!is_retryable_provider_error(&SyntaraError::Validation(
             "bad request".to_owned()
         )));
+    }
+
+    #[test]
+    fn collects_and_deduplicates_tool_sources() {
+        let outcome = ToolOutcome::Success {
+            output: serde_json::json!({
+                "source": "searxng",
+                "results": [
+                    {"title": "One", "url": "https://example.com/a", "snippet": "A"},
+                    {"title": "One again", "url": "https://example.com/a", "snippet": "A"},
+                    {"title": "Two", "url": "https://example.com/b", "snippet": "B"}
+                ]
+            }),
+            duration_ms: 1,
+            truncated: false,
+        };
+        let mut sources = Vec::new();
+        collect_sources(&outcome, &mut sources);
+        assert_eq!(sources.len(), 2);
+        assert_eq!(sources[0]["url"], "https://example.com/a");
     }
 }

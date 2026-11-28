@@ -472,6 +472,8 @@ fn default_tools() -> Vec<String> {
         "fs.read".to_owned(),
         "http.fetch".to_owned(),
         "web.search".to_owned(),
+        "web.open".to_owned(),
+        "web.find".to_owned(),
         "memory.search".to_owned(),
         "memory.store".to_owned(),
         "agent.message".to_owned(),
@@ -785,12 +787,19 @@ async fn run(
         .await?;
     conversation.message_count += 1;
     conversation.updated_at = Utc::now();
-    let (status, content, execution_id, approval) = match &outcome {
+    let (status, content, execution_id, approval, sources) = match &outcome {
         syntara_runtime::agent::AgentRunOutcome::Completed {
             execution_id,
             content,
+            sources,
             ..
-        } => ("completed", content.clone(), execution_id.to_string(), None),
+        } => (
+            "completed",
+            content.clone(),
+            execution_id.to_string(),
+            None,
+            sources.clone(),
+        ),
         syntara_runtime::agent::AgentRunOutcome::WaitingApproval {
             execution_id,
             approval,
@@ -806,6 +815,7 @@ async fn run(
                 "risk": approval.risk,
                 "expires_at": approval.expires_at,
             })),
+            Vec::new(),
         ),
         syntara_runtime::agent::AgentRunOutcome::Failed {
             execution_id,
@@ -832,6 +842,7 @@ async fn run(
                 "approval": approval,
                 "provider_id": selected_provider,
                 "model": selected_model,
+                "sources": sources,
             }),
             branch_id: conversation.active_branch_id.clone(),
             parent_message_id: None,

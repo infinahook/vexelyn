@@ -140,6 +140,7 @@ pub async fn build_state_with_workspace(
             config.security.allowed_file_roots.clone()
         },
         allow_private_http: config.security.allow_private_http,
+        searxng_url: std::env::var("VEXELYN_SEARXNG_URL").ok(),
         ..Default::default()
     };
     let browser = Arc::new(BrowserManager::new(BrowserConfig::from_app(&config)));
