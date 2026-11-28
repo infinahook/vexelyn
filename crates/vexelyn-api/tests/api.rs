@@ -26,6 +26,24 @@ fn chromium_binary() -> String {
     "chromium".to_owned()
 }
 
+async fn wait_for_cdp(port: u16) -> bool {
+    let client = reqwest::Client::new();
+    for _ in 0..100 {
+        if let Ok(response) = client
+            .get(format!("http://127.0.0.1:{port}/json/version"))
+            .timeout(std::time::Duration::from_millis(500))
+            .send()
+            .await
+        {
+            if response.status().is_success() {
+                return true;
+            }
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    false
+}
+
 async fn test_state() -> Arc<AppState> {
     let dir = tempfile::tempdir().unwrap();
     let mut config = AppConfig::default();
@@ -3640,7 +3658,10 @@ async fn studio_capabilities_verify_click_via_chromium_cdp() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let client = reqwest::Client::new();
     let extension = serde_json::json!({
         "manifest_version": "1", "id": "com.example.ui-verify", "name": "UI Verify",
@@ -3731,7 +3752,10 @@ async fn terminal_clear_resets_display_via_chromium_cdp() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/terminal_cdp.mjs");
     let output = tokio::process::Command::new("node")
@@ -3802,7 +3826,10 @@ async fn studio_chat_modes_render_via_chromium_cdp() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/chat_modes_cdp.mjs");
     let output = tokio::process::Command::new("node")
@@ -4168,7 +4195,10 @@ async fn studio_chat_renders_persisted_sources_via_chromium_cdp() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../web/test/chat_sources_cdp.mjs");
     let output = tokio::process::Command::new("node")
@@ -4427,7 +4457,10 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/mission_cdp.mjs");
     let output = tokio::process::Command::new("node")
@@ -5476,7 +5509,10 @@ async fn studio_approval_button_decides_pending_action() {
         .kill_on_drop(true)
         .spawn()
         .unwrap();
-    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    assert!(
+        wait_for_cdp(debug_port).await,
+        "Chromium DevTools endpoint did not start"
+    );
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/test/approval_cdp.mjs");
     let output = tokio::process::Command::new("node")
