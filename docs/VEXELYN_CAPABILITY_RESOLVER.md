@@ -214,3 +214,10 @@ policy bypass, though MCP tools are still not certified through the resolver.
 for each declared tool and adds `policy_allowed`, `approval_required`,
 `approval_granted` and `policy_reason` to the capability decision. The runtime
 still re-evaluates policy at execution.
+
+
+## MCP approvals v1.17
+
+When PolicyEngine returns `RequireApproval` for `mcp.call`, a durable approval
+request is created and the API returns 409 with its `approval_id`. The MCP call
+is not executed. Consumption/execution after approval is not yet wired.

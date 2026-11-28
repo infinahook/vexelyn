@@ -160,21 +160,14 @@ async fn call(
             return Err(ApiError::forbidden(reason));
         }
         PolicyDecision::RequireApproval { reason, .. } => {
-            AuditService::new(state.db.clone())
-                .record(
-                    &state.workspace.id,
-                    "mcp.approval_required",
-                    "agent",
-                    "mcp.call",
-                    Some(&id),
-                    Some("approval_required"),
-                    serde_json::json!({"tool": request.tool, "reason": reason}),
-                )
+            let approval = state
+                .approvals
+                .request(&state.workspace.id, &action, reason.clone())
                 .await?;
             return Err(ApiError::new(
                 axum::http::StatusCode::CONFLICT,
                 "approval_required",
-                reason,
+                format!("{reason}; approval_id={}", approval.id),
             ));
         }
         PolicyDecision::Allow => {}

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Durable MCP approval request
+
+### Added
+
+- `mcp.call` creates a durable Approval request on require-approval and returns
+  its id, without executing the call.
 ## [Unreleased] — Policy fields in capability decisions
 
 ### Added
