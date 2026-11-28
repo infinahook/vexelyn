@@ -1,194 +1,213 @@
-# VEXELYN
+<p align="center">
+  <img src="assets/branding/app-icon.svg" width="96" alt="VEXELYN">
+</p>
 
-**Local-first autonomous AI workspace — agents, missions, workflows and a trust boundary that does not trust the model.**
+<h1 align="center">VEXELYN</h1>
 
-VEXELYN is a new Rust project: a local server, a CLI, a desktop shell and a
-local Studio. It runs on SQLite, binds to `127.0.0.1` by default, and keeps
-policy, approvals, secrets and audit outside the model.
+<p align="center"><strong>One ecosystem. One intelligence core. Autonomous execution.</strong></p>
 
-![Dashboard](docs/assets/dashboard.png)
+<p align="center">
+Local-first agentic workspace for Linux — agents, missions, workflows, tools and a security boundary that never trusts the model.
+</p>
 
-![Browser](docs/assets/browser.png)
+---
 
-![Computer](docs/assets/computer.png)
+VEXELYN is a Rust platform for running autonomous AI work on your own machine.
+It combines a local server, a Studio SPA, a native desktop shell and a CLI on top
+of SQLite. Models can propose actions; the runtime decides whether those actions
+are declared, verified, permitted, approved and executable.
 
-![Computer container](docs/assets/computer-container.png)
+The project is under active development. The current base is **v0.39.10** and
+its status is tracked factually in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-![MCP](docs/assets/mcp.png)
+![VEXELYN Studio dashboard](docs/assets/dashboard.png)
 
-![Connectors](docs/assets/connectors.png)
+## Why VEXELYN
 
-![Plugins](docs/assets/plugins.png)
+- **Local-first** — binds to `127.0.0.1` by default; data stays in SQLite.
+- **No prompt-level security** — policy, approvals, secrets and audit sit
+  outside the model.
+- **Real execution** — tools, PTY, files, browser, MCP and connectors are wired
+  to real services, not simulated UI.
+- **Provider freedom** — OpenAI-compatible endpoints, Anthropic Messages,
+  Ollama and custom gateways.
+- **Extensible by design** — extensions, plugins, skills and MCP servers share
+  the same permission and audit path.
 
-![Marketplace](docs/assets/marketplace.png)
+## What is in the base
 
-## Status
+| Area | Delivered |
+| --- | --- |
+| **Agents** | Persistent definitions, tools, model parameters, limits, versions, conversations, test runs |
+| **Missions** | Planner-generated DAG, persisted tasks, bounded parallel batches, approval pause/resume, reports |
+| **Workflows** | Versioned DAG, Studio editor, schedules, execution history, approval pause/resume |
+| **Providers** | OpenAI-compatible, Anthropic, Ollama, OpenRouter, DeepSeek, Groq, Together, xAI, Mistral, custom endpoints |
+| **Routing** | Capability filtering, local preference, cost/failure tracking, fallback-compatible requirements |
+| **Trust** | Server-side PolicyEngine, risk levels, one-use approvals bound to canonical action fingerprints, encrypted Vault, hash-chained audit |
+| **Ecosystem** | Extension registry/lifecycle, permissions, approval-backed grants, runtime enforcement, capability verification with fingerprints and TTL |
+| **Tools** | Confined filesystem, shell, Git, HTTP, browser, MCP, plugins and connectors behind typed descriptors |
+| **Terminal** | Real PTY sessions over WebSocket |
+| **Browser / Computer** | Chromium CDP, isolated Xvfb desktop, opt-in host control |
+| **Memory** | Provenance, trust levels, FTS5 search, document ingestion |
+| **Operations** | Scheduler, notifications, backups, restore verification, usage, SSE |
+| **Interfaces** | Studio, CLI, versioned HTTP API, native Linux desktop shell |
 
-**v0.39.10 — branch lifecycle.** The core vertical slice works and is tested:
-persistent agents, missions with a task graph, a workflow DAG engine,
-deterministic policy, one-use approvals, an encrypted Vault, an audit hash
-chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
-Chromium container mode, opt-in host desktop control, remote SSH computer mode, and an explicit MCP client are available. See
-[`PROJECT_STATUS.md`](PROJECT_STATUS.md) and
-[`IMPLEMENTATION_MATRIX.md`](IMPLEMENTATION_MATRIX.md). No missing feature is
-simulated.
+### Capability Engine
 
-## What works now
+The Ecosystem permission path is enforced at execution time, not at agent
+creation:
 
-- **Agents** — persistent definitions, tools, model parameters, limits,
-  activation, versions, test runs, conversations.
-- **Providers** — OpenAI-compatible endpoints (OpenAI, Ollama `/v1`,
-  OpenRouter, DeepSeek, Groq, Together, xAI, Mistral, custom), Anthropic
-  Messages. API keys are Vault references, never stored in the provider row.
-- **Model router** — capability filtering, local preference, cost and failure
-  tracking. Clear error when no provider is configured.
-- **Missions** — planner produces a validated DAG, tasks persist, bounded
-  parallel ready-task batches, resume after approval, factual report synthesis.
-- **Workflows** — versioned DAG, visual Studio (drag nodes, add links, config
-  JSON), node catalogue, execution steps, pause on approval, resume, generated
-  drafts from a prompt (never auto-activated).
-- **Trust** — server-side `PolicyEngine`, risk levels, approvals bound to a
-  SHA-256 fingerprint of the exact action, Vault (XChaCha20-Poly1305 +
-  Argon2id), hash-chained audit, secret redaction.
-- **Memory & knowledge** — provenance and trust levels, FTS5 search, text
-  ingestion and chunking.
-- **Operations** — scheduler (cron/once/interval), local notifications plus
-  external webhook/Telegram/email channels with persistent retry, per-channel
-  retry policy, bulk replay, archive/dead-letter and a delivery console, usage,
-  SSE event stream, API token/cookie auth, rate-safe request limits, CLI.
-- **Backup & restore** — integrity-checked SQLite backups, automatic retention
-  interval, pre-restore safety copy, atomic replacement, service restart and
-  health verification.
-- **MCP** — stdio and HTTP JSON-RPC client, explicit connection, tool discovery,
-  authenticated call API, approval-gated agent tools, and `syntara mcp serve`
-  read-only MCP server over stdio.
-- **Plugins** — local manifest install with checksum, copy into the data dir,
-  declared permissions, **bubblewrap sandbox** (no network unless granted,
-  filesystem read-only unless granted), explicit enable/start and
-  approval-gated `plugin.call`, Ed25519 signatures, trusted publisher keys and
-  a local and remote marketplace catalogue with publisher-key and artifact
-  revocation propagated from signed catalogs; remote catalogs require an Ed25519
-  signature header, archives are checksummed/bounded and plugin signatures are
-  verified.
-- **Connectors** — explicit HTTP/GitHub/GitLab/Slack/Notion-style entries,
-  Vault-backed auth, SSRF-safe requests, OAuth 2.0 + PKCE authorization and
-  callback, token refresh, test and request API/Studio.
-- **Files, terminal, browser & computer** — confined file explorer, real PTY,
-  Chromium CDP, isolated Xvfb desktop, bubblewrap Chromium container mode, and
-  screenshot/click/type/key actions.
-- **Studio** — 24-section navigation, dark/light, French/English labels,
-  responsive.
-
-## Agent mailbox CLI
-
-```bash
-syntara agent message <agent-id> "Please review task 3" --from <sender-agent-id>
-syntara agent inbox <agent-id>
+```text
+AgentRuntime → CapabilityResolver → permissions/policy → ToolExecutor → handler
 ```
 
-## Quick start
+A capability can be declared, registered, functionally probed, fingerprinted,
+authorized and executable — each a separate state. Filesystem, terminal and
+local HTTP probes are implemented. Git/MCP/connector functional probes remain
+incomplete; they are never reported as verified.
 
-Requirements: Linux x86_64, Rust stable, Chromium (desktop window optional).
+See [VEXELYN_CAPABILITY_RESOLVER.md](docs/VEXELYN_CAPABILITY_RESOLVER.md) and
+[ECOSYSTEM_SECURITY_VERIFICATION.md](docs/ECOSYSTEM_SECURITY_VERIFICATION.md).
+
+## Screenshots
+
+| Mission control | Browser |
+| --- | --- |
+| ![Dashboard](docs/assets/dashboard.png) | ![Browser](docs/assets/browser.png) |
+
+| Agents | MCP |
+| --- | --- |
+| ![Agents](docs/assets/agents.png) | ![MCP](docs/assets/mcp.png) |
+
+| Connectors | Marketplace |
+| --- | --- |
+| ![Connectors](docs/assets/connectors.png) | ![Marketplace](docs/assets/marketplace.png) |
+
+## Install
+
+Requirements: Linux x86_64, Rust stable, Chromium (optional desktop window).
 
 ```bash
 git clone https://github.com/arbigenix/syntara.git
 cd syntara
-./scripts/install.sh
-syntara start          # starts the server and opens the Studio
+./scripts/install.sh --enable-service
 syntara doctor
 ```
 
-Then open **Providers**, add Ollama or an OpenAI-compatible endpoint, unlock
-the Vault, store the API key, and test the connection. Create an agent and run
-it from **Assistant**.
+The installer is user-local and does not require root. It installs:
 
-Local URLs:
+- `~/.local/bin/syntara`
+- `~/.local/bin/syntara-server`
+- `~/.local/bin/syntara-desktop`
+- a user systemd unit and desktop entry
+- a system icon
 
-- Studio: <http://127.0.0.1:8787>
-- Health: <http://127.0.0.1:8787/healthz>
-- OpenAPI: <http://127.0.0.1:8787/api/v1/openapi.json>
+Start or restart:
 
-The access token is generated at first start and stored in
+```bash
+systemctl --user restart syntara.service
+syntara open
+```
+
+Studio: <http://127.0.0.1:8787>  
+Health: <http://127.0.0.1:8787/healthz>  
+OpenAPI: <http://127.0.0.1:8787/api/v1/openapi.json>
+
+On first start an API token is generated at
 `~/.local/share/syntara/api-token` with mode `0600`. The Studio receives it as
-a `SameSite=Strict` HttpOnly cookie; CLI and API clients use
-`Authorization: Bearer`.
+an HttpOnly cookie; API clients use a Bearer token.
+
+## First run
+
+1. Open **Providers** and add Ollama or an OpenAI-compatible endpoint.
+2. Unlock the Vault and store the provider key.
+3. Test the provider connection.
+4. Create an agent under **Agents**.
+5. Run it from **Assistant** or create a **Mission**.
 
 ## Architecture
 
+```text
+Studio SPA            CLI `syntara`          HTTP API
+      └───────────────────┬──────────────────────┘
+                 syntara-server (Axum)
+        ┌──────────────┼──────────────┬─────────────┐
+  syntara-runtime  syntara-automation  syntara-trust
+  agents/missions  workflows/scheduler policy/vault/approvals/audit
+        └──────────────┼──────────────┴─────────────┘
+                 syntara-store (SQLite)
+                 syntara-domain (contracts)
 ```
-Studio (local SPA)      CLI `syntara`        external API
-        └──────────────────┬──────────────────────┘
-                    syntara-server (Axum)
-          ┌───────────────┼─────────────────┐
-    syntara-runtime  syntara-automation  syntara-trust
-    agents/missions  workflows/scheduler policy/approvals/vault/audit
-          └───────────────┼─────────────────┘
-                    syntara-store (SQLite)
-                    syntara-domain (types/contracts)
-```
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`docs/research/ARCHITECTURE_DECISIONS.md`](docs/research/ARCHITECTURE_DECISIONS.md).
+Historical crate, binary, schema and environment names remain `syntara*` for
+compatibility with existing databases and deployments. See
+[VEXELYN_BRANDING.md](docs/VEXELYN_BRANDING.md).
 
-## Security model in one paragraph
+## Security model
 
-The server, not the prompt, enforces permissions. Every tool call is typed,
-its risk is taken from the tool descriptor, and the deterministic policy engine
-returns allow / deny / require-approval. An approval stores a fingerprint of
-the canonical action; the executor recomputes it immediately before execution
-and rejects any drift. Secrets are encrypted at rest and never returned to a
-model. External content is wrapped as data. Audit events form a SHA-256 chain.
-Host computer control is disabled by default. See [`SECURITY.md`](SECURITY.md).
+The server enforces permissions; the prompt does not.
 
-## Tests
+- Tools are typed and carry risk from their descriptor.
+- PolicyEngine returns allow / deny / require approval.
+- Approvals are one-use and bound to a SHA-256 fingerprint of the canonical
+  action; drift is rejected immediately before execution.
+- Extension permissions are re-read on every protected execution.
+- A revoked permission, disabled extension, stale fingerprint or expired
+  capability verification blocks execution.
+- Storage or resolution failures are fail-closed.
+- Vault: XChaCha20-Poly1305 + Argon2id; secrets are never returned to models.
+- Audit is a SHA-256 hash chain.
+- SSRF checks and path confinement apply to network and filesystem tools.
+- Host computer control is opt-in and disabled by default.
+
+Read [SECURITY.md](SECURITY.md).
+
+## Development
 
 ```bash
-cargo fmt --check
+cargo fmt --all --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
 cargo build --workspace --release
 ```
 
-The repository includes domain, storage, trust, provider, workflow, scheduler
-and API integration tests, including approval fingerprint drift, audit
-tampering, path traversal, SSRF address classification and auth.
-
-## Packages
-
-The latest release provides a Debian package and a portable Linux archive:
-
-- `syntara_0.39.10_amd64.deb`
-- `syntara-0.39.10-linux-x86_64.tar.gz`
-- `syntara-0.39.10-1.x86_64.rpm`
-- `syntara-0.39.10-x86_64.AppImage`
-- `SHA256SUMS`
-
-<https://github.com/arbigenix/syntara/releases/latest>
-
-The recommended installation remains `./scripts/install.sh` (user-local, no
-root, builds from source).
+```bash
+cargo run -p syntara-server -- --no-open
+cargo run -p syntara-cli -- doctor
+```
 
 ## Documentation
 
-- [VEXELYN branding and compatibility](docs/VEXELYN_BRANDING.md)
-
-- [Installation](docs/INSTALL.md)
-- [API](docs/API.md)
-- [Plugins](docs/PLUGINS.md)
-- [MCP server](docs/MCP_SERVER.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Security](docs/SECURITY.md)
 - [Project status](PROJECT_STATUS.md)
 - [Implementation matrix](IMPLEMENTATION_MATRIX.md)
-- [Acceptance matrix](ACCEPTANCE_MATRIX.md)
-- [Technical debt](TECHNICAL_DEBT.md)
-- [Delivery report](DELIVERY_REPORT.md)
-- [Research audits](docs/research/)
-- [Implementation map](docs/IMPLEMENTATION_MAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Installation](docs/INSTALL.md)
+- [API](docs/API.md)
+- [Security](SECURITY.md)
+- [Capability Engine](docs/VEXELYN_CAPABILITY_RESOLVER.md)
+- [Ecosystem security verification](docs/ECOSYSTEM_SECURITY_VERIFICATION.md)
+- [Providers and models](docs/PROVIDERS.md)
+- [Plugins](docs/PLUGINS.md)
+- [MCP](docs/MCP.md)
+- [Connectors](docs/CONNECTORS.md)
+- [Branding](docs/VEXELYN_BRANDING.md)
+- [Research decisions](docs/research/)
+
+## Status and limits
+
+VEXELYN is not finished. The current base deliberately does **not** claim:
+
+- full functional verification for Git, MCP or connectors;
+- complete Studio parity for every backend capability;
+- desktop packaging validated on every Linux distribution;
+- external provider integrations without a configured provider.
+
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) and
+[TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) for the factual list.
 
 ## Licence
 
-Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-VEXELYN is an independent project. It is not affiliated with OpenMausBot, NOD,
+VEXELYN is an independent project and is not affiliated with OpenMausBot, NOD,
 n8n, OpenAI, Anthropic, Ollama or any other provider.

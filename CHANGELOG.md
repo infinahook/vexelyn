@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — GitHub base page
+
+### Changed
+
+- Rewrote the repository landing page for VEXELYN: product positioning,
+  capability table, Capability Engine path, security model, installation,
+  architecture and factual limits.
 ## [Unreleased] — Functional probes and capability Studio
 
 ### Added
