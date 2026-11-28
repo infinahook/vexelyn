@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] — Real Git tools
+
+### Added
+
+- Native git.status/diff/log/branch list/branch create/add/commit/checkout/
+  restore tools with bounded output, timeout and path validation.
+- `tool.git.read` capability probe and `git.read`/`git.write` permissions.
+
+### Limits
+
+- Git write tools are not functionally probed; MCP/connector verifiers remain
+  absent; PolicyEngine/approval state is not yet in the resolver response.
 ## [Unreleased] — Deterministic revocation test
 
 ### Added

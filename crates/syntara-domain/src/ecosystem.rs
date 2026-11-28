@@ -98,6 +98,8 @@ pub const KNOWN_PERMISSIONS: &[&str] = &[
     "workspace.access",
     "terminal.exec",
     "network.access",
+    "git.read",
+    "git.write",
     "network.search",
     "browser.access",
     "provider.use",

@@ -116,11 +116,266 @@ fn dirs_home() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// Build the native tool registry available to agents.
+pub struct GitTool {
+    roots: Arc<Vec<PathBuf>>,
+    operation: &'static str,
+}
+
+impl GitTool {
+    fn id_for(operation: &str) -> ToolId {
+        ToolId::from(format!("tool-git-{operation}"))
+    }
+}
+
+#[async_trait]
+impl Tool for GitTool {
+    fn id(&self) -> &ToolId {
+        Box::leak(Box::new(Self::id_for(self.operation)))
+    }
+    fn name(&self) -> &str {
+        match self.operation {
+            "status" => "git.status",
+            "diff" => "git.diff",
+            "log" => "git.log",
+            "branch_list" => "git.branch.list",
+            "branch_create" => "git.branch.create",
+            "add" => "git.add",
+            "commit" => "git.commit",
+            "checkout" => "git.checkout",
+            "restore" => "git.restore",
+            _ => "git.unsupported",
+        }
+    }
+    fn description(&self) -> &str {
+        "Run a bounded Git operation inside an allowed root."
+    }
+    fn parameters(&self) -> serde_json::Value {
+        match self.operation {
+            "status" => schema(serde_json::json!({}), vec![]),
+            "diff" => schema(
+                serde_json::json!({"staged": {"type": "boolean", "default": false}}),
+                vec![],
+            ),
+            "log" => schema(
+                serde_json::json!({"limit": {"type": "integer", "minimum": 1, "maximum": 100}}),
+                vec![],
+            ),
+            "branch_list" => schema(serde_json::json!({}), vec![]),
+            "branch_create" => schema(
+                serde_json::json!({"name": {"type": "string"}}),
+                vec!["name"],
+            ),
+            "add" => schema(
+                serde_json::json!({"paths": {"type": "array", "items": {"type": "string"}}}),
+                vec!["paths"],
+            ),
+            "commit" => schema(
+                serde_json::json!({"message": {"type": "string"}}),
+                vec!["message"],
+            ),
+            "checkout" => schema(
+                serde_json::json!({"name": {"type": "string"}}),
+                vec!["name"],
+            ),
+            "restore" => schema(
+                serde_json::json!({"paths": {"type": "array", "items": {"type": "string"}}}),
+                vec!["paths"],
+            ),
+            _ => schema(serde_json::json!({}), vec![]),
+        }
+    }
+    fn risk(&self) -> RiskLevel {
+        match self.operation {
+            "status" | "diff" | "log" | "branch_list" => RiskLevel::Read,
+            "commit" | "checkout" | "restore" => RiskLevel::Write,
+            _ => RiskLevel::Write,
+        }
+    }
+    fn idempotent(&self) -> bool {
+        matches!(self.operation, "status" | "diff" | "log" | "branch_list")
+    }
+    async fn invoke(&self, arguments: serde_json::Value) -> Result<ToolOutcome> {
+        let started = Instant::now();
+        let root = match self.roots.first().and_then(|root| root.canonicalize().ok()) {
+            Some(root) => root,
+            None => return Ok(tool_failure("no allowed root is available", false, started)),
+        };
+        let cwd = match arguments.get("cwd").and_then(|value| value.as_str()) {
+            Some(path) => match safe_path(&self.roots, path) {
+                Ok(path) => path,
+                Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+            },
+            None => root.clone(),
+        };
+        let mut command = tokio::process::Command::new("git");
+        command.arg("-C").arg(&cwd).kill_on_drop(true);
+        let safe_ref = |name: &str| -> Result<String> {
+            if name.is_empty()
+                || name.starts_with('-')
+                || name.contains('\0')
+                || name.contains("..")
+            {
+                return Err(SyntaraError::Validation("invalid git reference".to_owned()));
+            }
+            Ok(name.to_owned())
+        };
+        match self.operation {
+            "status" => {
+                command.args(["status", "--short", "--branch"]);
+            }
+            "diff" => {
+                command.arg("diff");
+                if arguments
+                    .get("staged")
+                    .and_then(|value| value.as_bool())
+                    .unwrap_or(false)
+                {
+                    command.arg("--staged");
+                }
+            }
+            "log" => {
+                let limit = arguments
+                    .get("limit")
+                    .and_then(|value| value.as_u64())
+                    .unwrap_or(20)
+                    .clamp(1, 100);
+                command.args(["log", &format!("-{limit}"), "--oneline", "--decorate"]);
+            }
+            "branch_list" => {
+                command.args(["branch", "--list"]);
+            }
+            "branch_create" => {
+                let name = match arguments
+                    .get("name")
+                    .and_then(|value| value.as_str())
+                    .map(&safe_ref)
+                {
+                    Some(Ok(name)) => name,
+                    Some(Err(error)) => {
+                        return Ok(tool_failure(error.to_string(), false, started));
+                    }
+                    None => return Ok(tool_failure("name is required", false, started)),
+                };
+                command.args(["branch", &name]);
+            }
+            "add" => {
+                let paths = match git_paths(&arguments, &self.roots) {
+                    Ok(paths) => paths,
+                    Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+                };
+                command.arg("add").arg("--");
+                for path in paths {
+                    command.arg(path);
+                }
+            }
+            "commit" => {
+                let message = match arguments.get("message").and_then(|value| value.as_str()) {
+                    Some(message) if !message.is_empty() && !message.contains('\0') => message,
+                    _ => return Ok(tool_failure("commit message is required", false, started)),
+                };
+                command.args(["commit", "-m", message]);
+            }
+            "checkout" => {
+                let name = match arguments
+                    .get("name")
+                    .and_then(|value| value.as_str())
+                    .map(safe_ref)
+                {
+                    Some(Ok(name)) => name,
+                    Some(Err(error)) => {
+                        return Ok(tool_failure(error.to_string(), false, started));
+                    }
+                    None => return Ok(tool_failure("name is required", false, started)),
+                };
+                command.args(["checkout", &name]);
+            }
+            "restore" => {
+                let paths = match git_paths(&arguments, &self.roots) {
+                    Ok(paths) => paths,
+                    Err(error) => return Ok(tool_failure(error.to_string(), false, started)),
+                };
+                command.arg("restore").arg("--");
+                for path in paths {
+                    command.arg(path);
+                }
+            }
+            _ => return Ok(tool_failure("unsupported git operation", false, started)),
+        }
+        command.env("HOME", &cwd);
+        command
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped());
+        let output = match tokio::time::timeout(Duration::from_secs(15), command.output()).await {
+            Ok(Ok(output)) => output,
+            Ok(Err(error)) => {
+                return Ok(tool_failure(
+                    format!("cannot run git: {error}"),
+                    false,
+                    started,
+                ));
+            }
+            Err(_) => return Ok(tool_failure("git operation timed out", true, started)),
+        };
+        let stdout = String::from_utf8_lossy(&output.stdout)
+            .chars()
+            .take(64_000)
+            .collect::<String>();
+        let stderr = String::from_utf8_lossy(&output.stderr)
+            .chars()
+            .take(8_000)
+            .collect::<String>();
+        if output.status.success() {
+            Ok(ToolOutcome::Success {
+                output: serde_json::json!({"stdout": stdout, "stderr": stderr, "code": output.status.code()}),
+                duration_ms: started.elapsed().as_millis() as u64,
+                truncated: false,
+            })
+        } else {
+            Ok(ToolOutcome::Failure {
+                error: format!("git {} failed: {}", self.operation, stderr.trim()),
+                retryable: false,
+                duration_ms: started.elapsed().as_millis() as u64,
+            })
+        }
+    }
+}
+
+fn git_paths(arguments: &serde_json::Value, roots: &[PathBuf]) -> Result<Vec<String>> {
+    let values = arguments
+        .get("paths")
+        .and_then(|value| value.as_array())
+        .ok_or_else(|| SyntaraError::Validation("paths are required".to_owned()))?;
+    let mut paths = Vec::new();
+    for value in values {
+        let Some(path) = value.as_str() else {
+            return Err(SyntaraError::Validation("paths must be strings".to_owned()));
+        };
+        let resolved = safe_path(roots, path)?;
+        paths.push(resolved.to_string_lossy().to_string());
+    }
+    Ok(paths)
+}
+
 pub fn native_registry(config: NativeToolConfig, db: Database) -> ToolRegistry {
     let mut registry = ToolRegistry::new();
     registry.allowed_roots = config.allowed_roots.clone();
     let roots = Arc::new(config.allowed_roots.clone());
+    for operation in [
+        "status",
+        "diff",
+        "log",
+        "branch_list",
+        "branch_create",
+        "add",
+        "commit",
+        "checkout",
+        "restore",
+    ] {
+        registry.register(Arc::new(GitTool {
+            roots: roots.clone(),
+            operation,
+        }));
+    }
     registry.register(Arc::new(FsListTool {
         roots: roots.clone(),
         max_entries: 500,

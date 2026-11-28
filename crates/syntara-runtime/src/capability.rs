@@ -318,6 +318,14 @@ pub fn tool_capability(tool: &str) -> Option<(&'static str, &'static str)> {
         Some(("tool.terminal.exec", "terminal.exec"))
     } else if tool.starts_with("http.") || tool == "connector.request" {
         Some(("tool.network.access", "network.access"))
+    } else if tool.starts_with("git.status")
+        || tool.starts_with("git.diff")
+        || tool.starts_with("git.log")
+        || tool.starts_with("git.branch.list")
+    {
+        Some(("tool.git.read", "git.read"))
+    } else if tool.starts_with("git.") {
+        Some(("tool.git.write", "git.write"))
     } else if tool.starts_with("mcp.") || tool.starts_with("plugin.") {
         Some(("tool.mcp.execute", "tool.use"))
     } else {
@@ -396,6 +404,7 @@ async fn functional_probe(
         "tool.files.delete" => probe_real_filesystem(tool, registry, "delete").await,
         "tool.terminal.exec" => probe_real_terminal(tool, registry).await,
         "tool.network.access" => probe_real_http(tool, registry).await,
+        "tool.git.read" => probe_real_git(tool, registry).await,
         _ => return None,
     };
     Some(result)
@@ -510,6 +519,48 @@ async fn probe_real_terminal(
         syntara_domain::tool::ToolOutcome::Success { .. } => {
             Err("shell interpreter was not refused".to_owned())
         }
+    }
+}
+
+async fn probe_real_git(
+    tool_name: &str,
+    registry: &ToolRegistry,
+) -> std::result::Result<(), String> {
+    let tool = registry
+        .get(tool_name)
+        .ok_or_else(|| "tool is not registered".to_owned())?;
+    let root = registry
+        .allowed_roots()
+        .first()
+        .ok_or_else(|| "no allowed root configured".to_owned())?;
+    let dir = root.join(format!(".vexelyn-git-probe-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let init = tokio::process::Command::new("git")
+        .arg("-C")
+        .arg(&dir)
+        .args(["init", "-q"])
+        .status()
+        .await
+        .map_err(|error| error.to_string())?;
+    if !init.success() {
+        let _ = std::fs::remove_dir_all(&dir);
+        return Err("cannot initialize temporary git repository".to_owned());
+    }
+    let _ = std::fs::write(dir.join("probe.txt"), "vexelyn-probe");
+    let outcome = tool
+        .invoke(serde_json::json!({"cwd": dir.to_string_lossy()}))
+        .await
+        .map_err(|error| error.to_string());
+    let _ = std::fs::remove_dir_all(&dir);
+    match outcome? {
+        syntara_domain::tool::ToolOutcome::Success { output, .. } => {
+            if output.to_string().contains("probe.txt") {
+                Ok(())
+            } else {
+                Err("git status did not report the probe file".to_owned())
+            }
+        }
+        syntara_domain::tool::ToolOutcome::Failure { error, .. } => Err(error),
     }
 }
 

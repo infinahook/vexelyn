@@ -2817,3 +2817,38 @@ async fn permission_revoked_during_execution_blocks_next_tool_call() {
     assert_eq!(result["status"], "failed", "{result}");
     assert!(!std::path::Path::new(&target).exists());
 }
+
+#[tokio::test]
+async fn git_capability_uses_real_git_tool() {
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let id = "com.example.git-probe";
+    let _ = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/extensions",
+        Some(serde_json::json!({
+            "manifest_version": "1", "id": id, "name": "Git Probe", "version": "1.0.0",
+            "type": "tool", "capabilities": ["tool.git.read"], "permissions": ["git.read"]
+        })),
+        true,
+    )
+    .await;
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/activate"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/extensions/{id}/capabilities/tool.git.read/verify"),
+        Some(serde_json::json!({"tool": "git.status"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["decision"]["verified"], true);
+}
