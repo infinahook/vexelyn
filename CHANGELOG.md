@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] — Runtime fallback (partial)
+
+### Added
+
+- `complete_with_fallback` used by the non-streaming AgentRuntime path.
+- Ordered fallback routes resolved through the existing ModelRouter with the
+  same capability requirements.
+- Up to three attempts per model with 250/500 ms backoff, cancellation checks
+  and attempt records in `model_snapshot.attempts`.
+
+### Not delivered
+
+- Typed error classification, structured Retry-After, streaming fallback,
+  attempts SQLite table/API, deterministic fallback HTTP tests.
 ## [Unreleased] — HTTP overrides and frontend serialization tests
 
 ### Added

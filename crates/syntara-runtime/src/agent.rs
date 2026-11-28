@@ -314,7 +314,7 @@ impl AgentRuntime {
             }
             state.step += 1;
             let (effective_agent, profile) = self.effective_agent(agent).await?;
-            let route = match self
+            let mut route = match self
                 .router
                 .route(&crate::provider::agent_route_requirements(
                     &effective_agent,
@@ -423,44 +423,31 @@ impl AgentRuntime {
                     }
                 }
             } else {
-                let mut last_error = None;
-                let mut response = None;
-                for attempt in 0..3 {
-                    match route.provider.complete(request.clone()).await {
-                        Ok(value) => {
-                            if self.is_cancelled(&state.id).await {
-                                return self.fail_cancelled(state).await;
-                            }
-                            response = Some(value);
-                            break;
+                match self
+                    .complete_with_fallback(
+                        &effective_agent,
+                        &route,
+                        &request,
+                        !tool_definitions.is_empty(),
+                        state
+                            .messages
+                            .iter()
+                            .any(|message| !message.images.is_empty()),
+                        &state.id,
+                    )
+                    .await
+                {
+                    Ok((response, used_route, attempts)) => {
+                        if let Some(snapshot) = state.model_snapshot.as_mut() {
+                            snapshot["attempts"] = serde_json::json!(attempts);
                         }
-                        Err(error) => {
-                            if !is_retryable_provider_error(&error) {
-                                last_error = Some(error);
-                                break;
-                            }
-                            last_error = Some(error);
-                            if attempt < 2 {
-                                tokio::time::sleep(std::time::Duration::from_millis(
-                                    250 * (attempt + 1) as u64,
-                                ))
-                                .await;
-                            }
-                        }
+                        route = used_route;
+                        response
                     }
-                }
-                match response {
-                    Some(response) => response,
-                    None => {
+                    Err(SyntaraError::Cancelled) => return self.fail_cancelled(state).await,
+                    Err(error) => {
                         self.router.note_failure(route.provider.id()).await;
-                        return self
-                            .fail(
-                                state,
-                                &last_error
-                                    .map(|error| error.to_string())
-                                    .unwrap_or_else(|| "provider failed".to_owned()),
-                            )
-                            .await;
+                        return self.fail(state, &error.to_string()).await;
                     }
                 }
             };
@@ -750,6 +737,79 @@ impl AgentRuntime {
             execution_id: state.id,
             error: "cancelled by user".to_owned(),
         })
+    }
+
+    async fn complete_with_fallback(
+        &self,
+        agent: &Agent,
+        primary: &crate::provider::Route,
+        request: &CompletionRequest,
+        needs_tools: bool,
+        needs_vision: bool,
+        execution_id: &ExecutionId,
+    ) -> Result<(
+        syntara_domain::provider::CompletionResponse,
+        crate::provider::Route,
+        Vec<serde_json::Value>,
+    )> {
+        let base = crate::provider::agent_route_requirements(agent, needs_tools, needs_vision, 0);
+        let mut routes = vec![primary.clone()];
+        for fallback in &agent.fallback_models {
+            let requirements = crate::provider::RouteRequirements {
+                provider_id: Some(ProviderId::from(fallback.provider_id.as_str())),
+                model: Some(fallback.model.clone()),
+                ..base.clone()
+            };
+            if let Ok(route) = self.router.route(&requirements).await {
+                routes.push(route);
+            }
+        }
+        let mut attempts = Vec::new();
+        let mut last_error = None;
+        for route in routes {
+            for attempt in 0..3u32 {
+                if self.is_cancelled(execution_id).await {
+                    return Err(SyntaraError::Cancelled);
+                }
+                let mut candidate = request.clone();
+                candidate.model = route.model.clone();
+                match route.provider.complete(candidate).await {
+                    Ok(response) => {
+                        self.router.note_success(route.provider.id()).await;
+                        attempts.push(serde_json::json!({
+                            "provider_id": route.provider.id(),
+                            "provider": route.provider_name,
+                            "model": route.model,
+                            "attempt": attempt + 1,
+                            "result": "success"
+                        }));
+                        return Ok((response, route, attempts));
+                    }
+                    Err(error) => {
+                        let retryable = is_retryable_provider_error(&error);
+                        attempts.push(serde_json::json!({
+                            "provider_id": route.provider.id(),
+                            "provider": route.provider_name,
+                            "model": route.model,
+                            "attempt": attempt + 1,
+                            "result": "error",
+                            "error": error.to_string(),
+                            "retryable": retryable
+                        }));
+                        last_error = Some(error);
+                        if !retryable || attempt == 2 {
+                            break;
+                        }
+                        tokio::time::sleep(std::time::Duration::from_millis(
+                            250 * u64::from(attempt + 1),
+                        ))
+                        .await;
+                    }
+                }
+            }
+        }
+        Err(last_error
+            .unwrap_or_else(|| SyntaraError::Provider("all configured models failed".to_owned())))
     }
 
     async fn effective_agent(

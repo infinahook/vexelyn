@@ -4,7 +4,7 @@
 
 Branch: `feat/v0.38-production-hardening`  
 Base: v0.37.0 (`41787ed`)  
-Status: v0.39.7 installed. Local branch adds persistent model profiles, CRUD API, Studio profile management, runtime profile resolution and profile-aware execution snapshots. Fallback execution and E2E remain pending.
+Status: v0.39.7 installed. Local branch adds model profiles and a partial non-streaming fallback path. Fallback tests, typed classification and E2E remain pending.
 
 Changes in this branch:
 
