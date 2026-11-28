@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — MCP schema-change test
+
+### Added
+
+- Integration test proving reconnect detects a changed stored MCP tool schema
+  and flags re-verification.
 ## [Unreleased] — MCP schema change detection
 
 ### Added

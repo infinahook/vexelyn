@@ -3149,3 +3149,68 @@ async fn mcp_capabilities_expose_schema_fingerprint() {
     assert_eq!(tools[0]["verified"], false);
     assert_eq!(tools[0]["executable"], false);
 }
+
+#[tokio::test]
+async fn mcp_reconnect_detects_schema_change() {
+    if std::process::Command::new("python3")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let (state, _dir) = ecosystem_runtime_state().await;
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/mock_mcp.py")
+        .to_string_lossy()
+        .to_string();
+    let (_, server) = request(
+        &state,
+        "POST",
+        "/api/v1/mcp/servers",
+        Some(serde_json::json!({
+            "name": "Schema MCP", "transport": "stdio", "command": "python3", "args": [fixture]
+        })),
+        true,
+    )
+    .await;
+    let id = server["server"]["id"].as_str().unwrap().to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{id}/connect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{id}/disconnect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    sqlx::query("UPDATE mcp_servers SET data = json_set(data, '$.tools', json('[{\"name\":\"echo\",\"description\":\"old\",\"input_schema\":{\"type\":\"object\"}}]')) WHERE id = ?")
+        .bind(&id)
+        .execute(state.db.pool())
+        .await
+        .unwrap();
+    let (status, connected) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/mcp/servers/{id}/connect"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{connected}");
+    assert!(
+        connected["server"]["last_error"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("schema changed"),
+        "{connected}"
+    );
+}
