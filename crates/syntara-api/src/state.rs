@@ -132,6 +132,12 @@ pub async fn build_state(config: AppConfig) -> Result<Arc<AppState>> {
         workspace.id.clone(),
         config.security.allow_private_http,
     ));
+    let notifier_worker = notifier.clone();
+    tokio::spawn(async move {
+        notifier_worker
+            .worker_loop(std::time::Duration::from_secs(10))
+            .await;
+    });
     let mut tool_registry: ToolRegistry = native_registry(tool_config, db.clone());
     for tool in syntara_world::browser::tools(browser.clone()) {
         tool_registry.register(tool);

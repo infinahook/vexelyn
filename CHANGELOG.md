@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.20.0] — 2026-11-28
+
+### Added
+
+- Persistent notification delivery queue in SQLite.
+- Background worker (10 s) with exponential backoff, max 5 attempts and
+  per-delivery error capture.
+- `GET /api/v1/notification-deliveries` observability.
+- Retry test (500 then 200) proving pending → sent.
+
+### Limitations
+
+- No dead-letter UI or per-channel retry policy configuration.
+- Worker interval is fixed.
+
+### Tests
+
+- 77 tests total: 74 run by default, 3 ignored live tests.
+
 ## [0.19.0] — 2026-11-28
 
 ### Added

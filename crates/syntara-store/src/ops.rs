@@ -558,6 +558,102 @@ impl Database {
         Ok(())
     }
 
+    pub async fn save_delivery(
+        &self,
+        id: &str,
+        channel_id: &str,
+        event: &serde_json::Value,
+        attempts: i64,
+        next_attempt_at: &str,
+        status: &str,
+        last_error: Option<&str>,
+    ) -> Result<()> {
+        let now = time(Utc::now());
+        sqlx::query(
+            "INSERT INTO notification_deliveries (id, channel_id, event, attempts, next_attempt_at, status, last_error, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               attempts = excluded.attempts,
+               next_attempt_at = excluded.next_attempt_at,
+               status = excluded.status,
+               last_error = excluded.last_error,
+               updated_at = excluded.updated_at",
+        )
+        .bind(id)
+        .bind(channel_id)
+        .bind(event.to_string())
+        .bind(attempts)
+        .bind(next_attempt_at)
+        .bind(status)
+        .bind(last_error)
+        .bind(&now)
+        .bind(&now)
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_due_deliveries(
+        &self,
+        now: &str,
+        limit: i64,
+    ) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String, String, String, i64, String, Option<String>)> = sqlx::query_as(
+            "SELECT id, channel_id, event, attempts, status, last_error
+             FROM notification_deliveries
+             WHERE status = 'pending' AND next_attempt_at <= ?
+             ORDER BY next_attempt_at ASC LIMIT ?",
+        )
+        .bind(now)
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(|(id, channel_id, event, attempts, status, last_error)| {
+                let event: serde_json::Value = serde_json::from_str(&event).ok()?;
+                Some(serde_json::json!({
+                    "id": id,
+                    "channel_id": channel_id,
+                    "event": event,
+                    "attempts": attempts,
+                    "status": status,
+                    "last_error": last_error,
+                }))
+            })
+            .collect())
+    }
+
+    pub async fn list_deliveries(&self, limit: i64) -> Result<Vec<serde_json::Value>> {
+        let rows: Vec<(String, String, String, i64, String, Option<String>, String)> =
+            sqlx::query_as(
+                "SELECT id, channel_id, event, attempts, status, last_error, next_attempt_at
+             FROM notification_deliveries ORDER BY created_at DESC LIMIT ?",
+            )
+            .bind(limit)
+            .fetch_all(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(rows
+            .into_iter()
+            .filter_map(
+                |(id, channel_id, event, attempts, status, last_error, next_attempt_at)| {
+                    Some(serde_json::json!({
+                        "id": id,
+                        "channel_id": channel_id,
+                        "event": serde_json::from_str::<serde_json::Value>(&event).ok()?,
+                        "attempts": attempts,
+                        "status": status,
+                        "last_error": last_error,
+                        "next_attempt_at": next_attempt_at,
+                    }))
+                },
+            )
+            .collect())
+    }
+
     pub async fn save_notification_channel(
         &self,
         id: &str,

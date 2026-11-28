@@ -115,6 +115,7 @@ All errors use:
 | GET/POST | `/notification-channels` | list/create `{name,kind,url,token_ref,chat_id,events}` |
 | DELETE | `/notification-channels/{id}` | remove |
 | POST | `/notification-channels/{id}/test` | send a test event |
+| GET | `/notification-deliveries` | delivery queue and errors |
 
 ## Plugins
 

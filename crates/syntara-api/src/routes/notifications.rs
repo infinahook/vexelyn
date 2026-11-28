@@ -13,6 +13,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/notification-channels", get(list).post(create))
         .route("/notification-channels/{id}", axum::routing::delete(delete))
         .route("/notification-channels/{id}/test", post(test))
+        .route("/notification-deliveries", get(deliveries))
 }
 
 async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
@@ -88,6 +89,12 @@ async fn delete(
 ) -> ApiResult<Json<serde_json::Value>> {
     state.notifier.delete(&id).await?;
     Ok(Json(serde_json::json!({ "deleted": true })))
+}
+
+async fn deliveries(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(
+        serde_json::json!({ "deliveries": state.notifier.deliveries().await? }),
+    ))
 }
 
 async fn test(

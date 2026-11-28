@@ -98,6 +98,7 @@ pub struct NotificationManager {
     vault: Arc<VaultService>,
     workspace_id: WorkspaceId,
     allow_private: bool,
+    retry_base_seconds: u64,
 }
 
 impl NotificationManager {
@@ -112,7 +113,13 @@ impl NotificationManager {
             vault,
             workspace_id,
             allow_private,
+            retry_base_seconds: 30,
         }
+    }
+
+    pub fn with_retry_base(mut self, seconds: u64) -> Self {
+        self.retry_base_seconds = seconds;
+        self
     }
 
     pub async fn list(&self) -> Result<Vec<ChannelView>> {
@@ -219,8 +226,111 @@ impl NotificationManager {
             if !channel.enabled || !matches_event(&channel.events, &event.kind) {
                 continue;
             }
-            if let Err(error) = self.send(&channel, event).await {
-                tracing::warn!(channel = %channel.name, %error, "notification delivery failed");
+            let id = uuid::Uuid::now_v7().to_string();
+            let now = chrono::Utc::now().to_rfc3339();
+            if let Err(error) = self
+                .db
+                .save_delivery(
+                    &id,
+                    &channel.id,
+                    &serde_json::to_value(event).unwrap_or_default(),
+                    0,
+                    &now,
+                    "pending",
+                    None,
+                )
+                .await
+            {
+                tracing::warn!(%error, "cannot enqueue notification");
+            }
+        }
+    }
+
+    pub async fn deliveries(&self) -> Result<Vec<serde_json::Value>> {
+        self.db.list_deliveries(100).await
+    }
+
+    pub async fn process_due(&self) -> Result<usize> {
+        let now = chrono::Utc::now().to_rfc3339();
+        let due = self.db.list_due_deliveries(&now, 20).await?;
+        let mut processed = 0;
+        for delivery in due {
+            let id = delivery
+                .get("id")
+                .and_then(|value| value.as_str())
+                .unwrap_or_default()
+                .to_owned();
+            let channel_id = delivery
+                .get("channel_id")
+                .and_then(|value| value.as_str())
+                .unwrap_or_default()
+                .to_owned();
+            let attempts = delivery
+                .get("attempts")
+                .and_then(|value| value.as_i64())
+                .unwrap_or(0);
+            let event: EventEnvelope = match delivery.get("event").cloned() {
+                Some(value) => match serde_json::from_value(value) {
+                    Ok(event) => event,
+                    Err(_) => continue,
+                },
+                None => continue,
+            };
+            let channel = match self.db.get_notification_channel(&channel_id).await {
+                Ok(value) => match serde_json::from_value::<ChannelConfig>(value) {
+                    Ok(channel) => channel,
+                    Err(_) => continue,
+                },
+                Err(_) => continue,
+            };
+            match self.send(&channel, &event).await {
+                Ok(_) => {
+                    self.db
+                        .save_delivery(
+                            &id,
+                            &channel_id,
+                            &serde_json::to_value(&event).unwrap_or_default(),
+                            attempts + 1,
+                            &chrono::Utc::now().to_rfc3339(),
+                            "sent",
+                            None,
+                        )
+                        .await?;
+                }
+                Err(error) => {
+                    let next_attempts = attempts + 1;
+                    let status = if next_attempts >= 5 {
+                        "failed"
+                    } else {
+                        "pending"
+                    };
+                    let delay = self
+                        .retry_base_seconds
+                        .saturating_mul(1u64 << attempts.clamp(0, 5) as u32);
+                    let next = chrono::Utc::now() + chrono::Duration::seconds(delay as i64);
+                    self.db
+                        .save_delivery(
+                            &id,
+                            &channel_id,
+                            &serde_json::to_value(&event).unwrap_or_default(),
+                            next_attempts,
+                            &next.to_rfc3339(),
+                            status,
+                            Some(&error.to_string()),
+                        )
+                        .await?;
+                }
+            }
+            processed += 1;
+        }
+        Ok(processed)
+    }
+
+    pub async fn worker_loop(self: Arc<Self>, interval: std::time::Duration) {
+        loop {
+            tokio::time::sleep(interval).await;
+            if let Err(error) = self.process_due().await {
+                tracing::warn!(%error, "notification worker failed");
             }
         }
     }
