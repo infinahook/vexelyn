@@ -1025,8 +1025,11 @@ fn collect_sources(outcome: &ToolOutcome, sources: &mut Vec<serde_json::Value>) 
     let ToolOutcome::Success { output, .. } = outcome else {
         return;
     };
-    if let Some(results) = output.get("results").and_then(|value| value.as_array()) {
-        for row in results {
+    for key in ["results", "sources"] {
+        let Some(rows) = output.get(key).and_then(|value| value.as_array()) else {
+            continue;
+        };
+        for row in rows {
             if let Some(url) = row.get("url").and_then(|value| value.as_str()) {
                 sources.push(serde_json::json!({
                     "url": url,
@@ -1056,12 +1059,24 @@ fn collect_sources(outcome: &ToolOutcome, sources: &mut Vec<serde_json::Value>) 
         }));
     }
     let mut seen = std::collections::HashSet::new();
-    sources.retain(
-        |source| match source.get("url").and_then(|value| value.as_str()) {
-            Some(url) => seen.insert(url.to_owned()),
+    sources.retain(|source| {
+        let key = source
+            .get("url")
+            .and_then(|value| value.as_str())
+            .map(str::to_owned)
+            .or_else(|| {
+                let path = source.get("path")?.as_str()?;
+                let line = source
+                    .get("line")
+                    .and_then(|value| value.as_u64())
+                    .unwrap_or(0);
+                Some(format!("{path}:{line}"))
+            });
+        match key {
+            Some(key) => seen.insert(key),
             None => false,
-        },
-    );
+        }
+    });
 }
 
 fn tool_result_content(outcome: &syntara_domain::tool::ToolOutcome) -> String {

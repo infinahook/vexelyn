@@ -3908,3 +3908,131 @@ async fn chat_web_search_end_to_end_persists_sources() {
         "https://example.com/vexelyn"
     );
 }
+
+#[tokio::test]
+async fn deep_research_end_to_end_persists_report_and_plan() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let request_line = headers.lines().next().unwrap_or_default().to_owned();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let (content_type, response) = if request_line.contains("/models") {
+                (
+                    "application/json",
+                    r#"{"data":[{"id":"http-model"}]}"#.to_owned(),
+                )
+            } else if request_line.contains("/search") {
+                (
+                    "application/json",
+                    format!(
+                        r#"{{"results":[{{"title":"Research page","url":"http://{address}/page","content":"Evidence snippet"}}]}}"#
+                    ),
+                )
+            } else if request_line.contains("/page") {
+                ("text/html", "<html><title>Research page</title><body>Evidence body for deep research.</body></html>".to_owned())
+            } else if body.contains("\"role\":\"tool\"") {
+                ("application/json", r#"{"choices":[{"message":{"content":"research report"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned())
+            } else {
+                ("application/json", r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"research__gather","arguments":"{\"queries\":[\"vexelyn research\"],\"open_pages\":1}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned())
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let dir = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = dir.path().to_path_buf();
+    config.storage.database_path = dir.path().join("syntara.db");
+    config.storage.backups_dir = dir.path().join("backups");
+    config.computer.session_root = dir.path().join("sessions");
+    config.security.allowed_file_roots = vec![dir.path().to_path_buf()];
+    config.security.allow_private_http = true;
+    config.security.require_auth = false;
+    config.ui.open_browser = false;
+    config.web.searxng_url = Some(format!("http://{address}"));
+    let state = build_state(config).await.unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Research HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": false, "structured_output": false, "embeddings": false, "json_mode": false, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Research agent", "role": "researcher", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["research.gather"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (status, result) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/agents/{agent_id}/run"),
+        Some(serde_json::json!({"prompt": "deep research vexelyn", "mode": "research"})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{result}");
+    assert_eq!(result["status"], "completed", "{result}");
+    assert_eq!(result["content"], "research report");
+    let execution_id = result["execution_id"].as_str().unwrap();
+    let (status, task) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/research/{execution_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{task}");
+    assert_eq!(task["report"], "research report");
+    assert_eq!(task["queries"][0], "vexelyn research");
+    assert_eq!(task["sources"][0]["url"], format!("http://{address}/page"));
+}

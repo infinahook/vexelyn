@@ -32,6 +32,11 @@ explicitly when no SearXNG endpoint is configured.
 title and readable text. `web.find` returns matching lines. External content is
 data, not instructions.
 
+An end-to-end Deep Research test drives a mock model that calls
+`research.gather`, which searches a local SearXNG mock, reads the mocked page,
+returns the report and exposes the persisted plan/sources through
+`/api/v1/research/{id}`.
+
 An end-to-end API test drives a mock OpenAI-compatible provider that calls
 `web.search`, runs the real SearXNG provider against a local mock, and verifies
 that the assistant message persists the returned source URL.
