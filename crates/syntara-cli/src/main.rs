@@ -66,6 +66,11 @@ enum Commands {
         #[command(subcommand)]
         command: SchedulerCommand,
     },
+    /// Plugin signing and trusted keys.
+    Plugin {
+        #[command(subcommand)]
+        command: PluginCommand,
+    },
     /// MCP server mode: expose read-only SYNTARA tools over stdio.
     Mcp {
         #[command(subcommand)]
@@ -179,6 +184,27 @@ enum MemoryCommand {
 }
 
 #[derive(Subcommand, Debug)]
+enum PluginCommand {
+    /// Generate an Ed25519 plugin signing key (secret file mode 0600).
+    Keygen {
+        #[arg(long, default_value = "syntara-plugin-key.json")]
+        out: PathBuf,
+    },
+    /// Sign a plugin directory, writing plugin.sig.
+    Sign {
+        dir: PathBuf,
+        #[arg(long)]
+        key: PathBuf,
+    },
+    /// Trust a plugin public key (64 hex characters).
+    Trust { public_key: String },
+    /// Remove a trusted plugin public key.
+    Untrust { public_key: String },
+    /// List trusted plugin public keys.
+    Keys,
+}
+
+#[derive(Subcommand, Debug)]
 enum McpCommand {
     /// Serve MCP over stdin/stdout (read-only tools).
     Serve,
@@ -218,6 +244,7 @@ async fn main() -> anyhow::Result<()> {
         Commands::Approval { command } => approval(command).await,
         Commands::Memory { command } => memory(command).await,
         Commands::Scheduler { command } => scheduler(command).await,
+        Commands::Plugin { command } => plugin_command(command).await,
         Commands::Mcp { command } => match command {
             McpCommand::Serve => mcp_server::run().await,
         },
@@ -816,5 +843,84 @@ async fn restore(file: PathBuf, yes: bool) -> anyhow::Result<()> {
         bail!("database restored but health check failed; inspect syntara logs");
     }
     println!("Server was not running; data restored without starting it.");
+    Ok(())
+}
+
+async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
+    match command {
+        PluginCommand::Keygen { out } => {
+            use ed25519_dalek::SigningKey;
+            use rand::rngs::OsRng;
+            if out.exists() {
+                bail!("refusing to overwrite {}", out.display());
+            }
+            let signing = SigningKey::generate(&mut OsRng);
+            let value = serde_json::json!({
+                "public_key": hex::encode(signing.verifying_key().to_bytes()),
+                "secret_key": hex::encode(signing.to_bytes()),
+            });
+            if let Some(parent) = out.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            std::fs::write(&out, serde_json::to_vec_pretty(&value)?)?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                std::fs::set_permissions(&out, std::fs::Permissions::from_mode(0o600))?;
+            }
+            println!("Private key: {}", out.display());
+            println!(
+                "Public key : {}",
+                value["public_key"].as_str().unwrap_or_default()
+            );
+            println!("Trust it   : syntara plugin trust <public-key>");
+        }
+        PluginCommand::Sign { dir, key } => {
+            use base64::Engine;
+            use ed25519_dalek::{Signer, SigningKey};
+            let raw = std::fs::read_to_string(&key)
+                .with_context(|| format!("cannot read {}", key.display()))?;
+            let value: serde_json::Value = serde_json::from_str(&raw)?;
+            let secret = value
+                .get("secret_key")
+                .and_then(|value| value.as_str())
+                .context("key file has no secret_key")?;
+            let secret: [u8; 32] = hex::decode(secret)?
+                .try_into()
+                .map_err(|_| anyhow::anyhow!("invalid secret key length"))?;
+            let signing = SigningKey::from_bytes(&secret);
+            let checksum = syntara_plugins::manager::digest_directory(&dir)?;
+            let signature = signing.sign(checksum.as_bytes());
+            let encoded = base64::engine::general_purpose::STANDARD.encode(signature.to_bytes());
+            std::fs::write(dir.join("plugin.sig"), format!("{encoded}\n"))?;
+            println!("Signed {}", dir.display());
+            println!(
+                "Public key: {}",
+                hex::encode(signing.verifying_key().to_bytes())
+            );
+        }
+        PluginCommand::Trust { public_key } => {
+            crate::api(
+                "POST",
+                "/plugins/trusted-keys",
+                Some(serde_json::json!({ "public_key": public_key })),
+            )
+            .await?;
+            println!("Plugin key trusted.");
+        }
+        PluginCommand::Untrust { public_key } => {
+            crate::api(
+                "DELETE",
+                &format!("/plugins/trusted-keys/{public_key}"),
+                None,
+            )
+            .await?;
+            println!("Plugin key removed.");
+        }
+        PluginCommand::Keys => {
+            let keys = crate::api("GET", "/plugins/trusted-keys", None).await?;
+            println!("{}", serde_json::to_string_pretty(&keys)?);
+        }
+    }
     Ok(())
 }

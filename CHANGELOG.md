@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.12.0] — 2026-11-28
+
+### Added
+
+- Ed25519 plugin signatures over the manifest+entrypoint digest.
+- Trusted publisher key store persisted with mode 0600, API/UI management.
+- Signed plugins are refused until a matching trusted key exists; invalid
+  signatures fail installation; unsigned plugins remain visibly unsigned.
+- CLI: `syntara plugin keygen`, `sign`, `trust`, `untrust`, `keys`.
+- Plugin Studio shows signed/unsigned and trusted keys.
+- Tests for valid, untrusted and tampered signatures.
+
+### Tests
+
+- 70 tests total: 68 run by default, two ignored live browser/computer tests.
+
 ## [0.11.0] — 2026-11-28
 
 ### Added

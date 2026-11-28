@@ -109,6 +109,8 @@ All errors use:
 | POST | `/plugins/{id}/enable`, `/disable`, `/start`, `/stop` | lifecycle |
 | GET | `/plugins/{id}/tools` | discovered MCP tools |
 | POST | `/plugins/{id}/call` | `{tool,arguments}` |
+| GET/POST | `/plugins/trusted-keys` | list / add `{public_key}` |
+| DELETE | `/plugins/trusted-keys/{key}` | remove a trusted key |
 
 Plugins are copied into the data directory and checksummed; install, enable and
 start are separate explicit actions.

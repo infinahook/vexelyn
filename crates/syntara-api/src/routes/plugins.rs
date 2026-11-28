@@ -17,11 +17,45 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/plugins/{id}/stop", post(stop))
         .route("/plugins/{id}/tools", get(tools))
         .route("/plugins/{id}/call", post(call))
+        .route("/plugins/trusted-keys", get(trusted_keys).post(trust_key))
+        .route(
+            "/plugins/trusted-keys/{key}",
+            axum::routing::delete(untrust_key),
+        )
 }
 
 async fn list(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
     Ok(Json(
         serde_json::json!({ "plugins": state.plugins.list().await? }),
+    ))
+}
+
+async fn trusted_keys(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    Json(serde_json::json!({ "keys": state.plugins.trusted_keys().await }))
+}
+
+#[derive(Debug, Deserialize)]
+struct TrustKeyRequest {
+    public_key: String,
+}
+
+async fn trust_key(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<TrustKeyRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.trust_key(&request.public_key).await?;
+    Ok(Json(
+        serde_json::json!({ "keys": state.plugins.trusted_keys().await }),
+    ))
+}
+
+async fn untrust_key(
+    State(state): State<Arc<AppState>>,
+    Path(key): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    state.plugins.untrust_key(&key).await?;
+    Ok(Json(
+        serde_json::json!({ "keys": state.plugins.trusted_keys().await }),
     ))
 }
 

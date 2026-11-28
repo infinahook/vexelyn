@@ -1,4 +1,6 @@
+use base64::Engine;
 use chrono::{DateTime, Utc};
+use ed25519_dalek::{Signature, Verifier, VerifyingKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
@@ -86,6 +88,10 @@ pub struct PluginRecord {
     pub manifest: PluginManifest,
     pub install_dir: PathBuf,
     pub checksum: String,
+    #[serde(default)]
+    pub signed: bool,
+    #[serde(default)]
+    pub signer: Option<String>,
     pub enabled: bool,
     pub status: String,
     pub tools: Vec<McpTool>,
@@ -106,6 +112,8 @@ pub struct PluginView {
     pub last_error: Option<String>,
     pub installed_at: DateTime<Utc>,
     pub checksum: String,
+    pub signed: bool,
+    pub signer: Option<String>,
     pub sandbox: String,
 }
 
@@ -129,6 +137,8 @@ impl PluginView {
             last_error: record.last_error.clone(),
             installed_at: record.installed_at,
             checksum: record.checksum.clone(),
+            signed: record.signed,
+            signer: record.signer.clone(),
             sandbox: if sandbox_available() {
                 "bubblewrap".to_owned()
             } else {
@@ -143,16 +153,22 @@ pub struct PluginManager {
     workspace_id: String,
     data_dir: PathBuf,
     clients: RwLock<HashMap<String, Arc<syntara_mcp::client::McpClient>>>,
+    trusted_keys: RwLock<Vec<String>>,
 }
 
 impl PluginManager {
     pub fn new(db: Database, workspace_id: String, data_dir: PathBuf) -> Self {
         let data_dir = data_dir.join("plugins");
+        let trusted_keys = std::fs::read_to_string(data_dir.join("trusted-keys.json"))
+            .ok()
+            .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
+            .unwrap_or_default();
         Self {
             db,
             workspace_id,
             data_dir,
             clients: RwLock::new(HashMap::new()),
+            trusted_keys: RwLock::new(trusted_keys),
         }
     }
 
@@ -164,6 +180,68 @@ impl PluginManager {
             .filter_map(|value| serde_json::from_value::<PluginRecord>(value).ok())
             .map(|record| PluginView::from_record(&record, clients.contains_key(&record.id)))
             .collect())
+    }
+
+    pub async fn trusted_keys(&self) -> Vec<String> {
+        self.trusted_keys.read().await.clone()
+    }
+
+    pub async fn trust_key(&self, public_key: &str) -> Result<()> {
+        let key = normalize_public_key(public_key)?;
+        let mut keys = self.trusted_keys.write().await;
+        if !keys.contains(&key) {
+            keys.push(key);
+            self.persist_trusted_keys(&keys).await?;
+        }
+        Ok(())
+    }
+
+    pub async fn untrust_key(&self, public_key: &str) -> Result<()> {
+        let key = normalize_public_key(public_key)?;
+        let mut keys = self.trusted_keys.write().await;
+        keys.retain(|existing| existing != &key);
+        self.persist_trusted_keys(&keys).await
+    }
+
+    async fn persist_trusted_keys(&self, keys: &[String]) -> Result<()> {
+        tokio::fs::create_dir_all(&self.data_dir).await?;
+        let path = self.data_dir.join("trusted-keys.json");
+        tokio::fs::write(&path, serde_json::to_vec_pretty(keys)?).await?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
+    }
+
+    async fn verify_signature(&self, checksum: &str, encoded: &str) -> Result<String> {
+        let raw = base64::engine::general_purpose::STANDARD
+            .decode(encoded)
+            .map_err(|_| SyntaraError::Validation("plugin.sig is not valid base64".to_owned()))?;
+        let signature = Signature::from_slice(&raw)
+            .map_err(|_| SyntaraError::Validation("plugin.sig has the wrong length".to_owned()))?;
+        let keys = self.trusted_keys.read().await;
+        if keys.is_empty() {
+            return Err(SyntaraError::Forbidden(
+                "plugin is signed but no trusted plugin key is configured".to_owned(),
+            ));
+        }
+        for key in keys.iter() {
+            let bytes = hex::decode(key)
+                .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
+            let array: [u8; 32] = bytes
+                .try_into()
+                .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
+            let verifying = VerifyingKey::from_bytes(&array)
+                .map_err(|_| SyntaraError::Internal("invalid trusted key".to_owned()))?;
+            if verifying.verify(checksum.as_bytes(), &signature).is_ok() {
+                return Ok(key.clone());
+            }
+        }
+        Err(SyntaraError::Forbidden(
+            "plugin signature does not match any trusted key".to_owned(),
+        ))
     }
 
     pub async fn install(&self, source: &Path) -> Result<PluginView> {
@@ -192,6 +270,14 @@ impl PluginManager {
             ));
         }
         let checksum = checksum(&manifest_path, &entry)?;
+        let signature_path = source.join("plugin.sig");
+        let (signed, signer) = if signature_path.exists() {
+            let signature = std::fs::read_to_string(&signature_path)?;
+            let signer = self.verify_signature(&checksum, signature.trim()).await?;
+            (true, Some(signer))
+        } else {
+            (false, None)
+        };
         let id = uuid::Uuid::now_v7().to_string();
         let install_dir = self.data_dir.join(&id);
         if install_dir.starts_with(&source) {
@@ -213,6 +299,8 @@ impl PluginManager {
             manifest,
             install_dir,
             checksum,
+            signed,
+            signer,
             enabled: false,
             status: "installed".to_owned(),
             tools: Vec::new(),
@@ -442,6 +530,41 @@ fn sandbox_command(record: &PluginRecord) -> Result<(String, Vec<String>)> {
     args.push(entry);
     args.extend(record.manifest.args.clone());
     Ok(("bwrap".to_owned(), args))
+}
+
+pub fn digest_directory(directory: &Path) -> Result<String> {
+    let manifest_path = directory.join("plugin.json");
+    let raw = std::fs::read_to_string(&manifest_path)
+        .map_err(|error| SyntaraError::Validation(format!("cannot read plugin.json: {error}")))?;
+    let manifest: PluginManifest = serde_json::from_str(&raw)
+        .map_err(|error| SyntaraError::Validation(format!("invalid plugin.json: {error}")))?;
+    manifest.validate()?;
+    let entry = directory
+        .join(&manifest.entrypoint)
+        .canonicalize()
+        .map_err(|error| {
+            SyntaraError::Validation(format!("plugin entrypoint is not accessible: {error}"))
+        })?;
+    if !entry.starts_with(directory) {
+        return Err(SyntaraError::Forbidden(
+            "plugin entrypoint escapes the plugin directory".to_owned(),
+        ));
+    }
+    checksum(&manifest_path, &entry)
+}
+
+fn normalize_public_key(public_key: &str) -> Result<String> {
+    let key = public_key.trim().to_ascii_lowercase();
+    if key.len() != 64
+        || hex::decode(&key)
+            .map(|bytes| bytes.len() != 32)
+            .unwrap_or(true)
+    {
+        return Err(SyntaraError::Validation(
+            "plugin public key must be 64 hex characters".to_owned(),
+        ));
+    }
+    Ok(key)
 }
 
 fn checksum(manifest: &Path, entry: &Path) -> Result<String> {

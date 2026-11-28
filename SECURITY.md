@@ -59,6 +59,9 @@ acknowledge within 3 working days and provide an initial assessment within 10.
   resources reachable from the host; the browser is not an SSRF boundary.
 - Restore is destructive and requires `--yes`; it validates the backup, creates
   a pre-restore safety copy and only then atomically replaces the database.
+- Plugin signatures are Ed25519 over the manifest+entrypoint digest. A signed
+  plugin is refused unless its publisher key is explicitly trusted; unsigned
+  plugins are marked as such.
 - Plugins run under bubblewrap: network is unshared unless `network` is
   declared, the copied plugin directory is read-only unless
   `filesystem:write` is declared, and home is not mounted. Start refuses to
