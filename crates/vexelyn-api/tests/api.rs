@@ -4550,3 +4550,129 @@ async fn mission_waits_for_approval_and_resumes_after_approval() {
             .all(|task| task["status"] == "completed")
     );
 }
+
+#[tokio::test]
+async fn mission_uses_web_and_documents_then_reports() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let request_line = headers.lines().next().unwrap_or_default().to_owned();
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if request_line.contains("/models") {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if request_line.contains("/search") {
+                format!(
+                    r#"{{"results":[{{"title":"Best practice","url":"http://{address}/page","content":"Use checked boundaries"}}]}}"#
+                )
+            } else if request_line.contains("/page") {
+                "<html><title>Best practice</title><body>Use checked boundaries and tests.</body></html>".to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"research then analyze\",\"tasks\":[{\"title\":\"Research\",\"description\":\"search web\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"evidence\",\"idempotent\":true,\"priority\":\"normal\"},{\"title\":\"Analyze\",\"description\":\"search documents\",\"agent_index\":0,\"depends_on\":[0],\"expected_output\":\"report\",\"idempotent\":true,\"priority\":\"normal\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"research evidence"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") && body.contains("Your task: Analyze") {
+                r#"{"choices":[{"message":{"content":"analysis report"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("Your task: Research") {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"web__search","arguments":{"query":"checked boundaries"}}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"documents__search","arguments":{"path":".","query":"evidence"}}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    std::fs::write(
+        dir.path().join("notes.md"),
+        "VEXELYN evidence and checked boundaries.",
+    )
+    .unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Central HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(&state, "POST", "/api/v1/agents", Some(serde_json::json!({
+        "name": "Central worker", "role": "researcher", "provider_id": provider_id,
+        "model": "http-model", "model_mode": "fixed", "tools": ["web.search", "documents.search"]
+    })), true).await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Central mission", "objective": "research and analyze evidence",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true,
+            "metadata": {"test": "web-documents"}
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "completed", "{started}");
+    let outputs = started["report"]["outputs"].as_array().unwrap();
+    assert_eq!(outputs[0]["output"]["content"], "research evidence");
+    assert_eq!(outputs[1]["output"]["content"], "analysis report");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["executions"].as_array().unwrap().len(), 2);
+}

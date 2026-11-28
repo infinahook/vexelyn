@@ -56,7 +56,8 @@ Reused foundations:
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
 | Memory / workspace isolation | PARTIAL | Existing provenance/search; no new cross-workspace E2E |
 | Contradiction/cross-check verification | PARTIAL | Mission modes request cross-check; no deterministic verifier |
-| E2E central multi-component scenario | PARTIAL | Mission and research are proven separately, not yet one end-to-end scenario |
+| E2E multi-component mission | OPERATIONAL (new proof) | `mission_uses_web_and_documents_then_reports` |
+| Fully unified central scenario incl. approval | PARTIAL | Web/docs mission and approval mission are separate tests |
 
 ## Breakages corrected in this phase
 
@@ -82,8 +83,8 @@ Reused foundations:
 
 ## Next priorities
 
-1. Deterministic central scenario spanning Chat -> Mission -> agents -> tools ->
-   approval -> verification -> report.
+1. One deterministic scenario combining Chat -> Mission -> agents -> web/docs ->
+   approval -> verification -> report (web/docs and approval are proven separately).
 2. Crash/restart mission resume test with idempotency assertions.
 3. Studio mission/task graph browser test.
 4. Explicit task capability/model provenance fields.
