@@ -4393,3 +4393,160 @@ async fn studio_mission_graph_renders_via_chromium_cdp() {
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_MISSION_OK"));
 }
+
+#[tokio::test]
+async fn mission_waits_for_approval_and_resumes_after_approval() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        loop {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buffer = Vec::new();
+            let mut chunk = [0u8; 8192];
+            loop {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+                if buffer.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let header_end = buffer.windows(4).position(|w| w == b"\r\n\r\n").unwrap() + 4;
+            let headers = String::from_utf8_lossy(&buffer[..header_end]).to_string();
+            let length = headers
+                .lines()
+                .find_map(|line| {
+                    line.to_ascii_lowercase()
+                        .strip_prefix("content-length:")
+                        .map(|v| v.trim().parse::<usize>().unwrap_or(0))
+                })
+                .unwrap_or(0);
+            while buffer.len() < header_end + length {
+                let read = socket.read(&mut chunk).await.unwrap();
+                if read == 0 {
+                    break;
+                }
+                buffer.extend_from_slice(&chunk[..read]);
+            }
+            let body = String::from_utf8_lossy(&buffer[header_end..]).to_string();
+            let response = if headers
+                .lines()
+                .next()
+                .unwrap_or_default()
+                .contains("/models")
+            {
+                r#"{"data":[{"id":"http-model"}]}"#.to_owned()
+            } else if body.contains("mission orchestrator") {
+                r#"{"choices":[{"message":{"content":"{\"rationale\":\"one approved task\",\"tasks\":[{\"title\":\"Write approval marker\",\"description\":\"touch a file\",\"agent_index\":0,\"depends_on\":[],\"expected_output\":\"marker\",\"idempotent\":false,\"priority\":\"high\"}]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":2}}"#.to_owned()
+            } else if body.contains("\"role\":\"tool\"") {
+                r#"{"choices":[{"message":{"content":"approval task done"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            } else {
+                r#"{"choices":[{"message":{"content":"","tool_calls":[{"id":"call-1","type":"function","function":{"name":"shell__exec","arguments":"{\"program\":\"/usr/bin/touch\",\"args\":[\"approved.txt\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":4,"completion_tokens":2}}"#.to_owned()
+            };
+            let _ = socket.write_all(format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{response}", response.len()).as_bytes()).await;
+        }
+    });
+    let (state, dir) = ecosystem_runtime_state().await;
+    let now = chrono::Utc::now();
+    let policy = vexelyn_domain::policy::PolicyRule {
+        id: vexelyn_domain::ids::PolicyId::from("policy-test-shell-approval"),
+        workspace_id: state.workspace.id.clone(),
+        name: "Approve shell".to_owned(),
+        description: "test".to_owned(),
+        priority: 50_000,
+        enabled: true,
+        effect: vexelyn_domain::policy::PolicyEffect::RequireApproval,
+        risk_at_or_above: vexelyn_domain::policy::RiskLevel::Execute,
+        tools: vec!["shell.exec".to_owned()],
+        agents: Vec::new(),
+        targets: Vec::new(),
+        conditions: serde_json::Value::Null,
+        builtin: false,
+        expires_at: None,
+        created_at: now,
+        updated_at: now,
+    };
+    state.db.upsert_policy(&policy).await.unwrap();
+    let (_, provider) = request(&state, "POST", "/api/v1/providers", Some(serde_json::json!({
+        "name": "Approval HTTP", "kind": "ollama", "base_url": format!("http://{address}"),
+        "default_model": "http-model",
+        "capabilities": {"streaming": false, "tool_calling": true, "vision": true, "structured_output": true, "embeddings": true, "json_mode": true, "max_context_tokens": 8192}
+    })), true).await;
+    let provider_id = provider["id"].as_str().unwrap().to_owned();
+    let _ = request(
+        &state,
+        "POST",
+        &format!("/api/v1/providers/{provider_id}/test"),
+        None,
+        true,
+    )
+    .await;
+    let (_, agent) = request(
+        &state,
+        "POST",
+        "/api/v1/agents",
+        Some(serde_json::json!({
+            "name": "Approval worker", "role": "worker", "provider_id": provider_id,
+            "model": "http-model", "model_mode": "fixed", "tools": ["shell.exec"]
+        })),
+        true,
+    )
+    .await;
+    let agent_id = agent["id"].as_str().unwrap().to_owned();
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/missions",
+        Some(serde_json::json!({
+            "title": "Approval mission", "objective": "touch after approval",
+            "mode": "balanced", "agent_ids": [agent_id], "plan": true
+        })),
+        true,
+    )
+    .await;
+    let mission_id = created["mission"]["id"].as_str().unwrap().to_owned();
+    let (status, started) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/missions/{mission_id}/start"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["status"], "waiting_approval", "{started}");
+    let approval_id = started["approval_id"].as_str().unwrap().to_owned();
+    assert!(!dir.path().join("approved.txt").exists());
+    let (status, approved) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(serde_json::json!({})),
+        true,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{approved}");
+    assert!(dir.path().join("approved.txt").exists(), "{approved}");
+    let (_, inspected) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/missions/{mission_id}"),
+        None,
+        true,
+    )
+    .await;
+    assert_eq!(inspected["mission"]["status"], "completed", "{inspected}");
+    assert!(
+        inspected["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|task| task["status"] == "completed")
+    );
+}

@@ -624,7 +624,12 @@ impl AgentRuntime {
             task_id: state.task_id.clone(),
             params: call.arguments.clone(),
             target,
-            risk: RiskLevel::Information,
+            risk: self
+                .tools
+                .registry()
+                .get(&call.name)
+                .map(|tool| tool.risk())
+                .unwrap_or(RiskLevel::Information),
             idempotency_key: Some(format!("{}:{}", state.id, call.id)),
             context: serde_json::json!({
                 "autonomy": match agent.limits.autonomy {

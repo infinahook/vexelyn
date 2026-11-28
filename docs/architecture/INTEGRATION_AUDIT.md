@@ -49,7 +49,8 @@ Reused foundations:
 | Agent delegation | PARTIAL | `agent.delegate` added; concurrency guard added; nested E2E absent |
 | Mission planner + task DAG | OPERATIONAL (new proof) | `mission_planner_executes_dependency_graph_end_to_end` |
 | Mission report persistence | OPERATIONAL (new proof) | Same E2E checks tasks, executions, report |
-| Mission resume after interruption | UNVERIFIED | Resume path exists; no crash/restart E2E |
+| Mission approval + resume | OPERATIONAL (new proof) | `mission_waits_for_approval_and_resumes_after_approval` |
+| Mission restart after process crash | UNVERIFIED | Approval resume is proven; crash/restart is not |
 | Task explicit capability/model fields | PARTIAL | Task stores agent + expected output; effective capabilities come from the assigned agent |
 | Studio mission graph | OPERATIONAL (new proof) | `studio_mission_graph_renders_via_chromium_cdp` |
 | Workflows / scheduler | PARTIAL | Existing engines; not exercised by the central mission scenario |
@@ -64,6 +65,9 @@ Reused foundations:
    starts it, verifies dependency order/persistence and two execution records.
 2. Agent delegation had no concurrency ceiling. Added a four-active-delegation
    guard to prevent runaway fan-out.
+3. Mission approval/resume was not proven. Added a policy-gated `shell.exec`
+   mission test: the mission waits, no side effect happens, approval resumes it,
+   the file is created and the mission completes.
 
 ## Remaining risks
 
