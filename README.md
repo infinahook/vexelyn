@@ -24,7 +24,7 @@ policy, approvals, secrets and audit outside the model.
 
 ## Status
 
-**v0.24.0 — retry policy release.** The core vertical slice works and is tested:
+**v0.25.0 — RPM packaging release.** The core vertical slice works and is tested:
 persistent agents, missions with a task graph, a workflow DAG engine,
 deterministic policy, one-use approvals, an encrypted Vault, an audit hash
 chain, providers, memory, knowledge, scheduler, SSE, CLI and Studio. A real Chromium browser via CDP, an isolated Xvfb desktop, a bubblewrap
@@ -149,8 +149,9 @@ tampering, path traversal, SSRF address classification and auth.
 
 The latest release provides a Debian package and a portable Linux archive:
 
-- `syntara_0.24.0_amd64.deb`
-- `syntara-0.24.0-linux-x86_64.tar.gz`
+- `syntara_0.25.0_amd64.deb`
+- `syntara-0.25.0-linux-x86_64.tar.gz`
+- `syntara-0.25.0-1.x86_64.rpm`
 - `SHA256SUMS`
 
 <https://github.com/arbigenix/syntara/releases/latest>

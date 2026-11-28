@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.25.0] — 2026-11-28
+
+### Added
+
+- RPM spec and `scripts/package-rpm.sh`.
+- RPM payload verified with `rpm -qpl` (binary, desktop file, icon, docs,
+  sample plugin).
+
+### Limitations
+
+- AppImage and native Windows/macOS packages are not built.
+- `rpmbuild` is not installed by default on the Debian host; the script reports
+  the required packages.
+- RPM root-install test was blocked by host chroot permissions; payload was
+  inspected, not installed into a chroot.
+
+### Tests
+
+- 80 tests total: 77 run by default, 3 ignored live tests.
+
 ## [0.24.0] — 2026-11-28
 
 ### Added
