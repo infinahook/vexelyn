@@ -1435,7 +1435,7 @@ async fn import_app(
 ) -> ApiResult<Json<serde_json::Value>> {
     let imported = import_document(&state, request.document, request.api_key, request.base_url)
         .await
-        .map_err(|error| ApiError::bad_request(error))?;
+        .map_err(ApiError::bad_request)?;
     Ok(Json(imported))
 }
 
