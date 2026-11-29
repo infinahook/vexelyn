@@ -38,6 +38,11 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -425,6 +430,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -541,6 +551,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -661,6 +676,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -775,6 +795,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -889,6 +914,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1003,6 +1033,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1118,6 +1153,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1233,6 +1273,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1348,6 +1393,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1463,6 +1513,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1577,6 +1632,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1692,6 +1752,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1807,6 +1872,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -1922,6 +1992,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2037,6 +2112,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2152,6 +2232,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2267,6 +2352,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2382,6 +2472,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2497,6 +2592,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2612,6 +2712,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2729,6 +2834,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2844,6 +2954,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -2959,6 +3074,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3074,6 +3194,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3189,6 +3314,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3304,6 +3434,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3419,6 +3554,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3534,6 +3674,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3649,6 +3794,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3764,6 +3914,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -3879,6 +4034,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4000,6 +4160,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4115,6 +4280,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4242,6 +4412,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4358,6 +4533,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4474,6 +4654,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4598,6 +4783,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4714,6 +4904,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4835,6 +5030,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -4956,6 +5156,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5076,6 +5281,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5197,6 +5407,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5322,6 +5537,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5448,6 +5668,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5568,6 +5793,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5690,6 +5920,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5806,6 +6041,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -5925,6 +6165,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6046,6 +6291,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6170,6 +6420,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6292,6 +6547,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6416,6 +6676,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6538,6 +6803,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6663,6 +6933,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6786,6 +7061,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -6909,6 +7189,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -7031,6 +7316,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -7156,6 +7446,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -7281,6 +7576,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -7409,6 +7709,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance
@@ -7533,6 +7838,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
+  known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
+  fichier 0600 temporaire, allow-list de commandes, timeout, historique
+  `0024_ssh_hosts`, API + politique/approbations ; réseau local PARTIAL (pas de
+  sshd disponible).
 - **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
   auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
   reconnexion explicite, API + PolicyEngine/approbations, persistance

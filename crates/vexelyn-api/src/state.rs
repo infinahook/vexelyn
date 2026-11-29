@@ -46,6 +46,7 @@ pub struct AppState {
     pub mcp: Arc<McpManager>,
     pub connectors: Arc<ConnectorManager>,
     pub websockets: Arc<vexelyn_connectors::WebSocketManager>,
+    pub ssh: Arc<vexelyn_connectors::SshManager>,
     pub plugins: Arc<PluginManager>,
     pub notifier: Arc<NotificationManager>,
     pub marketplace: Arc<MarketplaceManager>,
@@ -175,6 +176,11 @@ pub async fn build_state_with_workspace(
         workspace.id.to_string(),
         config.security.allow_private_http,
     ));
+    let ssh = Arc::new(vexelyn_connectors::SshManager::new(
+        db.clone(),
+        vault.clone(),
+        workspace.id.to_string(),
+    ));
     let plugins = Arc::new(PluginManager::new(
         db.clone(),
         workspace.id.to_string(),
@@ -295,6 +301,7 @@ pub async fn build_state_with_workspace(
         mcp,
         connectors,
         websockets,
+        ssh,
         plugins,
         notifier,
         marketplace,

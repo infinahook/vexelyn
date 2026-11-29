@@ -22,6 +22,7 @@ pub mod profiles;
 pub mod providers;
 pub mod schedules;
 pub mod security;
+pub mod ssh;
 pub mod system;
 pub mod teams;
 pub mod terminal;
@@ -41,6 +42,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(apps::router())
         .merge(security::router())
         .merge(websocket::router())
+        .merge(ssh::router())
         .merge(builder::router())
         .merge(connectors::router())
         .merge(oauth::router())
