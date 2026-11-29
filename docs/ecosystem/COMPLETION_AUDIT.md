@@ -15,14 +15,14 @@ Branche : `feat/ecosystem-security-platform` (base `main` @ 70c4ca7, service ins
 | Analyse statique | **livré** : motifs JS/Python/shell, rapport persisté, score/décision, niveau honnête | AST/flot de données absents | `security.rs` 9 tests + `security_e2e` |
 | Dépendances/CVE | **livré hors-ligne** : parseurs Cargo.lock/package-lock/yarn/pnpm, avis locaux importables, plages, score | pas de flux OSV/RustSec automatique, pas de transitives résolues | `security_e2e` |
 | Score de sécurité | **livré** : score explicable, critique ⇒ block + quarantaine | heuristique par motifs | `security_e2e` |
-| Runtime isolation | bwrap existant, permissions plugin | profils, quotas CPU/RAM/temps/réseau, appliqué vs configuré via prlimit/timeout | à créer |
-| Certification | `validate_app` 5 niveaux (manifest→certified signature) | étendre static/dependencies/runtime/reviewed, quarantaine persistée, preuves | à étendre |
+| Runtime isolation | **livré** : profils, prlimit RAM/CPU, timeout d'init, watchdog runtime, bwrap namespaces, vue `enforced` | pas de quota réseau fin, watchdog au prochain appel | `quotas.rs`, tests unitaires |
+| Certification | **étendu** : `validate_app` + niveau sécurité (static/dependencies/reviewed/certified/quarantined) calculé sur preuves | runtime_tested jamais produit par scanner seul ; signature plugin via validate_app | `security.rs` tests |
 | Quarantaine | livrée (connecteur/extension/plugin, capacités bloquées) | intégrer au nouveau niveau de confiance | test existant |
 | Capability Bridge | livré (prompt agent, connector.request, approbations, retrait) | inclure sessions WS/SSH et capacités certifiées uniquement | à étendre |
 | MCP | livré (outils, allow-list, ressources/prompts) | — | `mcp_*` |
 | Marketplace/Discover | livré (signés uniquement) | analyse avant installation, preuves | à étendre |
-| Studio Écosystème | livré (Overview, registre, Discover, Builder, Connections, Diagnostics, Sécurité partielle) | Accounts, WebSocket, SSH, Security Center, Runtime Monitor, Certification | CDP séparé |
-| CLI/SDK | `ecosystem`, `plugin new/validate/pack` | comptes, analyse, CVE, certification, quarantaine, quotas | commandes + tests ciblés |
+| Studio Écosystème | **étendu** : onglets Accounts, WebSocket, SSH, Security Center, Runtime Monitor, Certification (données réelles) | édition avancée limitée | CDP séparé (onglets vérifiés) |
+| CLI/SDK | **étendu** : comptes, analyse, scans, WS, SSH, runtime, certification, quarantaine + plugin new/validate/pack | pas de tests CLI automatisés | `ecosystem --help` |
 | PolicyEngine | appliqué aux connecteurs, MCP, GraphQL | appliquer aux comptes, WS, SSH, analyse, certification | à créer |
 | Migrations | `0017`–`0020` | `0021+` additives : comptes enrichis, sessions WS, hôtes SSH, scans/avis, quotas | migration tests |
 | E2E | OAuth, capability bridge, CDP, marketplace | 3 scénarios : OAuth multi-comptes, extension sécurisée (CVE→correction→certification), WS/SSH | à créer |

@@ -122,6 +122,40 @@ enum EcosystemCommand {
         #[arg(long)]
         output: Option<PathBuf>,
     },
+    /// List the accounts of a connector application.
+    Accounts { app_id: String },
+    /// Set an account as default.
+    AccountDefault { app_id: String, account_id: String },
+    /// Disconnect an account (Vault secret removed).
+    AccountDisconnect { app_id: String, account_id: String },
+    /// Revoke an account.
+    AccountRevoke { app_id: String, account_id: String },
+    /// Analyze an application from a local directory (files + lockfiles).
+    Analyze {
+        app_id: String,
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+    /// List the security scans of an application.
+    Scans { app_id: String },
+    /// List WebSocket sessions.
+    WsList,
+    /// Connect a WebSocket endpoint.
+    WsConnect { url: String },
+    /// Close a WebSocket session.
+    WsClose { id: String },
+    /// List SSH hosts.
+    SshHosts,
+    /// Execute an allow-listed command on an SSH host.
+    SshExec { id: String, command: String },
+    /// Show runtime profile and applied quotas of installed plugins.
+    Runtime,
+    /// Show validation and security certification levels of an application.
+    Certification { app_id: String },
+    /// Quarantine an application.
+    Quarantine { app_id: String },
+    /// Restore a quarantined application.
+    Restore { app_id: String },
 }
 
 #[derive(Subcommand, Debug)]
@@ -871,6 +905,200 @@ async fn ecosystem(command: EcosystemCommand) -> anyhow::Result<()> {
                 }
                 None => println!("{rendered}"),
             }
+        }
+        EcosystemCommand::Accounts { app_id } => {
+            let value = api("GET", &format!("/ecosystem/apps/{app_id}/accounts"), None).await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::AccountDefault { app_id, account_id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/accounts/{account_id}/default"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::AccountDisconnect { app_id, account_id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/accounts/{account_id}/disconnect"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::AccountRevoke { app_id, account_id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/accounts/{account_id}/revoke"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::Analyze { app_id, dir } => {
+            let mut files = serde_json::Map::new();
+            let mut lockfiles = serde_json::Map::new();
+            if let Some(dir) = dir {
+                collect_analyze_files(&dir, &dir, &mut files, &mut lockfiles, 0)?;
+            }
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/analyze"),
+                Some(serde_json::json!({ "files": files, "lockfiles": lockfiles })),
+            )
+            .await?;
+            println!(
+                "decision: {}  score: {}",
+                value["decision"].as_str().unwrap_or_default(),
+                value["score"]
+            );
+            if let Some(findings) = value["findings"].as_array() {
+                for finding in findings {
+                    println!(
+                        "- [{}] {} {}",
+                        finding["severity"].as_str().unwrap_or_default(),
+                        finding["id"].as_str().unwrap_or_default(),
+                        finding["title"].as_str().unwrap_or_default()
+                    );
+                }
+            }
+            if value["decision"].as_str() == Some("block") {
+                bail!("security decision is block");
+            }
+        }
+        EcosystemCommand::Scans { app_id } => {
+            let value = api("GET", &format!("/ecosystem/apps/{app_id}/scans"), None).await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::WsList => {
+            let value = api("GET", "/ecosystem/websockets", None).await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::WsConnect { url } => {
+            let value = api(
+                "POST",
+                "/ecosystem/websockets",
+                Some(serde_json::json!({ "url": url })),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::WsClose { id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/websockets/{id}/close"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::SshHosts => {
+            let value = api("GET", "/ecosystem/ssh/hosts", None).await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::SshExec { id, command } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/ssh/hosts/{id}/exec"),
+                Some(serde_json::json!({ "command": command })),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::Runtime => {
+            let value = api("GET", "/plugins", None).await?;
+            for plugin in value["plugins"].as_array().cloned().unwrap_or_default() {
+                println!(
+                    "{}  profile={}  status={}  RAM={}Mo CPU={}s init={}s runtime={}s sandbox={}",
+                    plugin["name"].as_str().unwrap_or_default(),
+                    plugin["profile"].as_str().unwrap_or_default(),
+                    plugin["status"].as_str().unwrap_or_default(),
+                    plugin["enforced"]["max_memory_mb"],
+                    plugin["enforced"]["max_cpu_seconds"],
+                    plugin["enforced"]["init_timeout_seconds"],
+                    plugin["enforced"]["max_runtime_seconds"],
+                    plugin["sandbox"].as_str().unwrap_or_default()
+                );
+            }
+        }
+        EcosystemCommand::Certification { app_id } => {
+            let value = api("GET", &format!("/ecosystem/apps/{app_id}"), None).await?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&value["app"]["manifest"])?
+            );
+        }
+        EcosystemCommand::Quarantine { app_id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/quarantine"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+        EcosystemCommand::Restore { app_id } => {
+            let value = api(
+                "POST",
+                &format!("/ecosystem/apps/{app_id}/restore"),
+                Some(serde_json::json!({})),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+        }
+    }
+    Ok(())
+}
+
+fn collect_analyze_files(
+    root: &std::path::Path,
+    current: &std::path::Path,
+    files: &mut serde_json::Map<String, serde_json::Value>,
+    lockfiles: &mut serde_json::Map<String, serde_json::Value>,
+    depth: usize,
+) -> anyhow::Result<()> {
+    if depth > 6 || files.len() + lockfiles.len() > 200 {
+        return Ok(());
+    }
+    for entry in std::fs::read_dir(current)? {
+        let entry = entry?;
+        let path = entry.path();
+        let metadata = std::fs::symlink_metadata(&path)?;
+        if metadata.file_type().is_symlink() {
+            continue;
+        }
+        if metadata.is_dir() {
+            collect_analyze_files(root, &path, files, lockfiles, depth + 1)?;
+            continue;
+        }
+        if !metadata.is_file() || metadata.len() > 256 * 1024 {
+            continue;
+        }
+        let relative = path
+            .strip_prefix(root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .to_string();
+        let name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("");
+        let is_lockfile = matches!(
+            name,
+            "Cargo.lock" | "package-lock.json" | "yarn.lock" | "pnpm-lock.yaml"
+        );
+        let Ok(content) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        if is_lockfile {
+            lockfiles.insert(relative, serde_json::Value::String(content));
+        } else if matches!(
+            path.extension().and_then(|ext| ext.to_str()),
+            Some("py" | "js" | "ts" | "mjs" | "sh")
+        ) {
+            files.insert(relative, serde_json::Value::String(content));
         }
     }
     Ok(())

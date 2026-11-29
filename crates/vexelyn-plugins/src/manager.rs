@@ -32,6 +32,69 @@ pub struct PluginManifest {
     pub permissions: Vec<String>,
     #[serde(default = "default_protocol")]
     pub protocol: String,
+    /// Security profile: restricted, standard, trusted or development.
+    #[serde(default = "default_profile")]
+    pub profile: String,
+    #[serde(default)]
+    pub quotas: PluginQuotas,
+}
+
+fn default_profile() -> String {
+    "standard".to_owned()
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PluginQuotas {
+    #[serde(default)]
+    pub max_memory_mb: Option<u64>,
+    #[serde(default)]
+    pub max_cpu_seconds: Option<u64>,
+    #[serde(default)]
+    pub init_timeout_seconds: Option<u64>,
+    #[serde(default)]
+    pub max_runtime_seconds: Option<u64>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct EffectiveQuotas {
+    pub profile: String,
+    pub max_memory_mb: Option<u64>,
+    pub max_cpu_seconds: Option<u64>,
+    pub init_timeout_seconds: u64,
+    pub max_runtime_seconds: Option<u64>,
+    pub network: bool,
+    pub writable_files: bool,
+}
+
+pub fn effective_quotas(manifest: &PluginManifest) -> EffectiveQuotas {
+    let profile = manifest.profile.as_str();
+    let (memory, cpu, init, runtime, network, writable) = match profile {
+        "restricted" => (Some(192), Some(30), 10, Some(300), false, false),
+        "trusted" => (Some(1024), Some(600), 20, None, true, true),
+        "development" => (Some(1024), Some(300), 20, None, true, true),
+        _ => (Some(512), Some(300), 15, None, true, true),
+    };
+    EffectiveQuotas {
+        profile: if matches!(profile, "restricted" | "trusted" | "development") {
+            profile.to_owned()
+        } else {
+            "standard".to_owned()
+        },
+        max_memory_mb: manifest.quotas.max_memory_mb.or(memory),
+        max_cpu_seconds: manifest.quotas.max_cpu_seconds.or(cpu),
+        init_timeout_seconds: manifest.quotas.init_timeout_seconds.unwrap_or(init),
+        max_runtime_seconds: manifest.quotas.max_runtime_seconds.or(runtime),
+        network: network
+            && manifest
+                .permissions
+                .iter()
+                .any(|permission| permission == "network"),
+        writable_files: writable
+            && manifest
+                .permissions
+                .iter()
+                .any(|permission| permission == "filesystem:write"),
+    }
 }
 
 fn default_protocol() -> String {
@@ -54,6 +117,36 @@ impl PluginManifest {
             return Err(VexelynError::Validation(
                 "plugin version is required".to_owned(),
             ));
+        }
+        if !matches!(
+            self.profile.as_str(),
+            "restricted" | "standard" | "trusted" | "development"
+        ) {
+            return Err(VexelynError::Validation(format!(
+                "unknown plugin profile '{}'",
+                self.profile
+            )));
+        }
+        if let Some(value) = self.quotas.max_memory_mb {
+            if !(16..=8192).contains(&value) {
+                return Err(VexelynError::Validation(
+                    "max_memory_mb must be between 16 and 8192".to_owned(),
+                ));
+            }
+        }
+        if let Some(value) = self.quotas.max_cpu_seconds {
+            if !(1..=3600).contains(&value) {
+                return Err(VexelynError::Validation(
+                    "max_cpu_seconds must be between 1 and 3600".to_owned(),
+                ));
+            }
+        }
+        if let Some(value) = self.quotas.max_runtime_seconds {
+            if !(1..=86_400).contains(&value) {
+                return Err(VexelynError::Validation(
+                    "max_runtime_seconds must be between 1 and 86400".to_owned(),
+                ));
+            }
         }
         if self.protocol != "mcp-stdio" {
             return Err(VexelynError::Unsupported(format!(
@@ -117,6 +210,12 @@ pub struct PluginView {
     #[serde(default)]
     pub revoked: bool,
     pub sandbox: String,
+    #[serde(default)]
+    pub profile: String,
+    #[serde(default)]
+    pub quotas: serde_json::Value,
+    #[serde(default)]
+    pub enforced: serde_json::Value,
 }
 
 impl PluginView {
@@ -147,11 +246,27 @@ impl PluginView {
             } else {
                 "unavailable".to_owned()
             },
+            profile: record.manifest.profile.clone(),
+            quotas: serde_json::to_value(&record.manifest.quotas).unwrap_or_default(),
+            enforced: {
+                let effective = effective_quotas(&record.manifest);
+                serde_json::json!({
+                    "profile": effective.profile,
+                    "max_memory_mb": effective.max_memory_mb,
+                    "max_cpu_seconds": effective.max_cpu_seconds,
+                    "init_timeout_seconds": effective.init_timeout_seconds,
+                    "max_runtime_seconds": effective.max_runtime_seconds,
+                    "network": effective.network,
+                    "writable_files": effective.writable_files,
+                    "mechanism": "prlimit + bubblewrap namespaces",
+                })
+            },
         }
     }
 }
 
 pub struct PluginManager {
+    runtime_deadlines: tokio::sync::Mutex<std::collections::HashMap<String, std::time::Instant>>,
     db: Database,
     workspace_id: String,
     data_dir: PathBuf,
@@ -177,6 +292,7 @@ impl PluginManager {
             .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
             .unwrap_or_default();
         Self {
+            runtime_deadlines: tokio::sync::Mutex::new(std::collections::HashMap::new()),
             db,
             workspace_id,
             data_dir,
@@ -503,10 +619,23 @@ impl PluginManager {
             allowed_tools: Vec::new(),
             last_error: None,
         };
-        let client = match vexelyn_mcp::client::McpClient::connect(config, Default::default()).await
+        let init_timeout = effective_quotas(&record.manifest).init_timeout_seconds;
+        let client = match tokio::time::timeout(
+            std::time::Duration::from_secs(init_timeout),
+            vexelyn_mcp::client::McpClient::connect(config, Default::default()),
+        )
+        .await
         {
-            Ok(client) => client,
-            Err(error) => {
+            Err(_) => {
+                record.status = "error".to_owned();
+                record.last_error = Some("plugin initialization timeout".to_owned());
+                self.save(&record).await?;
+                return Err(VexelynError::Tool(
+                    "plugin initialization timeout".to_owned(),
+                ));
+            }
+            Ok(Ok(client)) => client,
+            Ok(Err(error)) => {
                 record.status = "error".to_owned();
                 record.last_error = Some(error.to_string());
                 self.save(&record).await?;
@@ -531,6 +660,12 @@ impl PluginManager {
             .write()
             .await
             .insert(record.id.clone(), Arc::new(client));
+        if let Some(seconds) = effective_quotas(&record.manifest).max_runtime_seconds {
+            self.runtime_deadlines.lock().await.insert(
+                record.id.clone(),
+                std::time::Instant::now() + std::time::Duration::from_secs(seconds),
+            );
+        }
         Ok(PluginView::from_record(&record, true))
     }
 
@@ -557,6 +692,27 @@ impl PluginManager {
             .get(id)
             .cloned()
             .ok_or_else(|| VexelynError::Conflict("plugin is not running".to_owned()))?;
+        let exceeded = {
+            let deadlines = self.runtime_deadlines.lock().await;
+            deadlines
+                .get(id)
+                .map(|deadline| std::time::Instant::now() >= *deadline)
+                .unwrap_or(false)
+        };
+        if exceeded {
+            {
+                self.runtime_deadlines.lock().await.remove(id);
+                let _ = self.clients.write().await.remove(id);
+                let _ = client.close().await;
+                let mut record = self.load(id).await?;
+                record.status = "error".to_owned();
+                record.last_error = Some("max_runtime_seconds quota exceeded".to_owned());
+                self.save(&record).await?;
+                return Err(VexelynError::Forbidden(
+                    "plugin runtime quota exceeded; plugin stopped".to_owned(),
+                ));
+            }
+        }
         client.call_tool(tool, arguments).await
     }
 
@@ -637,15 +793,11 @@ fn sandbox_command(record: &PluginRecord) -> Result<(String, Vec<String>)> {
             args.push(path.to_owned());
         }
     }
-    if record.manifest.permissions.iter().any(|p| p == "network") {
+    let effective = effective_quotas(&record.manifest);
+    if effective.network {
         args.push("--share-net".to_owned());
     }
-    if record
-        .manifest
-        .permissions
-        .iter()
-        .any(|p| p == "filesystem:write")
-    {
+    if effective.writable_files {
         args.push("--bind".to_owned());
         args.push(dir);
         args.push(record.install_dir.to_string_lossy().to_string());
@@ -656,7 +808,28 @@ fn sandbox_command(record: &PluginRecord) -> Result<(String, Vec<String>)> {
     }
     args.push(entry);
     args.extend(record.manifest.args.clone());
-    Ok(("bwrap".to_owned(), args))
+    let limits = quota_prefix(&effective);
+    if limits.is_empty() {
+        return Ok(("bwrap".to_owned(), args));
+    }
+    let mut wrapped = limits;
+    wrapped.extend(args);
+    Ok(("prlimit".to_owned(), wrapped))
+}
+
+fn quota_prefix(effective: &EffectiveQuotas) -> Vec<String> {
+    let mut limits = Vec::new();
+    if let Some(memory) = effective.max_memory_mb {
+        limits.push(format!("--as={}", memory.saturating_mul(1024 * 1024)));
+    }
+    if let Some(cpu) = effective.max_cpu_seconds {
+        limits.push(format!("--cpu={cpu}"));
+    }
+    if !limits.is_empty() {
+        limits.push("--".to_owned());
+        limits.push("bwrap".to_owned());
+    }
+    limits
 }
 
 pub fn digest_directory(directory: &Path) -> Result<String> {
@@ -746,4 +919,94 @@ fn copy_dir(source: &Path, target: &Path) -> Result<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod quota_tests {
+    use super::*;
+
+    fn make_manifest(profile: &str, permissions: &[&str], quotas: PluginQuotas) -> PluginManifest {
+        PluginManifest {
+            name: "quota-plugin".to_owned(),
+            version: "1.0.0".to_owned(),
+            description: String::new(),
+            entrypoint: "main.py".to_owned(),
+            args: Vec::new(),
+            permissions: permissions
+                .iter()
+                .map(|value| (*value).to_owned())
+                .collect(),
+            protocol: "mcp-stdio".to_owned(),
+            profile: profile.to_owned(),
+            quotas,
+        }
+    }
+
+    #[test]
+    fn restricted_profile_denies_network_and_write() {
+        let effective = effective_quotas(&make_manifest(
+            "restricted",
+            &["network", "filesystem:write"],
+            PluginQuotas::default(),
+        ));
+        assert_eq!(effective.max_memory_mb, Some(192));
+        assert_eq!(effective.max_cpu_seconds, Some(30));
+        assert_eq!(effective.max_runtime_seconds, Some(300));
+        assert!(!effective.network);
+        assert!(!effective.writable_files);
+    }
+
+    #[test]
+    fn explicit_quotas_override_profile_defaults() {
+        let effective = effective_quotas(&make_manifest(
+            "standard",
+            &["network"],
+            PluginQuotas {
+                max_memory_mb: Some(1024),
+                max_cpu_seconds: Some(60),
+                init_timeout_seconds: Some(5),
+                max_runtime_seconds: Some(10),
+            },
+        ));
+        assert_eq!(effective.profile, "standard");
+        assert_eq!(effective.max_memory_mb, Some(1024));
+        assert_eq!(effective.max_cpu_seconds, Some(60));
+        assert_eq!(effective.init_timeout_seconds, 5);
+        assert_eq!(effective.max_runtime_seconds, Some(10));
+        assert!(effective.network);
+    }
+
+    #[test]
+    fn quota_prefix_builds_prlimit_arguments() {
+        let effective = effective_quotas(&make_manifest(
+            "standard",
+            &[],
+            PluginQuotas {
+                max_memory_mb: Some(64),
+                max_cpu_seconds: Some(15),
+                init_timeout_seconds: None,
+                max_runtime_seconds: None,
+            },
+        ));
+        let prefix = quota_prefix(&effective);
+        assert_eq!(prefix[0], "--as=67108864");
+        assert_eq!(prefix[1], "--cpu=15");
+        assert_eq!(prefix[2], "--");
+        assert_eq!(prefix[3], "bwrap");
+    }
+
+    #[test]
+    fn invalid_quotas_are_rejected() {
+        let manifest = make_manifest(
+            "standard",
+            &[],
+            PluginQuotas {
+                max_memory_mb: Some(4),
+                ..PluginQuotas::default()
+            },
+        );
+        assert!(manifest.validate().is_err());
+        let manifest = make_manifest("super-admin", &[], PluginQuotas::default());
+        assert!(manifest.validate().is_err());
+    }
 }

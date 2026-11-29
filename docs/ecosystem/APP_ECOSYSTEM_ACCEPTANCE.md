@@ -25,6 +25,14 @@ Branche : `feat/universal-app-ecosystem` (base `0f61b0f`) · état vérifié au 
 | 19 | Migrations additives | VERIFIED | `0017_app_registry`, `0018_app_validations`, `0019_app_drafts` | — |
 | 20 | Non-régression | VERIFIED | suites workspace complètes en fin de round ; `fmt` + `clippy -D warnings` + release | CDP parallèle instable (contention Chromium) → exécution séparée |
 
+| 21 | Comptes enrichis (métadonnées, défaut, disconnect, revoke) | VERIFIED | migration `0021`, `apps_e2e::account_metadata_default_disconnect_and_revoke` | pas d'expiration introspection token |
+| 22 | WebSocket Connector | VERIFIED (v1) | `ws_local` (echo réel, limite, SSRF, fermeture, persistance) + `websocket_e2e` (politique/approbation) | abonnements normalisés, quotas débit absents ; TOCTOU DNS documenté |
+| 23 | SSH Connector | PARTIAL | `ssh_e2e` (config stricte, allow-list, approbation, audit d'échec réseau) + test allow-list | pas de sshd local : clé d'hôte réelle/transfert non E2E |
+| 24 | Security Analysis + dépendances | VERIFIED (limites explicites) | 9 tests unitaires + `security_e2e` (review, block+quarantaine, persistance, sévérités, traversée) | pas d'AST/CVE en ligne, avis locaux uniquement |
+| 25 | Quotas runtime appliqués | VERIFIED | `quotas.rs` (plugin réel sous bwrap+prlimit, runtime 1 s ⇒ arrêt) + tests profils/prlimit | quota réseau fin absent, watchdog au prochain appel |
+| 26 | Studio Accounts/WebSocket/SSH/Security/Runtime/Certification | VERIFIED (CDP) | `ecosystem_cdp` étendu : onglets réels, en-têtes attendus, absence d'undefined | vues sans édition avancée |
+| 27 | CLI sécurité/intégrations | VERIFIED | `vexelyn ecosystem accounts/analyze/scans/ws-*/ssh-*/runtime/certification/quarantine/restore` | pas de tests CLI automatisés |
+
 ## Validation de référence
 
 - `cargo fmt --all --check`

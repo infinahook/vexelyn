@@ -41,6 +41,18 @@ await sleep(1500);
 state = await call('Runtime.evaluate', { expression: "document.body.innerText", returnByValue: true });
 if (!state.result?.result?.value.includes('integration_tested')) throw new Error('verification level not shown after verify');
 
+for (const [tab, heading] of [['accounts', 'Comptes'], ['websocket', 'WebSocket'], ['ssh', 'SSH'], ['security', 'Security Center'], ['runtime', 'Runtime Monitor'], ['certification', 'Certification']]) {
+  await call('Runtime.evaluate', { expression: `(async () => { await S.switchEcosystemTab(${JSON.stringify(tab)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
+  await sleep(900);
+  const tabText = await call('Runtime.evaluate', { expression: "document.getElementById('ecosystem-tab')?.innerText || ''", returnByValue: true });
+  const rendered = tabText.result?.result?.value || '';
+  if (!rendered.includes(heading)) {
+    const diag = await call('Runtime.evaluate', { expression: "JSON.stringify({fn: typeof S.switchEcosystemTab, exists: !!document.getElementById('ecosystem-tab'), body: document.body.innerText.slice(0, 500)})", returnByValue: true });
+    throw new Error(`tab ${tab} missing heading ${heading}: rendered=${JSON.stringify(rendered.slice(0, 200))} diag=${diag.result?.result?.value}`);
+  }
+  if (rendered.includes('undefined') || rendered.includes('NaN')) throw new Error(`tab ${tab} shows undefined/NaN`);
+}
+
 const caps = await call('Runtime.evaluate', { expression: `(async () => (await api('/ecosystem/apps/${appId}/capabilities')))()`, awaitPromise: true, returnByValue: true });
 const payload = caps.result?.result?.value;
 if (!payload || !payload.connected) throw new Error('capabilities endpoint not connected from Studio context');

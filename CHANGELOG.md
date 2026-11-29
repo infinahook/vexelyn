@@ -38,6 +38,13 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -430,6 +437,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -551,6 +565,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -676,6 +697,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -795,6 +823,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -914,6 +949,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1033,6 +1075,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1153,6 +1202,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1273,6 +1329,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1393,6 +1456,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1513,6 +1583,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1632,6 +1709,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1752,6 +1836,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1872,6 +1963,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -1992,6 +2090,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2112,6 +2217,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2232,6 +2344,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2352,6 +2471,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2472,6 +2598,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2592,6 +2725,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2712,6 +2852,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2834,6 +2981,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -2954,6 +3108,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3074,6 +3235,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3194,6 +3362,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3314,6 +3489,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3434,6 +3616,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3554,6 +3743,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3674,6 +3870,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3794,6 +3997,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -3914,6 +4124,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4034,6 +4251,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4160,6 +4384,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4280,6 +4511,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4412,6 +4650,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4533,6 +4778,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4654,6 +4906,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4783,6 +5042,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -4904,6 +5170,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5030,6 +5303,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5156,6 +5436,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5281,6 +5568,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5407,6 +5701,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5537,6 +5838,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5668,6 +5976,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5793,6 +6108,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -5920,6 +6242,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6041,6 +6370,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6165,6 +6501,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6291,6 +6634,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6420,6 +6770,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6547,6 +6904,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6676,6 +7040,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6803,6 +7174,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -6933,6 +7311,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7061,6 +7446,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7189,6 +7581,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7316,6 +7715,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7446,6 +7852,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7576,6 +7989,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7709,6 +8129,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique
@@ -7838,6 +8265,13 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Runtime quotas réels** : profils restricted/standard/trusted/development,
+  prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
+  (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
+- **Studio Écosystème étendu** : onglets Accounts, WebSocket, SSH, Security
+  Center, Runtime Monitor, Certification, branchés sur les API réelles (CDP).
+- **CLI étendue** : comptes, analyse de répertoire, scans, WebSocket, SSH,
+  runtime, certification, quarantaine/restauration.
 - **SSH Connector Engine** : OpenSSH strict (`StrictHostKeyChecking=yes`,
   known_hosts obligatoire, aucune confiance automatique), clé privée Vault en
   fichier 0600 temporaire, allow-list de commandes, timeout, historique

@@ -70,6 +70,13 @@ vexelyn plugin pack path/to/plugin-dir --output dist/plugin.tar.gz
 L'archive est refusée si le manifeste est invalide ou si elle contient des liens
 symboliques. Les commandes de génération de squelette restent à faire.
 
+## Profils et quotas
+
+Le manifeste accepte `profile` (`restricted`, `standard`, `trusted`,
+`development`) et `quotas` (`max_memory_mb`, `max_cpu_seconds`,
+`init_timeout_seconds`, `max_runtime_seconds`). Voir
+`docs/ecosystem/RUNTIME_QUOTAS.md` pour les valeurs appliquées et les limites.
+
 ## Sécurité
 
 - secrets uniquement dans le Vault, références `vault://` ;
