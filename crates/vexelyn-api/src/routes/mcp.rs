@@ -18,6 +18,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/mcp/servers/{id}/connect", post(connect))
         .route("/mcp/servers/{id}/disconnect", post(disconnect))
         .route("/mcp/servers/{id}/tools", get(tools))
+        .route("/mcp/servers/{id}/resources", get(resources))
+        .route("/mcp/servers/{id}/prompts", get(prompts))
         .route("/mcp/servers/{id}/capabilities", get(capabilities))
         .route(
             "/mcp/servers/{id}/capabilities/{tool}/verify",
@@ -135,6 +137,26 @@ struct CallRequest {
     arguments: serde_json::Value,
     #[serde(default)]
     approval_id: Option<String>,
+}
+
+async fn resources(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(serde_json::json!({
+        "server_id": id,
+        "resources": state.mcp.resources(&id).await?,
+    })))
+}
+
+async fn prompts(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(serde_json::json!({
+        "server_id": id,
+        "prompts": state.mcp.prompts(&id).await?,
+    })))
 }
 
 async fn call(

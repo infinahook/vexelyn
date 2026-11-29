@@ -26,6 +26,8 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -356,6 +358,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -415,6 +419,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -478,6 +484,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -535,6 +543,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -592,6 +602,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -649,6 +661,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -707,6 +721,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -765,6 +781,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -823,6 +841,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -881,6 +901,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -938,6 +960,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -996,6 +1020,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1054,6 +1080,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1112,6 +1140,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1170,6 +1200,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1228,6 +1260,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1286,6 +1320,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1344,6 +1380,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1402,6 +1440,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1460,6 +1500,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1520,6 +1562,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1578,6 +1622,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1636,6 +1682,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1694,6 +1742,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1752,6 +1802,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1810,6 +1862,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1868,6 +1922,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1926,6 +1982,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -1984,6 +2042,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2042,6 +2102,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2100,6 +2162,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2164,6 +2228,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2222,6 +2288,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2292,6 +2360,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2351,6 +2421,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2410,6 +2482,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2477,6 +2551,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2536,6 +2612,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2600,6 +2678,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2664,6 +2744,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2727,6 +2809,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2791,6 +2875,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2859,6 +2945,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2928,6 +3016,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -2991,6 +3081,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3056,6 +3148,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3115,6 +3209,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3177,6 +3273,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3241,6 +3339,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3308,6 +3408,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3373,6 +3475,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3440,6 +3544,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3505,6 +3611,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3573,6 +3681,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3639,6 +3749,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3705,6 +3817,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3770,6 +3884,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3838,6 +3954,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3906,6 +4024,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -3977,6 +4097,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.
@@ -4044,6 +4166,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
+  exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
   dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
   à jour, événement ; bouton Studio dans la modale capacités.

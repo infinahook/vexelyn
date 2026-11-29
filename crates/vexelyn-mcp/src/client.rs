@@ -206,6 +206,24 @@ impl McpClient {
         Ok(tools)
     }
 
+    pub async fn list_resources(&self) -> Result<Vec<Value>> {
+        let result = self.request("resources/list", json!({})).await?;
+        Ok(result
+            .get("resources")
+            .and_then(|value| value.as_array())
+            .cloned()
+            .unwrap_or_default())
+    }
+
+    pub async fn list_prompts(&self) -> Result<Vec<Value>> {
+        let result = self.request("prompts/list", json!({})).await?;
+        Ok(result
+            .get("prompts")
+            .and_then(|value| value.as_array())
+            .cloned()
+            .unwrap_or_default())
+    }
+
     pub async fn call_tool(&self, name: &str, arguments: Value) -> Result<Value> {
         let result = self
             .request(

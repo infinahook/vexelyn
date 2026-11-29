@@ -222,6 +222,22 @@ impl McpManager {
         ))
     }
 
+    pub async fn resources(&self, id: &str) -> Result<Vec<serde_json::Value>> {
+        let client =
+            self.clients.read().await.get(id).cloned().ok_or_else(|| {
+                VexelynError::Conflict(format!("MCP server {id} is not connected"))
+            })?;
+        client.list_resources().await
+    }
+
+    pub async fn prompts(&self, id: &str) -> Result<Vec<serde_json::Value>> {
+        let client =
+            self.clients.read().await.get(id).cloned().ok_or_else(|| {
+                VexelynError::Conflict(format!("MCP server {id} is not connected"))
+            })?;
+        client.list_prompts().await
+    }
+
     pub async fn call(
         &self,
         id: &str,

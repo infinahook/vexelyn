@@ -53,7 +53,18 @@ async fn stdio_mcp_initialize_list_and_call() {
         .unwrap();
     assert_eq!(result["content"][0]["text"], "5");
 
+    let resources = manager.resources(&created.id).await.unwrap();
+    assert_eq!(resources.len(), 1);
+    assert_eq!(resources[0]["uri"], "mock://note");
+    assert_eq!(resources[0]["mimeType"], "text/plain");
+
+    let prompts = manager.prompts(&created.id).await.unwrap();
+    assert_eq!(prompts.len(), 1);
+    assert_eq!(prompts[0]["name"], "summarize");
+
     manager.disconnect(&created.id).await.unwrap();
+    assert!(manager.resources(&created.id).await.is_err());
+    assert!(manager.prompts(&created.id).await.is_err());
     manager.close_all().await;
 }
 

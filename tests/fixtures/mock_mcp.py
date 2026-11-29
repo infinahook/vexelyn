@@ -45,11 +45,19 @@ for line in sys.stdin:
     if method == "initialize":
         send({"jsonrpc": "2.0", "id": request_id, "result": {
             "protocolVersion": "2024-11-05",
-            "capabilities": {"tools": {}},
+            "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
             "serverInfo": {"name": "vexelyn-mock", "version": "0.0.0"},
         }})
     elif method == "tools/list":
         send({"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}})
+    elif method == "resources/list":
+        send({"jsonrpc": "2.0", "id": request_id, "result": {"resources": [
+            {"uri": "mock://note", "name": "note", "description": "Note de test", "mimeType": "text/plain"}
+        ]}})
+    elif method == "prompts/list":
+        send({"jsonrpc": "2.0", "id": request_id, "result": {"prompts": [
+            {"name": "summarize", "description": "Résume un texte", "arguments": [{"name": "text", "required": True}]}
+        ]}})
     elif method == "tools/call":
         params = message.get("params", {})
         name = params.get("name")
