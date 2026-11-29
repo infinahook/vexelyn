@@ -124,6 +124,31 @@ fn normalize_category(value: &str) -> String {
     }
 }
 
+/// MCP capabilities keep their real description and JSON schema, and are only
+/// executable when the server is connected.
+fn mcp_capability_list(manifest: &serde_json::Value, connected: bool) -> Vec<serde_json::Value> {
+    manifest
+        .get("tools")
+        .and_then(|value| value.as_array())
+        .map(|tools| {
+            tools
+                .iter()
+                .filter_map(|tool| {
+                    let name = tool.get("name").and_then(|value| value.as_str())?;
+                    Some(serde_json::json!({
+                        "id": name,
+                        "description": tool.get("description").cloned().unwrap_or_default(),
+                        "input_schema": tool.get("input_schema").cloned().unwrap_or(serde_json::Value::Null),
+                        "tool": "mcp.call",
+                        "executable": connected,
+                        "reason": if connected { "serveur MCP connecté" } else { "serveur MCP non connecté" },
+                    }))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn validate_capabilities(capabilities: &[CapabilityInput]) -> ApiResult<()> {
     if capabilities.is_empty() {
         return Err(ApiError::bad_request(
@@ -276,12 +301,9 @@ async fn capabilities(
             }
         }
         "mcp" => {
-            for capability in &app.capabilities {
-                capabilities.push(serde_json::json!({
-                    "id": capability,
-                    "tool": "mcp.call",
-                    "executable": app.status != "disabled",
-                }));
+            let connected = app.connection_state == "connected";
+            for capability in mcp_capability_list(&app.manifest, connected) {
+                capabilities.push(capability);
             }
         }
         _ => {}
@@ -1269,4 +1291,33 @@ async fn overview(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_js
         "mcp_connected": mcp.iter().filter(|server| server.status == "connected").count(),
         "recent_events": state.db.recent_app_events(workspace, 20).await?,
     })))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mcp_capabilities_keep_schema_and_connection_state() {
+        let manifest = serde_json::json!({
+            "tools": [
+                { "name": "read_file", "description": "Lit un fichier", "input_schema": { "type": "object" } },
+                { "name": "list_files", "description": "Liste" }
+            ]
+        });
+        let disconnected = mcp_capability_list(&manifest, false);
+        assert_eq!(disconnected.len(), 2);
+        assert_eq!(disconnected[0]["id"], "read_file");
+        assert_eq!(disconnected[0]["tool"], "mcp.call");
+        assert_eq!(disconnected[0]["executable"], false);
+        assert_eq!(disconnected[0]["input_schema"]["type"], "object");
+        assert_eq!(disconnected[1]["input_schema"], serde_json::Value::Null);
+        let connected = mcp_capability_list(&manifest, true);
+        assert!(
+            connected
+                .iter()
+                .all(|capability| capability["executable"] == true)
+        );
+        assert!(mcp_capability_list(&serde_json::json!({}), true).is_empty());
+    }
 }
