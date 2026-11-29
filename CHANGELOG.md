@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -373,6 +376,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -449,6 +455,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -529,6 +538,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -603,6 +615,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -677,6 +692,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -751,6 +769,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -826,6 +847,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -901,6 +925,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -976,6 +1003,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1051,6 +1081,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1125,6 +1158,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1200,6 +1236,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1275,6 +1314,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1350,6 +1392,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1425,6 +1470,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1500,6 +1548,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1575,6 +1626,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1650,6 +1704,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1725,6 +1782,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1800,6 +1860,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1877,6 +1940,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -1952,6 +2018,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2027,6 +2096,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2102,6 +2174,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2177,6 +2252,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2252,6 +2330,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2327,6 +2408,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2402,6 +2486,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2477,6 +2564,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2552,6 +2642,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2627,6 +2720,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2708,6 +2804,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2783,6 +2882,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2870,6 +2972,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -2946,6 +3051,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3022,6 +3130,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3106,6 +3217,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3182,6 +3296,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3263,6 +3380,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3344,6 +3464,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3424,6 +3547,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3505,6 +3631,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3590,6 +3719,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3676,6 +3808,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3756,6 +3891,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3838,6 +3976,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3914,6 +4055,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -3993,6 +4137,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4074,6 +4221,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4158,6 +4308,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4240,6 +4393,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4324,6 +4480,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4406,6 +4565,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4491,6 +4653,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4574,6 +4739,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4657,6 +4825,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4739,6 +4910,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4824,6 +4998,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4909,6 +5086,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -4997,6 +5177,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
@@ -5081,6 +5264,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
+  `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
+  erreurs par entrée), testés par cycle export → désinstallation → import.
 - **CLI manifeste** : `vexelyn ecosystem list|validate|import|export` et
   `POST /apps/validate` (validation sans installation ni réseau).
 - **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le

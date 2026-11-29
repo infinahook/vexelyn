@@ -765,3 +765,83 @@ async fn manifest_validation_endpoint_checks_without_installing() {
     let (_, listed) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
     assert_eq!(listed["count"], 0, "validation must not install anything");
 }
+
+#[tokio::test]
+async fn bulk_export_and_import_restores_connector_and_extension() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, connector) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Bulk connector", "base_url": format!("http://{address}"),
+            "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{connector}");
+    let connector_app = connector["app"]["id"].as_str().unwrap().to_owned();
+    let (status, extension) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/extension",
+        Some(json!({ "manifest": {
+            "manifest_version": "1", "id": "bulk.ext", "name": "Bulk ext",
+            "version": "1.0.0", "type": "skill", "capabilities": ["bulk.run"],
+            "permissions": [], "dependencies": []
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{extension}");
+    let extension_app = extension["app"]["id"].as_str().unwrap().to_owned();
+
+    let (_, exported) = request(&state, "GET", "/api/v1/ecosystem/apps/export", None).await;
+    assert_eq!(exported["count"], 2, "{exported}");
+    assert_eq!(exported["format"], "vexelyn.apps/v1");
+
+    for app_id in [&connector_app, &extension_app] {
+        let (status, _) = request(
+            &state,
+            "POST",
+            &format!("/api/v1/ecosystem/apps/{app_id}/uninstall"),
+            Some(json!({})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+    }
+    let (_, empty) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
+    assert_eq!(empty["count"], 0);
+
+    let (status, imported) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import-bulk",
+        Some(json!({ "document": exported, "base_url": format!("http://{address}") })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{imported}");
+    assert_eq!(imported["imported_count"], 2, "{imported}");
+    assert_eq!(imported["skipped_count"], 0, "{imported}");
+    let (_, restored) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
+    assert_eq!(restored["count"], 2);
+    let names: Vec<&str> = restored["apps"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|app| app["name"].as_str())
+        .collect();
+    assert!(names.contains(&"Bulk connector"));
+    assert!(names.contains(&"Bulk ext"));
+
+    let (status, refused) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import-bulk",
+        Some(json!({ "document": { "apps": [] } })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
+}

@@ -47,6 +47,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/export", get(export_app))
         .route("/ecosystem/apps/import", post(import_app))
         .route("/ecosystem/apps/validate", post(validate_document))
+        .route("/ecosystem/apps/export", get(export_all))
+        .route("/ecosystem/apps/import-bulk", post(import_bulk))
         .route("/ecosystem/discover", get(discover))
         .route("/ecosystem/discover/{id}/install", post(discover_install))
         .route("/ecosystem/overview", get(overview))
@@ -1431,15 +1433,24 @@ async fn import_app(
     State(state): State<Arc<AppState>>,
     Json(request): Json<ImportRequest>,
 ) -> ApiResult<Json<serde_json::Value>> {
-    let document = request.document;
+    let imported = import_document(&state, request.document, request.api_key, request.base_url)
+        .await
+        .map_err(|error| ApiError::bad_request(error))?;
+    Ok(Json(imported))
+}
+
+async fn import_document(
+    state: &Arc<AppState>,
+    document: serde_json::Value,
+    api_key: Option<String>,
+    base_url: Option<String>,
+) -> Result<serde_json::Value, String> {
     if document.get("format").and_then(|value| value.as_str()) != Some("vexelyn.app/v1") {
-        return Err(ApiError::bad_request(
-            "unsupported import format; expected vexelyn.app/v1",
-        ));
+        return Err("unsupported import format; expected vexelyn.app/v1".to_owned());
     }
     let app = document
         .get("app")
-        .ok_or_else(|| ApiError::bad_request("missing app metadata"))?;
+        .ok_or_else(|| "missing app metadata".to_owned())?;
     let kind = app
         .get("kind")
         .and_then(|value| value.as_str())
@@ -1447,22 +1458,21 @@ async fn import_app(
     let manifest = document
         .get("manifest")
         .cloned()
-        .ok_or_else(|| ApiError::bad_request("missing manifest"))?;
+        .ok_or_else(|| "missing manifest".to_owned())?;
     match kind {
         "connector" => {
             let capabilities = manifest
                 .get("capabilities")
                 .cloned()
-                .ok_or_else(|| ApiError::bad_request("connector manifest has no capabilities"))?;
-            let base_url = request
-                .base_url
+                .ok_or_else(|| "connector manifest has no capabilities".to_owned())?;
+            let base_url = base_url
                 .or_else(|| {
                     manifest
                         .get("base_url")
                         .and_then(|value| value.as_str())
                         .map(str::to_owned)
                 })
-                .ok_or_else(|| ApiError::bad_request("missing base_url"))?;
+                .ok_or_else(|| "missing base_url".to_owned())?;
             let body = serde_json::json!({
                 "name": app.get("name").cloned().unwrap_or_default(),
                 "description": app.get("description").cloned().unwrap_or_default(),
@@ -1470,7 +1480,7 @@ async fn import_app(
                 "vendor": app.get("vendor").cloned().unwrap_or_default(),
                 "version": app.get("version").cloned().unwrap_or_default(),
                 "base_url": base_url,
-                "api_key": request.api_key,
+                "api_key": api_key,
                 "capabilities": capabilities,
                 "test_path": manifest.get("test_path").cloned().unwrap_or_default(),
                 "auth_kind": manifest
@@ -1485,34 +1495,117 @@ async fn import_app(
                     .unwrap_or(serde_json::Value::Null),
                 "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
             });
-            let Json(created) = create_connector_from_json(state.clone(), body).await?;
-            Ok(Json(serde_json::json!({
+            let Json(created) = create_connector_from_json(state.clone(), body)
+                .await
+                .map_err(|error| error.message)?;
+            Ok(serde_json::json!({
                 "imported": true,
                 "kind": "connector",
                 "app": created["app"],
                 "connector": created["connector"],
-            })))
+            }))
         }
         "extension" => {
-            let manifest: ExtensionManifest =
-                serde_json::from_value(manifest).map_err(|error| {
-                    ApiError::bad_request(format!("invalid extension manifest: {error}"))
-                })?;
+            let manifest: ExtensionManifest = serde_json::from_value(manifest)
+                .map_err(|error| format!("invalid extension manifest: {error}"))?;
             let category = app
                 .get("category")
                 .and_then(|value| value.as_str())
                 .unwrap_or_default();
-            let app = register_extension_app(&state, manifest, category).await?;
-            Ok(Json(serde_json::json!({
+            let app = register_extension_app(state, manifest, category)
+                .await
+                .map_err(|error| error.message)?;
+            Ok(serde_json::json!({
                 "imported": true,
                 "kind": "extension",
                 "app": app,
-            })))
+            }))
         }
-        other => Err(ApiError::bad_request(format!(
+        other => Err(format!(
             "cannot import a '{other}' app: install the underlying plugin/MCP server first, then register it"
-        ))),
+        )),
     }
+}
+
+async fn export_all(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let apps = state.db.list_apps(state.workspace.id.as_str()).await?;
+    let mut documents = Vec::new();
+    for app in apps {
+        documents.push(serde_json::json!({
+            "format": "vexelyn.app/v1",
+            "app": {
+                "id": app.id,
+                "name": app.name,
+                "description": app.description,
+                "category": app.category,
+                "vendor": app.vendor,
+                "version": app.version,
+                "kind": app.kind,
+                "auth_kind": app.auth_kind,
+                "capabilities": app.capabilities,
+                "tags": app.tags,
+            },
+            "manifest": app.manifest,
+        }));
+    }
+    Ok(Json(serde_json::json!({
+        "format": "vexelyn.apps/v1",
+        "exported_at": Utc::now(),
+        "apps": documents,
+        "count": documents.len(),
+    })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct BulkImportRequest {
+    document: serde_json::Value,
+    #[serde(default)]
+    api_key: Option<String>,
+    #[serde(default)]
+    base_url: Option<String>,
+}
+
+async fn import_bulk(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<BulkImportRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    if request
+        .document
+        .get("format")
+        .and_then(|value| value.as_str())
+        != Some("vexelyn.apps/v1")
+    {
+        return Err(ApiError::bad_request(
+            "unsupported bulk format; expected vexelyn.apps/v1",
+        ));
+    }
+    let documents = request
+        .document
+        .get("apps")
+        .and_then(|value| value.as_array())
+        .cloned()
+        .unwrap_or_default();
+    let mut imported = Vec::new();
+    let mut skipped = Vec::new();
+    for document in documents {
+        match import_document(
+            &state,
+            document,
+            request.api_key.clone(),
+            request.base_url.clone(),
+        )
+        .await
+        {
+            Ok(value) => imported.push(value),
+            Err(error) => skipped.push(error),
+        }
+    }
+    Ok(Json(serde_json::json!({
+        "imported": imported,
+        "skipped": skipped,
+        "imported_count": imported.len(),
+        "skipped_count": skipped.len(),
+    })))
 }
 
 async fn intelligence(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
