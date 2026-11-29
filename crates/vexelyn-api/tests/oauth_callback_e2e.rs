@@ -455,12 +455,11 @@ async fn revocation_deletes_the_vault_token_and_disables_calls() {
         Some(json!({})),
     )
     .await;
-    assert_eq!(
+    assert!(
         after["response"]["body_preview"]
             .as_str()
             .unwrap_or_default()
             .contains("false"),
-        true,
         "{after}"
     );
 }
