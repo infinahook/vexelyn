@@ -1148,3 +1148,124 @@ async fn graphql_requests_go_through_policy_and_approval() {
         .unwrap_or_default();
     assert!(echo.contains("me { id }"), "{executed}");
 }
+
+#[tokio::test]
+async fn connector_apps_support_multiple_accounts_with_own_connectors() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Team app", "base_url": format!("http://{address}"),
+            "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (status, added) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        Some(json!({ "label": "team-b" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{added}");
+    let account_id = added["account"]["id"].as_str().unwrap().to_owned();
+    let account_connector = added["connector"]["id"].as_str().unwrap().to_owned();
+    assert_eq!(added["account"]["label"], "team-b");
+    assert_eq!(added["connector"]["name"], "Team app (team-b)");
+
+    let (status, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{listed}");
+    assert_eq!(listed["count"], 1, "{listed}");
+    assert_eq!(listed["accounts"][0]["account"]["label"], "team-b");
+
+    let (status, tested) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{account_connector}/test"),
+        None,
+    )
+    .await;
+    // test is POST; verify through the test endpoint instead
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED, "{tested}");
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/connectors/{account_connector}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    assert_eq!(tested["response"]["status"], 200, "{tested}");
+
+    let (status, oauth) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts/{account_id}/oauth/start"),
+        Some(json!({})),
+    )
+    .await;
+    assert!(
+        status.is_client_error(),
+        "no OAuth config on this app: {oauth}"
+    );
+
+    let (status, removed) = request(
+        &state,
+        "DELETE",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts/{account_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{removed}");
+    let (_, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        None,
+    )
+    .await;
+    assert_eq!(listed["count"], 0);
+    let (status, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{account_connector}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    let (status, extension) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/extension",
+        Some(json!({ "manifest": {
+            "manifest_version": "1", "id": "accounts.ext", "name": "Accounts ext",
+            "version": "1.0.0", "type": "skill", "capabilities": ["x"], "permissions": []
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{extension}");
+    let extension_app = extension["app"]["id"].as_str().unwrap().to_owned();
+    let (status, refused) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{extension_app}/accounts"),
+        Some(json!({ "label": "nope" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
+}

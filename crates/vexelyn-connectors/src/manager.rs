@@ -552,6 +552,21 @@ impl ConnectorManager {
         Ok(Some(token.access_token))
     }
 
+    /// Delete the stored credential without contacting the provider.
+    pub async fn forget_auth(&self, id: &str) -> Result<ConnectorView> {
+        let mut config = self.load(id).await?;
+        if let Some(reference) = config.auth_ref.clone() {
+            let item = VaultItemId::from(reference.trim_start_matches("vault://"));
+            let _ = self
+                .vault
+                .delete(&item, &format!("connector {}", config.name))
+                .await;
+        }
+        config.auth_ref = None;
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
+    }
+
     /// Revoke the OAuth grant (provider endpoint when configured) and delete the
     /// Vault secret. The connector returns to the unconfigured state.
     pub async fn revoke_oauth(&self, id: &str) -> Result<ConnectorView> {

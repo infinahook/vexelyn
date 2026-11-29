@@ -415,3 +415,84 @@ impl Database {
         Ok(())
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct AppAccount {
+    pub id: String,
+    pub app_id: String,
+    pub label: String,
+    pub connector_id: String,
+    pub created_at: DateTime<Utc>,
+}
+
+impl Database {
+    pub async fn save_app_account(&self, account: &AppAccount) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO app_accounts (id, app_id, label, connector_id, created_at) VALUES (?,?,?,?,?)
+             ON CONFLICT(id) DO UPDATE SET label=excluded.label",
+        )
+        .bind(&account.id)
+        .bind(&account.app_id)
+        .bind(&account.label)
+        .bind(&account.connector_id)
+        .bind(time(account.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn list_app_accounts(&self, app_id: &str) -> Result<Vec<AppAccount>> {
+        use sqlx::Row;
+        let rows =
+            sqlx::query("SELECT * FROM app_accounts WHERE app_id = ? ORDER BY created_at ASC")
+                .bind(app_id)
+                .fetch_all(&self.pool)
+                .await
+                .map_err(db_err)?;
+        Ok(rows
+            .iter()
+            .map(|row| AppAccount {
+                id: row.get("id"),
+                app_id: row.get("app_id"),
+                label: row.get("label"),
+                connector_id: row.get("connector_id"),
+                created_at: row
+                    .get::<String, _>("created_at")
+                    .parse()
+                    .unwrap_or_else(|_| Utc::now()),
+            })
+            .collect())
+    }
+
+    pub async fn get_app_account(&self, id: &str) -> Result<AppAccount> {
+        use sqlx::Row;
+        let row = sqlx::query("SELECT * FROM app_accounts WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let row = row.ok_or_else(|| {
+            vexelyn_domain::error::VexelynError::NotFound(format!("account {id}"))
+        })?;
+        Ok(AppAccount {
+            id: row.get("id"),
+            app_id: row.get("app_id"),
+            label: row.get("label"),
+            connector_id: row.get("connector_id"),
+            created_at: row
+                .get::<String, _>("created_at")
+                .parse()
+                .unwrap_or_else(|_| Utc::now()),
+        })
+    }
+
+    pub async fn delete_app_account(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM app_accounts WHERE id = ?")
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+}

@@ -32,6 +32,18 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/test", post(test))
         .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
         .route("/ecosystem/apps/{id}/graphql", post(graphql))
+        .route(
+            "/ecosystem/apps/{id}/accounts",
+            get(list_accounts).post(add_account),
+        )
+        .route(
+            "/ecosystem/apps/{id}/accounts/{account_id}",
+            axum::routing::delete(remove_account),
+        )
+        .route(
+            "/ecosystem/apps/{id}/accounts/{account_id}/oauth/start",
+            post(account_oauth_start),
+        )
         .route("/ecosystem/apps/{id}/oauth/refresh", post(oauth_refresh))
         .route("/ecosystem/apps/{id}/oauth/revoke", post(oauth_revoke))
         .route(
@@ -1090,6 +1102,204 @@ async fn toggle_favorite(
     app.updated_at = Utc::now();
     state.db.save_app(&app).await?;
     Ok(Json(serde_json::json!({ "app": app })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct AddAccountRequest {
+    label: String,
+    #[serde(default)]
+    api_key: Option<String>,
+}
+
+async fn list_accounts(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let accounts = state.db.list_app_accounts(&id).await?;
+    let mut items = Vec::new();
+    for account in accounts {
+        let connector = state.connectors.get(&account.connector_id).await.ok();
+        items.push(serde_json::json!({
+            "account": account,
+            "connector": connector,
+        }));
+    }
+    Ok(Json(serde_json::json!({
+        "app_id": id,
+        "accounts": items,
+        "count": items.len(),
+        "note": "Chaque compte possède son propre connecteur et sa propre référence Vault.",
+    })))
+}
+
+fn oauth_from_manifest(
+    manifest: &serde_json::Value,
+) -> Option<vexelyn_connectors::manager::OAuthConfig> {
+    let oauth = manifest.get("auth")?.get("oauth")?;
+    Some(vexelyn_connectors::manager::OAuthConfig {
+        authorization_url: oauth.get("authorization_url")?.as_str()?.to_owned(),
+        token_url: oauth.get("token_url")?.as_str()?.to_owned(),
+        client_id: oauth.get("client_id")?.as_str()?.to_owned(),
+        client_secret_ref: oauth
+            .get("client_secret_ref")
+            .and_then(|value| value.as_str())
+            .map(str::to_owned),
+        scopes: oauth
+            .get("scopes")
+            .and_then(|value| value.as_array())
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(|item| item.as_str().map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default(),
+        revocation_url: oauth
+            .get("revocation_url")
+            .and_then(|value| value.as_str())
+            .map(str::to_owned),
+        redirect_uri: "http://127.0.0.1:8787/api/v1/oauth/callback".to_owned(),
+    })
+}
+
+async fn add_account(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<AddAccountRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    if app.kind != "connector" || app.connector_id.is_none() {
+        return Err(ApiError::bad_request(
+            "accounts can only be added to connector apps",
+        ));
+    }
+    if request.label.trim().is_empty() {
+        return Err(ApiError::bad_request("account label is required"));
+    }
+    let base_url = app
+        .manifest
+        .get("base_url")
+        .and_then(|value| value.as_str())
+        .ok_or_else(|| ApiError::bad_request("app has no base_url"))?
+        .to_owned();
+    let auth_ref = match request
+        .api_key
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        Some(secret) => {
+            let item = state
+                .vault
+                .put(
+                    &state.workspace.id,
+                    &format!("Account {} — {}", request.label.trim(), app.name),
+                    "api_key",
+                    secret,
+                    serde_json::json!({ "app_id": app.id, "label": request.label }),
+                )
+                .await?;
+            Some(format!("vault://{}", item.id))
+        }
+        None => None,
+    };
+    let connector = state
+        .connectors
+        .create(ConnectorConfig {
+            id: String::new(),
+            name: format!("{} ({})", app.name, request.label.trim()),
+            kind: ConnectorKind::GenericHttp,
+            base_url,
+            auth_ref,
+            headers: Default::default(),
+            auth_header: app
+                .manifest
+                .get("auth")
+                .and_then(|auth| auth.get("header"))
+                .and_then(|value| value.as_str())
+                .map(str::to_owned),
+            min_interval_ms: app
+                .manifest
+                .get("min_interval_ms")
+                .and_then(|value| value.as_u64())
+                .unwrap_or(0),
+            oauth: oauth_from_manifest(&app.manifest),
+            enabled: true,
+            status: "unconfigured".to_owned(),
+            last_error: None,
+        })
+        .await?;
+    let account = vexelyn_store::AppAccount {
+        id: Uuid::now_v7().to_string(),
+        app_id: app.id.to_string(),
+        label: request.label.trim().to_owned(),
+        connector_id: connector.id.clone(),
+        created_at: Utc::now(),
+    };
+    state.db.save_app_account(&account).await?;
+    state
+        .db
+        .add_app_event(&app.id, "account_added", &account.label)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "account": account,
+        "connector": connector,
+        "note": "Compte créé avec son propre connecteur ; authentifiez-le via OAuth ou une clé dédiée.",
+    })))
+}
+
+async fn account_oauth_start(
+    State(state): State<Arc<AppState>>,
+    Path((id, account_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let account = state.db.get_app_account(&account_id).await?;
+    if account.app_id != app.id {
+        return Err(ApiError::not_found("account not found for this app"));
+    }
+    let start = state.connectors.start_oauth(&account.connector_id).await?;
+    Ok(Json(serde_json::json!({
+        "account": account,
+        "authorization_url": start.authorization_url,
+        "state": start.state,
+        "note": "Le callback OAuth existant termine l'échange pour ce compte.",
+    })))
+}
+
+async fn remove_account(
+    State(state): State<Arc<AppState>>,
+    Path((id, account_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let account = state.db.get_app_account(&account_id).await?;
+    if account.app_id != app.id {
+        return Err(ApiError::not_found("account not found for this app"));
+    }
+    let _ = state.connectors.forget_auth(&account.connector_id).await;
+    let _ = state.connectors.delete(&account.connector_id).await;
+    state.db.delete_app_account(&account.id).await?;
+    state
+        .db
+        .add_app_event(&app.id, "account_removed", &account.label)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "removed": true,
+        "account": account,
+        "note": "Connecteur du compte supprimé et secret Vault du compte effacé.",
+    })))
 }
 
 async fn quarantine(

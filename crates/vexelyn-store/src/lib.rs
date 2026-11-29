@@ -53,7 +53,7 @@ pub struct CapabilityVerification {
     pub verification_type: Option<String>,
 }
 
-pub use apps::{AppDraft, AppEvent, AppRecord};
+pub use apps::{AppAccount, AppDraft, AppEvent, AppRecord};
 pub use db::Database;
 pub use intelligence::{
     MissionGoalFile, MissionRepairFile, MissionVerificationFile, PlanVersionFile,

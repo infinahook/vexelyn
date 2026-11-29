@@ -38,6 +38,9 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -408,6 +411,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -507,6 +513,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -610,6 +619,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -707,6 +719,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -804,6 +819,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -901,6 +919,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -999,6 +1020,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1097,6 +1121,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1195,6 +1222,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1293,6 +1323,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1390,6 +1423,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1488,6 +1524,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1586,6 +1625,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1684,6 +1726,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1782,6 +1827,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1880,6 +1928,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -1978,6 +2029,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2076,6 +2130,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2174,6 +2231,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2272,6 +2332,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2372,6 +2435,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2470,6 +2536,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2568,6 +2637,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2666,6 +2738,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2764,6 +2839,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2862,6 +2940,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -2960,6 +3041,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3058,6 +3142,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3156,6 +3243,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3254,6 +3344,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3352,6 +3445,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3456,6 +3552,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3554,6 +3653,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3664,6 +3766,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3763,6 +3868,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3862,6 +3970,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -3969,6 +4080,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4068,6 +4182,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4172,6 +4289,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4276,6 +4396,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4379,6 +4502,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4483,6 +4609,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4591,6 +4720,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4700,6 +4832,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4803,6 +4938,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -4908,6 +5046,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5007,6 +5148,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5109,6 +5253,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5213,6 +5360,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5320,6 +5470,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5425,6 +5578,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5532,6 +5688,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5637,6 +5796,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5745,6 +5907,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5851,6 +6016,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -5957,6 +6125,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -6062,6 +6233,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -6170,6 +6344,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -6278,6 +6455,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -6389,6 +6569,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
@@ -6496,6 +6679,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
+  Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
+  migration `0020_app_accounts`.
 - **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
   MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
