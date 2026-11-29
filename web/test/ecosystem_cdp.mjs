@@ -14,10 +14,22 @@ socket.onmessage = (event) => {
   if (message.id && pending.has(message.id)) { pending.get(message.id)(message); pending.delete(message.id); }
 };
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+const fail = (error) => {
+  console.error(error);
+  try { socket.close(); } catch {}
+  process.exit(1);
+};
+process.on('uncaughtException', fail);
+process.on('unhandledRejection', fail);
 function call(method, params = {}) {
   const id = ++nextId;
   socket.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve) => pending.set(id, resolve));
+  return new Promise((resolve, reject) => {
+    pending.set(id, resolve);
+    setTimeout(() => {
+      if (pending.delete(id)) reject(new Error(`CDP timeout: ${method}`));
+    }, 12000);
+  });
 }
 await call('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
 await call('Page.navigate', { url });
@@ -42,6 +54,7 @@ state = await call('Runtime.evaluate', { expression: "document.body.innerText", 
 if (!state.result?.result?.value.includes('integration_tested')) throw new Error('verification level not shown after verify');
 
 for (const [tab, heading] of [['accounts', 'Comptes'], ['websocket', 'WebSocket'], ['ssh', 'SSH'], ['security', 'Security Center'], ['runtime', 'Runtime Monitor'], ['certification', 'Certification']]) {
+  console.log('tab', tab);
   await call('Runtime.evaluate', { expression: `(async () => { await S.switchEcosystemTab(${JSON.stringify(tab)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
   await sleep(900);
   const tabText = await call('Runtime.evaluate', { expression: "document.getElementById('ecosystem-tab')?.innerText || ''", returnByValue: true });
@@ -57,3 +70,6 @@ const caps = await call('Runtime.evaluate', { expression: `(async () => (await a
 const payload = caps.result?.result?.value;
 if (!payload || !payload.connected) throw new Error('capabilities endpoint not connected from Studio context');
 console.log('ECOSYSTEM_CDP_OK');
+socket.close();
+await sleep(200);
+process.exit(0);
