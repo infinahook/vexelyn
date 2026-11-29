@@ -26,6 +26,8 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -335,6 +337,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -373,6 +377,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -415,6 +421,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -451,6 +459,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -487,6 +497,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -523,6 +535,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -560,6 +574,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -597,6 +613,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -634,6 +652,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -671,6 +691,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -707,6 +729,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -744,6 +768,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -781,6 +807,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -818,6 +846,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -855,6 +885,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -892,6 +924,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -929,6 +963,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -966,6 +1002,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1003,6 +1041,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1040,6 +1080,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1079,6 +1121,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1116,6 +1160,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1153,6 +1199,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1190,6 +1238,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1227,6 +1277,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1264,6 +1316,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1301,6 +1355,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1338,6 +1394,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1375,6 +1433,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1412,6 +1472,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1449,6 +1511,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1492,6 +1556,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1529,6 +1595,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1578,6 +1646,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1616,6 +1686,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1654,6 +1726,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1700,6 +1774,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1738,6 +1814,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1781,6 +1859,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1824,6 +1904,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1866,6 +1948,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1909,6 +1993,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -1956,6 +2042,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2004,6 +2092,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2046,6 +2136,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2090,6 +2182,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2128,6 +2222,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2169,6 +2265,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2212,6 +2310,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2258,6 +2358,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2302,6 +2404,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2348,6 +2452,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2392,6 +2498,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2439,6 +2547,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2484,6 +2594,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2529,6 +2641,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2573,6 +2687,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2620,6 +2736,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2667,6 +2785,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2717,6 +2837,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
@@ -2763,6 +2885,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
+  actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
   strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
   installation uniquement après `accept_permissions`, rejet explicite possible.
