@@ -794,7 +794,7 @@ impl ConnectorManager {
             match request.send().await {
                 Ok(candidate) => {
                     let status = candidate.status().as_u16();
-                    if retryable && attempt + 1 < attempts && matches!(status, 502 | 503 | 504) {
+                    if retryable && attempt + 1 < attempts && matches!(status, 502..=504) {
                         tokio::time::sleep(std::time::Duration::from_millis(
                             100 * (attempt as u64 + 1),
                         ))
