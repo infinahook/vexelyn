@@ -35,8 +35,15 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         request = json.loads(self.rfile.read(length) or b"{}")
         messages = request.get("messages", [])
+        text = "\n".join(str(message.get("content", "")) for message in messages)
         has_tool_result = any(message.get("role") == "tool" for message in messages)
-        if not has_tool_result:
+        if "assistant du Terminal VEXELYN" in text:
+            message = {
+                "role": "assistant",
+                "content": "MOCK_ASSISTANT: `ls -la` liste les fichiers avec leurs permissions, tailles et dates, y compris les entrées cachées commençant par un point.",
+            }
+            finish = "stop"
+        elif not has_tool_result:
             arguments = json.dumps(
                 {
                     "path": self.target,

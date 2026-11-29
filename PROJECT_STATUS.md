@@ -42,7 +42,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Terminal | INTEGRATED/TESTED | real PTY over WebSocket; persistent sessions, replay ring, tabs, splits, palette; CDP `terminal_cdp.mjs` + `terminal_command_center_cdp.mjs`; `terminal_command_center` suite |
 | System monitor | INTEGRATED/TESTED | `/proc` CPU/memory/load, `statvfs` disks, network rates, thermal/hwmon, NVIDIA `nvidia-smi` (explicit unavailable state), processes + owner-bound signals with audit; 6 integration tests |
 | Developer integration | INTEGRATED/TESTED | Git status/diff/log/branches + guarded stage/commit/stash, Cargo check/build/test/fmt/clippy/doc jobs with streamed output and diagnostics; 6 integration tests |
-| Terminal assistant | INTEGRATED/TESTED | dedicated tool-less `Terminal Assistant` agent through AgentRuntime, five modes, deterministic risk analyser; provider-less request returns 503 with a hint |
+| Terminal assistant | INTEGRATED/TESTED | dedicated tool-less `Terminal Assistant` agent through AgentRuntime, five modes, deterministic risk analyser; provider-less request returns 503 with a hint; E2E with a local mock provider |
 | Terminal history | INTEGRATED/TESTED | persisted sessions/commands (secrets masked), command search, live and closed-session replay |
 | Terminal artifacts | INTEGRATED/TESTED | files written by successful `fs.write` calls, provenance, SHA-256, preview/download, confinement; `artifacts` suite + agent→artifact E2E |
 | Terminal workflows | INTEGRATED/TESTED | commands → draft workflow with `shell_command` nodes executed by the workflow engine, one approval per sensitive step; E2E test with real `printf` output |

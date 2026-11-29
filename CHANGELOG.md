@@ -71,6 +71,9 @@
   fitted, palette, real system percentages, persisted command search, the
   artifacts empty state, workflow creation from typed commands and the risk
   analyser, plus viewport/screen-vs-host geometry assertions.
+- Assistant E2E: a local OpenAI-compatible mock answers the assistant question
+  through the real provider registry and AgentRuntime; the execution is
+  persisted and retrievable.
 - New artifact suite and an agent→artifact E2E: a local OpenAI-compatible mock
   emits one `fs.write` call; the test proves no file exists before the
   approval, that the write is executed after approval, that the execution

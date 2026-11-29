@@ -346,6 +346,11 @@ planner with agent, mode and budget, refuses with an explicit message when no
 agent exists, and surfaces the planner or provider error otherwise — it never
 fakes a plan.
 
+`tests/terminal_assistant_e2e.rs` proves the assistant path with a model
+boundary: a local mock answers the question through the provider registry and
+`AgentRuntime`, the answer is returned with its execution id, and that
+execution is readable through the API.
+
 `tests/agent_artifact_e2e.rs` closes the loop at the other end: a local
 OpenAI-compatible mock emits one `fs.write`; the test proves the file does not
 exist before the approval, exists after it, is present in the execution ledger,

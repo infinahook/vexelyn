@@ -181,7 +181,7 @@ pub fn collect(
             }
         }
     }
-    artifacts.sort_by(|left, right| right.created_at.cmp(&left.created_at));
+    artifacts.sort_by_key(|artifact| std::cmp::Reverse(artifact.created_at));
     artifacts
 }
 

@@ -29,7 +29,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | Artifacts | VERIFIED | agent→artifact E2E: mock provider emits `fs.write`, no file before approval, real file after, ledger + inventory agree; 2 artifact tests | no artifact deletion/compare UI |
 | Terminal → workflow | VERIFIED | commands become a draft workflow, run pauses per shell step for approval, resumes and produces real `printf` output | no visual editor shortcut from the terminal (opens Workflows page) |
 | Mission launcher from terminal | PARTIAL | form → real planner with explicit validation (no agent → message, no provider → provider error) | no planner-driven mission run because no provider/agent is configured here |
-| Terminal assistant | PARTIAL | deterministic risk analyser verified; provider-less request returns 503 with a hint | no provider configured, so no live model answer was exercised |
+| Terminal assistant | VERIFIED (mock provider) | deterministic risk analyser; provider-less request returns 503 with a hint; with a local mock provider the answer goes through AgentRuntime and a persisted execution | no real model credentials on this machine |
 | Phase S central mission scenario from the terminal | PARTIAL | single-agent provider→approval→tool→artifact chain verified end to end; mission follow wired to real routes | a planner-driven multi-task mission + report was not driven through the terminal dock |
 
 ## Minimum acceptance for this release
