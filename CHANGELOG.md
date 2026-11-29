@@ -26,6 +26,8 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -360,6 +362,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -423,6 +427,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -490,6 +496,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -551,6 +559,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -612,6 +622,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -673,6 +685,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -735,6 +749,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -797,6 +813,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -859,6 +877,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -921,6 +941,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -982,6 +1004,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1044,6 +1068,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1106,6 +1132,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1168,6 +1196,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1230,6 +1260,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1292,6 +1324,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1354,6 +1388,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1416,6 +1452,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1478,6 +1516,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1540,6 +1580,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1604,6 +1646,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1666,6 +1710,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1728,6 +1774,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1790,6 +1838,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1852,6 +1902,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1914,6 +1966,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -1976,6 +2030,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2038,6 +2094,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2100,6 +2158,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2162,6 +2222,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2224,6 +2286,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2292,6 +2356,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2354,6 +2420,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2428,6 +2496,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2491,6 +2561,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2554,6 +2626,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2625,6 +2699,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2688,6 +2764,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2756,6 +2834,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2824,6 +2904,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2891,6 +2973,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -2959,6 +3043,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3031,6 +3117,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3104,6 +3192,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3171,6 +3261,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3240,6 +3332,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3303,6 +3397,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3369,6 +3465,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3437,6 +3535,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3508,6 +3608,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3577,6 +3679,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3648,6 +3752,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3717,6 +3823,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3789,6 +3897,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3859,6 +3969,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3929,6 +4041,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -3998,6 +4112,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -4070,6 +4186,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -4142,6 +4260,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -4217,6 +4337,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
@@ -4288,6 +4410,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
+  appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
   plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`

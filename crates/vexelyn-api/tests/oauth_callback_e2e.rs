@@ -1,0 +1,178 @@
+//! OAuth callback E2E: authorization URL -> local token exchange -> Vault token
+//! -> real authenticated connector call. No real provider, no secret printed.
+
+use axum::body::{Body, to_bytes};
+use axum::http::{Request, StatusCode, header};
+use serde_json::{Value, json};
+use std::sync::Arc;
+use tower::ServiceExt;
+use vexelyn_api::{AppState, build_state, router};
+use vexelyn_domain::config::AppConfig;
+
+async fn request(
+    state: &Arc<AppState>,
+    method: &str,
+    path: &str,
+    body: Option<Value>,
+) -> (StatusCode, Value, String) {
+    let mut builder = Request::builder().method(method).uri(path);
+    let body = match body {
+        Some(value) => {
+            builder = builder.header(header::CONTENT_TYPE, "application/json");
+            Body::from(value.to_string())
+        }
+        None => Body::empty(),
+    };
+    let response = router(state.clone())
+        .oneshot(builder.body(body).unwrap())
+        .await
+        .unwrap();
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    (
+        status,
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+        String::from_utf8_lossy(&bytes).to_string(),
+    )
+}
+
+async fn fake_provider() -> std::net::SocketAddr {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let app = axum::Router::new()
+        .route(
+            "/token",
+            axum::routing::post(|| async {
+                axum::Json(json!({
+                    "access_token": "tok-e2e-123",
+                    "token_type": "Bearer",
+                    "expires_in": 3600,
+                    "refresh_token": "refresh-e2e-456",
+                    "scope": "read"
+                }))
+            }),
+        )
+        .route(
+            "/resource",
+            axum::routing::get(|headers: axum::http::HeaderMap| async move {
+                let authorized = headers
+                    .get("authorization")
+                    .and_then(|value| value.to_str().ok())
+                    .map(|value| value == "Bearer tok-e2e-123")
+                    .unwrap_or(false);
+                if authorized {
+                    axum::Json(json!({"items": [{"id": 1, "title": "connected"}]}))
+                } else {
+                    axum::Json(json!({"error": "missing bearer"}))
+                }
+            }),
+        );
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    address
+}
+
+#[tokio::test]
+async fn oauth_callback_exchanges_code_and_unlocks_real_connector_calls() {
+    let workspace = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = workspace.path().join("state");
+    config.storage.database_path = workspace.path().join("state/vexelyn.db");
+    config.storage.backups_dir = workspace.path().join("state/backups");
+    config.computer.session_root = workspace.path().join("state/sessions");
+    config.security.allowed_file_roots = vec![workspace.path().to_path_buf()];
+    config.security.require_auth = false;
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    let state = build_state(config).await.unwrap();
+    state
+        .vault
+        .initialize("oauth-test-passphrase")
+        .await
+        .unwrap();
+    state.vault.unlock("oauth-test-passphrase").await.unwrap();
+    let provider = fake_provider().await;
+    let base = format!("http://{provider}");
+
+    let (status, created, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "OAuth callback app",
+            "base_url": base,
+            "test_path": "/resource",
+            "capabilities": [{ "id": "list", "method": "GET", "path": "/resource" }],
+            "oauth": {
+                "authorization_url": format!("{base}/authorize"),
+                "token_url": format!("{base}/token"),
+                "client_id": "client-e2e",
+                "scopes": ["read"],
+                "redirect_uri": "http://127.0.0.1:1/api/v1/oauth/callback"
+            }
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let connector_id = created["app"]["connector_id"].as_str().unwrap().to_owned();
+
+    let (status, start, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/start"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{start}");
+    let state_id = start["state"].as_str().unwrap().to_owned();
+    assert!(
+        !start.to_string().contains("tok-"),
+        "no token before exchange"
+    );
+
+    // The real OAuth callback performs the token exchange server-side.
+    let (status, _, html) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/oauth/callback?code=code-e2e&state={state_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+    assert!(html.contains("réussie"), "{html}");
+    assert!(
+        !html.contains("tok-e2e-123"),
+        "token must never be rendered: {html}"
+    );
+
+    let (status, connector, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{connector_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{connector}");
+    assert_eq!(
+        connector["connector"]["oauth_connected"], true,
+        "{connector}"
+    );
+
+    // The connector now calls the provider with the Vault-stored bearer token.
+    let (status, tested, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    assert_eq!(tested["ok"], true, "{tested}");
+    assert_eq!(tested["app"]["connection_state"], "connected");
+    assert!(
+        tested["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("connected")
+    );
+}
