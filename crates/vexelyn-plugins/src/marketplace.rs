@@ -345,9 +345,9 @@ pub fn package_directory(directory: &Path, output: &Path) -> Result<String> {
     use sha2::{Digest, Sha256};
     use std::io::Write;
 
-    let canonical = directory
-        .canonicalize()
-        .map_err(|error| VexelynError::Validation(format!("cannot access plugin directory: {error}")))?;
+    let canonical = directory.canonicalize().map_err(|error| {
+        VexelynError::Validation(format!("cannot access plugin directory: {error}"))
+    })?;
     crate::manager::digest_directory(&canonical)?;
     let mut files = Vec::new();
     collect_files(&canonical, &canonical, &mut files)?;
@@ -378,7 +378,11 @@ pub fn package_directory(directory: &Path, output: &Path) -> Result<String> {
     Ok(hex::encode(hasher.finalize()))
 }
 
-fn collect_files(root: &Path, current: &Path, files: &mut Vec<(String, std::path::PathBuf)>) -> Result<()> {
+fn collect_files(
+    root: &Path,
+    current: &Path,
+    files: &mut Vec<(String, std::path::PathBuf)>,
+) -> Result<()> {
     for entry in std::fs::read_dir(current)? {
         let entry = entry?;
         let path = entry.path();
@@ -470,7 +474,6 @@ fn find_plugin_dir(root: &Path) -> Option<PathBuf> {
     }
     None
 }
-
 
 #[cfg(test)]
 mod package_tests {
