@@ -88,15 +88,15 @@ async function renderEcosystem(content) {
       ${card('Serveurs MCP', overview.mcp_servers || 0, `${overview.mcp_connected || 0} connectés`)}
       ${card('Connexions en échec', stats.failed || 0)}
     </div>
-    <div class="card mt ${overviewOnly}">
+    <div class="card pad mt ${overviewOnly}">
       <h3>Applications enregistrées</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Vérification</th><th>Actions</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
     </div>
-    ${tab !== 'overview' ? `<div id="ecosystem-tab" class="card mt"><div class="empty"><h3>Chargement…</h3><p>Les données arrivent du serveur local.</p></div></div>` : ''}
-    <div class="card mt ${tab === 'overview' ? '' : 'hidden'}" id="ecosystem-overview"><h3>App Builder (IA)</h3>
+    ${tab !== 'overview' ? `<div id="ecosystem-tab" class="card pad mt"><div class="empty"><h3>Chargement…</h3><p>Les données arrivent du serveur local.</p></div></div>` : ''}
+    <div class="card pad mt ${tab === 'overview' ? '' : 'hidden'}" id="ecosystem-overview"><h3>App Builder (IA)</h3>
       <p class="muted small">L’agent lit la documentation et propose un manifeste. Rien n’est installé sans acceptation explicite des permissions.</p>
       ${agentOptions
         ? `<div class="builder-grid">
@@ -113,7 +113,7 @@ async function renderEcosystem(content) {
           <button class="btn small danger" onclick="S.rejectBuilderDraft('${draft.id}')">Rejeter</button>` : ''}
       </li>`).join('')}</ul>` : '<p class="muted small">Aucun brouillon généré.</p>'}
     </div>
-    <div class="card mt ${overviewOnly}"><h3>Découvrir</h3>
+    <div class="card pad mt ${overviewOnly}"><h3>Découvrir</h3>
       ${(discover.entries || []).length
         ? `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Version</th><th>Source</th><th>Signature</th><th>Installé</th><th></th></tr></thead>
           <tbody>${discover.entries.map((entry) => `<tr>
@@ -127,7 +127,7 @@ async function renderEcosystem(content) {
         : '<p class="muted">Aucune entrée dans le catalogue local ou les dépôts configurés. Ajoutez un plugin dans le répertoire marketplace ou rafraîchissez un dépôt depuis la page Marketplace.</p>'}
       <p class="small muted">Seuls les plugins signés sont installables ; aucun bouton n’est affiché pour les autres.</p>
     </div>
-    <div class="card mt ${overviewOnly}"><h3>Diagnostics de l’écosystème</h3>
+    <div class="card pad mt ${overviewOnly}"><h3>Diagnostics de l’écosystème</h3>
       ${(intelligence.issues || []).length
         ? `<ul class="list">${intelligence.issues.map((issue) => `<li><strong>${esc(issue.kind)}</strong> · ${esc(issue.app)}
             <div class="small muted">${esc(issue.detail)}</div>
@@ -137,7 +137,7 @@ async function renderEcosystem(content) {
         : '<p class="muted">Aucun problème détecté. Les capacités connectées sont disponibles pour les agents autorisés.</p>'}
       <p class="small muted">Couverture : ${intelligence.coverage?.connected_capabilities || 0} capacité(s) connectée(s). Aucune installation ou élévation de privilège automatique.</p>
     </div>
-    <div class="card mt"><h3>Connexions</h3>
+    <div class="card pad mt"><h3>Connexions</h3>
       ${apps.length
         ? `<div class="table-wrap"><table><thead><tr><th>Application</th><th>Auth</th><th>Référence Vault</th><th>État</th><th>Dernière erreur</th></tr></thead>
           <tbody>${apps.map((app) => `<tr>

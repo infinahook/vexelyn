@@ -554,3 +554,8 @@ html[data-theme="light"] { color-scheme: light; }
 @media (max-width: 900px) {
   .builder-grid { grid-template-columns: 1fr; }
 }
+
+/* Ecosystem cards: comfortable inner spacing */
+.card.pad h3:first-child { margin-top: 0; }
+.card.pad > p:last-child { margin-bottom: 0; }
+.card.pad .table-wrap { margin-top: 6px; }
