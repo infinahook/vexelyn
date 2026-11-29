@@ -559,3 +559,60 @@ html[data-theme="light"] { color-scheme: light; }
 .card.pad h3:first-child { margin-top: 0; }
 .card.pad > p:last-child { margin-bottom: 0; }
 .card.pad .table-wrap { margin-top: 6px; }
+
+/* Assistant: no page scroll, only the conversation scrolls. */
+.content:has(.assistant-shell) {
+  height: calc(100dvh - 64px);
+  max-height: calc(100dvh - 64px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+}
+
+.content:has(.assistant-shell) .page-head { flex: none; }
+
+.assistant-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.assistant-shell .chat {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.assistant-shell .chat-list {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.assistant-shell .chat-main {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.assistant-shell .chat-log {
+  max-height: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.assistant-shell .chat-head,
+.assistant-shell .chat-activity-strip { flex: none; }
+
+.assistant-shell .composer { flex: none; }
+
+@media (max-width: 900px) {
+  .content:has(.assistant-shell) { height: calc(100dvh - 64px); }
+  .assistant-shell .chat { grid-template-columns: 1fr; }
+}

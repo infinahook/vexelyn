@@ -383,7 +383,7 @@ async function renderAssistant(root) {
   const modelOptions = chatModelOptions();
   root.innerHTML = `<div class="page-head"><div><h2>Assistant</h2><p>Parlez à un agent. Les actions sensibles s’arrêtent au centre d’approbation ; rien n’est exécuté sans décision.</p></div>
     <div class="page-actions"><select class="select" id="chat-agent" style="width:220px" onchange="S.selectChatAgent(this.value)">${state.agents.map((a) => `<option value="${esc(a.id)}" ${a.id === state.chat.agentId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select><button class="btn" onclick="S.newChat()">Nouvelle conversation</button></div></div>
-    <div class="card" style="overflow:hidden">
+    <div class="card assistant-shell" style="overflow:hidden">
       <div class="chat">
         <div class="chat-list">
           <div class="row small muted" style="padding:0 8px 8px">Conversations</div>

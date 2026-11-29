@@ -92,6 +92,13 @@ for (const route of ['marketplace', 'connectors', 'plugins', 'mcp', 'assistant']
   const text = page.result?.result?.value || '';
   if (text.includes('Impossible de charger la page')) throw new Error(`route ${route} failed: ${text.slice(0, 300)}`);
   if (text.trim().length < 20) throw new Error(`route ${route} rendered empty`);
+  if (route === 'assistant') {
+    const metrics = await call('Runtime.evaluate', { expression: "JSON.stringify({ pageScroll: document.scrollingElement.scrollHeight, viewport: window.innerHeight, logOverflow: getComputedStyle(document.querySelector('.chat-log') || document.body).overflowY, shell: !!document.querySelector('.assistant-shell') })", returnByValue: true });
+    const m = JSON.parse(metrics.result?.result?.value || '{}');
+    if (!m.shell) throw new Error('assistant shell missing: ' + JSON.stringify(m));
+    if (!(m.pageScroll <= m.viewport + 2)) throw new Error('assistant page must not scroll: ' + JSON.stringify(m));
+    if (m.logOverflow !== 'auto') throw new Error('chat log must be the scrolling area: ' + JSON.stringify(m));
+  }
 }
 
 const caps = await call('Runtime.evaluate', { expression: `(async () => (await api('/ecosystem/apps/${appId}/capabilities')))()`, awaitPromise: true, returnByValue: true });
