@@ -1,0 +1,836 @@
+//! App Ecosystem Engine API: registry, connector app creation, OpenAPI builder,
+//! extension/MCP/plugin registration, lifecycle and capability bridge.
+
+use axum::extract::{Path, Query, State};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use chrono::Utc;
+use std::sync::Arc;
+use uuid::Uuid;
+use vexelyn_connectors::manager::{ConnectorConfig, ConnectorKind};
+use vexelyn_domain::ecosystem::{
+    ExtensionManifest, ExtensionRecord, ExtensionStatus, validate_manifest,
+};
+use vexelyn_domain::ids::VaultItemId;
+use vexelyn_store::AppRecord;
+
+use crate::app_manifest::parse_openapi;
+use crate::error::{ApiError, ApiResult};
+use crate::state::AppState;
+
+pub fn router() -> Router<Arc<AppState>> {
+    Router::new()
+        .route("/ecosystem/apps", get(list))
+        .route("/ecosystem/apps/events", get(events))
+        .route("/ecosystem/apps/connector", post(create_connector))
+        .route("/ecosystem/apps/from-openapi", post(create_from_openapi))
+        .route("/ecosystem/apps/extension", post(register_extension))
+        .route("/ecosystem/apps/plugin", post(register_plugin))
+        .route("/ecosystem/apps/mcp", post(register_mcp))
+        .route("/ecosystem/apps/{id}", get(inspect))
+        .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
+        .route("/ecosystem/apps/{id}/test", post(test))
+        .route("/ecosystem/apps/{id}/enable", post(enable))
+        .route("/ecosystem/apps/{id}/disable", post(disable))
+        .route("/ecosystem/apps/{id}/favorite", post(toggle_favorite))
+        .route("/ecosystem/apps/{id}/uninstall", post(uninstall))
+        .route("/ecosystem/overview", get(overview))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct ListQuery {
+    #[serde(default)]
+    q: String,
+    #[serde(default)]
+    kind: String,
+    #[serde(default)]
+    status: String,
+    #[serde(default)]
+    favorite: bool,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct CapabilityInput {
+    id: String,
+    method: String,
+    path: String,
+    #[serde(default)]
+    description: String,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct ConnectorAppRequest {
+    name: String,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    category: String,
+    base_url: String,
+    #[serde(default)]
+    api_key: Option<String>,
+    #[serde(default)]
+    capabilities: Vec<CapabilityInput>,
+    #[serde(default)]
+    test_path: Option<String>,
+    #[serde(default)]
+    vendor: String,
+    #[serde(default)]
+    version: Option<String>,
+    #[serde(default)]
+    tags: Vec<String>,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct OpenApiRequest {
+    document: serde_json::Value,
+    #[serde(default)]
+    name: Option<String>,
+    #[serde(default)]
+    base_url: Option<String>,
+    #[serde(default)]
+    api_key: Option<String>,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct ExtensionAppRequest {
+    manifest: ExtensionManifest,
+    #[serde(default)]
+    category: String,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct PluginAppRequest {
+    plugin_id: String,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct McpAppRequest {
+    server_id: String,
+}
+
+fn normalize_category(value: &str) -> String {
+    let trimmed = value.trim().to_ascii_lowercase();
+    if trimmed.is_empty() {
+        "other".to_owned()
+    } else {
+        trimmed
+    }
+}
+
+fn validate_capabilities(capabilities: &[CapabilityInput]) -> ApiResult<()> {
+    if capabilities.is_empty() {
+        return Err(ApiError::bad_request(
+            "at least one capability is required (id, method, path)",
+        ));
+    }
+    if capabilities.len() > 50 {
+        return Err(ApiError::bad_request("at most 50 capabilities are allowed"));
+    }
+    let mut seen = std::collections::HashSet::new();
+    for capability in capabilities {
+        let id = capability.id.trim();
+        if id.is_empty() {
+            return Err(ApiError::bad_request("capability id is required"));
+        }
+        if !seen.insert(id.to_owned()) {
+            return Err(ApiError::conflict(format!(
+                "duplicate capability id '{id}'"
+            )));
+        }
+        let method = capability.method.to_ascii_uppercase();
+        if !matches!(method.as_str(), "GET" | "POST" | "PUT" | "PATCH" | "DELETE") {
+            return Err(ApiError::bad_request(format!(
+                "capability '{id}' has an unsupported method '{method}'"
+            )));
+        }
+        if !capability.path.starts_with('/') || capability.path.contains("://") {
+            return Err(ApiError::bad_request(format!(
+                "capability '{id}' path must be relative and start with '/'"
+            )));
+        }
+    }
+    Ok(())
+}
+
+async fn persist_app(state: &AppState, app: &AppRecord) -> ApiResult<()> {
+    state.db.save_app(app).await?;
+    state
+        .db
+        .save_app_version(&app.id, &app.version, &app.manifest)
+        .await?;
+    Ok(())
+}
+
+async fn list(
+    State(state): State<Arc<AppState>>,
+    Query(query): Query<ListQuery>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let workspace = state.workspace.id.as_str();
+    let apps = state.db.list_apps(workspace).await?;
+    let needle = query.q.trim().to_ascii_lowercase();
+    let filtered: Vec<&AppRecord> = apps
+        .iter()
+        .filter(|app| {
+            (needle.is_empty()
+                || app.name.to_ascii_lowercase().contains(&needle)
+                || app.description.to_ascii_lowercase().contains(&needle)
+                || app.tags.iter().any(|tag| tag.contains(&needle)))
+                && (query.kind.is_empty() || app.kind == query.kind)
+                && (query.status.is_empty() || app.status == query.status)
+                && (!query.favorite || app.favorite)
+        })
+        .collect();
+    Ok(Json(serde_json::json!({
+        "apps": filtered,
+        "count": filtered.len(),
+        "total": apps.len(),
+    })))
+}
+
+async fn events(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(serde_json::json!({
+        "events": state.db.recent_app_events(state.workspace.id.as_str(), 50).await?
+    })))
+}
+
+async fn inspect(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let versions = state.db.app_versions(&id).await?;
+    let events = state.db.app_events(&id, 50).await?;
+    Ok(Json(serde_json::json!({
+        "app": app,
+        "versions": versions,
+        "events": events,
+    })))
+}
+
+async fn capabilities(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let connected = app.connection_state == "connected";
+    let mut capabilities = Vec::new();
+    match app.kind.as_str() {
+        "connector" => {
+            let declared: Vec<CapabilityInput> = app
+                .manifest
+                .get("capabilities")
+                .cloned()
+                .and_then(|value| serde_json::from_value(value).ok())
+                .unwrap_or_default();
+            for capability in declared {
+                capabilities.push(serde_json::json!({
+                    "id": capability.id,
+                    "method": capability.method,
+                    "path": capability.path,
+                    "description": capability.description,
+                    "tool": "connector.request",
+                    "executable": connected,
+                    "reason": if connected { "connected connector; call connector.request with this connector_id" } else { "app is not connected" },
+                }));
+            }
+        }
+        "extension" => {
+            for capability in &app.capabilities {
+                capabilities.push(serde_json::json!({
+                    "id": capability,
+                    "tool": "ecosystem extension capability",
+                    "executable": app.status != "disabled" && app.status != "quarantined",
+                    "reason": "verify with /ecosystem/extensions/{id}/capabilities before execution",
+                }));
+            }
+        }
+        "plugin" => {
+            for capability in &app.capabilities {
+                capabilities.push(serde_json::json!({
+                    "id": capability,
+                    "tool": "plugin.invoke",
+                    "executable": app.status != "disabled" && app.status != "quarantined",
+                }));
+            }
+        }
+        "mcp" => {
+            for capability in &app.capabilities {
+                capabilities.push(serde_json::json!({
+                    "id": capability,
+                    "tool": "mcp.call",
+                    "executable": app.status != "disabled",
+                }));
+            }
+        }
+        _ => {}
+    }
+    Ok(Json(serde_json::json!({
+        "app_id": app.id,
+        "kind": app.kind,
+        "connected": connected,
+        "capabilities": capabilities,
+    })))
+}
+
+async fn create_connector(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<ConnectorAppRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    validate_capabilities(&request.capabilities)?;
+    if request.name.trim().is_empty() {
+        return Err(ApiError::bad_request("app name is required"));
+    }
+    let test_path = request.test_path.unwrap_or_default();
+    if !test_path.is_empty() && (!test_path.starts_with('/') || test_path.contains("://")) {
+        return Err(ApiError::bad_request("test_path must be relative"));
+    }
+    let app_id = Uuid::now_v7().to_string();
+    let vault_ref = match request
+        .api_key
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        Some(secret) => {
+            let item = state
+                .vault
+                .put(
+                    &state.workspace.id,
+                    &format!("App {}", request.name.trim()),
+                    "api_key",
+                    secret,
+                    serde_json::json!({ "app_id": app_id }),
+                )
+                .await?;
+            Some(format!("vault://{}", item.id))
+        }
+        None => None,
+    };
+    let connector = state
+        .connectors
+        .create(ConnectorConfig {
+            id: String::new(),
+            name: request.name.trim().to_owned(),
+            kind: ConnectorKind::GenericHttp,
+            base_url: request.base_url.trim().to_owned(),
+            auth_ref: vault_ref.clone(),
+            headers: Default::default(),
+            oauth: None,
+            enabled: true,
+            status: "unconfigured".to_owned(),
+            last_error: None,
+        })
+        .await?;
+    let now = Utc::now();
+    let version = request.version.unwrap_or_else(|| "1.0.0".to_owned());
+    let manifest = serde_json::json!({
+        "kind": "connector",
+        "base_url": request.base_url.trim(),
+        "auth": { "kind": if vault_ref.is_some() { "api_key" } else { "none" } },
+        "vault_ref": vault_ref,
+        "test_path": test_path,
+        "capabilities": request.capabilities.iter().map(|capability| serde_json::json!({
+            "id": capability.id,
+            "method": capability.method.to_ascii_uppercase(),
+            "path": capability.path,
+            "description": capability.description,
+        })).collect::<Vec<_>>(),
+    });
+    let app = AppRecord {
+        id: app_id,
+        workspace_id: state.workspace.id.to_string(),
+        name: request.name.trim().to_owned(),
+        description: request.description,
+        category: normalize_category(&request.category),
+        vendor: request.vendor,
+        version,
+        kind: "connector".to_owned(),
+        manifest,
+        capabilities: request
+            .capabilities
+            .iter()
+            .map(|capability| capability.id.clone())
+            .collect(),
+        auth_kind: if vault_ref.is_some() {
+            "api_key".to_owned()
+        } else {
+            "none".to_owned()
+        },
+        connector_id: Some(connector.id.clone()),
+        extension_id: None,
+        plugin_id: None,
+        mcp_server_id: None,
+        status: "installed".to_owned(),
+        connection_state: "disconnected".to_owned(),
+        last_error: None,
+        favorite: false,
+        tags: request.tags,
+        created_at: now,
+        updated_at: now,
+    };
+    persist_app(&state, &app).await?;
+    let _ = state
+        .db
+        .add_app_event(&app.id, "installed", "REST connector registered")
+        .await;
+    Ok(Json(serde_json::json!({
+        "app": app,
+        "connector": connector,
+        "active": true,
+        "note": "Appel réel via l'outil connector.request (SSRF/approbations/politiques existants).",
+    })))
+}
+
+async fn create_from_openapi(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<OpenApiRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let parsed = parse_openapi(&request.document).map_err(ApiError::bad_request)?;
+    let base_url = request
+        .base_url
+        .clone()
+        .or(parsed.base_url.clone())
+        .ok_or_else(|| {
+            ApiError::bad_request("no server URL in the document; provide base_url explicitly")
+        })?;
+    let capabilities: Vec<CapabilityInput> = parsed
+        .capabilities
+        .iter()
+        .map(|capability| CapabilityInput {
+            id: capability.id.clone(),
+            method: capability.method.clone(),
+            path: capability.path.clone(),
+            description: capability.description.clone(),
+        })
+        .collect();
+    let connector_request = ConnectorAppRequest {
+        name: request.name.unwrap_or(parsed.name.clone()),
+        description: format!(
+            "Connecteur généré depuis une documentation OpenAPI ({})",
+            parsed.version
+        ),
+        category: "developer".to_owned(),
+        base_url,
+        api_key: request.api_key,
+        capabilities,
+        test_path: None,
+        vendor: String::new(),
+        version: Some(parsed.version.clone()),
+        tags: vec!["generated".to_owned(), "openapi".to_owned()],
+    };
+    let Json(created) = create_connector(State(state), Json(connector_request)).await?;
+    Ok(Json(serde_json::json!({
+        "generated": true,
+        "app": created["app"],
+        "connector": created["connector"],
+        "capabilities": created["app"]["capabilities"],
+        "note": "Manifeste généré puis installé explicitement; aucune activation implicite d'un autre composant.",
+    })))
+}
+
+async fn register_extension(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<ExtensionAppRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    validate_manifest(&request.manifest).map_err(ApiError::bad_request)?;
+    let workspace = state.workspace.id.as_str();
+    if state
+        .db
+        .get_extension(workspace, &request.manifest.id)
+        .await
+        .is_ok()
+    {
+        return Err(ApiError::conflict("extension id already exists"));
+    }
+    let manifest = request.manifest.clone();
+    let now = Utc::now();
+    state
+        .db
+        .save_extension(&ExtensionRecord {
+            workspace_id: workspace.to_owned(),
+            manifest: manifest.clone(),
+            status: ExtensionStatus::Registered,
+            validation_error: None,
+            created_at: now,
+            updated_at: now,
+        })
+        .await?;
+    let app = AppRecord {
+        id: Uuid::now_v7().to_string(),
+        workspace_id: workspace.to_owned(),
+        name: manifest.name.clone(),
+        description: manifest.description.clone(),
+        category: normalize_category(&request.category),
+        vendor: String::new(),
+        version: manifest.version.clone(),
+        kind: "extension".to_owned(),
+        manifest: serde_json::to_value(&manifest).unwrap_or_default(),
+        capabilities: manifest.capabilities.clone(),
+        auth_kind: "none".to_owned(),
+        connector_id: None,
+        extension_id: Some(manifest.id.clone()),
+        plugin_id: None,
+        mcp_server_id: None,
+        status: "installed".to_owned(),
+        connection_state: "disconnected".to_owned(),
+        last_error: None,
+        favorite: false,
+        tags: Vec::new(),
+        created_at: now,
+        updated_at: now,
+    };
+    persist_app(&state, &app).await?;
+    let _ = state
+        .db
+        .add_app_event(&app.id, "installed", "extension manifest registered")
+        .await;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn register_plugin(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<PluginAppRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let plugin = state
+        .plugins
+        .list()
+        .await?
+        .into_iter()
+        .find(|plugin| plugin.id == request.plugin_id)
+        .ok_or_else(|| ApiError::not_found("plugin not installed"))?;
+    let now = Utc::now();
+    let app = AppRecord {
+        id: Uuid::now_v7().to_string(),
+        workspace_id: state.workspace.id.to_string(),
+        name: plugin.name.clone(),
+        description: plugin.description.clone(),
+        category: "plugin".to_owned(),
+        vendor: String::new(),
+        version: plugin.version.clone(),
+        kind: "plugin".to_owned(),
+        manifest: serde_json::json!({
+            "kind": "plugin",
+            "plugin_id": plugin.id,
+            "sandbox": plugin.sandbox,
+            "checksum": plugin.checksum,
+            "signed": plugin.signed,
+            "signer": plugin.signer,
+        }),
+        capabilities: plugin.tools.iter().map(|tool| tool.name.clone()).collect(),
+        auth_kind: "none".to_owned(),
+        connector_id: None,
+        extension_id: None,
+        plugin_id: Some(plugin.id.clone()),
+        mcp_server_id: None,
+        status: if plugin.enabled {
+            "installed".to_owned()
+        } else {
+            "disabled".to_owned()
+        },
+        connection_state: if plugin.enabled {
+            "connected".to_owned()
+        } else {
+            "disconnected".to_owned()
+        },
+        last_error: plugin.last_error.clone(),
+        favorite: false,
+        tags: Vec::new(),
+        created_at: now,
+        updated_at: now,
+    };
+    persist_app(&state, &app).await?;
+    let _ = state
+        .db
+        .add_app_event(&app.id, "installed", "isolated plugin registered")
+        .await;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn register_mcp(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<McpAppRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let server = state
+        .mcp
+        .list()
+        .await?
+        .into_iter()
+        .find(|server| server.id == request.server_id || server.name == request.server_id)
+        .ok_or_else(|| ApiError::not_found("MCP server not found"))?;
+    let now = Utc::now();
+    let app = AppRecord {
+        id: Uuid::now_v7().to_string(),
+        workspace_id: state.workspace.id.to_string(),
+        name: server.name.clone(),
+        description: format!("Serveur MCP ({:?})", server.transport),
+        category: "mcp".to_owned(),
+        vendor: String::new(),
+        version: "1.0.0".to_owned(),
+        kind: "mcp".to_owned(),
+        manifest: serde_json::json!({
+            "kind": "mcp",
+            "server_id": server.id,
+            "transport": server.transport,
+            "tools": server.tools,
+        }),
+        capabilities: server.tools.iter().map(|tool| tool.name.clone()).collect(),
+        auth_kind: "none".to_owned(),
+        connector_id: None,
+        extension_id: None,
+        plugin_id: None,
+        mcp_server_id: Some(server.id.clone()),
+        status: if server.enabled {
+            "installed".to_owned()
+        } else {
+            "disabled".to_owned()
+        },
+        connection_state: if server.status == "connected" {
+            "connected".to_owned()
+        } else {
+            "disconnected".to_owned()
+        },
+        last_error: server.last_error.clone(),
+        favorite: false,
+        tags: Vec::new(),
+        created_at: now,
+        updated_at: now,
+    };
+    persist_app(&state, &app).await?;
+    let _ = state
+        .db
+        .add_app_event(&app.id, "installed", "MCP server registered")
+        .await;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn test(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let Some(connector_id) = app.connector_id.clone() else {
+        return Err(ApiError::bad_request(
+            "only connector apps can be tested from here",
+        ));
+    };
+    let test_path = app
+        .manifest
+        .get("test_path")
+        .and_then(|value| value.as_str())
+        .filter(|value| !value.is_empty())
+        .unwrap_or("/")
+        .to_owned();
+    match state
+        .connectors
+        .request(
+            &connector_id,
+            "GET",
+            &test_path,
+            Default::default(),
+            Default::default(),
+            None,
+        )
+        .await
+    {
+        Ok(response) => {
+            app.connection_state = "connected".to_owned();
+            app.status = "connected".to_owned();
+            app.last_error = None;
+            app.updated_at = Utc::now();
+            state.db.save_app(&app).await?;
+            state
+                .db
+                .add_app_event(&app.id, "connected", &format!("HTTP {}", response.status))
+                .await?;
+            Ok(Json(serde_json::json!({
+                "app": app,
+                "ok": true,
+                "response": { "status": response.status, "truncated": response.truncated, "headers": response.headers, "body_preview": response.body.chars().take(500).collect::<String>() },
+            })))
+        }
+        Err(error) => {
+            app.connection_state = "failed".to_owned();
+            app.status = "failed".to_owned();
+            app.last_error = Some(error.to_string());
+            app.updated_at = Utc::now();
+            state.db.save_app(&app).await?;
+            state
+                .db
+                .add_app_event(&app.id, "test_failed", &error.to_string())
+                .await?;
+            Ok(Json(serde_json::json!({
+                "app": app,
+                "ok": false,
+                "error": error.to_string(),
+            })))
+        }
+    }
+}
+
+async fn enable(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    set_enabled(state, id, true).await
+}
+
+async fn disable(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    set_enabled(state, id, false).await
+}
+
+async fn set_enabled(
+    state: Arc<AppState>,
+    id: String,
+    enabled: bool,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    match app.kind.as_str() {
+        "connector" => {
+            if let Some(connector_id) = &app.connector_id {
+                state.connectors.set_enabled(connector_id, enabled).await?;
+            }
+        }
+        "extension" => {
+            if let Some(extension_id) = &app.extension_id {
+                let mut record = state
+                    .db
+                    .get_extension(state.workspace.id.as_str(), extension_id)
+                    .await?;
+                record.status = if enabled {
+                    ExtensionStatus::Active
+                } else {
+                    ExtensionStatus::Disabled
+                };
+                record.updated_at = Utc::now();
+                state.db.save_extension(&record).await?;
+            }
+        }
+        "plugin" => {
+            if let Some(plugin_id) = &app.plugin_id {
+                if enabled {
+                    state.plugins.enable(plugin_id).await?;
+                } else {
+                    state.plugins.disable(plugin_id).await?;
+                }
+            }
+        }
+        // MCP servers are enabled/disabled from their dedicated section; the
+        // app row mirrors the state without a second control plane.
+        "mcp" => {}
+        _ => {}
+    }
+    app.status = if enabled { "installed" } else { "disabled" }.to_owned();
+    app.connection_state = if enabled {
+        app.connection_state
+    } else {
+        "disconnected".to_owned()
+    };
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    let _ = state
+        .db
+        .add_app_event(&app.id, if enabled { "enabled" } else { "disabled" }, "")
+        .await;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn toggle_favorite(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    app.favorite = !app.favorite;
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn uninstall(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let mut note = "application désenregistrée".to_owned();
+    if let Some(connector_id) = &app.connector_id {
+        state.connectors.delete(connector_id).await?;
+        note = "connecteur et application supprimés".to_owned();
+    } else if let Some(extension_id) = &app.extension_id {
+        state
+            .db
+            .delete_extension(state.workspace.id.as_str(), extension_id)
+            .await?;
+        note = "extension et application supprimées".to_owned();
+    } else if let Some(plugin_id) = &app.plugin_id {
+        state.plugins.uninstall(plugin_id).await?;
+        note = "plugin désinstallé et application désenregistrée".to_owned();
+    } else if app.mcp_server_id.is_some() {
+        note = "application désenregistrée; le serveur MCP reste géré dans sa section".to_owned();
+    }
+    if let Some(vault_ref) = app
+        .manifest
+        .get("vault_ref")
+        .and_then(|value| value.as_str())
+        .map(str::to_owned)
+    {
+        let item_id = VaultItemId::from(vault_ref.trim_start_matches("vault://"));
+        let _ = state.vault.delete(&item_id, "app uninstall").await;
+        note.push_str("; credential Vault de l'application supprimé");
+    }
+    state.db.delete_app(&app.id).await?;
+    Ok(Json(
+        serde_json::json!({ "removed": true, "app_id": app.id, "note": note }),
+    ))
+}
+
+async fn overview(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let workspace = state.workspace.id.as_str();
+    let apps = state.db.list_apps(workspace).await?;
+    let connectors = state.connectors.list().await?;
+    let extensions = state.db.list_extensions(workspace).await?;
+    let plugins = state.plugins.list().await?;
+    let mcp = state.mcp.list().await?;
+    let count =
+        |predicate: &dyn Fn(&AppRecord) -> bool| apps.iter().filter(|app| predicate(app)).count();
+    Ok(Json(serde_json::json!({
+        "apps": {
+            "total": apps.len(),
+            "installed": count(&|app| app.status == "installed"),
+            "connected": count(&|app| app.connection_state == "connected"),
+            "failed": count(&|app| app.status == "failed"),
+            "disabled": count(&|app| app.status == "disabled"),
+            "quarantined": count(&|app| app.status == "quarantined"),
+            "connectors": count(&|app| app.kind == "connector"),
+            "extensions": count(&|app| app.kind == "extension"),
+            "plugins": count(&|app| app.kind == "plugin"),
+            "mcp": count(&|app| app.kind == "mcp"),
+        },
+        "connectors": connectors.len(),
+        "connector_errors": connectors.iter().filter(|connector| connector.status == "error").count(),
+        "extensions": extensions.len(),
+        "plugins": plugins.len(),
+        "mcp_servers": mcp.len(),
+        "mcp_connected": mcp.iter().filter(|server| server.status == "connected").count(),
+        "recent_events": state.db.recent_app_events(workspace, 20).await?,
+    })))
+}

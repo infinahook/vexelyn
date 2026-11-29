@@ -3,6 +3,7 @@
 //! VEXELYN persistence layer.
 
 pub mod agents;
+pub mod apps;
 pub mod db;
 pub mod intelligence;
 pub mod knowledge;
@@ -52,6 +53,7 @@ pub struct CapabilityVerification {
     pub verification_type: Option<String>,
 }
 
+pub use apps::{AppEvent, AppRecord};
 pub use db::Database;
 pub use intelligence::{
     MissionGoalFile, MissionRepairFile, MissionVerificationFile, PlanVersionFile,

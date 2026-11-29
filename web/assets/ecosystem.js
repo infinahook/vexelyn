@@ -1,0 +1,193 @@
+// VEXELYN Studio — Ecosystem: app registry, connections, capabilities.
+// Every control calls the real /api/v1/ecosystem endpoints; no placeholder data.
+
+async function renderEcosystem(content) {
+  const overview = await api('/ecosystem/overview');
+  const apps = (await api('/ecosystem/apps')).apps || [];
+  const stats = overview.apps || {};
+  const card = (label, value, hint = '') => `
+    <div class="card stat"><div class="stat-label">${esc(label)}</div>
+      <div class="stat-value">${esc(String(value))}</div>${hint ? `<div class="muted small">${esc(hint)}</div>` : ''}</div>`;
+  const rows = apps.length
+    ? apps.map((app) => `
+      <tr>
+        <td><strong>${esc(app.name)}</strong><div class="muted small">${esc(app.id)}</div></td>
+        <td><span class="badge">${esc(app.kind)}</span></td>
+        <td>${esc(app.version)}</td>
+        <td><span class="badge ${app.status === 'failed' ? 'danger' : app.status === 'connected' ? 'ok' : ''}">${esc(app.status)}</span></td>
+        <td><span class="badge ${app.connection_state === 'connected' ? 'ok' : ''}">${esc(app.connection_state)}</span></td>
+        <td>${app.capabilities.length}</td>
+        <td class="row-actions">
+          ${app.kind === 'connector' ? `<button class="btn small" onclick="S.testApp('${app.id}')">Tester</button>` : ''}
+          <button class="btn small" onclick="S.showAppCapabilities('${app.id}')">Capacités</button>
+          <button class="btn small" onclick="S.toggleAppFavorite('${app.id}')">${app.favorite ? '★' : '☆'}</button>
+          <button class="btn small" onclick="S.toggleApp('${app.id}', ${app.status !== 'disabled'})">${app.status === 'disabled' ? 'Activer' : 'Désactiver'}</button>
+          <button class="btn small danger" onclick="S.uninstallApp('${app.id}')">Désinstaller</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="7"><div class="empty"><h3>Aucune application</h3><p>Installez un connecteur REST ou importez une documentation OpenAPI.</p></div></td></tr>';
+  const events = (overview.recent_events || []).map((event) => `
+    <li><span class="muted small">${esc(new Date(event.created_at).toLocaleString())}</span>
+      <strong>${esc(event.kind)}</strong> <span class="muted">${esc(event.app_id)}</span>
+      ${event.detail ? `<div class="small">${esc(event.detail)}</div>` : ''}</li>`).join('');
+  content.innerHTML = `
+    <div class="page-head">
+      <div><h2>Écosystème</h2><p class="muted">Applications, connecteurs et capacités réellement installés dans cet espace de travail.</p></div>
+      <div class="row-actions">
+        <button class="btn" onclick="S.openConnectorAppForm()">Connecteur REST</button>
+        <button class="btn" onclick="S.openOpenApiImport()">Importer OpenAPI</button>
+        <button class="btn" onclick="S.renderPage()">Actualiser</button>
+      </div>
+    </div>
+    <div class="grid stats">
+      ${card('Applications', stats.total || 0)}
+      ${card('Connectées', stats.connected || 0, `${stats.connectors || 0} connecteurs`)}
+      ${card('Extensions', overview.extensions || 0)}
+      ${card('Plugins isolés', overview.plugins || 0)}
+      ${card('Serveurs MCP', overview.mcp_servers || 0, `${overview.mcp_connected || 0} connectés`)}
+      ${card('Connexions en échec', stats.failed || 0)}
+    </div>
+    <div class="card mt">
+      <h3>Applications enregistrées</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Actions</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+    <div class="card mt"><h3>Dernières opérations</h3>${events ? `<ul class="list">${events}</ul>` : '<p class="muted">Aucune opération enregistrée.</p>'}</div>`;
+}
+
+function parseCapabilities(raw) {
+  const value = JSON.parse(raw || '[]');
+  if (!Array.isArray(value) || value.length === 0) throw new Error('au moins une capacité est requise');
+  return value.map((capability) => ({
+    id: String(capability.id || ''),
+    method: String(capability.method || 'GET').toUpperCase(),
+    path: String(capability.path || ''),
+    description: String(capability.description || ''),
+  }));
+}
+
+function openConnectorAppForm() {
+  openModal({
+    title: 'Nouveau connecteur REST',
+    wide: true,
+    body: `
+      <p class="muted small">Les secrets éventuels sont stockés dans le Vault ; le manifeste ne contient que des références.</p>
+      <label>Nom<input id="app-name" placeholder="Notes interne"></label>
+      <label>URL de base<input id="app-base-url" placeholder="http://127.0.0.1:8080/api"></label>
+      <label>Chemin de test (optionnel)<input id="app-test-path" placeholder="/health"></label>
+      <label>Catégorie<input id="app-category" placeholder="developer"></label>
+      <label>Clé API (optionnelle, Vault)<input id="app-api-key" type="password" autocomplete="off"></label>
+      <label>Capacités (JSON)<textarea id="app-capabilities" rows="6">[{"id":"list_items","method":"GET","path":"/items","description":"Liste les éléments"}]</textarea></label>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button>
+      <button class="btn primary" onclick="S.createConnectorApp()">Installer</button>`,
+  });
+}
+
+async function createConnectorApp() {
+  try {
+    const body = {
+      name: $('#app-name').value.trim(),
+      base_url: $('#app-base-url').value.trim(),
+      test_path: $('#app-test-path').value.trim() || null,
+      category: $('#app-category').value.trim(),
+      api_key: $('#app-api-key').value || null,
+      capabilities: parseCapabilities($('#app-capabilities').value),
+    };
+    if (!body.name || !body.base_url) throw new Error('nom et URL de base requis');
+    const created = await api('/ecosystem/apps/connector', { method: 'POST', body });
+    toast(`Application « ${created.app.name} » installée.`, 'success');
+    closeModal();
+    await renderEcosystem($('#page-content'));
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+function openOpenApiImport() {
+  openModal({
+    title: 'Générer depuis une documentation OpenAPI',
+    wide: true,
+    body: `
+      <p class="muted small">Le manifeste est généré localement (sans modèle) à partir de <code>paths</code>, puis installé explicitement.</p>
+      <label>Document JSON<textarea id="openapi-doc" rows="12" placeholder='{"openapi":"3.0.0","info":{"title":"API"},"servers":[{"url":"https://api.example.test"}],"paths":{"/items":{"get":{}}}}'></textarea></label>
+      <label>URL de base (si absente du document)<input id="openapi-base" placeholder="https://api.example.test"></label>
+      <label>Clé API (optionnelle, Vault)<input id="openapi-key" type="password" autocomplete="off"></label>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Annuler</button>
+      <button class="btn primary" onclick="S.importOpenApi()">Générer et installer</button>`,
+  });
+}
+
+async function importOpenApi() {
+  try {
+    const document = JSON.parse($('#openapi-doc').value || '{}');
+    const created = await api('/ecosystem/apps/from-openapi', {
+      method: 'POST',
+      body: { document, base_url: $('#openapi-base').value.trim() || null, api_key: $('#openapi-key').value || null },
+    });
+    toast(`Connecteur généré : ${created.capabilities.length} capacité(s).`, 'success');
+    closeModal();
+    await renderEcosystem($('#page-content'));
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+async function testApp(id) {
+  try {
+    const result = await api(`/ecosystem/apps/${id}/test`, { method: 'POST', body: {} });
+    toast(result.ok ? `Connexion vérifiée (HTTP ${result.response.status}).` : `Échec : ${result.error}`, result.ok ? 'success' : 'error');
+    await renderEcosystem($('#page-content'));
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+async function showAppCapabilities(id) {
+  try {
+    const data = await api(`/ecosystem/apps/${id}/capabilities`);
+    const rows = data.capabilities.length
+      ? data.capabilities.map((capability) => `<li><strong>${esc(capability.id)}</strong> ${capability.method ? `<span class="badge">${esc(capability.method)} ${esc(capability.path)}</span>` : ''}
+          <div class="small">outil : <code>${esc(capability.tool || '')}</code> — ${capability.executable ? 'exécutable' : 'non exécutable'} ${capability.reason ? `· ${esc(capability.reason)}` : ''}</div></li>`).join('')
+      : '<li class="muted">Aucune capacité déclarée.</li>';
+    openModal({
+      title: 'Capacités de l’application',
+      wide: true,
+      body: `<p class="muted small">Connexion : ${esc(data.connected ? 'connectée' : 'non connectée')} · type : ${esc(data.kind)}</p><ul class="list">${rows}</ul>`,
+      footer: '<button class="btn" onclick="S.closeModal()">Fermer</button>',
+    });
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+async function toggleAppFavorite(id) {
+  try {
+    await api(`/ecosystem/apps/${id}/favorite`, { method: 'POST', body: {} });
+    await renderEcosystem($('#page-content'));
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+async function toggleApp(id, disable) {
+  try {
+    await api(`/ecosystem/apps/${id}/${disable ? 'disable' : 'enable'}`, { method: 'POST', body: {} });
+    await renderEcosystem($('#page-content'));
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+async function uninstallApp(id) {
+  if (!confirm('Désinstaller cette application ? Les capacités seront retirées du registre.')) return;
+  try {
+    const result = await api(`/ecosystem/apps/${id}/uninstall`, { method: 'POST', body: {} });
+    toast(result.note, 'success');
+    await renderEcosystem($('#page-content'));
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+if (typeof S !== 'undefined') {
+  Object.assign(S, {
+    renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
+    importOpenApi, testApp, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+  });
+}

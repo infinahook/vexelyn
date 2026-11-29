@@ -1,6 +1,19 @@
 # Changelog
 
-## [Unreleased] — Autonomous intelligence engine
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Autonomous intelligence engine
 
 ### Added
 
@@ -278,14 +291,40 @@ runtime and one evidence path.
 - `cargo fmt --all --check`, clippy with `-D warnings`, workspace tests and
   release build pass.
 
-## [Unreleased] — DeepSeek web search
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — DeepSeek web search
 
 ### Changed
 
 - `web.search` now uses the DeepSeek Search API and the Vault-backed DeepSeek
   provider key; the DuckDuckGo implementation was removed.
 
-## [Unreleased] — Studio verify click E2E
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio verify click E2E
 
 ### Fixed
 
@@ -296,105 +335,339 @@ runtime and one evidence path.
 
 - Chromium CDP test clicking Vérifier, checking the verified state, clicking
   Historique and confirming the modal opens.
-## [Unreleased] — Studio navigation via CDP
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio navigation via CDP
 
 ### Added
 
 - Chromium CDP test navigating the real Studio to the Capabilities page.
-## [Unreleased] — Studio root response test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio root response test
 
 ### Added
 
 - HTTP test proving the axum root serves the VEXELYN Studio HTML.
-## [Unreleased] — Studio browser smoke
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio browser smoke
 
 ### Added
 
 - Headless Chromium smoke test loading the real Studio assets.
-## [Unreleased] — Real Chromium API E2E
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real Chromium API E2E
 
 ### Added
 
 - Headless Chromium test loading a page from the real axum server and rendering
   an authenticated capability API response.
-## [Unreleased] — Connector functional proof
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector functional proof
 
 ### Added
 
 - Connector capability verification via a real policy/approval-gated request,
   with fingerprint-bound 24h proof and verified-state diagnostics.
-## [Unreleased] — MCP gateway capability certification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP gateway capability certification
 
 ### Added
 
 - `tool.mcp.execute` verifies the registered MCP gateway; per-tool proofs remain
   enforced at execution.
-## [Unreleased] — MCP proof enforcement in agent gateway
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP proof enforcement in agent gateway
 
 ### Added
 
 - `mcp.call` refuses execution without a valid, unexpired, fingerprint-matched
   functional proof.
-## [Unreleased] — Expired MCP proof reporting
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Expired MCP proof reporting
 
 ### Added
 
 - MCP capability diagnostics report expired functional proofs distinctly.
-## [Unreleased] — MCP functional verification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP functional verification
 
 ### Added
 
 - MCP per-tool verification via a real policy/approval-gated call, with
   fingerprint-bound 24h proof history and verified-state reporting.
-## [Unreleased] — MCP agent gateway
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP agent gateway
 
 ### Added
 
 - Registered `mcp.call` tool backed by McpManager, executed only through
   ToolExecutor policy/approval.
-## [Unreleased] — Local OAuth flow test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Local OAuth flow test
 
 ### Added
 
 - PKCE OAuth authorization-code flow against a local token endpoint, storing the
   token in an isolated test Vault.
-## [Unreleased] — MCP success audit
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP success audit
 
 ### Added
 
 - Successful MCP calls emit an `mcp.call_completed` audit event without
   arguments or secrets.
-## [Unreleased] — MCP schema-change test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema-change test
 
 ### Added
 
 - Integration test proving reconnect detects a changed stored MCP tool schema
   and flags re-verification.
-## [Unreleased] — MCP schema change detection
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema change detection
 
 ### Added
 
 - Reconnect detects MCP tool/schema changes and flags prior proofs for
   re-verification.
-## [Unreleased] — Studio MCP/connector diagnostics
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio MCP/connector diagnostics
 
 ### Added
 
 - Capabilities page lists discovered MCP tools and connector states from the
   real backend APIs; no browser E2E was run.
-## [Unreleased] — MCP schema fingerprint
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema fingerprint
 
 ### Added
 
 - MCP capability diagnostics include a deterministic schema fingerprint, still
   non-certified/non-executable.
-## [Unreleased] — Approval invariant tests
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Approval invariant tests
 
 ### Added
 
 - Domain tests rejecting changed parameters, expired approvals and consumed
   approvals.
-## [Unreleased] — openat2 for filesystem read/write
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — openat2 for filesystem read/write
 
 ### Added
 
@@ -402,67 +675,210 @@ runtime and one evidence path.
   NO_SYMLINKS and NO_MAGICLINKS.
 
 - fs.list/fs.delete now use secured directory handles and `unlinkat`.
-## [Unreleased] — Connector approval flow test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector approval flow test
 
 ### Added
 
 - Local HTTP connector test proving approval blocking, approval, execution and
   consumption through the real API.
-## [Unreleased] — Connector request policy
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector request policy
 
 ### Fixed
 
 - Connector requests no longer bypass PolicyEngine; deny and require-approval
   are enforced, with durable approvals and consumption.
-## [Unreleased] — MCP approval flow test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP approval flow test
 
 ### Added
 
 - Integration test proving MCP call blocked pending approval and executed once
   approved through the real mock MCP server.
-## [Unreleased] — MCP approval consumption
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP approval consumption
 
 ### Added
 
 - MCP call accepts an approved `approval_id`, validates fingerprint/workspace,
   executes, then marks the approval executed or failed.
-## [Unreleased] — Durable MCP approval request
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Durable MCP approval request
 
 ### Added
 
 - `mcp.call` creates a durable Approval request on require-approval and returns
   its id, without executing the call.
-## [Unreleased] — Policy fields in capability decisions
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Policy fields in capability decisions
 
 ### Added
 
 - Agent capability resolution includes real PolicyEngine preview fields
   (`policy_allowed`, `approval_required`, `approval_granted`, reason).
-## [Unreleased] — MCP call policy enforcement
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP call policy enforcement
 
 ### Fixed
 
 - MCP call no longer bypasses PolicyEngine: deny and require-approval states
   block execution before the MCP client is invoked.
-## [Unreleased] — MCP/connector capability diagnostics
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP/connector capability diagnostics
 
 ### Added
 
 - Workspace-scoped MCP and connector capabilities endpoints with explicit
   non-certified/requires-user-action states.
-## [Unreleased] — Policy precheck
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Policy precheck
 
 ### Added
 
 - ToolExecutor::policy_preview and AgentRuntime policy precheck before tool
   execution, sharing the same permission/PolicyEngine path.
-## [Unreleased] — Git write certification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Git write certification
 
 ### Added
 
 - Functional probe for `tool.git.write` using temporary branch create, add,
   commit, checkout and restore through real git tools.
-## [Unreleased] — Real Git tools
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real Git tools
 
 ### Added
 
@@ -474,13 +890,39 @@ runtime and one evidence path.
 
 - Git write tools are not functionally probed; MCP/connector verifiers remain
   absent; PolicyEngine/approval state is not yet in the resolver response.
-## [Unreleased] — Deterministic revocation test
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Deterministic revocation test
 
 ### Added
 
 - Gated-provider integration test proving revocation between run start and
   tool execution blocks fs.write.
-## [Unreleased] — HTTP tool certification and symlink fix
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — HTTP tool certification and symlink fix
 
 ### Added
 
@@ -498,21 +940,60 @@ runtime and one evidence path.
 
 - Git/MCP/connectors still have no functional verifier; PolicyEngine/approval
   state is not embedded in resolver decisions; browser E2E not run.
-## [Unreleased] — Real terminal certification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real terminal certification
 
 ### Added
 
 - `terminal.exec` verification now drives the registered shell tool, checks
   output and confirms interpreter refusal.
 - Integration test `ecosystem_terminal_capability_uses_real_tool_probe`.
-## [Unreleased] — Real filesystem certification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real filesystem certification
 
 ### Changed
 
 - Filesystem capability probes now invoke the real registered tools inside the
   configured allowed root, with cleanup.
 - Removed the independent temporary-directory filesystem probe.
-## [Unreleased] — Capability context API and states
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability context API and states
 
 ### Added
 
@@ -527,14 +1008,40 @@ runtime and one evidence path.
 
 - Probes do not yet traverse the real ToolExecutor handlers; fallback,
   concurrency, Git/MCP/connector and browser E2E remain incomplete.
-## [Unreleased] — GitHub base page
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — GitHub base page
 
 ### Changed
 
 - Rewrote the repository landing page for VEXELYN: product positioning,
   capability table, Capability Engine path, security model, installation,
   architecture and factual limits.
-## [Unreleased] — Functional probes and capability Studio
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Functional probes and capability Studio
 
 ### Added
 
@@ -546,7 +1053,20 @@ runtime and one evidence path.
 
 - Git/MCP/connector functional verifiers and fallback tests remain absent.
 - Filesystem probe does not exercise tool allowed roots.
-## [Unreleased] — Capability TTL and diagnostics
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability TTL and diagnostics
 
 ### Added
 
@@ -558,7 +1078,20 @@ runtime and one evidence path.
 
 - Functional per-category verifiers (filesystem/terminal/HTTP/Git/MCP).
 - Studio capability panel, resolution API, fallback-compatibility tests.
-## [Unreleased] — Capability verification invalidation
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability verification invalidation
 
 ### Added
 
@@ -569,7 +1102,20 @@ runtime and one evidence path.
   diagnostics endpoint.
 - Runtime test proving unverified capability refusal and post-version-change
   invalidation.
-## [Unreleased] — Capability verification and model pre-filtering
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability verification and model pre-filtering
 
 ### Added
 
@@ -581,7 +1127,20 @@ runtime and one evidence path.
 
 - Full capability resolution API/UI, provider functional probes, direct model
   capability persistence.
-## [Unreleased] — CapabilityResolver v1
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — CapabilityResolver v1
 
 ### Added
 
@@ -597,7 +1156,20 @@ runtime and one evidence path.
 - Capability resolution API and Studio view.
 - Explicit verification endpoint/provider probes.
 - Persisted verified model capability registry in ModelRouter.
-## [Unreleased] — VEXELYN identity
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — VEXELYN identity
 
 ### Changed
 
@@ -614,7 +1186,20 @@ runtime and one evidence path.
 ### Missing
 
 - supplied cat mascot image was not available; no substitute mascot invented.
-## [Unreleased] — Runtime fail-closed and cross-workspace proof
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime fail-closed and cross-workspace proof
 
 ### Added
 
@@ -625,7 +1210,20 @@ runtime and one evidence path.
 
 - B.1 critical runtime guarantees (fail-closed storage, cross-workspace runtime
   enforcement) are demonstrated. Non-blocking limitations remain documented.
-## [Unreleased] — Multi-workspace isolation proof
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Multi-workspace isolation proof
 
 ### Added
 
@@ -638,14 +1236,40 @@ runtime and one evidence path.
 
 - Cross-workspace runtime execution, SQLite read failure fail-closed, approval
   cross-workspace, full lifecycle in one test.
-## [Unreleased] — Runtime refusal audit
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime refusal audit
 
 ### Added
 
 - AgentRuntime writes `permission.check_failed` audit events for ecosystem
   denials (inactive extension, undeclared or ungranted permission).
 - Runtime test asserts the refusal audit event.
-## [Unreleased] — Runtime disable and approval refusal proofs
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime disable and approval refusal proofs
 
 ### Added
 
@@ -655,7 +1279,20 @@ runtime and one evidence path.
 ### Not verified
 
 - Multi-workspace isolation and SQLite read failure.
-## [Unreleased] — Runtime tool permission proof
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime tool permission proof
 
 ### Added
 
@@ -667,7 +1304,20 @@ runtime and one evidence path.
 
 - Disabled extension during execution, multi-workspace isolation, SQLite read
   failure.
-## [Unreleased] — Permission approval verification
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Permission approval verification
 
 ### Added
 
@@ -682,7 +1332,20 @@ runtime and one evidence path.
 
 - Runtime tool execution/denial, extension-disable during mission,
   multi-workspace and storage-error tests.
-## [Unreleased] — Persistent permission approvals
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Persistent permission approvals
 
 ### Added
 
@@ -695,7 +1358,20 @@ runtime and one evidence path.
 
 - Approval grant/reject integration test, runtime tool-effect test,
   multi-workspace tests, storage-error refusal test.
-## [Unreleased] — Permission runtime enforcement
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Permission runtime enforcement
 
 ### Added
 
@@ -710,7 +1386,20 @@ runtime and one evidence path.
 - Persistent human approval requests for `RequireApproval`.
 - ModelRouter capability verification, capability resolver, scopes.
 - Runtime integration test with an actual tool call and extension.
-## [Unreleased] — Ecosystem Tranche B (partial)
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Ecosystem Tranche B (partial)
 
 ### Added
 
@@ -723,7 +1412,20 @@ runtime and one evidence path.
 
 - Capability verification/resolver, AgentRuntime/tool/ModelRouter enforcement,
   permission scopes, persistent approval flow, Studio/CLI.
-## [Unreleased] — Ecosystem Foundation Tranche A
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Ecosystem Foundation Tranche A
 
 ### Added
 
@@ -739,7 +1441,20 @@ runtime and one evidence path.
 - Runtime adapters (AgentRuntime, ModelRouter, tools, MCP, connectors).
 - Studio Ecosystem UI, CLI, package signing/install execution.
 - Capability verification.
-## [Unreleased] — Runtime fallback (partial)
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime fallback (partial)
 
 ### Added
 
@@ -753,7 +1468,20 @@ runtime and one evidence path.
 
 - Typed error classification, structured Retry-After, streaming fallback,
   attempts SQLite table/API, deterministic fallback HTTP tests.
-## [Unreleased] — HTTP overrides and frontend serialization tests
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — HTTP overrides and frontend serialization tests
 
 ### Added
 
@@ -767,7 +1495,20 @@ runtime and one evidence path.
 
 - No DOM/browser E2E test; frontend tests cover the serialization module used by
   the form, not rendered controls.
-## [Unreleased] — Studio inheritance and snapshot/payload
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio inheritance and snapshot/payload
 
 ### Added
 
@@ -780,7 +1521,20 @@ runtime and one evidence path.
 
 - No HTTP test for agent-level overrides yet.
 - No provider compatibility matrix.
-## [Unreleased] — Profile → provider payload proof
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Profile → provider payload proof
 
 ### Added
 
@@ -796,7 +1550,20 @@ runtime and one evidence path.
   bypassed for agents saved through the form unless overrides are supplied by
   API clients.
 - No agent-override HTTP test and no provider compatibility matrix test.
-## [Unreleased] — Profile parameters and resolution audit
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Profile parameters and resolution audit
 
 ### Added
 
@@ -812,7 +1579,20 @@ runtime and one evidence path.
 - No test proves provider receives profile temperature; snapshot assertions
   cover model/profile/fingerprint only.
 - Fallback, multi-agent mission tests and E2E remain pending.
-## [Unreleased] — Model Profiles v2.1
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Model Profiles v2.1
 
 ### Added
 
@@ -831,7 +1611,20 @@ runtime and one evidence path.
 - Fallback execution still not attempted.
 - Profile generation parameters are not merged into the completion request.
 - No multi-agent mission test or browser E2E.
-## [Unreleased] — Agent Model Management v2 (partial)
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Agent Model Management v2 (partial)
 
 ### Added
 
@@ -846,7 +1639,20 @@ runtime and one evidence path.
 - Runtime fallback attempts and typed fallback error classification.
 - Multi-agent mission/parallel deterministic tests.
 - Studio profile management and snapshot display.
-## [Unreleased] — Agent Model Management
+## [Unreleased]
+
+### App Ecosystem (branche feat/universal-app-ecosystem)
+
+- **App Registry** (migration 0017) : fiches persistantes, versions, événements,
+  recherche, favoris, états lifecycle.
+- **API `/ecosystem/apps`** : connecteur REST réel via ConnectorManager, import
+  OpenAPI déterministe, enregistrement extensions/plugins/MCP, test de connexion,
+  capacités avec l'outil d'exécution réel, enable/disable, désinstallation propre
+  (connecteur/extension/plugin + secret Vault créé par l'app).
+- **`/ecosystem/overview`** : compteurs réels (apps, connecteurs, extensions,
+  plugins, MCP, échecs) et événements récents.
+- **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
+  import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Agent Model Management
 
 Branch: `feat/v0.39-product-experience` (local; not pushed or released)
 

@@ -141,7 +141,7 @@ const NAV = [
   { group: 'Intelligence', items: [['agents', 'Agents', 'bot'], ['teams', 'Équipes', 'users'], ['missions', 'Missions', 'flag']] },
   { group: 'Automatisation', items: [['workflows', 'Workflows', 'flow'], ['scheduler', 'Planification', 'clock'], ['executions', 'Exécutions', 'activity'], ['notifications', 'Notifications', 'chat']] },
   { group: 'Ordinateur', items: [['computer', 'Computer', 'monitor'], ['browser', 'Navigateur', 'globe'], ['terminal', 'Terminal', 'terminal'], ['files', 'Fichiers', 'folder']] },
-  { group: 'Données', items: [['connectors', 'Connecteurs', 'plug'], ['mcp', 'MCP', 'node'], ['memory', 'Mémoire', 'brain'], ['knowledge', 'Connaissances', 'book']] },
+  { group: 'Données', items: [['ecosystem', 'Écosystème', 'puzzle'], ['connectors', 'Connecteurs', 'plug'], ['mcp', 'MCP', 'node'], ['memory', 'Mémoire', 'brain'], ['knowledge', 'Connaissances', 'book']] },
   { group: 'Confiance', items: [['approvals', 'Approbations', 'shield'], ['vault', 'Vault', 'lock'], ['audit', 'Audit', 'receipt'], ['policies', 'Politiques', 'scale']] },
   { group: 'Système', items: [['providers', 'Providers', 'cpu'], ['profiles', 'Profils de modèles', 'spark'], ['capabilities', 'Capacités', 'shield'], ['plugins', 'Plugins', 'puzzle'], ['marketplace', 'Marketplace', 'store'], ['usage', 'Consommation', 'chart'], ['settings', 'Réglages', 'gear']] },
 ];
@@ -267,6 +267,7 @@ async function renderPage() {
       case 'browser': await renderBrowser(content); break;
       case 'computer': await renderComputer(content); break;
       case 'mcp': await renderMcp(content); break;
+      case 'ecosystem': await renderEcosystem(content); break;
       case 'connectors': await renderConnectors(content); break;
       case 'plugins': await renderPlugins(content); break;
       case 'profiles': await renderProfiles(content); break;

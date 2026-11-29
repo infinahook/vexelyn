@@ -1,0 +1,245 @@
+//! App Ecosystem E2E: register a REST connector app, verify a real connection to
+//! a local HTTP service, list capabilities, import OpenAPI, uninstall cleanly.
+
+use axum::body::{Body, to_bytes};
+use axum::http::{Request, StatusCode, header};
+use serde_json::{Value, json};
+use std::sync::Arc;
+use tower::ServiceExt;
+use vexelyn_api::{AppState, build_state, router};
+use vexelyn_domain::config::AppConfig;
+
+async fn state_in(root: &std::path::Path) -> Arc<AppState> {
+    let mut config = AppConfig::default();
+    config.storage.data_dir = root.join("state");
+    config.storage.database_path = root.join("state/vexelyn.db");
+    config.storage.backups_dir = root.join("state/backups");
+    config.computer.session_root = root.join("state/sessions");
+    config.security.allowed_file_roots = vec![root.to_path_buf()];
+    config.security.require_auth = false;
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    build_state(config).await.unwrap()
+}
+
+async fn request(
+    state: &Arc<AppState>,
+    method: &str,
+    path: &str,
+    body: Option<Value>,
+) -> (StatusCode, Value) {
+    let mut builder = Request::builder().method(method).uri(path);
+    let body = match body {
+        Some(value) => {
+            builder = builder.header(header::CONTENT_TYPE, "application/json");
+            Body::from(value.to_string())
+        }
+        None => Body::empty(),
+    };
+    let response = router(state.clone())
+        .oneshot(builder.body(body).unwrap())
+        .await
+        .unwrap();
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), 8 * 1024 * 1024)
+        .await
+        .unwrap();
+    (
+        status,
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+    )
+}
+
+async fn serve_echo() -> std::net::SocketAddr {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let app = axum::Router::new()
+        .route(
+            "/health",
+            axum::routing::get(|| async { axum::Json(json!({"ok": true})) }),
+        )
+        .route(
+            "/items",
+            axum::routing::get(|| async { axum::Json(json!([{"id": 1, "title": "first"}])) }),
+        );
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    address
+}
+
+#[tokio::test]
+async fn connector_app_is_registered_connected_and_removed() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let base_url = format!("http://{address}");
+
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Echo local", "description": "service local de test", "category": "developer",
+            "base_url": base_url, "test_path": "/health",
+            "capabilities": [
+                { "id": "list_items", "method": "GET", "path": "/items", "description": "Liste" },
+                { "id": "health", "method": "GET", "path": "/health" }
+            ]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let connector_id = created["app"]["connector_id"].as_str().unwrap().to_owned();
+    assert_eq!(created["app"]["status"], "installed");
+    assert_eq!(created["app"]["connection_state"], "disconnected");
+
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    assert_eq!(tested["ok"], true, "{tested}");
+    assert_eq!(tested["app"]["connection_state"], "connected");
+    assert_eq!(tested["response"]["status"], 200);
+
+    let (status, listed) = request(
+        &state,
+        "GET",
+        "/api/v1/ecosystem/apps?q=echo&kind=connector",
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(listed["count"], 1);
+
+    let (status, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/capabilities"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{caps}");
+    let capabilities = caps["capabilities"].as_array().unwrap();
+    assert_eq!(capabilities.len(), 2);
+    assert!(
+        capabilities
+            .iter()
+            .all(|capability| capability["tool"] == "connector.request")
+    );
+    assert!(
+        capabilities
+            .iter()
+            .all(|capability| capability["executable"] == true)
+    );
+    assert_eq!(caps["connected"], true);
+
+    let (status, overview) = request(&state, "GET", "/api/v1/ecosystem/overview", None).await;
+    assert_eq!(status, StatusCode::OK, "{overview}");
+    assert_eq!(overview["apps"]["total"], 1);
+    assert_eq!(overview["apps"]["connected"], 1);
+    assert_eq!(overview["connectors"], 1);
+
+    let (status, detail) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{detail}");
+    assert!(!detail["versions"].as_array().unwrap().is_empty());
+    assert!(
+        detail["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|event| event["kind"] == "connected")
+    );
+
+    let (status, removed) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/uninstall"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{removed}");
+    assert_eq!(removed["removed"], true);
+    let (status, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{connector_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::NOT_FOUND,
+        "connector must be deleted with the app"
+    );
+}
+
+#[tokio::test]
+async fn openapi_document_generates_and_installs_an_app() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let document = json!({
+        "openapi": "3.0.0",
+        "info": { "title": "Local items API", "version": "2.0.0" },
+        "servers": [{ "url": format!("http://{address}") }],
+        "paths": { "/items": { "get": { "operationId": "list_items", "summary": "Liste" } } }
+    });
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/from-openapi",
+        Some(json!({ "document": document })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    assert_eq!(created["app"]["name"], "Local items API");
+    assert_eq!(created["app"]["version"], "2.0.0");
+    assert_eq!(created["app"]["capabilities"], json!(["list_items"]));
+    assert_eq!(created["app"]["tags"], json!(["generated", "openapi"]));
+
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!(
+            "/api/v1/ecosystem/apps/{}/test",
+            created["app"]["id"].as_str().unwrap()
+        ),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{tested}");
+    assert_eq!(tested["ok"], true);
+
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/from-openapi",
+        Some(json!({ "document": { "paths": {} } })),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::BAD_REQUEST,
+        "an empty document is rejected"
+    );
+}

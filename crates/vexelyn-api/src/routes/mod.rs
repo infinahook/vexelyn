@@ -1,4 +1,5 @@
 pub mod agents;
+pub mod apps;
 pub mod artifacts;
 pub mod backups;
 pub mod browser;
@@ -34,6 +35,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
     Router::new()
         .merge(core::router())
         .merge(backups::router())
+        .merge(apps::router())
         .merge(connectors::router())
         .merge(oauth::router())
         .merge(plugins::router())

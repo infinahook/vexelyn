@@ -688,3 +688,26 @@ impl ConnectorManager {
         })
     }
 }
+
+impl ConnectorManager {
+    /// Enable/disable a connector without touching any other field.
+    pub async fn set_enabled(&self, id: &str, enabled: bool) -> Result<ConnectorView> {
+        let mut config = self.load(id).await?;
+        config.enabled = enabled;
+        config.status = if enabled {
+            config.status
+        } else {
+            "disabled".to_owned()
+        };
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
+    }
+
+    /// Point a connector at a Vault secret (API key or OAuth token set).
+    pub async fn set_auth_ref(&self, id: &str, auth_ref: Option<String>) -> Result<ConnectorView> {
+        let mut config = self.load(id).await?;
+        config.auth_ref = auth_ref;
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
+    }
+}
