@@ -34,8 +34,8 @@ async function renderEcosystem(content) {
   const stats = overview.apps || {};
   const security = securitySummary(apps);
   const card = (label, value, hint = '') => `
-    <div class="card stat"><div class="stat-label">${esc(label)}</div>
-      <div class="stat-value">${esc(String(value))}</div>${hint ? `<div class="muted small">${esc(hint)}</div>` : ''}</div>`;
+    <div class="card stat"><div class="label">${esc(label)}</div>
+      <div class="value">${esc(String(value))}</div>${hint ? `<div class="meta">${esc(hint)}</div>` : ''}</div>`;
   const rows = apps.length
     ? apps.map((app) => `
       <tr>
@@ -62,7 +62,8 @@ async function renderEcosystem(content) {
       ${event.detail ? `<div class="small">${esc(event.detail)}</div>` : ''}</li>`).join('');
   const tab = ecosystemFilters.tab;
   const tabs = ['overview', 'accounts', 'websocket', 'ssh', 'security', 'runtime', 'certification'];
-  const tabBar = `<div class="row-actions mt">${tabs.map((name) => `<button class="btn small ${tab === name ? 'primary' : ''}" onclick="S.switchEcosystemTab('${name}')">${esc(name)}</button>`).join('')}</div>`;
+  const tabBar = `<nav class="tabs" aria-label="Sections écosystème">${tabs.map((name) => `<button class="tab ${tab === name ? 'active' : ''}" onclick="S.switchEcosystemTab('${name}')">${esc(name)}</button>`).join('')}</nav>`;
+  const overviewOnly = tab === 'overview' ? '' : 'hidden';
   content.innerHTML = `
     <div class="page-head">
       <div><h2>Écosystème</h2><p class="muted">Applications, connecteurs et capacités réellement installés dans cet espace de travail.</p></div>
@@ -78,7 +79,8 @@ async function renderEcosystem(content) {
         <button class="btn" onclick="S.renderPage()">Actualiser</button>
       </div>
     </div>
-    <div class="grid stats">
+    ${tabBar}
+    <div class="grid stats mt ${overviewOnly}">
       ${card('Applications', stats.total || 0)}
       ${card('Connectées', stats.connected || 0, `${stats.connectors || 0} connecteurs`)}
       ${card('Extensions', overview.extensions || 0)}
@@ -86,21 +88,22 @@ async function renderEcosystem(content) {
       ${card('Serveurs MCP', overview.mcp_servers || 0, `${overview.mcp_connected || 0} connectés`)}
       ${card('Connexions en échec', stats.failed || 0)}
     </div>
-    <div class="card mt">
+    <div class="card mt ${overviewOnly}">
       <h3>Applications enregistrées</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Vérification</th><th>Actions</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
     </div>
-    ${tabBar}
-    ${tab !== 'overview' ? `<div id="ecosystem-tab" class="card mt"><p class="muted">Chargement…</p></div>` : ''}
+    ${tab !== 'overview' ? `<div id="ecosystem-tab" class="card mt"><div class="empty"><h3>Chargement…</h3><p>Les données arrivent du serveur local.</p></div></div>` : ''}
     <div class="card mt ${tab === 'overview' ? '' : 'hidden'}" id="ecosystem-overview"><h3>App Builder (IA)</h3>
       <p class="muted small">L’agent lit la documentation et propose un manifeste. Rien n’est installé sans acceptation explicite des permissions.</p>
       ${agentOptions
-        ? `<div class="row"><label>Agent générateur<select id="builder-agent">${agentOptions}</select></label></div>
-           <label>Documentation API<textarea id="builder-docs" rows="6" placeholder="Endpoints, méthodes, base URL, authentification…"></textarea></label>
-           <div class="row-actions"><button class="btn primary" onclick="S.generateBuilderDraft()">Générer un brouillon</button></div>`
+        ? `<div class="builder-grid">
+             <div class="field"><label>Agent générateur</label><select id="builder-agent" class="input">${agentOptions}</select></div>
+             <div class="field"><label>Documentation API</label><textarea id="builder-docs" class="textarea" rows="6" placeholder="Endpoints, méthodes, base URL, authentification…"></textarea></div>
+           </div>
+           <div class="row-actions mt"><button class="btn primary" onclick="S.generateBuilderDraft()">Générer un brouillon</button></div>`
         : '<p class="muted">Aucun agent disponible : créez un agent avec un modèle pour générer des connecteurs.</p>'}
       ${drafts.length ? `<h4 class="mt">Brouillons récents</h4><ul class="list">${drafts.map((draft) => `<li>
         <strong>${esc(draft.manifest?.name || draft.id)}</strong>
@@ -110,7 +113,7 @@ async function renderEcosystem(content) {
           <button class="btn small danger" onclick="S.rejectBuilderDraft('${draft.id}')">Rejeter</button>` : ''}
       </li>`).join('')}</ul>` : '<p class="muted small">Aucun brouillon généré.</p>'}
     </div>
-    <div class="card mt"><h3>Découvrir</h3>
+    <div class="card mt ${overviewOnly}"><h3>Découvrir</h3>
       ${(discover.entries || []).length
         ? `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Version</th><th>Source</th><th>Signature</th><th>Installé</th><th></th></tr></thead>
           <tbody>${discover.entries.map((entry) => `<tr>
@@ -124,7 +127,7 @@ async function renderEcosystem(content) {
         : '<p class="muted">Aucune entrée dans le catalogue local ou les dépôts configurés. Ajoutez un plugin dans le répertoire marketplace ou rafraîchissez un dépôt depuis la page Marketplace.</p>'}
       <p class="small muted">Seuls les plugins signés sont installables ; aucun bouton n’est affiché pour les autres.</p>
     </div>
-    <div class="card mt"><h3>Diagnostics de l’écosystème</h3>
+    <div class="card mt ${overviewOnly}"><h3>Diagnostics de l’écosystème</h3>
       ${(intelligence.issues || []).length
         ? `<ul class="list">${intelligence.issues.map((issue) => `<li><strong>${esc(issue.kind)}</strong> · ${esc(issue.app)}
             <div class="small muted">${esc(issue.detail)}</div>

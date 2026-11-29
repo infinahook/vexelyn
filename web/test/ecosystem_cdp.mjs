@@ -36,6 +36,17 @@ await call('Page.navigate', { url });
 await sleep(2500);
 await call('Runtime.evaluate', { expression: "(async () => { await S.nav('ecosystem'); return 'ok'; })()", awaitPromise: true, returnByValue: true });
 await sleep(1800);
+const layout = await call('Runtime.evaluate', { expression: `(() => {
+  const tabs = document.querySelector('.tabs')?.getBoundingClientRect();
+  const stats = document.querySelector('.grid.stats')?.getBoundingClientRect();
+  const builder = document.querySelector('#builder-docs')?.getBoundingClientRect();
+  return JSON.stringify({ tabsTop: tabs?.top, statsTop: stats?.top, builderWidth: builder?.width });
+})()`, returnByValue: true });
+const box = JSON.parse(layout.result?.result?.value || '{}');
+if (!(box.tabsTop < box.statsTop)) throw new Error('tabs must be above the statistics: ' + JSON.stringify(box));
+if (box.builderWidth !== undefined && !(box.builderWidth > 260)) {
+  throw new Error('builder textarea too narrow: ' + JSON.stringify(box));
+}
 const textResult = await call('Runtime.evaluate', { expression: "document.body.innerText", returnByValue: true });
 const text = textResult.result?.result?.value || '';
 for (const needle of ['Écosystème', 'Applications enregistrées', 'Diagnostics de l’écosystème', 'Découvrir', 'App Builder (IA)', 'CDP app']) {
