@@ -13,9 +13,14 @@ function securitySummary(apps) {
   return { quarantined, failed, levels };
 }
 
+const ecosystemFilters = { q: '', kind: '' };
+
 async function renderEcosystem(content) {
   const overview = await api('/ecosystem/overview');
-  const apps = (await api('/ecosystem/apps')).apps || [];
+  const query = new URLSearchParams();
+  if (ecosystemFilters.q) query.set('q', ecosystemFilters.q);
+  if (ecosystemFilters.kind) query.set('kind', ecosystemFilters.kind);
+  const apps = (await api(`/ecosystem/apps${query.toString() ? `?${query}` : ''}`)).apps || [];
   const intelligence = await api('/ecosystem/intelligence');
   const discover = await api('/ecosystem/discover');
   const drafts = (await api('/ecosystem/builder/drafts')).drafts || [];
@@ -59,6 +64,12 @@ async function renderEcosystem(content) {
     <div class="page-head">
       <div><h2>Écosystème</h2><p class="muted">Applications, connecteurs et capacités réellement installés dans cet espace de travail.</p></div>
       <div class="row-actions">
+        <input id="eco-search" class="input" placeholder="Rechercher…" value="${esc(ecosystemFilters.q)}"
+          oninput="S.applyEcosystemFilters()" style="min-width:180px">
+        <select id="eco-kind" class="input" onchange="S.applyEcosystemFilters()">
+          <option value="">Tous types</option>
+          ${['connector', 'extension', 'plugin', 'mcp'].map((kind) => `<option value="${kind}" ${ecosystemFilters.kind === kind ? 'selected' : ''}>${kind}</option>`).join('')}
+        </select>
         <button class="btn" onclick="S.openConnectorAppForm()">Connecteur REST</button>
         <button class="btn" onclick="S.openOpenApiImport()">Importer OpenAPI</button>
         <button class="btn" onclick="S.renderPage()">Actualiser</button>
@@ -326,6 +337,12 @@ async function installFromDiscover(id) {
   }
 }
 
+function applyEcosystemFilters() {
+  ecosystemFilters.q = ($('#eco-search')?.value || '').trim();
+  ecosystemFilters.kind = $('#eco-kind')?.value || '';
+  renderEcosystem($('#page-content'));
+}
+
 async function verifyApp(id) {
   try {
     const result = await api(`/ecosystem/apps/${id}/verify`, { method: 'POST', body: {} });
@@ -363,6 +380,6 @@ async function uninstallApp(id) {
 if (typeof S !== 'undefined') {
   Object.assign(S, {
     renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
-    importOpenApi, testApp, verifyApp, installFromDiscover, generateBuilderDraft, installBuilderDraft, rejectBuilderDraft, editMcpAllowList, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+    importOpenApi, testApp, applyEcosystemFilters, verifyApp, installFromDiscover, generateBuilderDraft, installBuilderDraft, rejectBuilderDraft, editMcpAllowList, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
   });
 }
