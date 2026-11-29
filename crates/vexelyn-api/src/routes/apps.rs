@@ -1736,14 +1736,15 @@ struct ImportRequest {
     base_url: Option<String>,
 }
 
-fn validate_document_value(document: &serde_json::Value) -> Vec<String> {
+fn validate_document_value(document: &serde_json::Value) -> (Vec<String>, Vec<String>) {
     let mut errors = Vec::new();
+    let mut warnings = Vec::new();
     if document.get("format").and_then(|value| value.as_str()) != Some("vexelyn.app/v1") {
         errors.push("format must be 'vexelyn.app/v1'".to_owned());
     }
     let Some(app) = document.get("app") else {
         errors.push("missing app metadata".to_owned());
-        return errors;
+        return (errors, warnings);
     };
     let kind = app
         .get("kind")
@@ -1781,6 +1782,20 @@ fn validate_document_value(document: &serde_json::Value) -> Vec<String> {
                     if let Err(error) = validate_capabilities(&capabilities) {
                         errors.push(error.message);
                     }
+                    for capability in &capabilities {
+                        match capability.method.to_ascii_uppercase().as_str() {
+                            "DELETE" => warnings.push(format!(
+                                "capability '{}' uses DELETE (action destructive)",
+                                capability.id
+                            )),
+                            "PUT" | "PATCH" => warnings.push(format!(
+                                "capability '{}' writes data ({})",
+                                capability.id,
+                                capability.method.to_ascii_uppercase()
+                            )),
+                            _ => {}
+                        }
+                    }
                 }
                 None => errors.push("manifest.capabilities is invalid".to_owned()),
             }
@@ -1790,21 +1805,31 @@ fn validate_document_value(document: &serde_json::Value) -> Vec<String> {
                 if let Err(error) = validate_manifest(&manifest) {
                     errors.push(error);
                 }
+                for permission in &manifest.permissions {
+                    if permission.contains("write")
+                        || permission.contains("terminal")
+                        || permission.contains("network")
+                        || permission.contains("delete")
+                    {
+                        warnings.push(format!("permission sensible : {permission}"));
+                    }
+                }
             }
             Err(error) => errors.push(format!("invalid extension manifest: {error}")),
         },
         _ => {}
     }
-    errors
+    (errors, warnings)
 }
 
 async fn validate_document(
     Json(request): Json<ImportRequest>,
 ) -> ApiResult<Json<serde_json::Value>> {
-    let errors = validate_document_value(&request.document);
+    let (errors, warnings) = validate_document_value(&request.document);
     Ok(Json(serde_json::json!({
         "valid": errors.is_empty(),
         "errors": errors,
+        "warnings": warnings,
         "note": "Validation seule : aucune installation, aucun accès réseau.",
     })))
 }

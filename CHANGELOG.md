@@ -38,6 +38,8 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -411,6 +413,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -513,6 +517,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -619,6 +625,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -719,6 +727,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -819,6 +829,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -919,6 +931,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1020,6 +1034,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1121,6 +1137,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1222,6 +1240,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1323,6 +1343,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1423,6 +1445,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1524,6 +1548,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1625,6 +1651,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1726,6 +1754,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1827,6 +1857,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -1928,6 +1960,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2029,6 +2063,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2130,6 +2166,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2231,6 +2269,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2332,6 +2372,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2435,6 +2477,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2536,6 +2580,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2637,6 +2683,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2738,6 +2786,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2839,6 +2889,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -2940,6 +2992,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3041,6 +3095,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3142,6 +3198,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3243,6 +3301,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3344,6 +3404,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3445,6 +3507,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3552,6 +3616,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3653,6 +3719,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3766,6 +3834,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3868,6 +3938,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -3970,6 +4042,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4080,6 +4154,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4182,6 +4258,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4289,6 +4367,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4396,6 +4476,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4502,6 +4584,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4609,6 +4693,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4720,6 +4806,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4832,6 +4920,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -4938,6 +5028,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5046,6 +5138,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5148,6 +5242,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5253,6 +5349,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5360,6 +5458,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5470,6 +5570,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5578,6 +5680,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5688,6 +5792,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5796,6 +5902,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -5907,6 +6015,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6016,6 +6126,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6125,6 +6237,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6233,6 +6347,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6344,6 +6460,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6455,6 +6573,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6569,6 +6689,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.
@@ -6679,6 +6801,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Analyse statique légère** : la validation signale les méthodes destructives
+  (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
   Vault dédiés par compte, avec OAuth start par compte et suppression propre ;
   migration `0020_app_accounts`.

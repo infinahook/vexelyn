@@ -788,6 +788,56 @@ async fn manifest_validation_endpoint_checks_without_installing() {
 
     let (_, listed) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
     assert_eq!(listed["count"], 0, "validation must not install anything");
+
+    // Static warnings: destructive method and sensitive extension permission.
+    let (status, warned) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/validate",
+        Some(json!({ "document": {
+            "format": "vexelyn.app/v1",
+            "app": { "name": "Risky", "kind": "connector" },
+            "manifest": {
+                "base_url": "https://risky.example.test",
+                "capabilities": [{ "id": "drop", "method": "DELETE", "path": "/data" }]
+            }
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{warned}");
+    assert_eq!(warned["valid"], true, "{warned}");
+    assert!(
+        warned["warnings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|warning| warning.as_str().unwrap_or_default().contains("DELETE")),
+        "{warned}"
+    );
+
+    let (_, warned) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/validate",
+        Some(json!({ "document": {
+            "format": "vexelyn.app/v1",
+            "app": { "name": "Risky ext", "kind": "extension" },
+            "manifest": {
+                "manifest_version": "1", "id": "risky.ext", "name": "Risky ext",
+                "version": "1.0.0", "type": "skill", "capabilities": ["x"],
+                "permissions": ["filesystem.write"]
+            }
+        }})),
+    )
+    .await;
+    assert!(
+        warned["warnings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|warning| warning.as_str().unwrap_or_default().contains("sensible")),
+        "{warned}"
+    );
 }
 
 #[tokio::test]
