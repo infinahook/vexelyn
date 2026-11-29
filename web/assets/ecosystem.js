@@ -118,6 +118,19 @@ async function renderEcosystem(content) {
         : '<p class="muted">Aucun problème détecté. Les capacités connectées sont disponibles pour les agents autorisés.</p>'}
       <p class="small muted">Couverture : ${intelligence.coverage?.connected_capabilities || 0} capacité(s) connectée(s). Aucune installation ou élévation de privilège automatique.</p>
     </div>
+    <div class="card mt"><h3>Connexions</h3>
+      ${apps.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Application</th><th>Auth</th><th>Référence Vault</th><th>État</th><th>Dernière erreur</th></tr></thead>
+          <tbody>${apps.map((app) => `<tr>
+            <td>${esc(app.name)}</td>
+            <td><span class="badge">${esc(app.auth_kind)}</span></td>
+            <td>${app.manifest?.vault_ref ? 'référencée (secret non exposé)' : 'aucune'}</td>
+            <td><span class="badge ${app.connection_state === 'connected' ? 'ok' : app.connection_state === 'failed' ? 'danger' : ''}">${esc(app.connection_state)}</span></td>
+            <td class="small muted">${esc(app.last_error || '—')}</td>
+          </tr>`).join('')}</tbody></table></div>`
+        : '<p class="muted">Aucune connexion. Installez un connecteur pour en créer une.</p>'}
+      <p class="small muted">Les applications API-key utilisent une référence Vault ; OAuth multi-comptes reste géré par la page Connecteurs existante. Aucun token n’est affiché.</p>
+    </div>
     <div class="card mt"><h3>Sécurité & Developer</h3>
       <div class="grid two">
         <div>
