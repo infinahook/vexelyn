@@ -257,6 +257,12 @@ enum PluginCommand {
     RevokedChecksums,
     /// Validate a plugin directory (manifest, entrypoint, checksum).
     Validate { dir: PathBuf },
+    /// Package a plugin directory as a tar.gz archive for the marketplace.
+    Pack {
+        dir: PathBuf,
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -1103,6 +1109,16 @@ async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
             )
             .await?;
             println!("Plugin checksum unrevoked.");
+        }
+        PluginCommand::Pack { dir, output } => {
+            let canonical = dir
+                .canonicalize()
+                .with_context(|| format!("cannot access {}", dir.display()))?;
+            let output = output.unwrap_or_else(|| canonical.with_extension("tar.gz"));
+            let checksum = vexelyn_plugins::package_directory(&canonical, &output)?;
+            println!("packaged {}", output.display());
+            println!("sha256: {checksum}");
+            println!("Add this sha256 to a marketplace catalog entry (signed plugins only).");
         }
         PluginCommand::Validate { dir } => {
             let canonical = dir

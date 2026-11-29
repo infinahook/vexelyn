@@ -50,8 +50,14 @@ Validation locale d'un plugin (manifeste, entrypoint, permissions, checksum) :
 vexelyn plugin validate path/to/plugin-dir
 ```
 
-Le packaging d'un plugin (archive signée) et les commandes de génération de
-squelette restent à faire ; l'installation passe par l'API/Studio/Marketplace.
+Packaging marketplace (tar.gz déterministe, SHA-256 calculé) :
+
+```bash
+vexelyn plugin pack path/to/plugin-dir --output dist/plugin.tar.gz
+```
+
+L'archive est refusée si le manifeste est invalide ou si elle contient des liens
+symboliques. Les commandes de génération de squelette restent à faire.
 
 ## Sécurité
 

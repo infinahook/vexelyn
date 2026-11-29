@@ -336,6 +336,72 @@ fn validate_remote_entry(entry: &RemoteEntry) -> Result<()> {
     Ok(())
 }
 
+/// Package a validated plugin directory as a deterministic tar.gz archive and
+/// return its SHA-256. Only regular files are included; the directory is
+/// re-validated before packaging.
+pub fn package_directory(directory: &Path, output: &Path) -> Result<String> {
+    use flate2::Compression;
+    use flate2::write::GzEncoder;
+    use sha2::{Digest, Sha256};
+    use std::io::Write;
+
+    let canonical = directory
+        .canonicalize()
+        .map_err(|error| VexelynError::Validation(format!("cannot access plugin directory: {error}")))?;
+    crate::manager::digest_directory(&canonical)?;
+    let mut files = Vec::new();
+    collect_files(&canonical, &canonical, &mut files)?;
+    files.sort();
+    let output_canonical = output.to_path_buf();
+    files.retain(|(_, absolute)| absolute != &output_canonical);
+    if let Some(parent) = output.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let file = std::fs::File::create(output)?;
+    let encoder = GzEncoder::new(file, Compression::default());
+    let mut archive = tar::Builder::new(encoder);
+    for (relative, absolute) in &files {
+        let metadata = std::fs::metadata(absolute)?;
+        if !metadata.is_file() || metadata.len() > MAX_ARCHIVE_BYTES as u64 {
+            continue;
+        }
+        let _ = metadata;
+        let mut handle = std::fs::File::open(absolute)?;
+        archive.append_file(relative, &mut handle)?;
+    }
+    let encoder = archive.into_inner()?;
+    encoder
+        .finish()
+        .map_err(|error| VexelynError::Storage(format!("cannot write package: {error}")))?;
+    let mut hasher = Sha256::new();
+    hasher.update(std::fs::read(output)?);
+    Ok(hex::encode(hasher.finalize()))
+}
+
+fn collect_files(root: &Path, current: &Path, files: &mut Vec<(String, std::path::PathBuf)>) -> Result<()> {
+    for entry in std::fs::read_dir(current)? {
+        let entry = entry?;
+        let path = entry.path();
+        let metadata = std::fs::symlink_metadata(&path)?;
+        if metadata.file_type().is_symlink() {
+            return Err(VexelynError::Forbidden(
+                "plugin packages cannot contain symlinks".to_owned(),
+            ));
+        }
+        if metadata.is_dir() {
+            collect_files(root, &path, files)?;
+        } else if metadata.is_file() {
+            let relative = path
+                .strip_prefix(root)
+                .map_err(|_| VexelynError::Validation("invalid plugin path".to_owned()))?
+                .to_string_lossy()
+                .to_string();
+            files.push((relative, path));
+        }
+    }
+    Ok(())
+}
+
 fn extract_archive(bytes: &[u8], target: &Path) -> Result<()> {
     let decoder = GzDecoder::new(bytes);
     let mut archive = tar::Archive::new(decoder);
@@ -403,4 +469,62 @@ fn find_plugin_dir(root: &Path) -> Option<PathBuf> {
         }
     }
     None
+}
+
+
+#[cfg(test)]
+mod package_tests {
+    use super::*;
+
+    #[test]
+    fn packages_a_valid_plugin_and_matches_its_checksum() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(
+            dir.path().join("plugin.json"),
+            serde_json::to_string(&serde_json::json!({
+                "name": "echo-plugin", "version": "1.0.0", "entrypoint": "main.js",
+                "permissions": ["filesystem:read"], "protocol": "mcp-stdio"
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+        std::fs::write(dir.path().join("main.js"), "console.log('demo');\n").unwrap();
+        std::fs::write(dir.path().join("plugin.sig"), "signature").unwrap();
+        let output = dir.path().join("dist").join("echo-plugin.tar.gz");
+        let digest = package_directory(dir.path(), &output).unwrap();
+        assert_eq!(digest.len(), 64);
+        let bytes = std::fs::read(&output).unwrap();
+        assert_eq!(
+            digest,
+            hex::encode(sha2::Sha256::digest(&bytes)),
+            "returned checksum must match the archive"
+        );
+        let extracted = tempfile::tempdir().unwrap();
+        extract_archive(&bytes, extracted.path()).unwrap();
+        let packaged = find_plugin_dir(extracted.path()).expect("plugin.json in archive");
+        assert!(packaged.join("main.js").exists());
+        assert!(packaged.join("plugin.sig").exists());
+    }
+
+    #[test]
+    fn refuses_symlinks_and_invalid_manifests() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(
+            dir.path().join("plugin.json"),
+            serde_json::to_string(&serde_json::json!({
+                "name": "echo-plugin", "version": "1.0.0", "entrypoint": "main.js",
+                "protocol": "mcp-stdio"
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+        std::fs::write(dir.path().join("main.js"), "x").unwrap();
+        std::os::unix::fs::symlink(dir.path().join("main.js"), dir.path().join("link.js")).unwrap();
+        let error = package_directory(dir.path(), &dir.path().join("out.tar.gz")).unwrap_err();
+        assert!(error.to_string().contains("symlink"), "{error}");
+
+        std::fs::remove_file(dir.path().join("link.js")).unwrap();
+        std::fs::write(dir.path().join("plugin.json"), "{}").unwrap();
+        assert!(package_directory(dir.path(), &dir.path().join("out2.tar.gz")).is_err());
+    }
 }

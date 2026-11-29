@@ -38,6 +38,9 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -403,6 +406,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -497,6 +503,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -595,6 +604,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -687,6 +699,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -779,6 +794,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -871,6 +889,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -964,6 +985,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1057,6 +1081,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1150,6 +1177,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1243,6 +1273,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1335,6 +1368,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1428,6 +1464,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1521,6 +1560,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1614,6 +1656,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1707,6 +1752,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1800,6 +1848,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1893,6 +1944,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1986,6 +2040,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2079,6 +2136,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2172,6 +2232,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2267,6 +2330,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2360,6 +2426,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2453,6 +2522,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2546,6 +2618,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2639,6 +2714,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2732,6 +2810,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2825,6 +2906,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2918,6 +3002,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3011,6 +3098,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3104,6 +3194,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3197,6 +3290,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3296,6 +3392,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3389,6 +3488,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3494,6 +3596,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3588,6 +3693,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3682,6 +3790,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3784,6 +3895,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3878,6 +3992,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3977,6 +4094,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4076,6 +4196,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4174,6 +4297,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4273,6 +4399,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4376,6 +4505,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4480,6 +4612,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4578,6 +4713,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4678,6 +4816,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4772,6 +4913,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4869,6 +5013,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4968,6 +5115,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5070,6 +5220,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5170,6 +5323,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5272,6 +5428,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5372,6 +5531,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5475,6 +5637,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5576,6 +5741,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5677,6 +5845,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5777,6 +5948,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5880,6 +6054,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5983,6 +6160,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -6089,6 +6269,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -6191,6 +6374,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
+  déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
+  d'extraction réelle dans le crate plugins.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
