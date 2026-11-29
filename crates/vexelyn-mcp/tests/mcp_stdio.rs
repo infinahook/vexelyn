@@ -32,6 +32,7 @@ async fn stdio_mcp_initialize_list_and_call() {
         enabled: true,
         status: String::new(),
         tools: Vec::new(),
+        allowed_tools: Vec::new(),
         last_error: None,
     };
     let created = manager.create(config).await.unwrap();
@@ -74,6 +75,7 @@ async fn rejects_invalid_stdio_config() {
         enabled: true,
         status: String::new(),
         tools: Vec::new(),
+        allowed_tools: Vec::new(),
         last_error: None,
     };
     assert!(manager.create(config.clone()).await.is_err());
