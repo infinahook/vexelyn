@@ -7,7 +7,7 @@ use axum::{Json, Router};
 use chrono::Utc;
 use std::sync::Arc;
 use uuid::Uuid;
-use vexelyn_connectors::manager::{ConnectorConfig, ConnectorKind};
+use vexelyn_connectors::manager::{ConnectorConfig, ConnectorKind, OAuthConfig};
 use vexelyn_domain::ecosystem::{
     ExtensionManifest, ExtensionRecord, ExtensionStatus, validate_manifest,
 };
@@ -30,6 +30,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}", get(inspect))
         .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
         .route("/ecosystem/apps/{id}/test", post(test))
+        .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
         .route("/ecosystem/apps/{id}/verify", post(verify))
         .route("/ecosystem/apps/{id}/validations", get(validations))
         .route("/ecosystem/intelligence", get(intelligence))
@@ -82,11 +83,26 @@ struct ConnectorAppRequest {
     #[serde(default)]
     auth_kind: Option<String>,
     #[serde(default)]
+    oauth: Option<OAuthRequest>,
+    #[serde(default)]
     vendor: String,
     #[serde(default)]
     version: Option<String>,
     #[serde(default)]
     tags: Vec<String>,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct OAuthRequest {
+    authorization_url: String,
+    token_url: String,
+    client_id: String,
+    #[serde(default)]
+    client_secret: Option<String>,
+    #[serde(default)]
+    scopes: Vec<String>,
+    #[serde(default)]
+    redirect_uri: Option<String>,
 }
 
 #[derive(Debug, serde::Deserialize)]
@@ -371,6 +387,40 @@ async fn create_connector(
         }
         None => None,
     };
+    let mut oauth_config: Option<OAuthConfig> = None;
+    if let Some(request_oauth) = request.oauth.clone() {
+        let client_secret_ref = match request_oauth
+            .client_secret
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+        {
+            Some(secret) => {
+                let item = state
+                    .vault
+                    .put(
+                        &state.workspace.id,
+                        &format!("OAuth client {}", request.name.trim()),
+                        "oauth_client_secret",
+                        secret,
+                        serde_json::json!({ "app_id": app_id }),
+                    )
+                    .await?;
+                Some(format!("vault://{}", item.id))
+            }
+            None => None,
+        };
+        oauth_config = Some(OAuthConfig {
+            authorization_url: request_oauth.authorization_url,
+            token_url: request_oauth.token_url,
+            client_id: request_oauth.client_id,
+            client_secret_ref,
+            scopes: request_oauth.scopes,
+            redirect_uri: request_oauth
+                .redirect_uri
+                .unwrap_or_else(|| "http://127.0.0.1:8787/api/v1/oauth/callback".to_owned()),
+        });
+    }
     let connector = state
         .connectors
         .create(ConnectorConfig {
@@ -380,7 +430,7 @@ async fn create_connector(
             base_url: request.base_url.trim().to_owned(),
             auth_ref: vault_ref.clone(),
             headers: Default::default(),
-            oauth: None,
+            oauth: oauth_config.clone(),
             enabled: true,
             status: "unconfigured".to_owned(),
             last_error: None,
@@ -389,7 +439,9 @@ async fn create_connector(
     let now = Utc::now();
     let version = request.version.unwrap_or_else(|| "1.0.0".to_owned());
     let auth_kind = request.auth_kind.clone().unwrap_or_else(|| {
-        if vault_ref.is_some() {
+        if oauth_config.is_some() {
+            "oauth".to_owned()
+        } else if vault_ref.is_some() {
             "api_key".to_owned()
         } else {
             "none".to_owned()
@@ -398,7 +450,16 @@ async fn create_connector(
     let manifest = serde_json::json!({
         "kind": "connector",
         "base_url": request.base_url.trim(),
-        "auth": { "kind": auth_kind },
+        "auth": {
+            "kind": auth_kind,
+            "oauth": oauth_config.as_ref().map(|oauth| serde_json::json!({
+                "authorization_url": oauth.authorization_url,
+                "token_url": oauth.token_url,
+                "client_id": oauth.client_id,
+                "scopes": oauth.scopes,
+                "client_secret_ref": oauth.client_secret_ref,
+            })),
+        },
         "vault_ref": vault_ref,
         "test_path": test_path,
         "capabilities": request.capabilities.iter().map(|capability| serde_json::json!({
@@ -483,6 +544,7 @@ async fn create_from_openapi(
         capabilities,
         test_path: None,
         auth_kind: None,
+        oauth: None,
         vendor: String::new(),
         version: Some(parsed.version.clone()),
         tags: vec!["generated".to_owned(), "openapi".to_owned()],
@@ -640,6 +702,25 @@ async fn register_mcp(
         .add_app_event(&app.id, "installed", "MCP server registered")
         .await;
     Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn oauth_start(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let Some(connector_id) = app.connector_id.clone() else {
+        return Err(ApiError::bad_request("not a connector app"));
+    };
+    let start = state.connectors.start_oauth(&connector_id).await?;
+    Ok(Json(serde_json::json!({
+        "authorization_url": start.authorization_url,
+        "state": start.state,
+        "note": "Ouvrez l'URL dans le navigateur ; le callback existant termine l'échange et stocke le token dans le Vault. Aucun secret n'est renvoyé ici.",
+    })))
 }
 
 async fn test(

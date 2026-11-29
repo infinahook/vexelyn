@@ -580,3 +580,55 @@ async fn github_reference_manifest_imports_and_connects_locally() {
     );
     assert_eq!(verified["level"], "manifest_validated", "{verified}");
 }
+
+#[tokio::test]
+async fn oauth_app_start_delegates_to_the_connector_manager() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "OAuth app",
+            "base_url": "https://oauth.example.test/api",
+            "capabilities": [{ "id": "me", "method": "GET", "path": "/me" }],
+            "oauth": {
+                "authorization_url": "https://oauth.example.test/authorize",
+                "token_url": "https://oauth.example.test/token",
+                "client_id": "public-client",
+                "scopes": ["read:profile"]
+            }
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    assert_eq!(created["app"]["auth_kind"], "oauth");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    assert!(
+        created["app"]["manifest"]["auth"]["oauth"]["client_id"] == "public-client",
+        "{created}"
+    );
+    assert!(
+        created["app"]["manifest"]["auth"]["oauth"]["client_secret_ref"].is_null(),
+        "no client secret was provided"
+    );
+
+    let (status, start) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/start"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{start}");
+    let url = start["authorization_url"].as_str().unwrap();
+    assert!(
+        url.starts_with("https://oauth.example.test/authorize?"),
+        "{url}"
+    );
+    assert!(url.contains("client_id=public-client"), "{url}");
+    assert!(url.contains("code_challenge="), "PKCE must be used: {url}");
+    assert!(url.contains("state="), "{url}");
+    assert!(!start.to_string().contains("client_secret"), "{start}");
+}

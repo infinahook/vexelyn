@@ -26,6 +26,10 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -349,6 +353,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -401,6 +409,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -457,6 +469,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -507,6 +523,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -557,6 +577,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -607,6 +631,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -658,6 +686,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -709,6 +741,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -760,6 +796,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -811,6 +851,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -861,6 +905,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -912,6 +960,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -963,6 +1015,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1014,6 +1070,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1065,6 +1125,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1116,6 +1180,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1167,6 +1235,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1218,6 +1290,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1269,6 +1345,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1320,6 +1400,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1373,6 +1457,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1424,6 +1512,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1475,6 +1567,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1526,6 +1622,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1577,6 +1677,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1628,6 +1732,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1679,6 +1787,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1730,6 +1842,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1781,6 +1897,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1832,6 +1952,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1883,6 +2007,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1940,6 +2068,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -1991,6 +2123,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2054,6 +2190,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2106,6 +2246,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2158,6 +2302,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2218,6 +2366,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2270,6 +2422,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2327,6 +2483,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2384,6 +2544,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2440,6 +2604,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2497,6 +2665,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2558,6 +2730,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2620,6 +2796,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2676,6 +2856,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2734,6 +2918,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2786,6 +2974,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2841,6 +3033,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2898,6 +3094,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -2958,6 +3158,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3016,6 +3220,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3076,6 +3284,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3134,6 +3346,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3195,6 +3411,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3254,6 +3474,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3313,6 +3537,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3371,6 +3599,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3432,6 +3664,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3493,6 +3729,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3557,6 +3797,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
@@ -3617,6 +3861,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
+  `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
+  l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
+  des connecteurs existants.
 - **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
   (GitHub REST lecture) importable ; l'import préserve désormais le type
   d'authentification déclaré, donc l'absence de credential Vault est signalée
