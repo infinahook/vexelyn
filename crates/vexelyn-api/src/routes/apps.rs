@@ -31,6 +31,10 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
         .route("/ecosystem/apps/{id}/test", post(test))
         .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
+        .route(
+            "/ecosystem/apps/{id}/allowed-tools",
+            post(set_allowed_tools),
+        )
         .route("/ecosystem/apps/{id}/verify", post(verify))
         .route("/ecosystem/apps/{id}/validations", get(validations))
         .route("/ecosystem/intelligence", get(intelligence))
@@ -702,6 +706,51 @@ async fn register_mcp(
         .add_app_event(&app.id, "installed", "MCP server registered")
         .await;
     Ok(Json(serde_json::json!({ "app": app })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct AllowedToolsRequest {
+    #[serde(default)]
+    tools: Vec<String>,
+}
+
+async fn set_allowed_tools(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<AllowedToolsRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    if app.kind != "mcp" {
+        return Err(ApiError::bad_request(
+            "allowed tools can only be set on MCP apps",
+        ));
+    }
+    let Some(server_id) = app.mcp_server_id.clone() else {
+        return Err(ApiError::bad_request("app has no MCP server"));
+    };
+    let server = state
+        .mcp
+        .set_allowed_tools(&server_id, request.tools.clone())
+        .await?;
+    app.manifest["allowed_tools"] = serde_json::json!(server.allowed_tools);
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    state
+        .db
+        .add_app_event(
+            &app.id,
+            "allow_list_updated",
+            &format!("{} outil(s)", server.allowed_tools.len()),
+        )
+        .await?;
+    Ok(Json(serde_json::json!({
+        "app": app,
+        "server": server,
+        "note": "Liste vide = tous les outils découverts sont autorisés; sinon seuls les noms listés passent.",
+    })))
 }
 
 async fn oauth_start(

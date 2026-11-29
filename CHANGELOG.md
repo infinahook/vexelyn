@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -353,6 +356,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -409,6 +415,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -469,6 +478,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -523,6 +535,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -577,6 +592,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -631,6 +649,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -686,6 +707,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -741,6 +765,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -796,6 +823,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -851,6 +881,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -905,6 +938,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -960,6 +996,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1015,6 +1054,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1070,6 +1112,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1125,6 +1170,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1180,6 +1228,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1235,6 +1286,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1290,6 +1344,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1345,6 +1402,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1400,6 +1460,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1457,6 +1520,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1512,6 +1578,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1567,6 +1636,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1622,6 +1694,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1677,6 +1752,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1732,6 +1810,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1787,6 +1868,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1842,6 +1926,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1897,6 +1984,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -1952,6 +2042,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2007,6 +2100,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2068,6 +2164,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2123,6 +2222,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2190,6 +2292,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2246,6 +2351,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2302,6 +2410,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2366,6 +2477,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2422,6 +2536,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2483,6 +2600,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2544,6 +2664,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2604,6 +2727,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2665,6 +2791,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2730,6 +2859,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2796,6 +2928,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2856,6 +2991,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2918,6 +3056,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -2974,6 +3115,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3033,6 +3177,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3094,6 +3241,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3158,6 +3308,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3220,6 +3373,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3284,6 +3440,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3346,6 +3505,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3411,6 +3573,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3474,6 +3639,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3537,6 +3705,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3599,6 +3770,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3664,6 +3838,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3729,6 +3906,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3797,6 +3977,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux
@@ -3861,6 +4044,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
+  dédoublonnage, liste vide = tous), effet immédiat côté manager, manifeste mis
+  à jour, événement ; bouton Studio dans la modale capacités.
 - **OAuth par application** : `POST /apps/{id}/oauth/start` délègue au
   `ConnectorManager` (PKCE + state), secret client optionnel stocké au Vault ;
   l'URL d'autorisation n'expose jamais de secret. Callback/refresh restent ceux

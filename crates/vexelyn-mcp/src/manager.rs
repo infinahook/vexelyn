@@ -205,6 +205,23 @@ impl McpManager {
         self.db.delete_mcp_server(id).await
     }
 
+    pub async fn set_allowed_tools(&self, id: &str, tools: Vec<String>) -> Result<McpServerView> {
+        let mut config = self.load_config(id).await?;
+        let mut tools: Vec<String> = tools
+            .into_iter()
+            .map(|tool| tool.trim().to_owned())
+            .filter(|tool| !tool.is_empty())
+            .collect();
+        tools.sort();
+        tools.dedup();
+        config.allowed_tools = tools;
+        self.save(&config).await?;
+        Ok(McpServerView::from_config(
+            &config,
+            self.clients.read().await.contains_key(&config.id),
+        ))
+    }
+
     pub async fn call(
         &self,
         id: &str,

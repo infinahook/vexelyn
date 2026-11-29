@@ -252,8 +252,26 @@ async function showAppCapabilities(id) {
       title: 'Capacités de l’application',
       wide: true,
       body: `<p class="muted small">Connexion : ${esc(data.connected ? 'connectée' : 'non connectée')} · type : ${esc(data.kind)}</p><ul class="list">${rows}</ul>`,
-      footer: '<button class="btn" onclick="S.closeModal()">Fermer</button>',
+      footer: `${data.kind === 'mcp' ? `<button class="btn" onclick="S.editMcpAllowList('${id}')">Modifier l’allow-list</button>` : ''}<button class="btn" onclick="S.closeModal()">Fermer</button>`,
     });
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+async function editMcpAllowList(id) {
+  try {
+    const data = await api(`/ecosystem/apps/${id}/capabilities`);
+    const names = (data.capabilities || []).map((capability) => capability.id);
+    const allowed = (data.capabilities || []).filter((capability) => capability.allowed !== false).map((capability) => capability.id);
+    const current = (data.capabilities || []).some((capability) => capability.allowed === false) ? allowed.join(', ') : '';
+    const input = prompt('Outils autorisés (noms séparés par des virgules — vide = tous) :', current);
+    if (input === null) return;
+    const tools = input.split(',').map((tool) => tool.trim()).filter(Boolean);
+    const result = await api(`/ecosystem/apps/${id}/allowed-tools`, { method: 'POST', body: { tools } });
+    toast(`Allow-list mise à jour : ${result.server.allowed_tools.length} outil(s) autorisé(s).`, 'success');
+    closeModal();
+    await renderEcosystem($('#page-content'));
   } catch (error) {
     toast(error.message, 'error');
   }
@@ -345,6 +363,6 @@ async function uninstallApp(id) {
 if (typeof S !== 'undefined') {
   Object.assign(S, {
     renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
-    importOpenApi, testApp, verifyApp, installFromDiscover, generateBuilderDraft, installBuilderDraft, rejectBuilderDraft, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+    importOpenApi, testApp, verifyApp, installFromDiscover, generateBuilderDraft, installBuilderDraft, rejectBuilderDraft, editMcpAllowList, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
   });
 }
