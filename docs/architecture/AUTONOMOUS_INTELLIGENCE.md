@@ -103,6 +103,16 @@ memories) with head/tail compression. See `MEMORY_INTELLIGENCE.md`.
 only reviewer automation: it is explicit, bounded to one task, and honest about
 self-review when no second agent exists.
 
+## Disagreement arbitration
+
+`POST /missions/{id}/arbitrate {task_a, task_b}` compares the two persisted
+executions with `cognitive::verify_execution` and `cognitive::arbitrate_evidence`.
+Scores weight the verification state and the proof strength (shell exit code,
+written file + SHA-256, sources); a margin below 5 points, two failed
+executions, or two ledger-only successes produce `manual_review` — the system
+refuses to choose arbitrarily. Decisions are stored in `mission_arbitrations`,
+emitted as `mission.arbitrated` and appended to the timeline.
+
 ## Studio
 
 The mission modal exposes an **Intelligence** view wired to the API: goal

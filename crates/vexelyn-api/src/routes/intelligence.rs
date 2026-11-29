@@ -27,6 +27,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/missions/{id}/timeline", get(timeline))
         .route("/missions/{id}/review", post(add_review))
         .route("/missions/{id}/replan", post(replan_mission))
+        .route("/missions/{id}/arbitrate", post(arbitrate))
+        .route("/missions/{id}/arbitrations", get(arbitrations))
 }
 
 async fn load_mission(
@@ -196,6 +198,178 @@ async fn replan_mission(State(state): State<Arc<AppState>>, Path(id): Path<Strin
             .into_response(),
         Err(error) => (
             StatusCode::BAD_GATEWAY,
+            Json(serde_json::json!({ "error": error.to_string() })),
+        )
+            .into_response(),
+    }
+}
+
+async fn collect_task_evidence(
+    state: &AppState,
+    task: &vexelyn_domain::mission::Task,
+    roots: &[std::path::PathBuf],
+) -> Result<cognitive::ExecutionEvidence, &'static str> {
+    let execution_id = task
+        .output
+        .as_ref()
+        .and_then(|output| output.get("execution_id"))
+        .and_then(|value| value.as_str());
+    let content = task
+        .output
+        .as_ref()
+        .and_then(|output| output.get("content"))
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let Some(execution_id) = execution_id else {
+        return Err("task has no persisted execution");
+    };
+    match state.db.get_execution_data(execution_id).await {
+        Ok(execution) => Ok(cognitive::verify_execution(&execution, content, roots)),
+        Err(_) => Err("execution ledger entry missing"),
+    }
+}
+
+#[derive(Debug, Deserialize)]
+struct ArbitrateRequest {
+    task_a: String,
+    task_b: String,
+}
+
+fn verification_roots(state: &AppState) -> Vec<std::path::PathBuf> {
+    if state.config.security.allowed_file_roots.is_empty() {
+        vec![
+            std::env::var_os("HOME")
+                .map(std::path::PathBuf::from)
+                .unwrap_or_default(),
+        ]
+    } else {
+        state.config.security.allowed_file_roots.clone()
+    }
+}
+
+/// Compare two task executions by their persisted evidence and record the
+/// motivated decision. Equivalent evidence always yields `manual_review`.
+async fn arbitrate(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<ArbitrateRequest>,
+) -> Response {
+    let mission = match load_mission(&state, &id).await {
+        Ok(mission) => mission,
+        Err((status, body)) => return (status, body).into_response(),
+    };
+    if request.task_a == request.task_b {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(serde_json::json!({ "error": "task_a and task_b must differ" })),
+        )
+            .into_response();
+    }
+    let tasks = match state.db.list_tasks(&mission.id).await {
+        Ok(tasks) => tasks,
+        Err(error) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": error.to_string() })),
+            )
+                .into_response();
+        }
+    };
+    let lookup = |task_id: &str| tasks.iter().find(|task| task.id.to_string() == task_id);
+    let (Some(task_a), Some(task_b)) = (lookup(&request.task_a), lookup(&request.task_b)) else {
+        return (
+            StatusCode::NOT_FOUND,
+            Json(serde_json::json!({ "error": "task not found in this mission" })),
+        )
+            .into_response();
+    };
+    let roots = verification_roots(&state);
+    let evidence_a = match collect_task_evidence(&state, task_a, &roots).await {
+        Ok(evidence) => evidence,
+        Err(error) => {
+            return (
+                StatusCode::CONFLICT,
+                Json(serde_json::json!({ "error": error })),
+            )
+                .into_response();
+        }
+    };
+    let evidence_b = match collect_task_evidence(&state, task_b, &roots).await {
+        Ok(evidence) => evidence,
+        Err(error) => {
+            return (
+                StatusCode::CONFLICT,
+                Json(serde_json::json!({ "error": error })),
+            )
+                .into_response();
+        }
+    };
+    let arbitration = cognitive::arbitrate_evidence(&evidence_a, &evidence_b);
+    let evidence = serde_json::json!({
+        "task_a": { "id": task_a.id, "title": task_a.title, "evidence": evidence_a },
+        "task_b": { "id": task_b.id, "title": task_b.title, "evidence": evidence_b },
+        "scores": { "a": arbitration.score_a, "b": arbitration.score_b },
+    });
+    let saved = state
+        .db
+        .save_arbitration(
+            mission.id.as_str(),
+            task_a.id.to_string().as_str(),
+            task_b.id.to_string().as_str(),
+            &arbitration.decision,
+            &arbitration.rationale,
+            &evidence,
+        )
+        .await;
+    let saved = match saved {
+        Ok(saved) => saved,
+        Err(error) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": error.to_string() })),
+            )
+                .into_response();
+        }
+    };
+    let _ = state
+        .emit(
+            EventEnvelope::new(
+                mission.workspace_id.clone(),
+                "mission.arbitrated",
+                serde_json::json!({
+                    "mission_id": mission.id,
+                    "task_a": task_a.id,
+                    "task_b": task_b.id,
+                    "decision": arbitration.decision,
+                    "rationale": arbitration.rationale,
+                }),
+            )
+            .with_mission(mission.id.clone()),
+        )
+        .await;
+    Json(serde_json::json!({
+        "arbitration": saved,
+        "decision": arbitration.decision,
+        "rationale": arbitration.rationale,
+        "score_a": arbitration.score_a,
+        "score_b": arbitration.score_b,
+    }))
+    .into_response()
+}
+
+async fn arbitrations(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> Response {
+    if let Err((status, body)) = load_mission(&state, &id).await {
+        return (status, body).into_response();
+    }
+    match state.db.mission_arbitrations(&id).await {
+        Ok(rows) => Json(serde_json::json!({
+            "mission_id": id,
+            "arbitrations": rows,
+            "note": "Décisions fondées sur les preuves ; une égalité produit manual_review, jamais un vote arbitraire.",
+        }))
+        .into_response(),
+        Err(error) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
             Json(serde_json::json!({ "error": error.to_string() })),
         )
             .into_response(),
@@ -504,6 +678,21 @@ async fn timeline(
                 "source": "verifications",
                 "task_id": row.task_id,
                 "detail": { "state": row.state, "reason": row.reason, "evidence": row.evidence },
+            }));
+        }
+    }
+    if let Ok(rows) = state.db.mission_arbitrations(&id).await {
+        for row in rows {
+            items.push(serde_json::json!({
+                "at": row.created_at,
+                "kind": "arbitration",
+                "source": "arbitrations",
+                "detail": {
+                    "decision": row.decision,
+                    "rationale": row.rationale,
+                    "task_a": row.task_a,
+                    "task_b": row.task_b,
+                },
             }));
         }
     }

@@ -973,6 +973,119 @@ pub fn verify_execution(
     }
 }
 
+// ---------------------------------------------------------------- arbitration
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Arbitration {
+    /// "a", "b" or "manual_review" (never an arbitrary vote).
+    pub decision: String,
+    pub rationale: String,
+    pub score_a: f32,
+    pub score_b: f32,
+}
+
+fn evidence_score(evidence: &ExecutionEvidence) -> f32 {
+    let mut score = match evidence.state {
+        VerificationState::Verified => 60.0,
+        VerificationState::Unverified => 20.0,
+        VerificationState::Failed => 0.0,
+    };
+    for item in &evidence.evidence {
+        if !item.ok {
+            continue;
+        }
+        score += 4.0;
+        match item.kind.as_str() {
+            "shell.exit_code" => score += 10.0,
+            "file.written" => {
+                score += 10.0;
+                if item.detail.contains("sha256=") {
+                    score += 5.0;
+                }
+            }
+            "sources" => score += 5.0,
+            _ => {}
+        }
+    }
+    score
+}
+
+/// Compare two task executions by their persisted evidence. The decision is
+/// deterministic; when the evidence is equivalent the result is
+/// `manual_review`, never an arbitrary choice between two equally supported
+/// conclusions.
+pub fn arbitrate_evidence(a: &ExecutionEvidence, b: &ExecutionEvidence) -> Arbitration {
+    let score_a = evidence_score(a);
+    let score_b = evidence_score(b);
+    let strong = |evidence: &ExecutionEvidence| {
+        evidence.evidence.iter().any(|item| {
+            item.ok
+                && matches!(
+                    item.kind.as_str(),
+                    "shell.exit_code" | "file.written" | "sources"
+                )
+        })
+    };
+    if a.state == VerificationState::Failed && b.state == VerificationState::Failed {
+        return Arbitration {
+            decision: "manual_review".to_owned(),
+            rationale: "les deux exécutions ont échoué : aucune conclusion ne peut être retenue sans examen humain"
+                .to_owned(),
+            score_a,
+            score_b,
+        };
+    }
+    if a.state == VerificationState::Verified
+        && b.state == VerificationState::Verified
+        && !strong(a)
+        && !strong(b)
+    {
+        return Arbitration {
+            decision: "manual_review".to_owned(),
+            rationale: "les deux résultats sont vérifiés par le ledger mais sans preuve de bord : départage humain requis"
+                .to_owned(),
+            score_a,
+            score_b,
+        };
+    }
+    if (score_a - score_b).abs() < 5.0 {
+        return Arbitration {
+            decision: "manual_review".to_owned(),
+            rationale: format!(
+                "preuves équivalentes (score {score_a:.0} vs {score_b:.0}) : aucune décision automatique n'est prise"
+            ),
+            score_a,
+            score_b,
+        };
+    }
+    let (decision, winner, loser) = if score_a > score_b {
+        ("a", a, b)
+    } else {
+        ("b", b, a)
+    };
+    Arbitration {
+        decision: decision.to_owned(),
+        rationale: format!(
+            "{} retenu (score {:.0} vs {:.0}) : état {:?} contre {:?}{}",
+            decision,
+            score_a.max(score_b),
+            score_a.min(score_b),
+            winner.state,
+            loser.state,
+            winner
+                .evidence
+                .iter()
+                .filter(|item| item.ok)
+                .map(|item| format!(" · {}: {}", item.kind, item.detail))
+                .take(3)
+                .collect::<Vec<_>>()
+                .join("")
+        ),
+        score_a,
+        score_b,
+    }
+}
+
 // ---------------------------------------------------------------- resources
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
@@ -1330,6 +1443,57 @@ mod tests {
         };
         assert_eq!(parallel_limit(4, &healthy).0, 4);
         assert!(!parallel_limit(4, &healthy).1.is_empty());
+    }
+
+    fn evidence(items: Vec<(&str, bool)>, state: VerificationState) -> ExecutionEvidence {
+        ExecutionEvidence {
+            state,
+            reason: "test".to_owned(),
+            evidence: items
+                .into_iter()
+                .map(|(kind, ok)| Evidence {
+                    kind: kind.to_owned(),
+                    detail: "sha256=abc file=x".to_owned(),
+                    ok,
+                })
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn arbitration_prefers_proven_side_effect_over_ledger_only() {
+        let with_file = evidence(
+            vec![
+                ("ledger", true),
+                ("file.written", true),
+                ("shell.exit_code", true),
+            ],
+            VerificationState::Verified,
+        );
+        let ledger_only = evidence(vec![("ledger", true)], VerificationState::Verified);
+        let result = arbitrate_evidence(&with_file, &ledger_only);
+        assert_eq!(result.decision, "a");
+        assert!(result.score_a > result.score_b);
+        assert!(result.rationale.contains("file.written"));
+    }
+
+    #[test]
+    fn arbitration_rejects_failed_evidence() {
+        let good = evidence(vec![("ledger", true)], VerificationState::Verified);
+        let bad = evidence(vec![("shell.exit_code", false)], VerificationState::Failed);
+        let result = arbitrate_evidence(&bad, &good);
+        assert_eq!(result.decision, "b");
+    }
+
+    #[test]
+    fn arbitration_never_chooses_arbitrarily() {
+        let first = evidence(vec![("ledger", true)], VerificationState::Verified);
+        let second = evidence(vec![("ledger", true)], VerificationState::Verified);
+        let result = arbitrate_evidence(&first, &second);
+        assert_eq!(result.decision, "manual_review");
+        let failed = evidence(vec![("shell.exit_code", false)], VerificationState::Failed);
+        let result = arbitrate_evidence(&failed, &failed);
+        assert_eq!(result.decision, "manual_review");
     }
 
     #[test]

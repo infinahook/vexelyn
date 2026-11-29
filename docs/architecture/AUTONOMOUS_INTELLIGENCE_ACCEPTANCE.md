@@ -22,12 +22,16 @@ Legend: `VERIFIED` = exercised by an automated test against real code paths.
 
 | 15 | Explicit replanning of a failed/paused mission, versioned, completed kept | VERIFIED | `failed_mission_is_replanned_and_completes`: doomed task fails, `POST /replan` keeps completed work, plan v2 `source=replan`, replacement task completes, `mission.replanned` timeline event | explicit only (no automatic replan trigger); failure context is textual |
 
+| 16 | Evidence arbitration of two task conclusions | VERIFIED | `arbitrate_evidence` unit tests (stronger proof wins, failed rejected, ties → manual_review); `stronger_evidence_wins_and_is_persisted` compares a file-writing task with a text-only task, decision `a` persisted, `mission.arbitrated` in timeline | explicit endpoint (no automatic trigger); human review required on ties |
+
 ## Exact test names
 
 - `vexelyn-runtime` unit: `cognitive::tests` (10 tests: classification, ranking,
   coverage, route hints, evidence, resources, repair policy).
 - `crates/vexelyn-api/tests/intelligence_e2e.rs`:
   `objective_is_specified_planned_repaired_and_verified`.
+- `crates/vexelyn-api/tests/arbitration_e2e.rs`:
+  `stronger_evidence_wins_and_is_persisted`.
 - `crates/vexelyn-api/tests/replan_e2e.rs`:
   `failed_mission_is_replanned_and_completes`.
 - Existing missions: `mission_planner_executes_dependency_graph_end_to_end`,

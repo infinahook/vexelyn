@@ -28,6 +28,11 @@
 - **Context engineering**: per-task prompt assembled with a character budget,
   head/tail compression, dependency quotas, working memory (recent repairs and
   completed tasks) and workspace-scoped memory hits.
+- **Evidence arbitration**: `POST /missions/{id}/arbitrate` compares two task
+  executions by their persisted proofs (ledger, exit codes, file SHA-256,
+  sources), stores a motivated decision (`mission_arbitrations`), emits
+  `mission.arbitrated` and exposes it in the timeline. Ambiguous evidence always
+  produces `manual_review`, never an arbitrary vote.
 - **Explicit replanning**: `POST /missions/{id}/replan` on a failed or paused
   mission keeps completed tasks, re-plans the remaining work with the failure
   context, validates the merged graph, records a new plan version

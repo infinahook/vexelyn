@@ -355,3 +355,80 @@ impl Database {
             .collect())
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct ArbitrationFile {
+    pub id: String,
+    pub mission_id: String,
+    pub task_a: String,
+    pub task_b: String,
+    pub decision: String,
+    pub rationale: String,
+    pub evidence: serde_json::Value,
+    pub created_at: DateTime<Utc>,
+}
+
+impl Database {
+    pub async fn save_arbitration(
+        &self,
+        mission_id: &str,
+        task_a: &str,
+        task_b: &str,
+        decision: &str,
+        rationale: &str,
+        evidence: &serde_json::Value,
+    ) -> Result<ArbitrationFile> {
+        let file = ArbitrationFile {
+            id: Uuid::now_v7().to_string(),
+            mission_id: mission_id.to_owned(),
+            task_a: task_a.to_owned(),
+            task_b: task_b.to_owned(),
+            decision: decision.to_owned(),
+            rationale: rationale.to_owned(),
+            evidence: evidence.clone(),
+            created_at: Utc::now(),
+        };
+        sqlx::query(
+            "INSERT INTO mission_arbitrations
+               (id, mission_id, task_a, task_b, decision, rationale, evidence, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(&file.id)
+        .bind(&file.mission_id)
+        .bind(&file.task_a)
+        .bind(&file.task_b)
+        .bind(&file.decision)
+        .bind(&file.rationale)
+        .bind(file.evidence.to_string())
+        .bind(time(file.created_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(file)
+    }
+
+    pub async fn mission_arbitrations(&self, mission_id: &str) -> Result<Vec<ArbitrationFile>> {
+        use sqlx::Row;
+        let rows = sqlx::query(
+            "SELECT * FROM mission_arbitrations WHERE mission_id = ? ORDER BY created_at ASC",
+        )
+        .bind(mission_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .iter()
+            .map(|row| ArbitrationFile {
+                id: row.get("id"),
+                mission_id: row.get("mission_id"),
+                task_a: row.get("task_a"),
+                task_b: row.get("task_b"),
+                decision: row.get("decision"),
+                rationale: row.get("rationale"),
+                evidence: serde_json::from_str(&row.get::<String, _>("evidence"))
+                    .unwrap_or(serde_json::Value::Null),
+                created_at: parse_time(&row.get::<String, _>("created_at")),
+            })
+            .collect())
+    }
+}
