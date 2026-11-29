@@ -103,9 +103,11 @@ async fn asset(State(_state): State<Arc<AppState>>, Path(path): Path<String>) ->
     if let Ok(value) = HeaderValue::from_str(mime.as_ref()) {
         response.headers_mut().insert(header::CONTENT_TYPE, value);
     }
+    // Studio assets are embedded and updated on install: force revalidation so a
+    // browser never keeps an old layout/JS after an upgrade.
     response.headers_mut().insert(
         header::CACHE_CONTROL,
-        HeaderValue::from_static("public, max-age=300"),
+        HeaderValue::from_static("no-cache"),
     );
     response
 }

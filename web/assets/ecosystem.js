@@ -150,7 +150,7 @@ async function renderEcosystem(content) {
         : '<p class="muted">Aucune connexion. Installez un connecteur pour en créer une.</p>'}
       <p class="small muted">Les applications API-key utilisent une référence Vault ; OAuth multi-comptes reste géré par la page Connecteurs existante. Aucun token n’est affiché.</p>
     </div>
-    <div class="card mt ${tab === 'overview' ? '' : 'hidden'}"><h3>Sécurité & Developer</h3>
+    <div class="card pad mt ${tab === 'overview' ? '' : 'hidden'}"><h3>Sécurité & Developer</h3>
       <div class="grid two">
         <div>
           <h4>Niveaux de validation</h4>
@@ -170,7 +170,7 @@ async function renderEcosystem(content) {
         </div>
       </div>
     </div>
-    <div class="card mt ${tab === 'overview' ? '' : 'hidden'}"><h3>Dernières opérations</h3>${events ? `<ul class="list">${events}</ul>` : '<p class="muted">Aucune opération enregistrée.</p>'}</div>`;
+    <div class="card pad mt ${tab === 'overview' ? '' : 'hidden'}"><h3>Dernières opérations</h3>${events ? `<ul class="list">${events}</ul>` : '<p class="muted">Aucune opération enregistrée.</p>'}</div>`;
   if (tab !== 'overview') {
     await renderEcosystemTab(tab, apps);
   }
