@@ -71,6 +71,10 @@
   fitted, palette, real system percentages, persisted command search, the
   artifacts empty state, workflow creation from typed commands and the risk
   analyser, plus viewport/screen-vs-host geometry assertions.
+- Phase S central scenario E2E: a real Rust project in a temporary workspace,
+  a real three-task mission (planner → git.status → cargo test → report),
+  one approval per sensitive step, a report artifact with provenance, and the
+  proof that the agent commands never reach the user PTY.
 - Assistant E2E: a local OpenAI-compatible mock answers the assistant question
   through the real provider registry and AgentRuntime; the execution is
   persisted and retrievable.

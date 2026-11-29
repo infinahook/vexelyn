@@ -47,6 +47,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Terminal artifacts | INTEGRATED/TESTED | files written by successful `fs.write` calls, provenance, SHA-256, preview/download, confinement; `artifacts` suite + agent→artifact E2E |
 | Terminal workflows | INTEGRATED/TESTED | commands → draft workflow with `shell_command` nodes executed by the workflow engine, one approval per sensitive step; E2E test with real `printf` output |
 | Terminal mission launcher | INTEGRATED | objective/agent/mode/budget → real planner; explicit refusal when no agent or provider exists |
+| Phase S central scenario | TESTED (mock provider) | `terminal_phase_s_e2e`: demo Rust project, Git, Cargo, 3-task mission, approvals, report artifact, PTY isolation |
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | local, bubblewrap container, opt-in host, remote SSH via Xvfb; screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |

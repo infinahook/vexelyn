@@ -346,6 +346,13 @@ planner with agent, mode and budget, refuses with an explicit message when no
 agent exists, and surfaces the planner or provider error otherwise — it never
 fakes a plan.
 
+`tests/terminal_phase_s_e2e.rs` is the central scenario: a real Rust project
+in a temporary workspace (Git repository with an intentionally failing test),
+a real planner, three tasks (`git.status`, `cargo test`, `fs.write`), one
+approval per sensitive step, a report artifact with provenance, the mission
+report and verification, and the proof that none of the agent commands appear
+in the user PTY.
+
 `tests/terminal_assistant_e2e.rs` proves the assistant path with a model
 boundary: a local mock answers the question through the provider registry and
 `AgentRuntime`, the answer is returned with its execution id, and that
@@ -362,8 +369,8 @@ and is then listed by `/artifacts` with its hash and preview.
   survive and can be replayed read-only; the process does not).
 - Semantic (embedding) history search; current search is textual.
 - Visual artifact comparison (diff between two artifacts) and deletion policy.
-- A full planner-driven mission (Phase S) executed and inspected end to end
-  from the terminal dock; only a single-agent run is covered today.
+- The Phase S scenario is verified at the API and engine level; the dock's
+  rendering of that specific mission is not driven by CDP.
 - GPU monitoring for non-NVIDIA hardware.
 
 These are listed in `PROJECT_STATUS.md` rather than presented as working.

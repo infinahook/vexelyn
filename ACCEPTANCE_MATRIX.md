@@ -30,7 +30,7 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | Terminal → workflow | VERIFIED | commands become a draft workflow, run pauses per shell step for approval, resumes and produces real `printf` output | no visual editor shortcut from the terminal (opens Workflows page) |
 | Mission launcher from terminal | PARTIAL | form → real planner with explicit validation (no agent → message, no provider → provider error) | no planner-driven mission run because no provider/agent is configured here |
 | Terminal assistant | VERIFIED (mock provider) | deterministic risk analyser; provider-less request returns 503 with a hint; with a local mock provider the answer goes through AgentRuntime and a persisted execution | no real model credentials on this machine |
-| Phase S central mission scenario from the terminal | PARTIAL | single-agent provider→approval→tool→artifact chain verified end to end; mission follow wired to real routes | a planner-driven multi-task mission + report was not driven through the terminal dock |
+| Phase S central mission scenario | VERIFIED (mock provider) | real Rust demo project: planner → 3 tasks → git.status → cargo test (real failure output) → approval per sensitive step → MISSION_REPORT.md artifact with provenance → terminal consultation; agent commands absent from the user PTY | no real model credentials; UI dock render of this exact mission not driven by CDP (routes verified in Rust) |
 
 ## Minimum acceptance for this release
 
