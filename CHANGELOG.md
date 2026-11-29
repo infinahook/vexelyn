@@ -40,6 +40,9 @@
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -446,6 +449,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -581,6 +587,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -720,6 +729,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -853,6 +865,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -986,6 +1001,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1119,6 +1137,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1253,6 +1274,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1387,6 +1411,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1521,6 +1548,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1655,6 +1685,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1788,6 +1821,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -1922,6 +1958,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2056,6 +2095,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2190,6 +2232,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2324,6 +2369,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2458,6 +2506,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2592,6 +2643,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2726,6 +2780,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2860,6 +2917,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -2994,6 +3054,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3130,6 +3193,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3264,6 +3330,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3398,6 +3467,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3532,6 +3604,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3666,6 +3741,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3800,6 +3878,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -3934,6 +4015,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4068,6 +4152,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4202,6 +4289,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4336,6 +4426,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4470,6 +4563,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4610,6 +4706,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4744,6 +4843,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -4890,6 +4992,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5025,6 +5130,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5160,6 +5268,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5303,6 +5414,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5438,6 +5552,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5578,6 +5695,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5718,6 +5838,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5857,6 +5980,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -5997,6 +6123,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6141,6 +6270,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6286,6 +6418,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6425,6 +6560,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6566,6 +6704,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6701,6 +6842,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6839,6 +6983,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -6979,6 +7126,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7122,6 +7272,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7263,6 +7416,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7406,6 +7562,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7547,6 +7706,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7691,6 +7853,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7833,6 +7998,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -7975,6 +8143,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -8116,6 +8287,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -8260,6 +8434,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -8404,6 +8581,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -8551,6 +8731,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.
@@ -8694,6 +8877,9 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Validation finale** : 296 tests exécutés (0 échec, 4 ignorés
+  préexistants), clippy workspace propre, release build OK, CDP étendu aux
+  écrans Marketplace/Connecteurs/Plugins/MCP/Assistant.
 - **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
   (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
   tests d'épinglage/reconnexion.

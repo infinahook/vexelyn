@@ -66,6 +66,16 @@ for (const [tab, heading] of [['accounts', 'Comptes'], ['websocket', 'WebSocket'
   if (rendered.includes('undefined') || rendered.includes('NaN')) throw new Error(`tab ${tab} shows undefined/NaN`);
 }
 
+for (const route of ['marketplace', 'connectors', 'plugins', 'mcp', 'assistant']) {
+  console.log('route', route);
+  await call('Runtime.evaluate', { expression: `(async () => { await S.nav(${JSON.stringify(route)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
+  await sleep(1000);
+  const page = await call('Runtime.evaluate', { expression: "document.getElementById('page-content')?.innerText || document.body.innerText", returnByValue: true });
+  const text = page.result?.result?.value || '';
+  if (text.includes('Impossible de charger la page')) throw new Error(`route ${route} failed: ${text.slice(0, 300)}`);
+  if (text.trim().length < 20) throw new Error(`route ${route} rendered empty`);
+}
+
 const caps = await call('Runtime.evaluate', { expression: `(async () => (await api('/ecosystem/apps/${appId}/capabilities')))()`, awaitPromise: true, returnByValue: true });
 const payload = caps.result?.result?.value;
 if (!payload || !payload.connected) throw new Error('capabilities endpoint not connected from Studio context');
