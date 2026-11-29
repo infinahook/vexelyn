@@ -1,8 +1,8 @@
 # PROJECT STATUS
 
 **Product:** VEXELYN  
-**Version:** 0.41.2  
-**Date:** 2026-11-28  
+**Version:** 0.41.2 (branch `feat/terminal-command-center`: Terminal Command Center, unreleased)  
+**Date:** 2026-11-29  
 **Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session
 
@@ -39,7 +39,11 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | API auth (Bearer + HttpOnly cookie, Host/Origin checks) | TESTED | API auth test |
 | CLI | INTEGRATED | built; commands hit the same API |
 | Files explorer | TESTED | API confinement test + Studio |
-| Terminal | INTEGRATED | real PTY over WebSocket, manually verified |
+| Terminal | INTEGRATED/TESTED | real PTY over WebSocket; persistent sessions, replay ring, tabs, splits, palette; CDP `terminal_cdp.mjs` + `terminal_command_center_cdp.mjs`; `terminal_command_center` suite |
+| System monitor | INTEGRATED/TESTED | `/proc` CPU/memory/load, `statvfs` disks, network rates, thermal/hwmon, NVIDIA `nvidia-smi` (explicit unavailable state), processes + owner-bound signals with audit; 6 integration tests |
+| Developer integration | INTEGRATED/TESTED | Git status/diff/log/branches + guarded stage/commit/stash, Cargo check/build/test/fmt/clippy/doc jobs with streamed output and diagnostics; 6 integration tests |
+| Terminal assistant | INTEGRATED/TESTED | dedicated tool-less `Terminal Assistant` agent through AgentRuntime, five modes, deterministic risk analyser; provider-less request returns 503 with a hint |
+| Terminal history | INTEGRATED/TESTED | persisted sessions/commands (secrets masked), command search, live and closed-session replay |
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | local, bubblewrap container, opt-in host, remote SSH via Xvfb; screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
@@ -59,7 +63,7 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Anthropic | Non-streaming only; streaming capability is declared false. |
 | Planner | Depends entirely on a configured provider. No deterministic planner fallback is presented as AI. |
 | Workflow AI generation | Draft only; validation happens, but complex prompts may produce invalid graphs and fail explicitly. |
-| Terminal | Real PTY, minimal ANSI rendering (not a full terminal emulator). One session per WebSocket. |
+| Terminal | Real PTY with xterm.js rendering. Sessions persist while detached, but a server restart ends them (the buffer is still replayable). No tmux-style reattach after backend restart. |
 | Files | Text files only in the preview; binary upload/download is not exposed. |
 | Teams | CRUD, mailbox, inbox injection with 12k budget before each step/resume, team-restricted messaging, live event. |
 | Providers | Catalog UI and capabilities; live testing requires user credentials. No AWS Bedrock/Vertex SDK integration yet. |
@@ -76,6 +80,10 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 - Signed marketplace revocation revocation index and expiry.
 - Voice.
 - Automatic rollback of failed mission batches.
+- Terminal artifacts manager and command-to-workflow authoring (the workflow
+  engine exists, but the terminal does not create workflows yet).
+- Terminal semantic search: history is textual (LIKE), no embeddings.
+- GPU metrics beyond NVIDIA `nvidia-smi` (AMD/Intel utilisation).
 - Windows/macOS builds and native desktop UI.
 
 These are advertised as unavailable in the Studio and in

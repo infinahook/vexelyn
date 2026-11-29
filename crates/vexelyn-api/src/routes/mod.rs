@@ -4,6 +4,7 @@ pub mod browser;
 pub mod computer;
 pub mod connectors;
 pub mod core;
+pub mod dev;
 pub mod ecosystem;
 pub mod files;
 pub mod knowledge;
@@ -16,6 +17,7 @@ pub mod plugins;
 pub mod profiles;
 pub mod providers;
 pub mod schedules;
+pub mod system;
 pub mod teams;
 pub mod terminal;
 pub mod trust;
@@ -50,4 +52,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(schedules::router())
         .merge(teams::router())
         .merge(terminal::router())
+        .merge(system::router())
+        .merge(dev::router())
+        .merge(crate::terminal_ai::router())
 }

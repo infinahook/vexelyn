@@ -1,9 +1,13 @@
 pub mod auth;
 pub mod backups;
+pub mod dev;
 pub mod error;
 pub mod extract;
 pub mod routes;
 pub mod state;
+pub mod system;
+pub mod terminal;
+pub mod terminal_ai;
 
 pub use state::{AppState, build_state, build_state_with_workspace};
 

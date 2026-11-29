@@ -226,6 +226,52 @@ pub struct AppConfig {
     pub telemetry: TelemetryConfig,
     #[serde(default)]
     pub web: WebConfig,
+    #[serde(default)]
+    pub terminal: TerminalConfig,
+}
+
+/// Terminal command center settings. Additive with defaults so existing
+/// configuration files keep working unchanged.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TerminalConfig {
+    /// Maximum concurrent PTY sessions kept alive by the server.
+    #[serde(default = "default_terminal_sessions")]
+    pub max_sessions: u32,
+    /// Replay buffer size per session, in KiB.
+    #[serde(default = "default_terminal_replay_kib")]
+    pub replay_kib: u32,
+    /// Shell used when a session does not request one. `None` uses $SHELL,
+    /// then /bin/bash.
+    #[serde(default)]
+    pub shell: Option<String>,
+    /// Default working directory. `None` uses the first allowed file root.
+    #[serde(default)]
+    pub default_cwd: Option<PathBuf>,
+    /// Persist command history and replay buffers. Never stores environment.
+    #[serde(default = "default_true")]
+    pub persist_history: bool,
+}
+
+fn default_terminal_sessions() -> u32 {
+    8
+}
+fn default_terminal_replay_kib() -> u32 {
+    256
+}
+fn default_true() -> bool {
+    true
+}
+
+impl Default for TerminalConfig {
+    fn default() -> Self {
+        Self {
+            max_sessions: default_terminal_sessions(),
+            replay_kib: default_terminal_replay_kib(),
+            shell: None,
+            default_cwd: None,
+            persist_history: true,
+        }
+    }
 }
 
 impl AppConfig {

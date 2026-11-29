@@ -112,8 +112,10 @@ unverified result as verified.
 | **Security** | PolicyEngine, risk levels, one-use fingerprint-bound approvals, encrypted Vault, hash-chained audit |
 | **Capabilities** | Resolution, permission enforcement, functional verification, fingerprints, expiry and revocation |
 | **Tools** | Confined filesystem, shell/PTY, Git, HTTP, browser, MCP, plugins and connectors |
-| **Terminal** | xterm.js PTY, ANSI/Unicode, dynamic resize, reconnect, process-tree cleanup |
-| **Agent console** | Live SSE tool activity plus persisted executions, outputs, exit codes and errors |
+| **Terminal** | xterm.js PTY, ANSI/Unicode, dynamic resize, persistent sessions with replay, tabs, splits, palette, process-tree cleanup |
+| **Agent console** | Live SSE tool activity plus persisted executions, outputs, exit codes and errors; mission follow, cancel and resume |
+| **System monitor** | CPU per core, memory, disks, network, thermal sensors, NVIDIA GPU and processes — real kernel interfaces only |
+| **Developer** | Git status/diff/log/branches and guarded actions; Cargo check/build/test/fmt/clippy/doc with streamed output |
 | **Research** | Web search, page extraction, Deep Research, citations, persisted sources and evidence |
 | **Documents** | PDF, DOCX, XLSX, PPTX, text, code, JSON, CSV, Markdown; page-aware RAG |
 | **Data** | Deterministic calculations, CSV statistics, charts and an isolated Python sandbox |
@@ -226,6 +228,10 @@ Read [SECURITY.md](SECURITY.md).
 | Browser | MCP |
 | --- | --- |
 | ![Browser](docs/assets/browser.png) | ![MCP](docs/assets/mcp.png) |
+
+| Terminal command center | System monitor |
+| --- | --- |
+| ![Terminal](docs/assets/terminal-command-center.png) | ![System](docs/assets/terminal-system.png) |
 
 | Connectors | Marketplace |
 | --- | --- |

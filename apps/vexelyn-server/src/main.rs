@@ -53,6 +53,7 @@ async fn main() -> anyhow::Result<()> {
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal(shutdown))
         .await?;
+    state.terminals.close_all();
     state.browser.close_all().await;
     state.computer.close_all().await;
     state.mcp.close_all().await;

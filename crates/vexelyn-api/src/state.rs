@@ -1,4 +1,5 @@
 use crate::backups::BackupService;
+use crate::terminal::TerminalManager;
 use base64::Engine;
 use rand::RngCore;
 use rand::rngs::OsRng;
@@ -48,6 +49,7 @@ pub struct AppState {
     pub notifier: Arc<NotificationManager>,
     pub marketplace: Arc<MarketplaceManager>,
     pub backups: Arc<BackupService>,
+    pub terminals: Arc<TerminalManager>,
     pub events: broadcast::Sender<EventEnvelope>,
     pub token: String,
     pub started_at: Instant,
@@ -261,6 +263,11 @@ pub async fn build_state_with_workspace(
         events.clone(),
         workspace.id.clone(),
     ));
+    let terminals = Arc::new(TerminalManager::new(
+        db.clone(),
+        workspace.id.to_string(),
+        &config,
+    ));
     let token = load_or_create_token(&config)?;
     let state = Arc::new(AppState {
         config: Arc::new(config),
@@ -285,6 +292,7 @@ pub async fn build_state_with_workspace(
         notifier,
         marketplace,
         backups,
+        terminals,
         events,
         token,
         started_at: Instant::now(),

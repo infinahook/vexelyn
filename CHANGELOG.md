@@ -1,5 +1,65 @@
 # Changelog
 
+## [Unreleased] — Terminal Command Center
+
+### Added
+
+- Server-side terminal sessions: a PTY survives page navigation, WebSocket
+  detach and browser reload; attaching replays a bounded 256 KiB ring buffer
+  so the screen comes back exactly as it was.
+- Multi-session terminal: tabs, per-session titles (rename), independent
+  shells, a hard `terminal.max_sessions` limit and cleanup of sessions that
+  nobody is attached to.
+- Divisible panes: horizontal and vertical splits with a draggable divider,
+  each pane attached to its own PTY, refitted on every layout change.
+- Terminal dock: Assistant, Agents (real SSE tool events plus the persisted
+  execution ledger), Système, Git & Cargo, Historique.
+- Mission follow from the terminal: choose a mission, read its tasks,
+  executions and errors, explain its activity through the assistant, cancel or
+  resume it through the existing mission routes.
+- Linux system monitor: CPU (overall, per core, load, frequency), memory and
+  swap, disks by `statvfs`, network rates, thermal/hwmon sensors, NVIDIA GPU via
+  `nvidia-smi` (explicitly unavailable when absent) and a process list with
+  owner-bound `SIGTERM`/`SIGKILL` behind `confirm: true` and audited.
+- Developer integration: Git status/diff/log/branches plus guarded
+  stage/unstage/commit/stash actions, and Cargo check/build/test/fmt/clippy/doc
+  jobs with real streamed output, exit code and `file:line` diagnostics.
+- Terminal assistant: OpenAI-compatible generation/explanation/diagnosis/fix/
+  script prompts executed through `AgentRuntime` by a dedicated
+  `Terminal Assistant` agent that has **no tools and no permissions**, plus a
+  deterministic command risk analyser (delete, overwrite, privilege, network
+  fetch piped to a shell, secrets paths, force push, fork bomb, redirections).
+- Command palette (`Ctrl/Cmd+Shift+K` inside the terminal, `Ctrl/Cmd+K`
+  elsewhere) over implemented actions only.
+- Intelligent history: persisted sessions, recorded commands with secret
+  masking, command search, and replay of live or closed session buffers.
+
+### Fixed
+
+- The terminal over-counted rows and columns because the fit addon measured the
+  padded border box; the host no longer carries padding, so the PTY grid matches
+  the visible canvas.
+- `.xterm-screen { height: 100% }` stretched the screen layer past the last row;
+  the geometry now belongs to xterm.
+- A fixed `calc(100vh - 245px)` height pushed the shell below the fold; the
+  workspace fills the viewport and is recomputed from its real top offset.
+- The first `fit()` ran before `onResize` was registered, so dimensions were
+  never reported and the first resize frame was dropped. Handlers are
+  registered before `open()` and the real size is pushed on attach.
+- Recreating a pane for a session that already had an xterm orphaned the
+  canvas (black or frozen split); panes are now persistent DOM nodes toggled
+  with `display: none`.
+
+### Tests
+
+- New `terminal_command_center` suite: session lifecycle, replay, persistence,
+  secret masking, limits, shell/cwd validation, risk classification and
+  provider-less assistant degradation.
+- New Chromium CDP coverage: tabs, split panes with both PTYs connected and
+  fitted, palette, real system percentages, persisted command search and the
+  risk analyser, plus viewport/screen-vs-host geometry assertions.
+- Updated `terminal_cdp.mjs` for detach/reattach replay and the new DOM.
+
 ## [0.41.2] — 2026-11-29
 
 ### Changed

@@ -38,7 +38,13 @@ const state = {
   chat: { agentId: null, conversationId: null, providerId: null, model: null, mode: 'auto', executionId: null, branchId: null, branches: [], branchBusy: false, messages: [], attachments: [], images: [], storedAttachments: [], live: '', activity: [], sending: false, loading: false },
   lastEvents: [],
   filePath: null,
-  term: { ws: null, term: null, fit: null, ro: null, decoder: null, tab: 'pty', connected: false, fontSize: 13, executions: [], selected: null, loading: false, live: [] },
+  term: {
+    sessions: [], activeId: null, splitId: null, splitDir: 'row', splitRatio: 0.5,
+    dock: 'agents', dockOpen: true, fontSize: 13, maxSessions: 8,
+    executions: [], selected: null, loading: false, live: [], executionsError: null,
+    systemTimer: null, cargoTimer: null, processQuery: '', processTimer: null,
+    devPath: null, gitStatus: null, history: [], historyTimer: null,
+  },
   browser: { sessions: [], current: null, observation: null },
   computer: { sessions: [], current: null },
   mcp: { servers: [] },
@@ -238,13 +244,8 @@ async function nav(route) {
 async function renderPage() {
   const content = $('#content');
   if (!content) return;
-  if (state.route !== 'terminal' && (state.term.ws || state.term.term)) {
-    if (typeof S.termDispose === 'function') S.termDispose();
-    else {
-      try { state.term.ws?.close(); } catch {}
-      state.term.ws = null;
-      state.term.connected = false;
-    }
+  if (state.route !== 'terminal' && typeof S.termNavAway === 'function') {
+    S.termNavAway();
   }
   setLoading(content);
   try {

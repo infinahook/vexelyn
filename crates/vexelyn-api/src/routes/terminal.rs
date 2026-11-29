@@ -1,59 +1,56 @@
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{Query, State};
-use axum::response::Response;
-use axum::routing::get;
+use axum::extract::{Path, Query, State};
+use axum::http::StatusCode;
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, patch};
 use axum::{Json, Router};
-use portable_pty::{CommandBuilder, PtySize, native_pty_system};
 use serde::Deserialize;
-use std::io::{Read, Write};
+use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::Mutex;
+use std::time::Duration;
+use tokio::sync::broadcast;
 
 use crate::state::AppState;
+use crate::terminal::{TerminalError, TerminalEvent};
+use vexelyn_store::TerminalSessionFile;
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
-        .route("/terminal/ws", get(upgrade))
         .route("/terminal/info", get(info))
+        .route(
+            "/terminal/sessions",
+            get(list_sessions).post(create_session),
+        )
+        .route(
+            "/terminal/sessions/{id}",
+            patch(rename_session).delete(close_session),
+        )
+        .route("/terminal/sessions/{id}/replay", get(replay))
+        .route("/terminal/history", get(history))
+        .route(
+            "/terminal/history/{id}",
+            axum::routing::delete(delete_history),
+        )
+        .route("/terminal/history/commands", get(search_commands))
+        .route("/terminal/ws", get(upgrade))
 }
 
-#[cfg(unix)]
-fn kill_process_tree(pid: u32) {
-    let mut stack = vec![pid];
-    let mut seen = std::collections::HashSet::new();
-    while let Some(current) = stack.pop() {
-        if current <= 1 || !seen.insert(current) {
-            continue;
-        }
-        let task_dir = format!("/proc/{current}/task");
-        if let Ok(tasks) = std::fs::read_dir(&task_dir) {
-            for task in tasks.flatten() {
-                let children = task.path().join("children");
-                if let Ok(contents) = std::fs::read_to_string(children) {
-                    for child in contents.split_whitespace() {
-                        if let Ok(child) = child.parse::<u32>() {
-                            stack.push(child);
-                        }
-                    }
-                }
-            }
-        }
-        unsafe {
-            libc::kill(current as i32, libc::SIGKILL);
-        }
-    }
-}
-
-async fn info() -> Json<serde_json::Value> {
+async fn info(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "transport": "websocket",
         "url": "/api/v1/terminal/ws",
-        "note": "Un PTY réel est créé par connexion. Aucune commande n'est simulée."
+        "max_sessions": state.terminals.max_sessions(),
+        "shells": state.terminals.shells(),
+        "replay_kib": state.config.terminal.replay_kib,
+        "persist_history": state.config.terminal.persist_history,
+        "user_shell_filtered": false,
+        "note": "Vrai PTY sous votre compte. Le shell utilisateur n'est pas filtré par le PolicyEngine ; les exécutions des agents le sont et restent séparées."
     }))
 }
 
 #[derive(Debug, Deserialize)]
 struct TerminalQuery {
+    session: Option<String>,
     cols: Option<u16>,
     rows: Option<u16>,
 }
@@ -65,110 +62,74 @@ async fn upgrade(
 ) -> Response {
     let cols = query.cols.unwrap_or(120).clamp(20, 400);
     let rows = query.rows.unwrap_or(30).clamp(5, 200);
+    let session = match query.session {
+        Some(id) => match state.terminals.get(&id) {
+            Some(session) => session,
+            None => {
+                return (
+                    StatusCode::NOT_FOUND,
+                    Json(serde_json::json!({ "error": "unknown terminal session" })),
+                )
+                    .into_response();
+            }
+        },
+        None => match state.terminals.create(None, None, None, cols, rows) {
+            Ok(session) => session,
+            Err(error) => return error.into_response(),
+        },
+    };
     ws.max_message_size(1024 * 1024)
-        .on_upgrade(move |socket| session(socket, state, cols, rows))
+        .on_upgrade(move |socket| socket_loop(socket, session, cols, rows))
 }
 
-async fn session(mut socket: WebSocket, state: Arc<AppState>, cols: u16, rows: u16) {
-    let pty_system = native_pty_system();
-    let pair = match pty_system.openpty(PtySize {
-        rows,
-        cols,
-        pixel_width: 0,
-        pixel_height: 0,
-    }) {
-        Ok(pair) => pair,
-        Err(error) => {
-            let _ = socket
-                .send(Message::Text(
-                    format!("VEXELYN: cannot open PTY: {error}\r\n").into(),
-                ))
-                .await;
-            return;
-        }
-    };
-    let shell = state
-        .config
-        .computer
-        .terminal_shell
-        .clone()
-        .or_else(|| std::env::var("SHELL").ok())
-        .unwrap_or_else(|| "/bin/bash".to_owned());
-    let mut command = CommandBuilder::new(&shell);
-    command.env("TERM", "xterm-256color");
-    command.env("COLORTERM", "truecolor");
-    let cwd = state
-        .config
-        .security
-        .allowed_file_roots
-        .first()
-        .cloned()
-        .or_else(|| std::env::var_os("HOME").map(std::path::PathBuf::from))
-        .unwrap_or_else(|| std::path::PathBuf::from("."));
-    command.cwd(cwd);
-    let mut child = match pair.slave.spawn_command(command) {
-        Ok(child) => child,
-        Err(error) => {
-            let _ = socket
-                .send(Message::Text(
-                    format!("VEXELYN: cannot start shell: {error}\r\n").into(),
-                ))
-                .await;
-            return;
-        }
-    };
-    drop(pair.slave);
-    let child_pid = child.process_id();
-    let master = pair.master;
-    let mut reader = match master.try_clone_reader() {
-        Ok(reader) => reader,
-        Err(error) => {
-            let _ = socket
-                .send(Message::Text(
-                    format!("VEXELYN: cannot read PTY: {error}\r\n").into(),
-                ))
-                .await;
-            return;
-        }
-    };
-    let writer = match master.take_writer() {
-        Ok(writer) => writer,
-        Err(error) => {
-            let _ = socket
-                .send(Message::Text(
-                    format!("VEXELYN: cannot write PTY: {error}\r\n").into(),
-                ))
-                .await;
-            return;
-        }
-    };
-    let writer = Arc::new(Mutex::new(writer));
-    let (output_tx, mut output_rx) = tokio::sync::mpsc::unbounded_channel::<Vec<u8>>();
-    std::thread::spawn(move || {
-        let mut buffer = [0u8; 8192];
-        loop {
-            match reader.read(&mut buffer) {
-                Ok(0) => break,
-                Ok(size) => {
-                    if output_tx.send(buffer[..size].to_vec()).is_err() {
-                        break;
-                    }
-                }
-                Err(_) => break,
-            }
-        }
-    });
-    let master = Arc::new(Mutex::new(master));
+async fn socket_loop(
+    mut socket: WebSocket,
+    session: Arc<crate::terminal::TerminalSession>,
+    cols: u16,
+    rows: u16,
+) {
+    session.resize(cols, rows);
+    let mut receiver = session.attach();
+    let (mut skip_until, snapshot) = session.snapshot();
+    if !snapshot.is_empty() && socket.send(Message::Binary(snapshot.into())).await.is_err() {
+        session.detach();
+        return;
+    }
+    let _ = socket
+        .send(Message::Text(
+            serde_json::json!({
+                "type": "attached",
+                "session_id": session.id,
+                "title": session.title(),
+                "cols": cols,
+                "rows": rows,
+            })
+            .to_string()
+            .into(),
+        ))
+        .await;
     loop {
         tokio::select! {
-            output = output_rx.recv() => {
-                match output {
-                    Some(bytes) => {
-                        if socket.send(Message::Binary(bytes.into())).await.is_err() {
-                            break;
-                        }
+            event = receiver.recv() => {
+                match event {
+                    Ok(TerminalEvent::Output { seq, bytes }) => {
+                        if seq <= skip_until { continue; }
+                        if socket.send(Message::Binary((*bytes).clone().into())).await.is_err() { break; }
                     }
-                    None => break,
+                    Ok(TerminalEvent::Exit) => {
+                        let _ = socket.send(Message::Text(
+                            "\r\n\x1b[90m[processus terminé — reconnectez-vous ou ouvrez une nouvelle session]\x1b[0m\r\n".into()
+                        )).await;
+                        break;
+                    }
+                    Err(broadcast::error::RecvError::Lagged(_)) => {
+                        // Slow viewer: resynchronise from the ring buffer instead of
+                        // silently dropping output.
+                        let (seq, snapshot) = session.snapshot();
+                        if !snapshot.is_empty() && socket.send(Message::Binary(snapshot.into())).await.is_err() { break; }
+                        skip_until = seq;
+                    }
+                    Err(broadcast::error::RecvError::Closed) => break,
                 }
             }
             message = socket.recv() => {
@@ -177,47 +138,254 @@ async fn session(mut socket: WebSocket, state: Arc<AppState>, cols: u16, rows: u
                         if let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) {
                             match value.get("type").and_then(|v| v.as_str()) {
                                 Some("resize") => {
-                                    let cols = value.get("cols").and_then(|v| v.as_u64()).unwrap_or(120).clamp(20, 400) as u16;
-                                    let rows = value.get("rows").and_then(|v| v.as_u64()).unwrap_or(30).clamp(5, 200) as u16;
-                                    if let Ok(master) = master.lock() {
-                                        let _ = master.resize(PtySize { rows, cols, pixel_width: 0, pixel_height: 0 });
-                                    }
+                                    let cols = value.get("cols").and_then(|v| v.as_u64()).unwrap_or(cols as u64) as u16;
+                                    let rows = value.get("rows").and_then(|v| v.as_u64()).unwrap_or(rows as u64) as u16;
+                                    session.resize(cols, rows);
                                 }
                                 Some("input") => {
                                     if let Some(data) = value.get("data").and_then(|v| v.as_str()) {
-                                        if let Ok(mut writer) = writer.lock() {
-                                            let _ = writer.write_all(data.as_bytes());
-                                            let _ = writer.flush();
-                                        }
+                                        session.write_input(data.as_bytes());
                                     }
+                                }
+                                Some("ping") => {
+                                    let _ = socket.send(Message::Text(
+                                        serde_json::json!({ "type": "pong", "alive": session.is_alive() }).to_string().into()
+                                    )).await;
                                 }
                                 _ => {}
                             }
                         }
                     }
-                    Some(Ok(Message::Binary(bytes))) => {
-                        if let Ok(mut writer) = writer.lock() {
-                            let _ = writer.write_all(&bytes);
-                            let _ = writer.flush();
-                        }
-                    }
+                    Some(Ok(Message::Binary(bytes))) => session.write_input(&bytes),
                     Some(Ok(Message::Close(_))) | None => break,
                     Some(Err(_)) => break,
                     _ => {}
                 }
             }
+            _ = tokio::time::sleep(Duration::from_secs(30)) => {
+                if !session.is_alive() { break; }
+                if socket.send(Message::Ping(Vec::new().into())).await.is_err() { break; }
+            }
         }
     }
-    #[cfg(unix)]
-    if let Some(pid) = child_pid {
-        // Kill descendants first (background jobs can have their own process
-        // group), then the session group and the shell itself.
-        kill_process_tree(pid);
-        unsafe {
-            libc::kill(-(pid as i32), libc::SIGHUP);
-            libc::kill(-(pid as i32), libc::SIGKILL);
+    session.detach();
+}
+
+#[derive(Debug, Deserialize, Default)]
+struct CreateRequest {
+    shell: Option<String>,
+    cwd: Option<String>,
+    title: Option<String>,
+    cols: Option<u16>,
+    rows: Option<u16>,
+}
+
+async fn create_session(
+    State(state): State<Arc<AppState>>,
+    request: Option<Json<CreateRequest>>,
+) -> Result<Json<serde_json::Value>, TerminalError> {
+    let request = request.map(|Json(request)| request).unwrap_or_default();
+    let cwd = request.cwd.map(PathBuf::from);
+    let session = state.terminals.create(
+        request.shell.as_deref(),
+        cwd.as_deref(),
+        request.title.as_deref(),
+        request.cols.unwrap_or(120),
+        request.rows.unwrap_or(30),
+    )?;
+    // Persist synchronously so a rename issued immediately after creation
+    // always updates an existing row instead of racing the insert.
+    let view = session.view();
+    if state.config.terminal.persist_history {
+        let file = TerminalSessionFile {
+            id: view.id.clone(),
+            workspace_id: state.workspace.id.to_string(),
+            title: view.title.clone(),
+            shell: view.shell.clone(),
+            cwd: view.cwd.clone(),
+            cols: view.cols,
+            rows: view.rows,
+            status: "open".to_owned(),
+            created_at: view.created_at,
+            updated_at: view.created_at,
+            closed_at: None,
+        };
+        let _ = state.db.terminal_open_session(&file).await;
+    }
+    Ok(Json(serde_json::json!({
+        "session": session.view(),
+        "ws": format!("/api/v1/terminal/ws?session={}", session.id),
+    })))
+}
+
+async fn list_sessions(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    Json(serde_json::json!({
+        "sessions": state.terminals.list(),
+        "max_sessions": state.terminals.max_sessions(),
+    }))
+}
+
+#[derive(Debug, Deserialize)]
+struct RenameRequest {
+    title: String,
+}
+
+async fn rename_session(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<RenameRequest>,
+) -> Result<Json<serde_json::Value>, StatusCode> {
+    let Some(session) = state.terminals.get(&id) else {
+        return Err(StatusCode::NOT_FOUND);
+    };
+    session.rename(&request.title);
+    let title = session.title();
+    let _ = state
+        .db
+        .terminal_touch_session(&id, Some(&title), None, None, None, None)
+        .await;
+    Ok(Json(serde_json::json!({ "session": session.view() })))
+}
+
+async fn close_session(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> Json<serde_json::Value> {
+    // Persist the final screen before the process disappears so a closed
+    // session stays replayable immediately, not after a background flush.
+    if let Some(session) = state.terminals.get(&id) {
+        let (_, bytes) = session.snapshot();
+        if !bytes.is_empty() {
+            let _ = state.db.terminal_save_recording(&id, &bytes).await;
         }
     }
-    let _ = child.kill();
-    let _ = child.wait();
+    let live = state.terminals.close(&id);
+    let _ = state.db.terminal_close_session(&id).await;
+    Json(serde_json::json!({ "closed": true, "session_id": id, "live": live }))
+}
+
+#[derive(Debug, Deserialize)]
+struct ReplayQuery {
+    limit: Option<usize>,
+}
+
+async fn replay(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Query(query): Query<ReplayQuery>,
+) -> Result<Response, StatusCode> {
+    let limit = query
+        .limit
+        .unwrap_or(256 * 1024)
+        .clamp(1024, 4 * 1024 * 1024);
+    let (bytes, live) = match state.terminals.get(&id) {
+        Some(session) => {
+            let (_, snapshot) = session.snapshot();
+            (snapshot, true)
+        }
+        None => match state.db.terminal_recording(&id).await {
+            Ok(Some(bytes)) => (bytes, false),
+            Ok(None) => return Err(StatusCode::NOT_FOUND),
+            Err(_) => return Err(StatusCode::INTERNAL_SERVER_ERROR),
+        },
+    };
+    let start = bytes.len().saturating_sub(limit);
+    let body = String::from_utf8_lossy(&bytes[start..]).to_string();
+    let mut response = body.into_response();
+    response.headers_mut().insert(
+        axum::http::header::CONTENT_TYPE,
+        axum::http::HeaderValue::from_static("text/plain; charset=utf-8"),
+    );
+    response.headers_mut().insert(
+        "x-vexelyn-session-live",
+        axum::http::HeaderValue::from_static(if live { "true" } else { "false" }),
+    );
+    Ok(response)
+}
+
+#[derive(Debug, Deserialize)]
+struct HistoryQuery {
+    limit: Option<i64>,
+}
+
+async fn history(
+    State(state): State<Arc<AppState>>,
+    Query(query): Query<HistoryQuery>,
+) -> Json<serde_json::Value> {
+    let limit = query.limit.unwrap_or(50);
+    let sessions = match state
+        .db
+        .terminal_sessions(&state.workspace.id.to_string(), limit)
+        .await
+    {
+        Ok(sessions) => sessions,
+        Err(error) => {
+            return Json(serde_json::json!({ "error": error.to_string(), "sessions": [] }));
+        }
+    };
+    let mut entries = Vec::new();
+    for session in sessions {
+        let size = state
+            .db
+            .terminal_recording_size(&session.id)
+            .await
+            .unwrap_or(None);
+        entries.push(serde_json::json!({
+            "id": session.id,
+            "title": session.title,
+            "shell": session.shell,
+            "cwd": session.cwd,
+            "cols": session.cols,
+            "rows": session.rows,
+            "status": session.status,
+            "created_at": session.created_at,
+            "updated_at": session.updated_at,
+            "closed_at": session.closed_at,
+            "recording_bytes": size.unwrap_or(0),
+            "live": state.terminals.get(&session.id).is_some(),
+        }));
+    }
+    Json(serde_json::json!({ "sessions": entries }))
+}
+
+async fn delete_history(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> Json<serde_json::Value> {
+    let _ = state.terminals.close(&id);
+    let result = state.db.terminal_delete_session(&id).await;
+    Json(serde_json::json!({ "deleted": result.is_ok(), "session_id": id }))
+}
+
+#[derive(Debug, Deserialize)]
+struct CommandQuery {
+    q: Option<String>,
+    session: Option<String>,
+    limit: Option<i64>,
+}
+
+async fn search_commands(
+    State(state): State<Arc<AppState>>,
+    Query(query): Query<CommandQuery>,
+) -> Json<serde_json::Value> {
+    let limit = query.limit.unwrap_or(100);
+    let result = match (query.session, query.q) {
+        (Some(session), _) => state.db.terminal_commands(&session, limit).await,
+        (None, Some(text)) if !text.trim().is_empty() => {
+            state
+                .db
+                .terminal_search_commands(&state.workspace.id.to_string(), &text, limit)
+                .await
+        }
+        _ => {
+            state
+                .db
+                .terminal_search_commands(&state.workspace.id.to_string(), "", limit)
+                .await
+        }
+    };
+    match result {
+        Ok(commands) => Json(serde_json::json!({ "commands": commands })),
+        Err(error) => Json(serde_json::json!({ "commands": [], "error": error.to_string() })),
+    }
 }

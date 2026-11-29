@@ -16,7 +16,7 @@ TESTED · VERIFIED · BLOCKED.
 | 9 | Model router | TESTED | capability/cost/local selection, failures |
 | 10 | Agent CLI drivers | DESIGNED | contracts separated; no CLI driver shipped |
 | 11 | Computer Use | INTEGRATED/TESTED (local) | isolated Xvfb desktop: screenshot, click, type, key, close; container/remote/host not shipped |
-| 12 | Terminal | INTEGRATED | real PTY via portable-pty + WebSocket |
+| 12 | Terminal | INTEGRATED/TESTED | real PTY via portable-pty + WebSocket; persistent sessions with replay ring, tabs, splits, palette, agent console, system monitor and Git/Cargo dock; CDP + integration tests |
 | 13 | File explorer | TESTED | confined roots, traversal/symlink/sensitive checks |
 | 14 | Browser automation | INTEGRATED/TESTED | Chromium CDP: launch, navigate, observe, click, type, JS eval, screenshot, close; live test |
 | 15 | Workflow engine | TESTED | DAG, branches, HTTP/files/LLM/agent/approval nodes |

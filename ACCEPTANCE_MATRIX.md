@@ -16,6 +16,19 @@ The ten scenarios from the specification are tracked here. A scenario is only
 | 9 | Security | PARTIAL | auth, path traversal, SSRF classification, vault ciphertext, audit tamper, approval drift, plugin manifest escape/checksum | plugin process is isolated but not hard-sandboxed; no browser injection test |
 | 10 | Installation | VERIFIED (user-local) | installer script, desktop entry, systemd user unit, installed binaries, service active, Studio loaded, `vexelyn doctor` green; .deb built and extract-checked | .deb not installed system-wide (user-local chosen to avoid root) |
 
+## Terminal Command Center (branch `feat/terminal-command-center`)
+
+| Check | State | Evidence | Gap |
+|---|---|---|---|
+| Real PTY, Unicode, ANSI, Ctrl+C, resize, detach/reattach | VERIFIED (headless Chromium) | `terminal_supports_pty_unicode_ansi_resize_and_cleanup` + updated `web/test/terminal_cdp.mjs` | live GUI session not re-checked by hand |
+| Multi-session tabs + split panes | VERIFIED (headless Chromium) | `terminal_command_center_ui_via_chromium_cdp` | max 2 panes per tab (no nested layouts) |
+| Agent console shows real output, never the user PTY | VERIFIED | `terminal_activity_console_shows_real_agent_execution` (mock provider execution, no leak) | live provider not configured here |
+| Persisted history, secret masking, replay of closed sessions | VERIFIED (Rust integration) | `terminal_session_lifecycle_replay_and_history`, `terminal_history_masks_secrets_before_persisting` | no embeddings search |
+| System monitor with real data | VERIFIED locally | CDP asserts CPU/load percentages; 6 integration tests; GTX 1660 Ti observed | AMD/Intel GPU metrics absent |
+| Git + Cargo | VERIFIED locally | 6 integration tests with a temp repo; real `cargo fmt --check` job through HTTP | no push/remote operations by design |
+| Terminal assistant | PARTIAL | deterministic risk analyser verified; provider-less request returns 503 with a hint | no provider configured, so no live model answer was exercised |
+| Phase S central mission scenario from the terminal | PARTIAL | mission follow, tasks and executions are wired to the real routes | a full mission with a mock provider + report was not driven through the terminal dock |
+
 ## Minimum acceptance for this release
 
 - `cargo test --workspace` green.
