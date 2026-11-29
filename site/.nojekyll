@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEXELYN — Espace de travail IA local-first</title>
+<meta name="description" content="VEXELYN est un espace de travail IA autonome, local-first en Rust : agents, missions, connecteurs, écosystème d'applications, isolation d'exécution et analyse de sécurité.">
+<style>
+  :root {
+    --bg: #0b0d11; --panel: #14181f; --card: #1a1f27; --line: rgba(255,255,255,.08);
+    --ink: #e8eef9; --ink-2: #aab6ca; --ink-3: #74839b; --accent: #ff6b5e;
+    --accent-2: #e8b85c; --ok: #4ade80; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background:
+      radial-gradient(1100px 600px at 10% -10%, rgba(255,107,94,.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(232,184,92,.07), transparent 55%),
+      var(--bg);
+    color: var(--ink); font-family: var(--font); line-height: 1.55; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: .14em; font-size: 14px; }
+  .brand span { color: var(--accent); }
+  .nav-links { margin-left: auto; display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-2); }
+  .nav-links a { color: inherit; }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--card); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a0808; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .hero { padding: 88px 0 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent-2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.05; letter-spacing: -.035em; margin: 18px 0 18px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 620px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .meta { margin-top: 22px; display: flex; gap: 18px; flex-wrap: wrap; color: var(--ink-3); font-size: 12.5px; }
+  .meta strong { color: var(--ink-2); font-weight: 600; }
+  .terminal { background: linear-gradient(180deg, var(--card), #12161d); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+  .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a313c; display: block; }
+  .terminal-bar i:first-child { background: #ff6b5e; } .terminal-bar i:nth-child(2) { background: #e8b85c; } .terminal-bar i:nth-child(3) { background: #4ade80; }
+  .terminal-bar span { margin-left: 8px; font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+  pre { margin: 0; padding: 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--ink-2); overflow-x: auto; }
+  pre .p { color: var(--accent); } pre .g { color: var(--ok); } pre .y { color: var(--accent-2); } pre .d { color: var(--ink-3); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; margin: 8px 0 8px; }
+  .sub { color: var(--ink-2); max-width: 720px; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 85%, var(--bg)));
+    border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+  .icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px;
+    background: rgba(255,107,94,.12); color: var(--accent); margin-bottom: 14px; font-size: 16px; }
+  .icon.y { background: rgba(232,184,92,.12); color: var(--accent-2); }
+  .icon.g { background: rgba(74,222,128,.12); color: var(--ok); }
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--panel); }
+  .step .n { font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
+  .step h3 { margin: 8px 0 8px; font-size: 15.5px; }
+  .step code { background: #0e1218; border: 1px solid var(--line); border-radius: 7px; padding: 3px 7px;
+    font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .honest { border: 1px solid rgba(232,184,92,.3); background: rgba(232,184,92,.06); border-radius: 14px; padding: 20px; }
+  .honest h3 { margin: 0 0 8px; color: var(--accent-2); font-size: 15px; }
+  .honest ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-3); font-size: 12.5px; }
+  footer .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer .spacer { flex: 1; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 56px 0 40px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">VEXELYN<span>.</span></div>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#ecosystem">Écosystème</a>
+      <a href="#security">Sécurité</a>
+      <a href="#install">Installer</a>
+      <a href="https://github.com/infinahook/vexelyn">GitHub</a>
+    </div>
+    <a class="btn primary" href="https://github.com/infinahook/vexelyn/releases/latest">Dernière version</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border:0">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> v0.42.0 · Local-first · Rust</div>
+      <h1>Votre espace de travail IA<br><em>reste chez vous.</em></h1>
+      <p class="lead">VEXELYN réunit agents autonomes, missions, connecteurs, écosystème d’applications et analyse de sécurité dans une plateforme locale et traçable. Vos modèles, vos clés, vos données : rien ne part sans décision explicite.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Installer VEXELYN</a>
+        <a class="btn" href="https://github.com/infinahook/vexelyn">Voir le code source</a>
+      </div>
+      <div class="meta">
+        <span><strong>100 %</strong> local</span>
+        <span><strong>Rust</strong> / SQLite</span>
+        <span><strong>0</strong> télémétrie</span>
+        <span><strong>Ollama</strong>, OpenAI-compatible</span>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar"><i></i><i></i><i></i><span>vexelyn — studio local</span></div>
+      <pre><span class="d">$</span> <span class="p">vexelyn</span> start
+<span class="g">✓</span> base SQLite migrée <span class="d">(0017 → 0024)</span>
+<span class="g">✓</span> vault local déverrouillé
+<span class="g">✓</span> Studio sur <span class="y">http://127.0.0.1:8787</span>
+
+<span class="d"># connecteurs, OAuth multi-comptes, WebSocket, SSH</span>
+<span class="d"># analyse statique + lockfiles, quarantaine</span>
+<span class="d"># plugins isolés (bwrap + prlimit) + watchdog</span>
+
+<span class="g">✓</span> prêt. Aucune donnée n’a quitté la machine.</pre>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="kicker">Fonctionnalités</div>
+    <h2>Tout le travail, une seule machine</h2>
+    <p class="sub">Des briques cohérentes, intégrées au noyau : policy, approbations, preuves et audit ne sont jamais contournés.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">✦</div><h3>Assistant & agents</h3><p>Conversations persistantes, branches comparables, routage de modèles, outils, missions planifiées et reprise après approbation.</p></div>
+      <div class="card"><div class="icon y">⇄</div><h3>Connecteurs</h3><p>REST, GraphQL, OpenAPI, OAuth multi-comptes isolés, WebSocket épinglé DNS et SSH à known_hosts strict.</p></div>
+      <div class="card"><div class="icon g">▣</div><h3>Écosystème</h3><p>Registre d’applications, capacités, marketplace, import/export de manifestes, App Builder et SDK plugin.</p></div>
+      <div class="card"><div class="icon">⚙</div><h3>Exécution isolée</h3><p>Plugins sous bubblewrap, quotas CPU/RAM, timeout d’init et watchdog autonome. Profils restricted → development.</p></div>
+      <div class="card"><div class="icon y">◈</div><h3>Sécurité</h3><p>Analyse de motifs, secrets, scripts d’installation et lockfiles, avis locaux, score explicable, quarantaine bloquante.</p></div>
+      <div class="card"><div class="icon g">✓</div><h3>Confiance</h3><p>Vault chiffré, politiques allow/deny/approbation, empreintes d’actions, preuves persistées et audit vérifiable.</p></div>
+    </div>
+  </section>
+
+  <section id="ecosystem">
+    <div class="kicker">Écosystème</div>
+    <h2>Des capacités, pas des promesses</h2>
+    <p class="sub">Chaque application expose des capacités réellement utilisables par les agents, avec permissions par connecteur et révocation immédiate.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Connecter</h3><p>Importez une documentation OpenAPI ou créez un connecteur REST/GraphQL. Authentifiez plusieurs comptes OAuth, chacun avec son propre secret Vault.</p></div>
+      <div class="step"><div class="n">02</div><h3>Vérifier</h3><p>Analyse statique, recherche de secrets, dépendances vulnérables : une décision critique met l’application en quarantaine avant exécution.</p></div>
+      <div class="step"><div class="n">03</div><h3>Utiliser</h3><p>Les agents appellent les capacités via le bridge commun. Toute action sensible passe par PolicyEngine et, si requis, une approbation humaine.</p></div>
+      <div class="step"><div class="n">04</div><h3>Retirer</h3><p>Désinstallation, révocation, quarantaine : la capacité disparaît du bridge et l’accès est effectivement bloqué.</p></div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="kicker">Sécurité</div>
+    <h2>La confiance se prouve, elle ne se déclare pas</h2>
+    <p class="sub">Le Studio distingue ce qui est configuré, appliqué, vérifié et non pris en charge. Aucune limite n’est présentée comme acquise.</p>
+    <div class="grid">
+      <div class="card"><h3>Isolation réelle</h3><p>Namespaces bubblewrap, caps supprimées, réseau isolé sauf permission explicite, prlimit RAM/CPU et arrêt autonome à expiration.</p></div>
+      <div class="card"><h3>DNS sans rebinding</h3><p>WebSocket résout, valide toutes les IP puis se connecte à l’adresse validée (Host/SNI préservés) : pas de TOCTOU.</p></div>
+      <div class="card"><h3>Preuves & audit</h3><p>Scans persistés, empreintes SHA-256 des actions, décisions et reprises tracées, événements consultables dans le Studio.</p></div>
+    </div>
+    <div class="honest" style="margin-top:16px">
+      <h3>Limites documentées, pas maquillées</h3>
+      <ul>
+        <li>Analyse hors ligne : les avis CVE sont importés localement, pas de flux OSV/RustSec automatique.</li>
+        <li>SSH testé sans serveur réel dans cet environnement (known_hosts strict, allow-list et audit couverts).</li>
+        <li>Providers OAuth externes à valider avec vos propres credentials ; providers locaux testés de bout en bout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="kicker">Installer</div>
+    <h2>VEXELYN 0.42.0</h2>
+    <p class="sub">Linux x86_64. Rust 2024 requis pour construire depuis les sources ; l’installeur compile puis installe le service utilisateur et le Studio.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Récupérer</h3><p><code>git clone https://github.com/infinahook/vexelyn.git</code><br><code>cd vexelyn</code></p></div>
+      <div class="step"><div class="n">2</div><h3>Installer</h3><p><code>./scripts/install.sh</code><br>Puis ouvrir <code>http://127.0.0.1:8787</code>.</p></div>
+      <div class="step"><div class="n">3</div><h3>Configurer un modèle</h3><p>Ajoutez un provider Ollama ou compatible OpenAI dans Providers, puis créez un agent.</p></div>
+      <div class="step"><div class="n">4</div><h3>Vérifier</h3><p><code>vexelyn doctor</code><br><code>vexelyn ecosystem --help</code></p></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/infinahook/vexelyn/releases/latest">Télécharger / notes de version</a>
+      <a class="btn" href="https://github.com/infinahook/vexelyn/tree/main/docs">Documentation</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>VEXELYN 0.42.0 — local-first AI workspace</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/infinahook/vexelyn">GitHub</a>
+    <a href="https://github.com/infinahook/vexelyn/releases">Releases</a>
+    <a href="https://github.com/infinahook/vexelyn/blob/main/docs/ecosystem/ECOSYSTEM_OPERATIONS.md">Opérations</a>
+  </div>
+</footer>
+</body>
+</html>
