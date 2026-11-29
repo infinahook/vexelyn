@@ -313,3 +313,105 @@ impl Database {
             .collect())
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct AppDraft {
+    pub id: String,
+    pub workspace_id: String,
+    pub kind: String,
+    pub request: serde_json::Value,
+    pub manifest: serde_json::Value,
+    pub status: String,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+impl Database {
+    pub async fn save_app_draft(&self, draft: &AppDraft) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO app_drafts (id, workspace_id, kind, request, manifest, status, created_at, updated_at)
+             VALUES (?,?,?,?,?,?,?,?)",
+        )
+        .bind(&draft.id)
+        .bind(&draft.workspace_id)
+        .bind(&draft.kind)
+        .bind(draft.request.to_string())
+        .bind(draft.manifest.to_string())
+        .bind(&draft.status)
+        .bind(time(draft.created_at))
+        .bind(time(draft.updated_at))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn get_app_draft(&self, id: &str) -> Result<AppDraft> {
+        use sqlx::Row;
+        let row = sqlx::query("SELECT * FROM app_drafts WHERE id = ?")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db_err)?;
+        let row = row
+            .ok_or_else(|| vexelyn_domain::error::VexelynError::NotFound(format!("draft {id}")))?;
+        Ok(AppDraft {
+            id: row.get("id"),
+            workspace_id: row.get("workspace_id"),
+            kind: row.get("kind"),
+            request: serde_json::from_str(&row.get::<String, _>("request")).unwrap_or_default(),
+            manifest: serde_json::from_str(&row.get::<String, _>("manifest")).unwrap_or_default(),
+            status: row.get("status"),
+            created_at: row
+                .get::<String, _>("created_at")
+                .parse()
+                .unwrap_or_else(|_| Utc::now()),
+            updated_at: row
+                .get::<String, _>("updated_at")
+                .parse()
+                .unwrap_or_else(|_| Utc::now()),
+        })
+    }
+
+    pub async fn list_app_drafts(&self, workspace_id: &str) -> Result<Vec<AppDraft>> {
+        use sqlx::Row;
+        let rows = sqlx::query(
+            "SELECT * FROM app_drafts WHERE workspace_id = ? ORDER BY created_at DESC LIMIT 100",
+        )
+        .bind(workspace_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .iter()
+            .map(|row| AppDraft {
+                id: row.get("id"),
+                workspace_id: row.get("workspace_id"),
+                kind: row.get("kind"),
+                request: serde_json::from_str(&row.get::<String, _>("request")).unwrap_or_default(),
+                manifest: serde_json::from_str(&row.get::<String, _>("manifest"))
+                    .unwrap_or_default(),
+                status: row.get("status"),
+                created_at: row
+                    .get::<String, _>("created_at")
+                    .parse()
+                    .unwrap_or_else(|_| Utc::now()),
+                updated_at: row
+                    .get::<String, _>("created_at")
+                    .parse()
+                    .unwrap_or_else(|_| Utc::now()),
+            })
+            .collect())
+    }
+
+    pub async fn set_app_draft_status(&self, id: &str, status: &str) -> Result<()> {
+        sqlx::query("UPDATE app_drafts SET status = ?, updated_at = ? WHERE id = ?")
+            .bind(status)
+            .bind(time(Utc::now()))
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
+    }
+}

@@ -6,6 +6,14 @@ async function renderEcosystem(content) {
   const apps = (await api('/ecosystem/apps')).apps || [];
   const intelligence = await api('/ecosystem/intelligence');
   const discover = await api('/ecosystem/discover');
+  const drafts = (await api('/ecosystem/builder/drafts')).drafts || [];
+  let agentOptions = '';
+  try {
+    const agents = (await api('/agents')).agents || [];
+    agentOptions = agents.map((agent) => `<option value="${esc(agent.id)}">${esc(agent.name)} (${esc(agent.model || 'modèle non épinglé')})</option>`).join('');
+  } catch (error) {
+    agentOptions = '';
+  }
   const stats = overview.apps || {};
   const card = (label, value, hint = '') => `
     <div class="card stat"><div class="stat-label">${esc(label)}</div>
@@ -57,6 +65,21 @@ async function renderEcosystem(content) {
         <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Vérification</th><th>Actions</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
+    </div>
+    <div class="card mt"><h3>App Builder (IA)</h3>
+      <p class="muted small">L’agent lit la documentation et propose un manifeste. Rien n’est installé sans acceptation explicite des permissions.</p>
+      ${agentOptions
+        ? `<div class="row"><label>Agent générateur<select id="builder-agent">${agentOptions}</select></label></div>
+           <label>Documentation API<textarea id="builder-docs" rows="6" placeholder="Endpoints, méthodes, base URL, authentification…"></textarea></label>
+           <div class="row-actions"><button class="btn primary" onclick="S.generateBuilderDraft()">Générer un brouillon</button></div>`
+        : '<p class="muted">Aucun agent disponible : créez un agent avec un modèle pour générer des connecteurs.</p>'}
+      ${drafts.length ? `<h4 class="mt">Brouillons récents</h4><ul class="list">${drafts.map((draft) => `<li>
+        <strong>${esc(draft.manifest?.name || draft.id)}</strong>
+        <span class="badge">${esc(draft.status)}</span>
+        <span class="muted small">${draft.manifest?.capabilities?.length || 0} capacité(s)</span>
+        ${draft.status === 'draft' ? `<button class="btn small" onclick="S.installBuilderDraft('${draft.id}')">Installer</button>
+          <button class="btn small danger" onclick="S.rejectBuilderDraft('${draft.id}')">Rejeter</button>` : ''}
+      </li>`).join('')}</ul>` : '<p class="muted small">Aucun brouillon généré.</p>'}
     </div>
     <div class="card mt"><h3>Découvrir</h3>
       ${(discover.entries || []).length
@@ -190,6 +213,45 @@ async function showAppCapabilities(id) {
   }
 }
 
+async function generateBuilderDraft() {
+  try {
+    const docs = $('#builder-docs').value.trim();
+    const agentId = $('#builder-agent').value;
+    if (!docs || !agentId) throw new Error('agent et documentation requis');
+    const result = await api('/ecosystem/builder/draft', { method: 'POST', body: { agent_id: agentId, documentation: docs } });
+    openModal({
+      title: 'Brouillon de connecteur',
+      wide: true,
+      body: `<p class="muted small">Aucune installation n’a eu lieu. Permissions demandées :</p>
+        <ul class="list">${(result.permissions || []).map((permission) => `<li><code>${esc(permission)}</code></li>`).join('')}</ul>
+        <label>Manifeste proposé<pre class="mono small">${esc(JSON.stringify(result.draft.manifest, null, 2))}</pre></label>`,
+      footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>
+        <button class="btn danger" onclick="S.rejectBuilderDraft('${result.draft.id}')">Rejeter</button>
+        <button class="btn primary" onclick="S.installBuilderDraft('${result.draft.id}')">Accepter et installer</button>`,
+    });
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
+async function installBuilderDraft(id) {
+  try {
+    const result = await api(`/ecosystem/builder/drafts/${id}/install`, { method: 'POST', body: { accept_permissions: true } });
+    toast(`Connecteur « ${result.app.name} » installé après acceptation.`, 'success');
+    closeModal();
+    await renderEcosystem($('#page-content'));
+  } catch (error) { toast(error.message, 'error'); }
+}
+
+async function rejectBuilderDraft(id) {
+  try {
+    await api(`/ecosystem/builder/drafts/${id}/reject`, { method: 'POST', body: {} });
+    toast('Brouillon rejeté : aucune installation.', 'success');
+    closeModal();
+    await renderEcosystem($('#page-content'));
+  } catch (error) { toast(error.message, 'error'); }
+}
+
 async function installFromDiscover(id) {
   try {
     const result = await api(`/ecosystem/discover/${encodeURIComponent(id)}/install`, { method: 'POST', body: {} });
@@ -237,6 +299,6 @@ async function uninstallApp(id) {
 if (typeof S !== 'undefined') {
   Object.assign(S, {
     renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
-    importOpenApi, testApp, verifyApp, installFromDiscover, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+    importOpenApi, testApp, verifyApp, installFromDiscover, generateBuilderDraft, installBuilderDraft, rejectBuilderDraft, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
   });
 }

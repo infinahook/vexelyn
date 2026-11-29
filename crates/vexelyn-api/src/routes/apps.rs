@@ -198,6 +198,15 @@ async fn events(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json
     })))
 }
 
+pub(crate) async fn create_connector_from_json(
+    state: Arc<AppState>,
+    body: serde_json::Value,
+) -> ApiResult<Json<serde_json::Value>> {
+    let request: ConnectorAppRequest = serde_json::from_value(body)
+        .map_err(|error| ApiError::bad_request(format!("invalid connector manifest: {error}")))?;
+    create_connector(State(state), Json(request)).await
+}
+
 async fn inspect(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,

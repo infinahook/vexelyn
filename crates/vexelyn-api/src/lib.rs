@@ -1,3 +1,4 @@
+pub mod app_builder;
 pub mod app_manifest;
 pub mod artifacts;
 pub mod auth;

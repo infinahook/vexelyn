@@ -3,6 +3,7 @@ pub mod apps;
 pub mod artifacts;
 pub mod backups;
 pub mod browser;
+pub mod builder;
 pub mod computer;
 pub mod connectors;
 pub mod core;
@@ -36,6 +37,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(core::router())
         .merge(backups::router())
         .merge(apps::router())
+        .merge(builder::router())
         .merge(connectors::router())
         .merge(oauth::router())
         .merge(plugins::router())

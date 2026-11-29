@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Autonomous intelligence engine
@@ -332,6 +335,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — DeepSeek web search
@@ -367,6 +373,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio verify click E2E
@@ -406,6 +415,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio navigation via CDP
@@ -439,6 +451,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio root response test
@@ -472,6 +487,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio browser smoke
@@ -505,6 +523,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real Chromium API E2E
@@ -539,6 +560,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector functional proof
@@ -573,6 +597,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP gateway capability certification
@@ -607,6 +634,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP proof enforcement in agent gateway
@@ -641,6 +671,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Expired MCP proof reporting
@@ -674,6 +707,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP functional verification
@@ -708,6 +744,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP agent gateway
@@ -742,6 +781,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Local OAuth flow test
@@ -776,6 +818,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP success audit
@@ -810,6 +855,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema-change test
@@ -844,6 +892,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema change detection
@@ -878,6 +929,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio MCP/connector diagnostics
@@ -912,6 +966,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP schema fingerprint
@@ -946,6 +1003,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Approval invariant tests
@@ -980,6 +1040,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — openat2 for filesystem read/write
@@ -1016,6 +1079,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector approval flow test
@@ -1050,6 +1116,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Connector request policy
@@ -1084,6 +1153,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP approval flow test
@@ -1118,6 +1190,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP approval consumption
@@ -1152,6 +1227,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Durable MCP approval request
@@ -1186,6 +1264,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Policy fields in capability decisions
@@ -1220,6 +1301,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP call policy enforcement
@@ -1254,6 +1338,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — MCP/connector capability diagnostics
@@ -1288,6 +1375,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Policy precheck
@@ -1322,6 +1412,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Git write certification
@@ -1356,6 +1449,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real Git tools
@@ -1396,6 +1492,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Deterministic revocation test
@@ -1430,6 +1529,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — HTTP tool certification and symlink fix
@@ -1476,6 +1578,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real terminal certification
@@ -1511,6 +1616,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Real filesystem certification
@@ -1546,6 +1654,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability context API and states
@@ -1589,6 +1700,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — GitHub base page
@@ -1624,6 +1738,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Functional probes and capability Studio
@@ -1664,6 +1781,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability TTL and diagnostics
@@ -1704,6 +1824,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability verification invalidation
@@ -1743,6 +1866,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Capability verification and model pre-filtering
@@ -1783,6 +1909,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — CapabilityResolver v1
@@ -1827,6 +1956,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — VEXELYN identity
@@ -1872,6 +2004,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime fail-closed and cross-workspace proof
@@ -1911,6 +2046,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Multi-workspace isolation proof
@@ -1952,6 +2090,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime refusal audit
@@ -1987,6 +2128,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime disable and approval refusal proofs
@@ -2025,6 +2169,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime tool permission proof
@@ -2065,6 +2212,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Permission approval verification
@@ -2108,6 +2258,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Persistent permission approvals
@@ -2149,6 +2302,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Permission runtime enforcement
@@ -2192,6 +2348,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Ecosystem Tranche B (partial)
@@ -2233,6 +2392,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Ecosystem Foundation Tranche A
@@ -2277,6 +2439,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Runtime fallback (partial)
@@ -2319,6 +2484,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — HTTP overrides and frontend serialization tests
@@ -2361,6 +2529,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Studio inheritance and snapshot/payload
@@ -2402,6 +2573,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Profile → provider payload proof
@@ -2446,6 +2620,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Profile parameters and resolution audit
@@ -2490,6 +2667,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Model Profiles v2.1
@@ -2537,6 +2717,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Agent Model Management v2 (partial)
@@ -2580,6 +2763,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
+  strict, extraction JSON, validation) ; brouillons persistés (`0019`) ;
+  installation uniquement après `accept_permissions`, rejet explicite possible.
 - **SDK/exemples** : `docs/ecosystem/PLUGIN_SDK.md` + 3 manifestes d'exemple.
 - **Studio « Écosystème »** : vue Overview + registre, formulaire connecteur REST,
   import OpenAPI, test, capacités, favoris, activation/désactivation, désinstallation. — Agent Model Management
