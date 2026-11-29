@@ -76,6 +76,11 @@ enum Commands {
         #[command(subcommand)]
         command: McpCommand,
     },
+    /// App ecosystem: list, validate, import and export manifests.
+    Ecosystem {
+        #[command(subcommand)]
+        command: EcosystemCommand,
+    },
     /// Back up the SQLite database.
     Backup {
         #[arg(long)]
@@ -91,6 +96,31 @@ enum Commands {
         file: PathBuf,
         #[arg(long)]
         yes: bool,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+enum EcosystemCommand {
+    /// List registered applications.
+    List {
+        #[arg(long)]
+        kind: Option<String>,
+    },
+    /// Validate an exported manifest without installing it.
+    Validate { file: PathBuf },
+    /// Import an exported manifest (connector or extension).
+    Import {
+        file: PathBuf,
+        #[arg(long)]
+        base_url: Option<String>,
+        #[arg(long)]
+        api_key: Option<String>,
+    },
+    /// Export a registered application manifest.
+    Export {
+        id: String,
+        #[arg(long)]
+        output: Option<PathBuf>,
     },
 }
 
@@ -271,6 +301,7 @@ async fn main() -> anyhow::Result<()> {
         Commands::Mcp { command } => match command {
             McpCommand::Serve => mcp_server::run().await,
         },
+        Commands::Ecosystem { command } => ecosystem(command).await,
         Commands::Backup { output } => backup(output).await,
         Commands::Logs { lines } => logs(lines),
         Commands::Restore { file, yes } => restore(file, yes).await,
@@ -753,6 +784,86 @@ async fn api(
         bail!("HTTP {status}: {value}");
     }
     Ok(value)
+}
+
+async fn ecosystem(command: EcosystemCommand) -> anyhow::Result<()> {
+    match command {
+        EcosystemCommand::List { kind } => {
+            let value = api("GET", "/ecosystem/apps", None).await?;
+            let apps = value["apps"].as_array().cloned().unwrap_or_default();
+            for app in apps {
+                let app_kind = app["kind"].as_str().unwrap_or_default();
+                if let Some(filter) = &kind {
+                    if app_kind != filter {
+                        continue;
+                    }
+                }
+                println!(
+                    "{}  [{}]  {}  connection={}",
+                    app["name"].as_str().unwrap_or_default(),
+                    app_kind,
+                    app["status"].as_str().unwrap_or_default(),
+                    app["connection_state"].as_str().unwrap_or_default()
+                );
+            }
+        }
+        EcosystemCommand::Validate { file } => {
+            let document: serde_json::Value = serde_json::from_str(
+                &std::fs::read_to_string(&file)
+                    .with_context(|| format!("cannot read {}", file.display()))?,
+            )
+            .with_context(|| format!("{} is not valid JSON", file.display()))?;
+            let value = api(
+                "POST",
+                "/ecosystem/apps/validate",
+                Some(serde_json::json!({ "document": document })),
+            )
+            .await?;
+            println!("{}", serde_json::to_string_pretty(&value)?);
+            if value["valid"].as_bool() != Some(true) {
+                bail!("manifest is invalid");
+            }
+        }
+        EcosystemCommand::Import {
+            file,
+            base_url,
+            api_key,
+        } => {
+            let document: serde_json::Value = serde_json::from_str(
+                &std::fs::read_to_string(&file)
+                    .with_context(|| format!("cannot read {}", file.display()))?,
+            )
+            .with_context(|| format!("{} is not valid JSON", file.display()))?;
+            let value = api(
+                "POST",
+                "/ecosystem/apps/import",
+                Some(serde_json::json!({
+                    "document": document,
+                    "base_url": base_url,
+                    "api_key": api_key,
+                })),
+            )
+            .await?;
+            println!(
+                "Imported {} ({})",
+                value["app"]["name"].as_str().unwrap_or_default(),
+                value["app"]["id"].as_str().unwrap_or_default()
+            );
+        }
+        EcosystemCommand::Export { id, output } => {
+            let value = api("GET", &format!("/ecosystem/apps/{id}/export"), None).await?;
+            let rendered = serde_json::to_string_pretty(&value)?;
+            match output {
+                Some(path) => {
+                    std::fs::write(&path, rendered)
+                        .with_context(|| format!("cannot write {}", path.display()))?;
+                    println!("Manifest written to {}", path.display());
+                }
+                None => println!("{rendered}"),
+            }
+        }
+    }
+    Ok(())
 }
 
 async fn backup(output: Option<PathBuf>) -> anyhow::Result<()> {

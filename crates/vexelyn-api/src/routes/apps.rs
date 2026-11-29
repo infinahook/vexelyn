@@ -46,6 +46,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/uninstall", post(uninstall))
         .route("/ecosystem/apps/{id}/export", get(export_app))
         .route("/ecosystem/apps/import", post(import_app))
+        .route("/ecosystem/apps/validate", post(validate_document))
         .route("/ecosystem/discover", get(discover))
         .route("/ecosystem/discover/{id}/install", post(discover_install))
         .route("/ecosystem/overview", get(overview))
@@ -1351,6 +1352,79 @@ struct ImportRequest {
     api_key: Option<String>,
     #[serde(default)]
     base_url: Option<String>,
+}
+
+fn validate_document_value(document: &serde_json::Value) -> Vec<String> {
+    let mut errors = Vec::new();
+    if document.get("format").and_then(|value| value.as_str()) != Some("vexelyn.app/v1") {
+        errors.push("format must be 'vexelyn.app/v1'".to_owned());
+    }
+    let Some(app) = document.get("app") else {
+        errors.push("missing app metadata".to_owned());
+        return errors;
+    };
+    let kind = app
+        .get("kind")
+        .and_then(|value| value.as_str())
+        .unwrap_or_default();
+    if !matches!(kind, "connector" | "extension") {
+        errors.push(format!(
+            "kind '{kind}' is not importable (install plugin/MCP first)"
+        ));
+    }
+    if app
+        .get("name")
+        .and_then(|value| value.as_str())
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .is_none()
+    {
+        errors.push("app.name is required".to_owned());
+    }
+    let manifest = document.get("manifest").unwrap_or(&serde_json::Value::Null);
+    match kind {
+        "connector" => {
+            if !manifest
+                .get("base_url")
+                .and_then(|value| value.as_str())
+                .map(|url| url.starts_with("http://") || url.starts_with("https://"))
+                .unwrap_or(false)
+            {
+                errors.push("manifest.base_url must be an http(s) URL".to_owned());
+            }
+            match manifest.get("capabilities").and_then(|value| {
+                serde_json::from_value::<Vec<CapabilityInput>>(value.clone()).ok()
+            }) {
+                Some(capabilities) => {
+                    if let Err(error) = validate_capabilities(&capabilities) {
+                        errors.push(error.message);
+                    }
+                }
+                None => errors.push("manifest.capabilities is invalid".to_owned()),
+            }
+        }
+        "extension" => match serde_json::from_value::<ExtensionManifest>(manifest.clone()) {
+            Ok(manifest) => {
+                if let Err(error) = validate_manifest(&manifest) {
+                    errors.push(error);
+                }
+            }
+            Err(error) => errors.push(format!("invalid extension manifest: {error}")),
+        },
+        _ => {}
+    }
+    errors
+}
+
+async fn validate_document(
+    Json(request): Json<ImportRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let errors = validate_document_value(&request.document);
+    Ok(Json(serde_json::json!({
+        "valid": errors.is_empty(),
+        "errors": errors,
+        "note": "Validation seule : aucune installation, aucun accès réseau.",
+    })))
 }
 
 async fn import_app(

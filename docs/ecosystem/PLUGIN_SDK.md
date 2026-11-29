@@ -35,8 +35,17 @@ génération du manifeste, installation explicite. Aucune installation automatiq
 
 ## CLI
 
-La CLI existante (`vexelyn`) n'a pas été modifiée : le packaging/installation
-d'extensions passe par l'API et le Studio. Une CLI `sdk` dédiée reste à faire.
+La CLI existante expose désormais le cycle de manifeste :
+
+```bash
+vexelyn ecosystem list [--kind connector|extension|plugin|mcp]
+vexelyn ecosystem validate manifest.json   # validation seule, aucune installation
+vexelyn ecosystem import manifest.json [--base-url URL] [--api-key KEY]
+vexelyn ecosystem export <app-id> [--output manifest.json]
+```
+
+Le packaging d'un plugin (archive signée) et les commandes de génération de
+squelette restent à faire ; l'installation passe par l'API/Studio/Marketplace.
 
 ## Sécurité
 

@@ -727,3 +727,41 @@ async fn api_key_header_authentication_is_sent_from_the_vault() {
             .contains("false")
     );
 }
+
+#[tokio::test]
+async fn manifest_validation_endpoint_checks_without_installing() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let document: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../docs/ecosystem/examples/github-app.json"
+    ))
+    .unwrap();
+    let (status, checked) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/validate",
+        Some(json!({ "document": document })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{checked}");
+    assert_eq!(checked["valid"], true, "{checked}");
+
+    let (status, rejected) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/validate",
+        Some(json!({ "document": {
+            "format": "vexelyn.app/v1",
+            "app": { "name": "Bad", "kind": "connector" },
+            "manifest": { "base_url": "ftp://x", "capabilities": [{ "id": "a", "method": "GET" }] }
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{rejected}");
+    assert_eq!(rejected["valid"], false, "{rejected}");
+    let errors = rejected["errors"].as_array().unwrap();
+    assert!(errors.len() >= 2, "{rejected}");
+
+    let (_, listed) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
+    assert_eq!(listed["count"], 0, "validation must not install anything");
+}
