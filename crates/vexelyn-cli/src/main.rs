@@ -263,6 +263,8 @@ enum PluginCommand {
         #[arg(long)]
         output: Option<PathBuf>,
     },
+    /// Create a new directory-based plugin skeleton (MCP stdio).
+    New { name: String, output: PathBuf },
 }
 
 #[derive(Subcommand, Debug)]
@@ -1109,6 +1111,96 @@ async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
             )
             .await?;
             println!("Plugin checksum unrevoked.");
+        }
+        PluginCommand::New { name, output } => {
+            if name.is_empty()
+                || !name
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+            {
+                bail!("plugin name must contain only letters, digits, '-', '_' or '.'");
+            }
+            if output.exists() {
+                bail!("{} already exists", output.display());
+            }
+            std::fs::create_dir_all(&output)?;
+            let manifest = serde_json::json!({
+                "name": name,
+                "version": "0.1.0",
+                "description": "Plugin VEXELYN (MCP stdio) — généré par vexelyn plugin new",
+                "entrypoint": "main.py",
+                "args": [],
+                "permissions": [],
+                "protocol": "mcp-stdio"
+            });
+            std::fs::write(
+                output.join("plugin.json"),
+                serde_json::to_string_pretty(&manifest)? + "\n",
+            )?;
+            std::fs::write(
+                output.join("main.py"),
+                r#"#!/usr/bin/env python3
+"""Minimal VEXELYN plugin (MCP stdio): one echo tool, no side effects."""
+import json
+import sys
+
+TOOLS = [{
+    "name": "hello.echo",
+    "description": "Echo a text value.",
+    "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]},
+}]
+
+
+def send(payload):
+    sys.stdout.write(json.dumps(payload) + "\n")
+    sys.stdout.flush()
+
+
+for line in sys.stdin:
+    line = line.strip()
+    if not line:
+        continue
+    message = json.loads(line)
+    method = message.get("method")
+    request_id = message.get("id")
+    if request_id is None:
+        continue
+    if method == "initialize":
+        send({"jsonrpc": "2.0", "id": request_id, "result": {
+            "protocolVersion": "2024-11-05",
+            "capabilities": {"tools": {}},
+            "serverInfo": {"name": "plugin-skeleton", "version": "0.1.0"},
+        }})
+    elif method == "tools/list":
+        send({"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}})
+    elif method == "tools/call":
+        params = message.get("params", {})
+        if params.get("name") == "hello.echo":
+            text = str(params.get("arguments", {}).get("text", ""))
+            send({"jsonrpc": "2.0", "id": request_id, "result": {
+                "content": [{"type": "text", "text": text}],
+            }})
+        else:
+            send({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32601, "message": "unknown tool"}})
+"#,
+            )?;
+            std::fs::write(
+                output.join("README.md"),
+                format!(
+                    "# {name}\n\nPlugin VEXELYN généré par `vexelyn plugin new`.\n\n```bash\nvexelyn plugin validate {}\nvexelyn plugin pack {} --output dist/{name}.tar.gz\n```\n\nL'installation passe par la page Plugins/Marketplace (plugins signés uniquement).\n",
+                    output.display(),
+                    output.display()
+                ),
+            )?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let mut permissions = std::fs::metadata(output.join("main.py"))?.permissions();
+                permissions.set_mode(0o755);
+                std::fs::set_permissions(output.join("main.py"), permissions)?;
+            }
+            println!("plugin skeleton created in {}", output.display());
+            println!("next: vexelyn plugin validate {}", output.display());
         }
         PluginCommand::Pack { dir, output } => {
             let canonical = dir

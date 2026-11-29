@@ -21,7 +21,7 @@ Branche : `feat/universal-app-ecosystem` (base `0f61b0f`) · état vérifié au 
 | 15 | App Builder IA (AgentRuntime) | VERIFIED (mock) | `builder_e2e` : prompt strict, extraction/validation, brouillon, installation refusée sans `accept_permissions`, rejet du non-JSON | pas de génération de code/tests |
 | 16 | Quarantaine (kill switch) | VERIFIED | `quarantine_is_a_real_kill_switch` : connecteur désactivé, capacités bloquées, restauration + retest | pas d'expiration automatique |
 | 17 | Studio Écosystème (Overview, Discover, Connections, Builder, Diagnostics, Sécurité) | VERIFIED | `ecosystem_cdp` : Chromium réel, données réelles, `S.testApp`/`S.verifyApp`, absence d'`undefined`/`NaN` | sous-vues MCP/Security/Developer renvoient aux pages existantes |
-| 18 | CLI manifeste + packaging plugin | VERIFIED | `POST /apps/validate`, `vexelyn ecosystem list/validate/import/export`, `vexelyn plugin validate` et **`vexelyn plugin pack`** (tar.gz + SHA-256, symlinks/refus manifeste, testé par extraction réelle) | pas de génération de squelette |
+| 18 | CLI manifeste + SDK plugin | VERIFIED | `POST /apps/validate`, `vexelyn ecosystem list/validate/import/export`, `vexelyn plugin validate`, **`pack`** (tar.gz + SHA-256) et **`new`** (squelette MCP stdio fonctionnel, handshake vérifié) | pas de signature automatique dans `new` (commande `plugin sign` existante) |
 | 19 | Migrations additives | VERIFIED | `0017_app_registry`, `0018_app_validations`, `0019_app_drafts` | — |
 | 20 | Non-régression | VERIFIED | suites workspace complètes en fin de round ; `fmt` + `clippy -D warnings` + release | CDP parallèle instable (contention Chromium) → exécution séparée |
 

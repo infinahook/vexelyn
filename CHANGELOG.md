@@ -38,6 +38,8 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -406,6 +408,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -503,6 +507,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -604,6 +610,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -699,6 +707,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -794,6 +804,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -889,6 +901,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -985,6 +999,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1081,6 +1097,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1177,6 +1195,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1273,6 +1293,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1368,6 +1390,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1464,6 +1488,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1560,6 +1586,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1656,6 +1684,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1752,6 +1782,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1848,6 +1880,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -1944,6 +1978,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2040,6 +2076,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2136,6 +2174,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2232,6 +2272,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2330,6 +2372,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2426,6 +2470,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2522,6 +2568,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2618,6 +2666,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2714,6 +2764,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2810,6 +2862,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -2906,6 +2960,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3002,6 +3058,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3098,6 +3156,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3194,6 +3254,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3290,6 +3352,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3392,6 +3456,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3488,6 +3554,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3596,6 +3664,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3693,6 +3763,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3790,6 +3862,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3895,6 +3969,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -3992,6 +4068,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4094,6 +4172,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4196,6 +4276,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4297,6 +4379,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4399,6 +4483,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4505,6 +4591,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4612,6 +4700,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4713,6 +4803,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4816,6 +4908,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -4913,6 +5007,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5013,6 +5109,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5115,6 +5213,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5220,6 +5320,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5323,6 +5425,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5428,6 +5532,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5531,6 +5637,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5637,6 +5745,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5741,6 +5851,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5845,6 +5957,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -5948,6 +6062,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -6054,6 +6170,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -6160,6 +6278,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -6269,6 +6389,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.
@@ -6374,6 +6496,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Génération de squelette** : `vexelyn plugin new <nom> <dir>` crée un plugin
+  MCP stdio fonctionnel (`hello.echo`), validé et packagé ensuite.
 - **Packaging plugin** : `vexelyn plugin pack` produit une archive tar.gz
   déterministe + SHA-256, refuse symlinks et manifestes invalides ; test
   d'extraction réelle dans le crate plugins.

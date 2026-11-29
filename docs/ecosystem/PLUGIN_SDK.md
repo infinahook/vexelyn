@@ -4,6 +4,17 @@ Le SDK réutilise le runtime isolé existant (`vexelyn-plugins`, processus sépa
 bubblewrap selon disponibilité, signatures Ed25519, checksums). Aucun second
 runtime n'est créé.
 
+## Générer un squelette
+
+```bash
+vexelyn plugin new hello-plugin ./hello-plugin
+vexelyn plugin validate ./hello-plugin
+vexelyn plugin pack ./hello-plugin --output dist/hello-plugin.tar.gz
+```
+
+Le squelette est un plugin MCP stdio fonctionnel (outil `hello.echo`), avec
+`plugin.json`, `main.py` et README ; l'entrypoint est rendu exécutable.
+
 ## Créer une extension
 
 1. Écrire un manifeste (`docs/ecosystem/examples/` : extension, plugin, connecteur
