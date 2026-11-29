@@ -1,6 +1,18 @@
 // VEXELYN Studio — Ecosystem: app registry, connections, capabilities.
 // Every control calls the real /api/v1/ecosystem endpoints; no placeholder data.
 
+
+function securitySummary(apps) {
+  const quarantined = apps.filter((app) => app.status === 'quarantined');
+  const failed = apps.filter((app) => app.status === 'failed');
+  const levels = {};
+  for (const app of apps) {
+    const level = app.manifest?.validation?.level || 'unverified';
+    levels[level] = (levels[level] || 0) + 1;
+  }
+  return { quarantined, failed, levels };
+}
+
 async function renderEcosystem(content) {
   const overview = await api('/ecosystem/overview');
   const apps = (await api('/ecosystem/apps')).apps || [];
@@ -15,6 +27,7 @@ async function renderEcosystem(content) {
     agentOptions = '';
   }
   const stats = overview.apps || {};
+  const security = securitySummary(apps);
   const card = (label, value, hint = '') => `
     <div class="card stat"><div class="stat-label">${esc(label)}</div>
       <div class="stat-value">${esc(String(value))}</div>${hint ? `<div class="muted small">${esc(hint)}</div>` : ''}</div>`;
@@ -104,6 +117,26 @@ async function renderEcosystem(content) {
           </li>`).join('')}</ul>`
         : '<p class="muted">Aucun problème détecté. Les capacités connectées sont disponibles pour les agents autorisés.</p>'}
       <p class="small muted">Couverture : ${intelligence.coverage?.connected_capabilities || 0} capacité(s) connectée(s). Aucune installation ou élévation de privilège automatique.</p>
+    </div>
+    <div class="card mt"><h3>Sécurité & Developer</h3>
+      <div class="grid two">
+        <div>
+          <h4>Niveaux de validation</h4>
+          ${Object.keys(security.levels).length
+            ? `<ul class="list">${Object.entries(security.levels).map(([level, count]) => `<li><span class="badge">${esc(level)}</span> ${count} application(s)</li>`).join('')}</ul>`
+            : '<p class="muted">Aucune application enregistrée.</p>'}
+          <p class="small muted">${security.quarantined.length} en quarantaine · ${security.failed.length} en échec. Aucune élévation de privilège automatique.</p>
+        </div>
+        <div>
+          <h4>Développeurs</h4>
+          <ul class="list">
+            <li><code>docs/ecosystem/PLUGIN_SDK.md</code> — manifeste, connecteur, sécurité.</li>
+            <li><code>examples/rest-connector.json</code>, <code>extension-manifest.json</code>, <code>plugin-manifest.json</code>.</li>
+            <li>API : <code>POST /ecosystem/apps/connector</code>, <code>/from-openapi</code>, <code>/builder/draft</code>, <code>/apps/&#123;id&#125;/verify</code>, <code>/export</code>.</li>
+            <li>Tests : <code>cargo test -p vexelyn-api --test apps_e2e</code>, <code>--test apps_agent_e2e</code>, <code>--test builder_e2e</code>.</li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="card mt"><h3>Dernières opérations</h3>${events ? `<ul class="list">${events}</ul>` : '<p class="muted">Aucune opération enregistrée.</p>'}</div>`;
 }
