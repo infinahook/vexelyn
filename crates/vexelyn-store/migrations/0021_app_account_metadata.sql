@@ -1,0 +1,10 @@
+ALTER TABLE app_accounts ADD COLUMN remote_account_id TEXT;
+ALTER TABLE app_accounts ADD COLUMN display_name TEXT;
+ALTER TABLE app_accounts ADD COLUMN owner TEXT;
+ALTER TABLE app_accounts ADD COLUMN scopes TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE app_accounts ADD COLUMN connected_at TEXT;
+ALTER TABLE app_accounts ADD COLUMN expires_at TEXT;
+ALTER TABLE app_accounts ADD COLUMN status TEXT NOT NULL DEFAULT 'connected';
+ALTER TABLE app_accounts ADD COLUMN is_default INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE app_accounts ADD COLUMN revoked_at TEXT;
+ALTER TABLE app_accounts ADD COLUMN last_error TEXT;

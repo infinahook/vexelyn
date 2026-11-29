@@ -1319,3 +1319,131 @@ async fn connector_apps_support_multiple_accounts_with_own_connectors() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
 }
+
+#[tokio::test]
+async fn account_metadata_default_disconnect_and_revoke() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    state.vault.initialize("accounts-pass").await.unwrap();
+    state.vault.unlock("accounts-pass").await.unwrap();
+    let address = serve_echo().await;
+    let (_, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Accounts app", "base_url": format!("http://{address}"),
+            "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (status, first) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        Some(json!({
+            "label": "perso", "api_key": "key-one", "make_default": true,
+            "remote_account_id": "remote-1", "display_name": "Compte perso",
+            "scopes": ["repo:read"]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{first}");
+    let first_id = first["account"]["id"].as_str().unwrap().to_owned();
+    assert_eq!(first["account"]["remote_account_id"], "remote-1");
+    assert_eq!(first["account"]["display_name"], "Compte perso");
+    assert_eq!(first["account"]["scopes"], json!(["repo:read"]));
+    assert_eq!(first["account"]["status"], "connected");
+    assert_eq!(first["account"]["is_default"], true);
+
+    let (status, second) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        Some(json!({ "label": "pro", "api_key": "key-two" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{second}");
+    let second_id = second["account"]["id"].as_str().unwrap().to_owned();
+    let (status, switched) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts/{second_id}/default"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{switched}");
+    let (_, listed) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts"),
+        None,
+    )
+    .await;
+    let accounts = listed["accounts"].as_array().unwrap();
+    let by_id = |id: &str| {
+        accounts
+            .iter()
+            .find(|item| item["account"]["id"] == id)
+            .unwrap()
+    };
+    assert_eq!(by_id(&first_id)["account"]["is_default"], false);
+    assert_eq!(by_id(&second_id)["account"]["is_default"], true);
+
+    // Disconnect removes the Vault secret for that account only.
+    let (status, disconnected) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts/{first_id}/disconnect"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{disconnected}");
+    assert_eq!(disconnected["account"]["status"], "disconnected");
+    let first_connector = first["connector"]["id"].as_str().unwrap();
+    let (_, view) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{first_connector}"),
+        None,
+    )
+    .await;
+    assert_eq!(view["connector"]["auth_configured"], false, "{view}");
+    let (_, second_view) = request(
+        &state,
+        "GET",
+        &format!(
+            "/api/v1/connectors/{}",
+            second["connector"]["id"].as_str().unwrap()
+        ),
+        None,
+    )
+    .await;
+    assert_eq!(second_view["connector"]["auth_configured"], true);
+
+    // Revoke marks the account revoked, even without a provider endpoint.
+    let (status, revoked) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/accounts/{second_id}/revoke"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{revoked}");
+    assert_eq!(revoked["account"]["status"], "revoked");
+    assert!(revoked["account"]["revoked_at"].is_string());
+    let (_, view) = request(
+        &state,
+        "GET",
+        &format!(
+            "/api/v1/connectors/{}",
+            second["connector"]["id"].as_str().unwrap()
+        ),
+        None,
+    )
+    .await;
+    assert_eq!(view["connector"]["auth_configured"], false);
+}

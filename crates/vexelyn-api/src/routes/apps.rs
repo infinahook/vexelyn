@@ -44,6 +44,18 @@ pub fn router() -> Router<Arc<AppState>> {
             "/ecosystem/apps/{id}/accounts/{account_id}/oauth/start",
             post(account_oauth_start),
         )
+        .route(
+            "/ecosystem/apps/{id}/accounts/{account_id}/default",
+            post(account_default),
+        )
+        .route(
+            "/ecosystem/apps/{id}/accounts/{account_id}/disconnect",
+            post(account_disconnect),
+        )
+        .route(
+            "/ecosystem/apps/{id}/accounts/{account_id}/revoke",
+            post(account_revoke),
+        )
         .route("/ecosystem/apps/{id}/oauth/refresh", post(oauth_refresh))
         .route("/ecosystem/apps/{id}/oauth/revoke", post(oauth_revoke))
         .route(
@@ -1109,6 +1121,14 @@ struct AddAccountRequest {
     label: String,
     #[serde(default)]
     api_key: Option<String>,
+    #[serde(default)]
+    remote_account_id: Option<String>,
+    #[serde(default)]
+    display_name: Option<String>,
+    #[serde(default)]
+    scopes: Vec<String>,
+    #[serde(default)]
+    make_default: bool,
 }
 
 async fn list_accounts(
@@ -1121,8 +1141,22 @@ async fn list_accounts(
     }
     let accounts = state.db.list_app_accounts(&id).await?;
     let mut items = Vec::new();
-    for account in accounts {
+    for mut account in accounts {
         let connector = state.connectors.get(&account.connector_id).await.ok();
+        if account.status != "revoked" {
+            let derived = match &connector {
+                None => "missing",
+                Some(view) if view.auth_configured || !view.oauth_configured => "connected",
+                Some(_) => "disconnected",
+            };
+            if derived != account.status {
+                account.status = derived.to_owned();
+                if derived == "connected" && account.connected_at.is_none() {
+                    account.connected_at = Some(Utc::now());
+                }
+                state.db.save_app_account(&account).await?;
+            }
+        }
         items.push(serde_json::json!({
             "account": account,
             "connector": connector,
@@ -1241,9 +1275,36 @@ async fn add_account(
         app_id: app.id.to_string(),
         label: request.label.trim().to_owned(),
         connector_id: connector.id.clone(),
+        remote_account_id: request.remote_account_id.clone(),
+        display_name: request
+            .display_name
+            .clone()
+            .or_else(|| Some(request.label.trim().to_owned())),
+        owner: Some(state.workspace.name.clone()),
+        scopes: request.scopes.clone(),
+        connected_at: if connector.auth_configured {
+            Some(Utc::now())
+        } else {
+            None
+        },
+        expires_at: None,
+        status: if connector.auth_configured {
+            "connected".to_owned()
+        } else {
+            "disconnected".to_owned()
+        },
+        is_default: request.make_default,
+        revoked_at: None,
+        last_error: None,
         created_at: Utc::now(),
     };
     state.db.save_app_account(&account).await?;
+    if request.make_default {
+        state
+            .db
+            .set_default_app_account(&app.id, &account.id)
+            .await?;
+    }
     state
         .db
         .add_app_event(&app.id, "account_added", &account.label)
@@ -1273,6 +1334,93 @@ async fn account_oauth_start(
         "authorization_url": start.authorization_url,
         "state": start.state,
         "note": "Le callback OAuth existant termine l'échange pour ce compte.",
+    })))
+}
+
+async fn account_default(
+    State(state): State<Arc<AppState>>,
+    Path((id, account_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let account = state.db.get_app_account(&account_id).await?;
+    if account.app_id != app.id {
+        return Err(ApiError::not_found("account not found for this app"));
+    }
+    state
+        .db
+        .set_default_app_account(&app.id, &account.id)
+        .await?;
+    state
+        .db
+        .add_app_event(&app.id, "account_default", &account.label)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "default": true,
+        "account_id": account.id,
+    })))
+}
+
+async fn account_disconnect(
+    State(state): State<Arc<AppState>>,
+    Path((id, account_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let mut account = state.db.get_app_account(&account_id).await?;
+    if account.app_id != app.id {
+        return Err(ApiError::not_found("account not found for this app"));
+    }
+    let _ = state.connectors.forget_auth(&account.connector_id).await;
+    account.status = "disconnected".to_owned();
+    account.last_error = None;
+    state.db.save_app_account(&account).await?;
+    state
+        .db
+        .add_app_event(&app.id, "account_disconnected", &account.label)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "account": account,
+        "note": "Secret supprimé du Vault ; les credentials ne sont plus utilisables.",
+    })))
+}
+
+async fn account_revoke(
+    State(state): State<Arc<AppState>>,
+    Path((id, account_id)): Path<(String, String)>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let mut account = state.db.get_app_account(&account_id).await?;
+    if account.app_id != app.id {
+        return Err(ApiError::not_found("account not found for this app"));
+    }
+    let revoked = state.connectors.revoke_oauth(&account.connector_id).await;
+    let message = match revoked {
+        Ok(_) => "grant révoqué chez le provider".to_owned(),
+        Err(error) => {
+            let _ = state.connectors.forget_auth(&account.connector_id).await;
+            format!("révocation provider indisponible ({error}) ; secret Vault supprimé")
+        }
+    };
+    account.status = "revoked".to_owned();
+    account.revoked_at = Some(Utc::now());
+    account.last_error = Some(message.clone());
+    state.db.save_app_account(&account).await?;
+    state
+        .db
+        .add_app_event(&app.id, "account_revoked", &account.label)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "account": account,
+        "revoked": true,
+        "detail": message,
     })))
 }
 

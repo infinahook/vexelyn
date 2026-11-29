@@ -8,7 +8,7 @@ Branche : `feat/ecosystem-security-platform` (base `main` @ 70c4ca7, service ins
 | Connecteur REST | livré (auth Bearer/header Vault, SSRF, timeouts, taille, rate limit, retry GET/HEAD, test honnête) | — | `apps_e2e` 16 tests |
 | GraphQL | livré (`POST /apps/{id}/graphql`, politique+approbation) | — | `apps_e2e` |
 | OAuth mono-compte | livré (PKCE/state/callback/Vault/refresh/revoke, provider local) | métadonnées de compte, sélection, reconnexion, expiration, révocation persistée | `oauth_callback_e2e` |
-| Comptes multiples | partiel (`0020_app_accounts`, connecteur+secret par compte, ajout/liste/oauth-start/suppression) | identité distante, propriétaire, scopes, dates, défaut/sélection, disconnect/revoke/reconnect, expiration, UI | à créer |
+| Comptes multiples | **enrichi** (`0020` + `0021`) : connecteur+secret par compte, identité distante, display, propriétaire, scopes, dates, défaut, disconnect, revoke, statut dérivé | UI Accounts, expiration réelle (pas d'introspection token), OAuth multi-comptes avec provider externe | `account_metadata_default_disconnect_and_revoke` |
 | Providers GitHub/Google/Notion | absents (config OAuth générique possible) | presets providers + config + doc ; PARTIAL sans credentials réels | tests locaux |
 | WebSocket | absent | session manager, envoi/réception/abonnement, TLS, heartbeat, limites, SSRF, API, politique | à créer (serveur WS local) |
 | SSH | absent | hôtes connus stricts, clé Vault, allow-list commandes, timeouts, audit ; PARTIAL si sshd absent | à créer |

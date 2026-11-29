@@ -38,6 +38,9 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -413,6 +416,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -517,6 +523,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -625,6 +634,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -727,6 +739,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -829,6 +844,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -931,6 +949,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1034,6 +1055,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1137,6 +1161,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1240,6 +1267,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1343,6 +1373,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1445,6 +1478,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1548,6 +1584,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1651,6 +1690,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1754,6 +1796,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1857,6 +1902,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -1960,6 +2008,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2063,6 +2114,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2166,6 +2220,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2269,6 +2326,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2372,6 +2432,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2477,6 +2540,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2580,6 +2646,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2683,6 +2752,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2786,6 +2858,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2889,6 +2964,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -2992,6 +3070,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3095,6 +3176,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3198,6 +3282,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3301,6 +3388,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3404,6 +3494,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3507,6 +3600,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3616,6 +3712,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3719,6 +3818,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3834,6 +3936,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -3938,6 +4043,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4042,6 +4150,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4154,6 +4265,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4258,6 +4372,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4367,6 +4484,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4476,6 +4596,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4584,6 +4707,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4693,6 +4819,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4806,6 +4935,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -4920,6 +5052,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5028,6 +5163,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5138,6 +5276,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5242,6 +5383,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5349,6 +5493,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5458,6 +5605,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5570,6 +5720,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5680,6 +5833,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5792,6 +5948,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -5902,6 +6061,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6015,6 +6177,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6126,6 +6291,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6237,6 +6405,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6347,6 +6518,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6460,6 +6634,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6573,6 +6750,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6689,6 +6869,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret
@@ -6801,6 +6984,9 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
+  display, propriétaire, scopes, dates, compte par défaut, disconnect et
+  révocation avec statut persisté ; tests dédiés.
 - **Analyse statique légère** : la validation signale les méthodes destructives
   (DELETE/PUT/PATCH) et les permissions sensibles, sans bloquer l'installation.
 - **Comptes multiples** : `/apps/{id}/accounts` crée un connecteur + secret

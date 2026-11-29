@@ -422,19 +422,48 @@ pub struct AppAccount {
     pub app_id: String,
     pub label: String,
     pub connector_id: String,
+    pub remote_account_id: Option<String>,
+    pub display_name: Option<String>,
+    pub owner: Option<String>,
+    pub scopes: Vec<String>,
+    pub connected_at: Option<DateTime<Utc>>,
+    pub expires_at: Option<DateTime<Utc>>,
+    pub status: String,
+    pub is_default: bool,
+    pub revoked_at: Option<DateTime<Utc>>,
+    pub last_error: Option<String>,
     pub created_at: DateTime<Utc>,
 }
 
 impl Database {
     pub async fn save_app_account(&self, account: &AppAccount) -> Result<()> {
+        let scopes = serde_json::to_string(&account.scopes).unwrap_or_else(|_| "[]".to_owned());
         sqlx::query(
-            "INSERT INTO app_accounts (id, app_id, label, connector_id, created_at) VALUES (?,?,?,?,?)
-             ON CONFLICT(id) DO UPDATE SET label=excluded.label",
+            "INSERT INTO app_accounts
+               (id, app_id, label, connector_id, remote_account_id, display_name, owner, scopes,
+                connected_at, expires_at, status, is_default, revoked_at, last_error, created_at)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             ON CONFLICT(id) DO UPDATE SET
+               label=excluded.label, remote_account_id=excluded.remote_account_id,
+               display_name=excluded.display_name, owner=excluded.owner, scopes=excluded.scopes,
+               connected_at=excluded.connected_at, expires_at=excluded.expires_at,
+               status=excluded.status, is_default=excluded.is_default,
+               revoked_at=excluded.revoked_at, last_error=excluded.last_error",
         )
         .bind(&account.id)
         .bind(&account.app_id)
         .bind(&account.label)
         .bind(&account.connector_id)
+        .bind(&account.remote_account_id)
+        .bind(&account.display_name)
+        .bind(&account.owner)
+        .bind(&scopes)
+        .bind(account.connected_at.map(time))
+        .bind(account.expires_at.map(time))
+        .bind(&account.status)
+        .bind(i64::from(account.is_default))
+        .bind(account.revoked_at.map(time))
+        .bind(&account.last_error)
         .bind(time(account.created_at))
         .execute(&self.pool)
         .await
@@ -442,27 +471,45 @@ impl Database {
         Ok(())
     }
 
-    pub async fn list_app_accounts(&self, app_id: &str) -> Result<Vec<AppAccount>> {
+    fn row_account(row: &sqlx::sqlite::SqliteRow) -> AppAccount {
         use sqlx::Row;
-        let rows =
-            sqlx::query("SELECT * FROM app_accounts WHERE app_id = ? ORDER BY created_at ASC")
-                .bind(app_id)
-                .fetch_all(&self.pool)
-                .await
-                .map_err(db_err)?;
-        Ok(rows
-            .iter()
-            .map(|row| AppAccount {
-                id: row.get("id"),
-                app_id: row.get("app_id"),
-                label: row.get("label"),
-                connector_id: row.get("connector_id"),
-                created_at: row
-                    .get::<String, _>("created_at")
-                    .parse()
-                    .unwrap_or_else(|_| Utc::now()),
-            })
-            .collect())
+        AppAccount {
+            id: row.get("id"),
+            app_id: row.get("app_id"),
+            label: row.get("label"),
+            connector_id: row.get("connector_id"),
+            remote_account_id: row.get("remote_account_id"),
+            display_name: row.get("display_name"),
+            owner: row.get("owner"),
+            scopes: serde_json::from_str(&row.get::<String, _>("scopes")).unwrap_or_default(),
+            connected_at: row
+                .get::<Option<String>, _>("connected_at")
+                .and_then(|value| value.parse().ok()),
+            expires_at: row
+                .get::<Option<String>, _>("expires_at")
+                .and_then(|value| value.parse().ok()),
+            status: row.get("status"),
+            is_default: row.get::<i64, _>("is_default") != 0,
+            revoked_at: row
+                .get::<Option<String>, _>("revoked_at")
+                .and_then(|value| value.parse().ok()),
+            last_error: row.get("last_error"),
+            created_at: row
+                .get::<String, _>("created_at")
+                .parse()
+                .unwrap_or_else(|_| Utc::now()),
+        }
+    }
+
+    pub async fn list_app_accounts(&self, app_id: &str) -> Result<Vec<AppAccount>> {
+        let rows = sqlx::query(
+            "SELECT * FROM app_accounts WHERE app_id = ? ORDER BY is_default DESC, created_at ASC",
+        )
+        .bind(app_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows.iter().map(Self::row_account).collect())
     }
 
     pub async fn get_app_account(&self, id: &str) -> Result<AppAccount> {
@@ -472,19 +519,23 @@ impl Database {
             .fetch_optional(&self.pool)
             .await
             .map_err(db_err)?;
-        let row = row.ok_or_else(|| {
-            vexelyn_domain::error::VexelynError::NotFound(format!("account {id}"))
-        })?;
-        Ok(AppAccount {
-            id: row.get("id"),
-            app_id: row.get("app_id"),
-            label: row.get("label"),
-            connector_id: row.get("connector_id"),
-            created_at: row
-                .get::<String, _>("created_at")
-                .parse()
-                .unwrap_or_else(|_| Utc::now()),
-        })
+        row.map(|row| Self::row_account(&row))
+            .ok_or_else(|| vexelyn_domain::error::VexelynError::NotFound(format!("account {id}")))
+    }
+
+    pub async fn set_default_app_account(&self, app_id: &str, account_id: &str) -> Result<()> {
+        sqlx::query("UPDATE app_accounts SET is_default = 0 WHERE app_id = ?")
+            .bind(app_id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        sqlx::query("UPDATE app_accounts SET is_default = 1 WHERE id = ? AND app_id = ?")
+            .bind(account_id)
+            .bind(app_id)
+            .execute(&self.pool)
+            .await
+            .map_err(db_err)?;
+        Ok(())
     }
 
     pub async fn delete_app_account(&self, id: &str) -> Result<()> {
