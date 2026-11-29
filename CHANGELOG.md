@@ -34,6 +34,8 @@
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -395,6 +397,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -485,6 +489,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -579,6 +585,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -667,6 +675,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -755,6 +765,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -843,6 +855,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -932,6 +946,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1021,6 +1037,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1110,6 +1128,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1199,6 +1219,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1287,6 +1309,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1376,6 +1400,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1465,6 +1491,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1554,6 +1582,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1643,6 +1673,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1732,6 +1764,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1821,6 +1855,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1910,6 +1946,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -1999,6 +2037,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2088,6 +2128,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2179,6 +2221,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2268,6 +2312,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2357,6 +2403,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2446,6 +2494,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2535,6 +2585,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2624,6 +2676,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2713,6 +2767,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2802,6 +2858,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2891,6 +2949,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -2980,6 +3040,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3069,6 +3131,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3164,6 +3228,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3253,6 +3319,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3354,6 +3422,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3444,6 +3514,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3534,6 +3606,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3632,6 +3706,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3722,6 +3798,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3817,6 +3895,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -3912,6 +3992,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4006,6 +4088,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4101,6 +4185,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4200,6 +4286,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4300,6 +4388,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4394,6 +4484,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4490,6 +4582,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4580,6 +4674,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4673,6 +4769,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4768,6 +4866,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4866,6 +4966,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -4962,6 +5064,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5060,6 +5164,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5156,6 +5262,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5255,6 +5363,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5352,6 +5462,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5449,6 +5561,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5545,6 +5659,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5644,6 +5760,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5743,6 +5861,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5845,6 +5965,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).
@@ -5943,6 +6065,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Recommandations marketplace** : l'intelligence propose les extensions
+  signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
   manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
   au format réel (`plugin.json`).

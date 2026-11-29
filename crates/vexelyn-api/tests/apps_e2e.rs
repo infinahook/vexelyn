@@ -1048,3 +1048,39 @@ async fn transient_503_is_retried_for_get_requests() {
             .contains("recovered")
     );
 }
+
+#[tokio::test]
+async fn intelligence_recommends_signed_marketplace_entries() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let entry = workspace.path().join("state/marketplace/signed-tool");
+    std::fs::create_dir_all(&entry).unwrap();
+    std::fs::write(
+        entry.join("plugin.json"),
+        serde_json::to_string(&json!({
+            "name": "Signed tool", "version": "1.0.0", "description": "signé"
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    std::fs::write(entry.join("plugin.sig"), b"signature").unwrap();
+
+    let (status, intelligence) =
+        request(&state, "GET", "/api/v1/ecosystem/intelligence", None).await;
+    assert_eq!(status, StatusCode::OK, "{intelligence}");
+    let recommendations = intelligence["recommendations"].as_array().unwrap();
+    assert!(
+        recommendations.iter().any(|recommendation| {
+            recommendation["action"] == "install"
+                && recommendation["app"] == "Signed tool"
+                && recommendation["reason"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .contains("signée")
+        }),
+        "{intelligence}"
+    );
+    // Recommendation only: nothing installed or registered.
+    let (_, listed) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
+    assert_eq!(listed["count"], 0);
+}

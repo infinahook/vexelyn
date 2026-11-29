@@ -1762,6 +1762,19 @@ async fn intelligence(State(state): State<Arc<AppState>>) -> ApiResult<Json<serd
             }));
         }
     }
+    if let Ok(entries) = state.marketplace.list().await {
+        for entry in entries {
+            if entry.signed && !entry.installed {
+                recommendations.push(serde_json::json!({
+                    "action": "install",
+                    "source": "marketplace",
+                    "app": entry.name,
+                    "entry_id": entry.id,
+                    "reason": "extension signée disponible dans le catalogue, non installée",
+                }));
+            }
+        }
+    }
     let mut coverage: Vec<String> = apps
         .iter()
         .filter(|app| app.connection_state == "connected")
