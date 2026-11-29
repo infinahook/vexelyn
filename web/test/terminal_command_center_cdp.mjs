@@ -146,6 +146,18 @@ if (!/agent|provider|erreur|error|planifiée|planifi/i.test(launch.result + laun
   throw new Error('mission launcher feedback is not explicit: ' + JSON.stringify(launch));
 }
 
+// --- mission follow renders a real mission created through the API
+const missionId = await evaluate(`(async () => {
+  const created = await fetch('/api/v1/missions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'CDP mission suivi', objective: 'vérifier le rendu du suivi de mission', mode: 'balanced', agent_ids: [], plan: false }) }).then((response) => response.json());
+  return created?.mission?.id || '';
+})()`, true);
+if (!missionId) throw new Error('could not create a draft mission for the follow view');
+await evaluate(`(async () => { state.term.missionId = '${missionId}'; await S.termMissionRefresh(); return 'ok'; })()`, true);
+await sleep(600);
+const follow = await evaluate("document.querySelector('#term-mission')?.innerText || ''");
+if (!follow.includes('CDP mission suivi')) throw new Error('mission follow did not render the real mission: ' + follow.slice(0, 300));
+if (!follow.includes('Aucune tâche planifiée')) throw new Error('mission follow empty tasks state missing: ' + follow.slice(0, 300));
+
 // --- artifacts panel: explicit empty state, no invented entries
 await evaluate("S.termSetDock('artifacts')");
 await sleep(1200);
