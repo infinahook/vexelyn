@@ -3498,7 +3498,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vexelyn-api"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -3543,7 +3543,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-automation"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3564,7 +3564,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-cli"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -3587,7 +3587,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-connectors"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3611,7 +3611,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-desktop"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "anyhow",
  "vexelyn-domain",
@@ -3619,7 +3619,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-domain"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3638,7 +3638,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-mcp"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3658,7 +3658,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-notify"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "chrono",
  "lettre",
@@ -3676,7 +3676,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-plugins"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3703,7 +3703,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-runtime"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -3729,7 +3729,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-server"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -3743,7 +3743,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-store"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "chrono",
  "hex",
@@ -3761,7 +3761,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-trust"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "argon2",
  "async-trait",
@@ -3783,7 +3783,7 @@ dependencies = [
 
 [[package]]
 name = "vexelyn-world"
-version = "0.41.2"
+version = "0.42.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",

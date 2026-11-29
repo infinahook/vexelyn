@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — Terminal Command Center
+## [0.42.0] — 2026-11-29 — Terminal Command Center
 
 ### Added
 

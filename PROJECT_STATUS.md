@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Product:** VEXELYN  
-**Version:** 0.41.2 (branch `feat/terminal-command-center`: Terminal Command Center, unreleased)  
+**Version:** 0.42.0 (branch `feat/terminal-command-center`, Terminal Command Center)  
 **Date:** 2026-11-29  
 **Repository:** `https://github.com/arbigenix/vexelyn`  
 **Platform validated:** Debian GNU/Linux 13, x86_64, Wayland session

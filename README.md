@@ -13,13 +13,38 @@ evidence ledger.
 </p>
 
 <p align="center">
-  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.41.2-6e56cf"></a>
+  <a href="https://github.com/arbigenix/vexelyn/releases"><img alt="version" src="https://img.shields.io/badge/version-0.42.0-6e56cf"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-000000">
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-2f81f7">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-2ea043">
 </p>
 
 ---
+
+## v0.42 — Terminal command center
+
+- **Persistent PTY sessions** — a shell survives navigation and reload; the
+  server replays a bounded buffer, so the screen comes back.
+- **Multi-session workspace** — tabs, rename, horizontal/vertical splits with a
+  draggable divider, each pane on its own PTY.
+- **Agent control center** — real SSE tool events, the persisted execution
+  ledger, mission follow with tasks/executions and explain/cancel/resume.
+- **Mission launcher** — objective, agent, mode and budget straight to the real
+  planner; explicit refusal when no agent or provider exists.
+- **Linux system monitor** — CPU per core, load, memory, disks, network,
+  thermal sensors, NVIDIA GPU and processes, all from kernel interfaces, with
+  owner-bound signals behind confirmation and audit.
+- **Git & Cargo** — status/diff/log/branches, guarded stage/commit/stash, and
+  cargo check/build/test/fmt/clippy/doc with real streamed output and
+  `file:line` diagnostics.
+- **Terminal assistant** — a tool-less `Terminal Assistant` agent through
+  AgentRuntime, plus a deterministic command risk analyser.
+- **Artifacts** — files really written by successful `fs.write` calls, with
+  provenance, SHA-256, preview and bounded download.
+- **Command → workflow** — typed commands become a draft workflow whose
+  `shell_command` steps run through `shell.exec` (policy + one-use approvals).
+- **History & replay** — persisted sessions, masked commands, search and replay
+  of live or closed sessions.
 
 ## v0.41 — Terminal, live execution and compact sources
 
