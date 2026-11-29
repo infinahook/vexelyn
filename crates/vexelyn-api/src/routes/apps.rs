@@ -126,7 +126,11 @@ fn normalize_category(value: &str) -> String {
 
 /// MCP capabilities keep their real description and JSON schema, and are only
 /// executable when the server is connected.
-fn mcp_capability_list(manifest: &serde_json::Value, connected: bool) -> Vec<serde_json::Value> {
+fn mcp_capability_list(
+    manifest: &serde_json::Value,
+    connected: bool,
+    allowed: &[String],
+) -> Vec<serde_json::Value> {
     manifest
         .get("tools")
         .and_then(|value| value.as_array())
@@ -135,13 +139,17 @@ fn mcp_capability_list(manifest: &serde_json::Value, connected: bool) -> Vec<ser
                 .iter()
                 .filter_map(|tool| {
                     let name = tool.get("name").and_then(|value| value.as_str())?;
+                    let allowed_by_server = allowed.is_empty() || allowed.iter().any(|item| item == name);
                     Some(serde_json::json!({
                         "id": name,
                         "description": tool.get("description").cloned().unwrap_or_default(),
                         "input_schema": tool.get("input_schema").cloned().unwrap_or(serde_json::Value::Null),
                         "tool": "mcp.call",
-                        "executable": connected,
-                        "reason": if connected { "serveur MCP connecté" } else { "serveur MCP non connecté" },
+                        "executable": connected && allowed_by_server,
+                        "allowed": allowed_by_server,
+                        "reason": if !allowed_by_server {
+                            "outil non autorisé par l'allow-list du serveur"
+                        } else if connected { "serveur MCP connecté" } else { "serveur MCP non connecté" },
                     }))
                 })
                 .collect()
@@ -302,7 +310,18 @@ async fn capabilities(
         }
         "mcp" => {
             let connected = app.connection_state == "connected";
-            for capability in mcp_capability_list(&app.manifest, connected) {
+            let allowed = app
+                .manifest
+                .get("allowed_tools")
+                .and_then(|value| value.as_array())
+                .map(|items| {
+                    items
+                        .iter()
+                        .filter_map(|item| item.as_str().map(str::to_owned))
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_default();
+            for capability in mcp_capability_list(&app.manifest, connected, &allowed) {
                 capabilities.push(capability);
             }
         }
@@ -585,6 +604,7 @@ async fn register_mcp(
             "server_id": server.id,
             "transport": server.transport,
             "tools": server.tools,
+            "allowed_tools": server.allowed_tools,
         }),
         capabilities: server.tools.iter().map(|tool| tool.name.clone()).collect(),
         auth_kind: "none".to_owned(),
@@ -1305,19 +1325,29 @@ mod tests {
                 { "name": "list_files", "description": "Liste" }
             ]
         });
-        let disconnected = mcp_capability_list(&manifest, false);
+        let disconnected = mcp_capability_list(&manifest, false, &[]);
         assert_eq!(disconnected.len(), 2);
         assert_eq!(disconnected[0]["id"], "read_file");
         assert_eq!(disconnected[0]["tool"], "mcp.call");
         assert_eq!(disconnected[0]["executable"], false);
         assert_eq!(disconnected[0]["input_schema"]["type"], "object");
         assert_eq!(disconnected[1]["input_schema"], serde_json::Value::Null);
-        let connected = mcp_capability_list(&manifest, true);
+        let connected = mcp_capability_list(&manifest, true, &[]);
         assert!(
             connected
                 .iter()
                 .all(|capability| capability["executable"] == true)
         );
-        assert!(mcp_capability_list(&serde_json::json!({}), true).is_empty());
+        let restricted = mcp_capability_list(&manifest, true, &["read_file".to_owned()]);
+        assert_eq!(restricted[0]["executable"], true);
+        assert_eq!(restricted[1]["executable"], false);
+        assert_eq!(restricted[1]["allowed"], false);
+        assert!(
+            restricted[1]["reason"]
+                .as_str()
+                .unwrap()
+                .contains("allow-list")
+        );
+        assert!(mcp_capability_list(&serde_json::json!({}), true, &[]).is_empty());
     }
 }

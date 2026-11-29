@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -342,6 +345,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -387,6 +393,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -436,6 +445,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -479,6 +491,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -522,6 +537,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -565,6 +583,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -609,6 +630,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -653,6 +677,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -697,6 +724,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -741,6 +771,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -784,6 +817,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -828,6 +864,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -872,6 +911,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -916,6 +958,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -960,6 +1005,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1004,6 +1052,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1048,6 +1099,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1092,6 +1146,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1136,6 +1193,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1180,6 +1240,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1226,6 +1289,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1270,6 +1336,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1314,6 +1383,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1358,6 +1430,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1402,6 +1477,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1446,6 +1524,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1490,6 +1571,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1534,6 +1618,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1578,6 +1665,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1622,6 +1712,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1666,6 +1759,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1716,6 +1812,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1760,6 +1859,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1816,6 +1918,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1861,6 +1966,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1906,6 +2014,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -1959,6 +2070,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2004,6 +2118,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2054,6 +2171,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2104,6 +2224,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2153,6 +2276,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2203,6 +2329,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2257,6 +2386,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2312,6 +2444,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2361,6 +2496,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2412,6 +2550,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2457,6 +2598,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2505,6 +2649,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2555,6 +2702,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2608,6 +2758,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2659,6 +2812,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2712,6 +2868,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2763,6 +2922,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2817,6 +2979,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2869,6 +3034,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2921,6 +3089,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -2972,6 +3143,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -3026,6 +3200,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -3080,6 +3257,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -3137,6 +3317,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
@@ -3190,6 +3373,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
+  `executable` et la raison ; un outil hors allow-list n'est jamais marqué
+  exécutable.
 - **MCP per-tool allow-list** : `allowed_tools` par serveur, refus Forbidden des
   outils non listés dans le manager ; l'appel API reste soumis à la politique.
 - **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
