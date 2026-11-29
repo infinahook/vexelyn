@@ -343,7 +343,6 @@ pub fn package_directory(directory: &Path, output: &Path) -> Result<String> {
     use flate2::Compression;
     use flate2::write::GzEncoder;
     use sha2::{Digest, Sha256};
-    use std::io::Write;
 
     let canonical = directory.canonicalize().map_err(|error| {
         VexelynError::Validation(format!("cannot access plugin directory: {error}"))
