@@ -270,3 +270,46 @@ impl Database {
             .collect())
     }
 }
+
+impl Database {
+    pub async fn save_app_validation(
+        &self,
+        app_id: &str,
+        level: &str,
+        checks: &serde_json::Value,
+    ) -> Result<()> {
+        sqlx::query(
+            "INSERT INTO app_validations (id, app_id, level, checks, created_at) VALUES (?,?,?,?,?)",
+        )
+        .bind(Uuid::now_v7().to_string())
+        .bind(app_id)
+        .bind(level)
+        .bind(checks.to_string())
+        .bind(time(Utc::now()))
+        .execute(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(())
+    }
+
+    pub async fn app_validations(&self, app_id: &str) -> Result<Vec<serde_json::Value>> {
+        use sqlx::Row;
+        let rows = sqlx::query(
+            "SELECT level, checks, created_at FROM app_validations WHERE app_id = ? ORDER BY created_at DESC LIMIT 20",
+        )
+        .bind(app_id)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(db_err)?;
+        Ok(rows
+            .iter()
+            .map(|row| {
+                serde_json::json!({
+                    "level": row.get::<String, _>("level"),
+                    "checks": serde_json::from_str::<serde_json::Value>(&row.get::<String, _>("checks")).unwrap_or_default(),
+                    "created_at": row.get::<String, _>("created_at"),
+                })
+            })
+            .collect())
+    }
+}

@@ -14,7 +14,7 @@ use vexelyn_domain::ecosystem::{
 use vexelyn_domain::ids::VaultItemId;
 use vexelyn_store::AppRecord;
 
-use crate::app_manifest::parse_openapi;
+use crate::app_manifest::{ValidationFacts, find_plaintext_secret, parse_openapi, validate_app};
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
 
@@ -30,6 +30,9 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}", get(inspect))
         .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
         .route("/ecosystem/apps/{id}/test", post(test))
+        .route("/ecosystem/apps/{id}/verify", post(verify))
+        .route("/ecosystem/apps/{id}/validations", get(validations))
+        .route("/ecosystem/intelligence", get(intelligence))
         .route("/ecosystem/apps/{id}/enable", post(enable))
         .route("/ecosystem/apps/{id}/disable", post(disable))
         .route("/ecosystem/apps/{id}/favorite", post(toggle_favorite))
@@ -801,6 +804,225 @@ async fn uninstall(
     Ok(Json(
         serde_json::json!({ "removed": true, "app_id": app.id, "note": note }),
     ))
+}
+
+async fn verify(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let kind = app.kind.clone();
+    let manifest_valid = match kind.as_str() {
+        "connector" => {
+            app.manifest
+                .get("base_url")
+                .and_then(|v| v.as_str())
+                .map(|url| url.starts_with("http://") || url.starts_with("https://"))
+                .unwrap_or(false)
+                && app
+                    .manifest
+                    .get("capabilities")
+                    .and_then(|v| v.as_array())
+                    .map(|items| !items.is_empty())
+                    .unwrap_or(false)
+        }
+        "extension" => serde_json::from_value::<vexelyn_domain::ecosystem::ExtensionManifest>(
+            app.manifest.clone(),
+        )
+        .map(|manifest| validate_manifest(&manifest).is_ok())
+        .unwrap_or(false),
+        "plugin" | "mcp" => app.manifest.is_object(),
+        _ => false,
+    };
+    let auth_required = app
+        .manifest
+        .get("auth")
+        .and_then(|auth| auth.get("kind"))
+        .and_then(|kind| kind.as_str())
+        .map(|kind| kind != "none")
+        .unwrap_or(false);
+    let credential_present = app
+        .manifest
+        .get("vault_ref")
+        .and_then(|value| value.as_str())
+        .map(|value| !value.is_empty())
+        .unwrap_or(false);
+    let mut connected = false;
+    let mut signed = false;
+    match kind.as_str() {
+        "connector" => {
+            if let Some(connector_id) = app.connector_id.clone() {
+                let test_path = app
+                    .manifest
+                    .get("test_path")
+                    .and_then(|value| value.as_str())
+                    .filter(|value| !value.is_empty())
+                    .unwrap_or("/")
+                    .to_owned();
+                if let Ok(response) = state
+                    .connectors
+                    .request(
+                        &connector_id,
+                        "GET",
+                        &test_path,
+                        Default::default(),
+                        Default::default(),
+                        None,
+                    )
+                    .await
+                {
+                    connected = (200..400).contains(&response.status);
+                }
+                app.connection_state = if connected { "connected".to_owned() } else { "failed".to_owned() };
+                if connected {
+                    app.status = "installed".to_owned();
+                    app.last_error = None;
+                } else {
+                    app.status = "failed".to_owned();
+                    app.last_error = Some("integration probe failed".to_owned());
+                }
+            }
+        }
+        "plugin" => {
+            if let Some(plugin_id) = app.plugin_id.clone() {
+                if let Some(plugin) =
+                    state.plugins.list().await.ok().and_then(|plugins| {
+                        plugins.into_iter().find(|plugin| plugin.id == plugin_id)
+                    })
+                {
+                    connected = plugin.enabled && plugin.status == "running";
+                    signed = plugin.signed;
+                }
+            }
+        }
+        "mcp" => {
+            if let Some(server_id) = app.mcp_server_id.clone() {
+                connected = state
+                    .mcp
+                    .list()
+                    .await
+                    .ok()
+                    .and_then(|servers| servers.into_iter().find(|server| server.id == server_id))
+                    .map(|server| server.status == "connected")
+                    .unwrap_or(false);
+            }
+        }
+        _ => {}
+    }
+    let facts = ValidationFacts {
+        kind: kind.clone(),
+        manifest_valid,
+        has_plaintext_secret: find_plaintext_secret(&app.manifest),
+        auth_required,
+        credential_present,
+        connected,
+        signed,
+    };
+    let outcome = validate_app(&facts);
+    let checks = serde_json::to_value(&outcome.checks).unwrap_or_default();
+    state
+        .db
+        .save_app_validation(&app.id, &outcome.level, &checks)
+        .await?;
+    app.manifest["validation"] = serde_json::json!({
+        "level": outcome.level,
+        "at": Utc::now(),
+        "checks": outcome.checks,
+    });
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    state
+        .db
+        .add_app_event(&app.id, "verified", &outcome.level)
+        .await?;
+    Ok(Json(serde_json::json!({
+        "app": app,
+        "level": outcome.level,
+        "checks": outcome.checks,
+        "note": "Niveau calculé uniquement à partir des contrôles réellement passés.",
+    })))
+}
+
+async fn validations(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    Ok(Json(serde_json::json!({
+        "app_id": app.id,
+        "validations": state.db.app_validations(&id).await?,
+    })))
+}
+
+async fn intelligence(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let apps = state.db.list_apps(state.workspace.id.as_str()).await?;
+    let mut issues = Vec::new();
+    let mut recommendations = Vec::new();
+    for app in &apps {
+        let auth_required = app
+            .manifest
+            .get("auth")
+            .and_then(|auth| auth.get("kind"))
+            .and_then(|kind| kind.as_str())
+            .map(|kind| kind != "none")
+            .unwrap_or(false);
+        let credential_present = app
+            .manifest
+            .get("vault_ref")
+            .and_then(|value| value.as_str())
+            .map(|value| !value.is_empty())
+            .unwrap_or(false);
+        if app.status == "failed" {
+            issues.push(serde_json::json!({
+                "kind": "connection_failed", "app_id": app.id, "app": app.name,
+                "detail": app.last_error.clone().unwrap_or_else(|| "connexion en échec".to_owned()),
+            }));
+        } else if app.kind == "connector" && app.connection_state != "connected" {
+            issues.push(serde_json::json!({
+                "kind": "connection_untested", "app_id": app.id, "app": app.name,
+                "detail": "le connecteur n'a pas encore de connexion vérifiée",
+            }));
+            recommendations.push(serde_json::json!({
+                "action": "test", "app_id": app.id, "app": app.name,
+                "reason": "tester la connexion avant d'exposer ses capacités aux agents",
+            }));
+        }
+        if auth_required && !credential_present {
+            issues.push(serde_json::json!({
+                "kind": "credential_missing", "app_id": app.id, "app": app.name,
+                "detail": "authentification déclarée sans référence Vault",
+            }));
+            recommendations.push(serde_json::json!({
+                "action": "configure", "app_id": app.id, "app": app.name,
+                "reason": "configurer les credentials dans le Vault (aucun secret en clair)",
+            }));
+        }
+        if app.capabilities.is_empty() {
+            issues.push(serde_json::json!({
+                "kind": "no_capabilities", "app_id": app.id, "app": app.name,
+                "detail": "aucune capacité déclarée",
+            }));
+        }
+    }
+    let mut coverage: Vec<String> = apps
+        .iter()
+        .filter(|app| app.connection_state == "connected")
+        .flat_map(|app| app.capabilities.clone())
+        .collect();
+    coverage.sort();
+    coverage.dedup();
+    Ok(Json(serde_json::json!({
+        "issues": issues,
+        "recommendations": recommendations,
+        "coverage": { "connected_capabilities": coverage.len(), "capabilities": coverage },
+        "note": "Diagnostics explicables, sans installation ni privilège automatique.",
+    })))
 }
 
 async fn overview(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {

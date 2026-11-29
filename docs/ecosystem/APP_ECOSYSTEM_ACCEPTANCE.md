@@ -8,9 +8,11 @@
 | 4 | Capability bridge (découverte → exécution → politique → désinstallation) | VERIFIED | `apps_agent_e2e.rs::connected_app_capability_is_discovered_approved_and_removed` : apps connectées injectées dans le prompt système (limité, données), appel `connector.request`, approbation réelle, résultat renvoyé, capacités retirées après désinstallation ; `/agents/{id}/capabilities` expose `applications` | pas de tool dynamique par application (l'outil est `connector.request`) |
 | 5 | Extensions/plugins/MCP enregistrés sans duplication | VERIFIED (code) | handlers `register_extension/plugin/mcp` réutilisant les managers | non couverts par un test dédié dans ce round |
 | 6 | Vault uniquement par référence | VERIFIED | `vault_ref` dans le manifeste, clé écrite via `VaultService::put`, réponse sans secret | OAuth connecteurs déjà existant (déjà testé ailleurs) |
-| 7 | Studio section Écosystème raccordée | PARTIAL | `web/assets/ecosystem.js` + nav : overview, liste, test, capacités, favoris, enable/disable, désinstallation, formulaire REST, import OpenAPI | pas de test CDP dédié ; pas de vue Builder/Marketplace dédiée |
+| 7 | Studio section Écosystème raccordée | PARTIAL | `web/assets/ecosystem.js` + nav : overview, liste, test, **vérification et niveau**, **diagnostics**, capacités, favoris, enable/disable, désinstallation, formulaire REST, import OpenAPI | pas de test CDP dédié ; pas de vue Builder/Marketplace dédiée |
 | 8 | PolicyEngine/approbations/audit | VERIFIED | E2E ci-dessus : politique `connector.request` en `RequireApproval`, approbation humaine, exécution réelle, résultat dans la sortie ; audit/ledger existants | — |
-| 9 | Migrations additives | VERIFIED | `0016_mission_arbitrations`, `0017_app_registry` | — |
+| 9 | Migrations additives | VERIFIED | `0017_app_registry`, `0018_app_validations` | — |
+| 10 | Extension Validation Engine (niveaux honnêtes) | VERIFIED | `validate_app` (8 tests unitaires : manifeste invalide, secret en clair, credential manquant, intégration non testée, certified signé) + `apps_e2e::validation_levels_are_honest_and_intelligence_explains_issues` (connecteur → `integration_tested`, extension sans runtime → `security_checked`) | pas d'analyse statique de code ni de scan CVE |
+| 11 | Ecosystem Intelligence | VERIFIED | `GET /ecosystem/intelligence` : diagnostics explicables (connexion non testée, credentials manquants, capacités vides), recommandations non automatiques, couverture de capacités connectées ; test d'intégration | pas de recommandations de marketplace (catalogue non intégré) |
 | 10 | Désinstallation propre | VERIFIED | app + connecteur supprimés, 404 sur connecteur ; Vault ref supprimé si créé | plugins/MCP : le composant sous-jacent garde sa propre gestion |
 
 ## Validation

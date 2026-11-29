@@ -196,3 +196,232 @@ mod tests {
         assert_eq!(parsed.capabilities[0].path, "/ok");
     }
 }
+
+// ------------------------------------------------------------ validation
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ValidationFacts {
+    pub kind: String,
+    pub manifest_valid: bool,
+    pub has_plaintext_secret: bool,
+    pub auth_required: bool,
+    pub credential_present: bool,
+    pub connected: bool,
+    pub signed: bool,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct ValidationCheck {
+    pub id: String,
+    pub label: String,
+    pub passed: bool,
+    pub detail: String,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct ValidationOutcome {
+    pub level: String,
+    pub checks: Vec<ValidationCheck>,
+}
+
+fn check(id: &str, label: &str, passed: bool, detail: impl Into<String>) -> ValidationCheck {
+    ValidationCheck {
+        id: id.to_owned(),
+        label: label.to_owned(),
+        passed,
+        detail: detail.into(),
+    }
+}
+
+/// Deterministic certification ladder. A level is never granted above the
+/// checks that actually passed:
+/// unverified → manifest_validated → security_checked → integration_tested →
+/// certified (signature required; only plugins/extensions can be signed).
+pub fn validate_app(facts: &ValidationFacts) -> ValidationOutcome {
+    let mut checks = vec![check(
+        "manifest",
+        "Manifeste valide",
+        facts.manifest_valid,
+        if facts.manifest_valid {
+            "identité, version et capacités présentes"
+        } else {
+            "manifeste incomplet ou invalide"
+        },
+    )];
+    if !facts.manifest_valid {
+        return ValidationOutcome {
+            level: "unverified".to_owned(),
+            checks,
+        };
+    }
+    let mut level = "manifest_validated";
+    let secret_check = check(
+        "no_plaintext_secret",
+        "Aucun secret en clair",
+        !facts.has_plaintext_secret,
+        if facts.has_plaintext_secret {
+            "un secret semble présent dans le manifeste"
+        } else {
+            "références Vault uniquement"
+        },
+    );
+    let credential_check = check(
+        "credential",
+        "Authentification configurée",
+        !facts.auth_required || facts.credential_present,
+        if facts.auth_required && !facts.credential_present {
+            "authentification requise mais aucune référence Vault"
+        } else if facts.auth_required {
+            "référence Vault présente"
+        } else {
+            "aucune authentification requise"
+        },
+    );
+    let security_passed = secret_check.passed && credential_check.passed;
+    checks.push(secret_check);
+    checks.push(credential_check);
+    if !security_passed {
+        return ValidationOutcome {
+            level: level.to_owned(),
+            checks,
+        };
+    }
+    level = "security_checked";
+    let integration = check(
+        "integration",
+        "Intégration réellement testée",
+        facts.connected,
+        if facts.connected {
+            "connexion ou exécution vérifiée à l'instant"
+        } else {
+            "aucune connexion/exécution réelle vérifiée"
+        },
+    );
+    checks.push(integration);
+    if !facts.connected {
+        return ValidationOutcome {
+            level: level.to_owned(),
+            checks,
+        };
+    }
+    level = "integration_tested";
+    let signature = check(
+        "signature",
+        "Signature vérifiée",
+        facts.signed,
+        if facts.signed {
+            "extension signée par une clé de confiance"
+        } else {
+            "aucune signature vérifiée (extension/connecteur non signé)"
+        },
+    );
+    checks.push(signature);
+    if facts.signed && matches!(facts.kind.as_str(), "plugin" | "extension") {
+        level = "certified";
+    }
+    ValidationOutcome {
+        level: level.to_owned(),
+        checks,
+    }
+}
+
+#[cfg(test)]
+mod validation_tests {
+    use super::*;
+
+    fn facts() -> ValidationFacts {
+        ValidationFacts {
+            kind: "connector".to_owned(),
+            manifest_valid: true,
+            has_plaintext_secret: false,
+            auth_required: false,
+            credential_present: true,
+            connected: true,
+            signed: false,
+        }
+    }
+
+    #[test]
+    fn invalid_manifest_stays_unverified() {
+        let mut facts = facts();
+        facts.manifest_valid = false;
+        assert_eq!(validate_app(&facts).level, "unverified");
+    }
+
+    #[test]
+    fn plaintext_secret_blocks_security_level() {
+        let mut facts = facts();
+        facts.has_plaintext_secret = true;
+        let outcome = validate_app(&facts);
+        assert_eq!(outcome.level, "manifest_validated");
+        assert!(
+            !outcome
+                .checks
+                .iter()
+                .find(|check| check.id == "no_plaintext_secret")
+                .unwrap()
+                .passed
+        );
+    }
+
+    #[test]
+    fn missing_credential_blocks_security_level() {
+        let mut facts = facts();
+        facts.auth_required = true;
+        facts.credential_present = false;
+        assert_eq!(validate_app(&facts).level, "manifest_validated");
+    }
+
+    #[test]
+    fn untested_integration_caps_at_security_checked() {
+        let mut facts = facts();
+        facts.connected = false;
+        assert_eq!(validate_app(&facts).level, "security_checked");
+    }
+
+    #[test]
+    fn certified_requires_signature_and_signed_kind() {
+        let mut facts = facts();
+        facts.signed = true;
+        facts.kind = "plugin".to_owned();
+        assert_eq!(validate_app(&facts).level, "certified");
+        facts.kind = "connector".to_owned();
+        assert_eq!(validate_app(&facts).level, "integration_tested");
+    }
+}
+
+/// Detect obvious plaintext secrets embedded in a manifest. Vault references
+/// (`vault_ref`, `*_secret_ref`) are explicitly allowed.
+pub fn find_plaintext_secret(manifest: &serde_json::Value) -> bool {
+    fn walk(value: &serde_json::Value) -> bool {
+        match value {
+            serde_json::Value::Object(map) => map.iter().any(|(key, value)| {
+                let lower = key.to_ascii_lowercase();
+                let allowed =
+                    lower.ends_with("_ref") || lower == "vault_ref" || lower == "client_secret_ref";
+                let sensitive = [
+                    "api_key",
+                    "apikey",
+                    "token",
+                    "secret",
+                    "password",
+                    "authorization",
+                    "bearer",
+                ]
+                .iter()
+                .any(|needle| lower.contains(needle));
+                if sensitive && !allowed {
+                    if let Some(text) = value.as_str() {
+                        if !text.trim().is_empty() {
+                            return true;
+                        }
+                    }
+                }
+                walk(value)
+            }),
+            serde_json::Value::Array(items) => items.iter().any(walk),
+            _ => false,
+        }
+    }
+    walk(manifest)
+}

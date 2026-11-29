@@ -243,3 +243,113 @@ async fn openapi_document_generates_and_installs_an_app() {
         "an empty document is rejected"
     );
 }
+
+#[tokio::test]
+async fn validation_levels_are_honest_and_intelligence_explains_issues() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Untested service", "base_url": format!("http://{address}"),
+            "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (status, intelligence) =
+        request(&state, "GET", "/api/v1/ecosystem/intelligence", None).await;
+    assert_eq!(status, StatusCode::OK, "{intelligence}");
+    let issue_kinds: Vec<&str> = intelligence["issues"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|issue| issue["kind"].as_str())
+        .collect();
+    assert!(
+        issue_kinds.contains(&"connection_untested"),
+        "{intelligence}"
+    );
+    assert!(
+        intelligence["recommendations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|recommendation| recommendation["action"] == "test")
+    );
+    assert_eq!(intelligence["coverage"]["connected_capabilities"], 0);
+
+    // Verification runs the real probe; the level reflects what actually passed.
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/verify"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["level"], "integration_tested", "{verified}");
+    let checks = verified["checks"].as_array().unwrap();
+    assert!(
+        checks
+            .iter()
+            .all(|check| check["id"] == "signature" || check["passed"] == true),
+        "{verified}"
+    );
+    assert_eq!(
+        verified["app"]["manifest"]["validation"]["level"],
+        "integration_tested"
+    );
+
+    let (status, history) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/validations"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{history}");
+    assert_eq!(history["validations"][0]["level"], "integration_tested");
+
+    let (_, intelligence) = request(&state, "GET", "/api/v1/ecosystem/intelligence", None).await;
+    assert_eq!(intelligence["coverage"]["connected_capabilities"], 1);
+
+    // An extension without a runtime integration cannot go above security_checked.
+    let (status, extension) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/extension",
+        Some(json!({ "manifest": {
+            "manifest_version": "1", "id": "notes.reader", "name": "Notes reader",
+            "version": "1.0.0", "type": "skill", "capabilities": ["notes.read"],
+            "permissions": [], "dependencies": []
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{extension}");
+    let extension_app = extension["app"]["id"].as_str().unwrap().to_owned();
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{extension_app}/verify"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    assert_eq!(verified["level"], "security_checked", "{verified}");
+    assert_eq!(
+        verified["checks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|check| check["id"] == "integration")
+            .unwrap()["passed"],
+        false
+    );
+}

@@ -4,6 +4,7 @@
 async function renderEcosystem(content) {
   const overview = await api('/ecosystem/overview');
   const apps = (await api('/ecosystem/apps')).apps || [];
+  const intelligence = await api('/ecosystem/intelligence');
   const stats = overview.apps || {};
   const card = (label, value, hint = '') => `
     <div class="card stat"><div class="stat-label">${esc(label)}</div>
@@ -17,7 +18,9 @@ async function renderEcosystem(content) {
         <td><span class="badge ${app.status === 'failed' ? 'danger' : app.status === 'connected' ? 'ok' : ''}">${esc(app.status)}</span></td>
         <td><span class="badge ${app.connection_state === 'connected' ? 'ok' : ''}">${esc(app.connection_state)}</span></td>
         <td>${app.capabilities.length}</td>
+        <td><span class="badge ${app.manifest?.validation?.level === 'certified' ? 'ok' : ''}">${esc(app.manifest?.validation?.level || 'unverified')}</span></td>
         <td class="row-actions">
+          <button class="btn small" onclick="S.verifyApp('${app.id}')">Vérifier</button>
           ${app.kind === 'connector' ? `<button class="btn small" onclick="S.testApp('${app.id}')">Tester</button>` : ''}
           <button class="btn small" onclick="S.showAppCapabilities('${app.id}')">Capacités</button>
           <button class="btn small" onclick="S.toggleAppFavorite('${app.id}')">${app.favorite ? '★' : '☆'}</button>
@@ -25,7 +28,7 @@ async function renderEcosystem(content) {
           <button class="btn small danger" onclick="S.uninstallApp('${app.id}')">Désinstaller</button>
         </td>
       </tr>`).join('')
-    : '<tr><td colspan="7"><div class="empty"><h3>Aucune application</h3><p>Installez un connecteur REST ou importez une documentation OpenAPI.</p></div></td></tr>';
+    : '<tr><td colspan="8"><div class="empty"><h3>Aucune application</h3><p>Installez un connecteur REST ou importez une documentation OpenAPI.</p></div></td></tr>';
   const events = (overview.recent_events || []).map((event) => `
     <li><span class="muted small">${esc(new Date(event.created_at).toLocaleString())}</span>
       <strong>${esc(event.kind)}</strong> <span class="muted">${esc(event.app_id)}</span>
@@ -50,9 +53,19 @@ async function renderEcosystem(content) {
     <div class="card mt">
       <h3>Applications enregistrées</h3>
       <div class="table-wrap"><table>
-        <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Vérification</th><th>Actions</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
+    </div>
+    <div class="card mt"><h3>Diagnostics de l’écosystème</h3>
+      ${(intelligence.issues || []).length
+        ? `<ul class="list">${intelligence.issues.map((issue) => `<li><strong>${esc(issue.kind)}</strong> · ${esc(issue.app)}
+            <div class="small muted">${esc(issue.detail)}</div>
+            ${(intelligence.recommendations || []).some((recommendation) => recommendation.app_id === issue.app_id)
+              ? `<div class="small">${intelligence.recommendations.filter((recommendation) => recommendation.app_id === issue.app_id).map((recommendation) => `→ ${esc(recommendation.reason)}`).join(' ')}</div>` : ''}
+          </li>`).join('')}</ul>`
+        : '<p class="muted">Aucun problème détecté. Les capacités connectées sont disponibles pour les agents autorisés.</p>'}
+      <p class="small muted">Couverture : ${intelligence.coverage?.connected_capabilities || 0} capacité(s) connectée(s). Aucune installation ou élévation de privilège automatique.</p>
     </div>
     <div class="card mt"><h3>Dernières opérations</h3>${events ? `<ul class="list">${events}</ul>` : '<p class="muted">Aucune opération enregistrée.</p>'}</div>`;
 }
@@ -162,6 +175,17 @@ async function showAppCapabilities(id) {
   }
 }
 
+async function verifyApp(id) {
+  try {
+    const result = await api(`/ecosystem/apps/${id}/verify`, { method: 'POST', body: {} });
+    const passed = result.checks.filter((check) => check.passed).length;
+    toast(`Niveau : ${result.level} (${passed}/${result.checks.length} contrôles passés).`, result.level === 'unverified' ? 'error' : 'success');
+    await renderEcosystem($('#page-content'));
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
 async function toggleAppFavorite(id) {
   try {
     await api(`/ecosystem/apps/${id}/favorite`, { method: 'POST', body: {} });
@@ -188,6 +212,6 @@ async function uninstallApp(id) {
 if (typeof S !== 'undefined') {
   Object.assign(S, {
     renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
-    importOpenApi, testApp, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+    importOpenApi, testApp, verifyApp, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
   });
 }
