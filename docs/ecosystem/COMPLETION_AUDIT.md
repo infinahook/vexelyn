@@ -12,9 +12,9 @@ Branche : `feat/ecosystem-security-platform` (base `main` @ 70c4ca7, service ins
 | Providers GitHub/Google/Notion | absents (config OAuth générique possible) | presets providers + config + doc ; PARTIAL sans credentials réels | tests locaux |
 | WebSocket | absent | session manager, envoi/réception/abonnement, TLS, heartbeat, limites, SSRF, API, politique | à créer (serveur WS local) |
 | SSH | absent | hôtes connus stricts, clé Vault, allow-list commandes, timeouts, audit ; PARTIAL si sshd absent | à créer |
-| Analyse statique | avertissements manifeste seulement | scanner motifs dangereux JS/Python/shell, rapport persisté, niveaux | à créer |
-| Dépendances/CVE | absent | parseurs Cargo.lock/package-lock/pnpm/yarn, avis locaux (OSV/RustSec import), score, hors-ligne, timeout | à créer |
-| Score de sécurité | absent | score explicable + décision critique bloquante | à créer |
+| Analyse statique | **livré** : motifs JS/Python/shell, rapport persisté, score/décision, niveau honnête | AST/flot de données absents | `security.rs` 9 tests + `security_e2e` |
+| Dépendances/CVE | **livré hors-ligne** : parseurs Cargo.lock/package-lock/yarn/pnpm, avis locaux importables, plages, score | pas de flux OSV/RustSec automatique, pas de transitives résolues | `security_e2e` |
+| Score de sécurité | **livré** : score explicable, critique ⇒ block + quarantaine | heuristique par motifs | `security_e2e` |
 | Runtime isolation | bwrap existant, permissions plugin | profils, quotas CPU/RAM/temps/réseau, appliqué vs configuré via prlimit/timeout | à créer |
 | Certification | `validate_app` 5 niveaux (manifest→certified signature) | étendre static/dependencies/runtime/reviewed, quarantaine persistée, preuves | à étendre |
 | Quarantaine | livrée (connecteur/extension/plugin, capacités bloquées) | intégrer au nouveau niveau de confiance | test existant |

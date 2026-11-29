@@ -38,6 +38,11 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -416,6 +421,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -523,6 +533,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -634,6 +649,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -739,6 +759,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -844,6 +869,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -949,6 +979,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1055,6 +1090,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1161,6 +1201,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1267,6 +1312,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1373,6 +1423,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1478,6 +1533,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1584,6 +1644,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1690,6 +1755,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1796,6 +1866,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -1902,6 +1977,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2008,6 +2088,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2114,6 +2199,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2220,6 +2310,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2326,6 +2421,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2432,6 +2532,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2540,6 +2645,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2646,6 +2756,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2752,6 +2867,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2858,6 +2978,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -2964,6 +3089,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3070,6 +3200,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3176,6 +3311,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3282,6 +3422,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3388,6 +3533,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3494,6 +3644,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3600,6 +3755,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3712,6 +3872,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3818,6 +3983,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -3936,6 +4106,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4043,6 +4218,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4150,6 +4330,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4265,6 +4450,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4372,6 +4562,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4484,6 +4679,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4596,6 +4796,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4707,6 +4912,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4819,6 +5029,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -4935,6 +5150,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5052,6 +5272,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5163,6 +5388,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5276,6 +5506,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5383,6 +5618,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5493,6 +5733,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5605,6 +5850,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5720,6 +5970,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5833,6 +6088,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -5948,6 +6208,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6061,6 +6326,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6177,6 +6447,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6291,6 +6566,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6405,6 +6685,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6518,6 +6803,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6634,6 +6924,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6750,6 +7045,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6869,6 +7169,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.
@@ -6984,6 +7289,11 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
+  shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
+  importables, score explicable, décision `block` avec quarantaine automatique,
+  rapports persistés (`0022_security_analysis`) et niveau de certification basé
+  sur les contrôles réellement exécutés.
 - **Comptes enrichis** (`0021_app_account_metadata`) : identité distante,
   display, propriétaire, scopes, dates, compte par défaut, disconnect et
   révocation avec statut persisté ; tests dédiés.

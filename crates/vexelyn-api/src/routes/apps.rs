@@ -1464,7 +1464,7 @@ async fn restore(
     set_quarantine(state, id, false).await
 }
 
-async fn set_quarantine(
+pub(crate) async fn set_quarantine(
     state: Arc<AppState>,
     id: String,
     quarantined: bool,

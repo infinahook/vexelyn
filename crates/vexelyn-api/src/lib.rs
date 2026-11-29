@@ -7,6 +7,7 @@ pub mod dev;
 pub mod error;
 pub mod extract;
 pub mod routes;
+pub mod security;
 pub mod state;
 pub mod system;
 pub mod terminal;

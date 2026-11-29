@@ -10,6 +10,7 @@ pub mod knowledge;
 pub mod missions;
 pub mod models;
 pub mod ops;
+pub mod security;
 pub mod terminal;
 pub mod trust;
 pub mod workflows;
@@ -59,5 +60,6 @@ pub use intelligence::{
     MissionGoalFile, MissionRepairFile, MissionVerificationFile, PlanVersionFile,
 };
 pub use models::*;
+pub use security::{AdvisoryRecord, SecurityScanRecord};
 pub use terminal::{TerminalCommandFile, TerminalSessionFile};
 pub use vexelyn_domain::agent::ModelProfile;
