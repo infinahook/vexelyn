@@ -40,10 +40,13 @@ const layout = await call('Runtime.evaluate', { expression: `(() => {
   const tabs = document.querySelector('.tabs')?.getBoundingClientRect();
   const stats = document.querySelector('.grid.stats')?.getBoundingClientRect();
   const builder = document.querySelector('#builder-docs')?.getBoundingClientRect();
-  return JSON.stringify({ tabsTop: tabs?.top, statsTop: stats?.top, builderWidth: builder?.width });
+  const card = document.querySelector('.card.pad');
+  const cardPadding = card ? getComputedStyle(card).paddingLeft : null;
+  return JSON.stringify({ tabsTop: tabs?.top, statsTop: stats?.top, builderWidth: builder?.width, cardPadding });
 })()`, returnByValue: true });
 const box = JSON.parse(layout.result?.result?.value || '{}');
 if (!(box.tabsTop < box.statsTop)) throw new Error('tabs must be above the statistics: ' + JSON.stringify(box));
+if (box.cardPadding !== '18px') throw new Error('cards must have inner padding: ' + JSON.stringify(box));
 if (box.builderWidth !== undefined && !(box.builderWidth > 260)) {
   throw new Error('builder textarea too narrow: ' + JSON.stringify(box));
 }
