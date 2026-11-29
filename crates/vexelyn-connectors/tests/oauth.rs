@@ -69,6 +69,7 @@ async fn oauth_pkce_exchanges_code_and_uses_bearer_token() {
         base_url: format!("http://127.0.0.1:{resource_port}"),
         auth_ref: None,
         headers: BTreeMap::new(),
+        auth_header: None,
         oauth: Some(oauth),
         enabled: true,
         status: String::new(),
