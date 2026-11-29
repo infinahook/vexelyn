@@ -96,6 +96,8 @@ struct ConnectorAppRequest {
     #[serde(default)]
     api_key_header: Option<String>,
     #[serde(default)]
+    min_interval_ms: u64,
+    #[serde(default)]
     oauth: Option<OAuthRequest>,
     #[serde(default)]
     vendor: String,
@@ -458,6 +460,7 @@ async fn create_connector(
                 .clone()
                 .map(|header| header.trim().to_owned())
                 .filter(|header| !header.is_empty()),
+            min_interval_ms: request.min_interval_ms,
             oauth: oauth_config.clone(),
             enabled: true,
             status: "unconfigured".to_owned(),
@@ -491,6 +494,7 @@ async fn create_connector(
         },
         "vault_ref": vault_ref,
         "test_path": test_path,
+        "min_interval_ms": request.min_interval_ms,
         "capabilities": request.capabilities.iter().map(|capability| serde_json::json!({
             "id": capability.id,
             "method": capability.method.to_ascii_uppercase(),
@@ -574,6 +578,7 @@ async fn create_from_openapi(
         test_path: None,
         auth_kind: None,
         api_key_header: None,
+        min_interval_ms: 0,
         oauth: None,
         vendor: String::new(),
         version: Some(parsed.version.clone()),
@@ -1588,6 +1593,10 @@ async fn import_document(
                     .and_then(|auth| auth.get("header"))
                     .cloned()
                     .unwrap_or(serde_json::Value::Null),
+                "min_interval_ms": manifest
+                    .get("min_interval_ms")
+                    .and_then(|value| value.as_u64())
+                    .unwrap_or(0),
                 "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
             });
             let Json(created) = create_connector_from_json(state.clone(), body)

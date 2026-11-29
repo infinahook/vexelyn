@@ -30,6 +30,7 @@ async fn oauth_authorization_code_flow_stores_token_in_vault() {
         auth_ref: None,
         headers: Default::default(),
         auth_header: None,
+        min_interval_ms: 0,
         oauth: Some(OAuthConfig {
             authorization_url: "http://127.0.0.1:9/authorize".to_owned(),
             token_url: format!("http://{address}/token"),

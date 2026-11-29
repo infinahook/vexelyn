@@ -70,6 +70,7 @@ async fn oauth_pkce_exchanges_code_and_uses_bearer_token() {
         auth_ref: None,
         headers: BTreeMap::new(),
         auth_header: None,
+        min_interval_ms: 0,
         oauth: Some(oauth),
         enabled: true,
         status: String::new(),

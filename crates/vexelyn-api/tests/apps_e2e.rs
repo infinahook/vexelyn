@@ -941,3 +941,59 @@ async fn quarantine_is_a_real_kill_switch() {
     .await;
     assert_eq!(caps["capabilities"][0]["executable"], true, "{caps}");
 }
+
+#[tokio::test]
+async fn connector_rate_limit_is_enforced_and_expires() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Throttled app", "base_url": format!("http://{address}"),
+            "test_path": "/health", "min_interval_ms": 400,
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    assert_eq!(created["app"]["manifest"]["min_interval_ms"], 400);
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (_, first) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(first["ok"], true, "{first}");
+    let (_, second) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(second["ok"], false, "{second}");
+    assert!(
+        second["error"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("rate limited"),
+        "{second}"
+    );
+    assert_eq!(second["app"]["status"], "failed");
+
+    tokio::time::sleep(std::time::Duration::from_millis(450)).await;
+    let (_, third) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(third["ok"], true, "the limit must expire: {third}");
+}

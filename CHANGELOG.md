@@ -26,6 +26,8 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -379,6 +381,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -461,6 +465,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -547,6 +553,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -627,6 +635,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -707,6 +717,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -787,6 +799,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -868,6 +882,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -949,6 +965,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1030,6 +1048,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1111,6 +1131,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1191,6 +1213,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1272,6 +1296,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1353,6 +1379,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1434,6 +1462,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1515,6 +1545,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1596,6 +1628,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1677,6 +1711,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1758,6 +1794,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1839,6 +1877,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -1920,6 +1960,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2003,6 +2045,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2084,6 +2128,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2165,6 +2211,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2246,6 +2294,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2327,6 +2377,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2408,6 +2460,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2489,6 +2543,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2570,6 +2626,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2651,6 +2709,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2732,6 +2792,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2813,6 +2875,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2900,6 +2964,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -2981,6 +3047,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3074,6 +3142,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3156,6 +3226,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3238,6 +3310,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3328,6 +3402,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3410,6 +3486,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3497,6 +3575,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3584,6 +3664,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3670,6 +3752,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3757,6 +3841,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3848,6 +3934,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -3940,6 +4028,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4026,6 +4116,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4114,6 +4206,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4196,6 +4290,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4281,6 +4377,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4368,6 +4466,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4458,6 +4558,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4546,6 +4648,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4636,6 +4740,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4724,6 +4830,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4815,6 +4923,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4904,6 +5014,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -4993,6 +5105,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -5081,6 +5195,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -5172,6 +5288,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -5263,6 +5381,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -5357,6 +5477,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
@@ -5447,6 +5569,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
+  refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.

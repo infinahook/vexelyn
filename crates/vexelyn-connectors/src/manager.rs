@@ -121,6 +121,9 @@ pub struct ConnectorConfig {
     /// `Authorization: Bearer`.
     #[serde(default)]
     pub auth_header: Option<String>,
+    /// Minimum delay between two requests to this connector (0 = unlimited).
+    #[serde(default)]
+    pub min_interval_ms: u64,
     #[serde(default)]
     pub oauth: Option<OAuthConfig>,
     #[serde(default)]
@@ -213,6 +216,7 @@ pub struct ConnectorResponse {
 }
 
 pub struct ConnectorManager {
+    throttle: tokio::sync::Mutex<HashMap<String, std::time::Instant>>,
     db: Database,
     vault: Arc<VaultService>,
     workspace_id: String,
@@ -255,6 +259,7 @@ impl ConnectorManager {
         allow_private: bool,
     ) -> Self {
         Self {
+            throttle: tokio::sync::Mutex::new(HashMap::new()),
             db,
             vault,
             workspace_id,
@@ -685,6 +690,21 @@ impl ConnectorManager {
                 "connector '{}' is disabled",
                 config.name
             )));
+        }
+        if config.min_interval_ms > 0 {
+            let mut throttle = self.throttle.lock().await;
+            let now = std::time::Instant::now();
+            if let Some(last) = throttle.get(&config.id) {
+                let elapsed = now.duration_since(*last).as_millis() as u64;
+                if elapsed < config.min_interval_ms {
+                    return Err(VexelynError::Tool(format!(
+                        "connector '{}' rate limited: retry in {} ms",
+                        config.name,
+                        config.min_interval_ms - elapsed
+                    )));
+                }
+            }
+            throttle.insert(config.id.clone(), now);
         }
         if path.contains("://") {
             return Err(VexelynError::Forbidden(
