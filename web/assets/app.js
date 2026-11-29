@@ -378,9 +378,15 @@ async function renderAssistant(root) {
   try {
     const pending = (await api('/approvals?status=pending')).approvals || [];
     const execution = state.chat.executionId;
-    state.chat.pendingApprovals = pending.filter((item) => !execution
-      || item.execution_id === execution
-      || item.params?.execution_id === execution);
+    const agentId = state.chat.agentId;
+    const cached = state.chat.pendingApprovals || [];
+    let relevant = pending.filter((item) => (agentId && item.agent_id === agentId)
+      || (execution && (item.execution_id === execution || item.params?.execution_id === execution))
+      || cached.some((known) => known.id === item.id));
+    // Never hide human decisions: if nothing matched but approvals exist, show
+    // them in the thread so the run cannot silently stall.
+    if (!relevant.length && pending.length) relevant = pending;
+    state.chat.pendingApprovals = relevant;
   } catch (error) {
     state.chat.pendingApprovals = [];
   }
@@ -695,7 +701,19 @@ async function decideChatApproval(id, approved) {
     const result = await api(`/approvals/${id}/${approved ? 'approve' : 'reject'}`, { method: 'POST', body: { note: null } });
     toast(approved ? 'Approuvé — reprise de l’action…' : 'Action refusée.', approved ? 'success' : 'info');
     if (result.resumed?.error) toast(result.resumed.error, 'error');
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    if (approved) {
+      // Wait for the resumed execution to consume the approval (approved →
+      // executed) before refreshing the thread.
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        try {
+          const current = (await api(`/approvals/${id}`)).approval;
+          if (current.status !== 'approved') break;
+        } catch { break; }
+      }
+    } else {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
     await renderPage();
   } catch (error) {
     toast(error.message, 'error');
@@ -896,8 +914,9 @@ async function sendChat() {
     state.chat.sending = false;
     if (result.execution_id) state.chat.executionId = result.execution_id;
     if (result.status === 'waiting_approval') {
-      toast('Action en attente d’approbation. Consultez le centre d’approbation.', 'error');
-      state.chat.messages.push({ role: 'assistant', content: `${result.content || ''}\n\n⏸ Action en attente d’approbation (${result.approval?.action || result.approval?.tool || 'action'}).`, created_at: new Date().toISOString() });
+      toast('Action en attente : décidez directement dans la conversation.', 'info');
+      if (result.approval) state.chat.pendingApprovals = [result.approval];
+      state.chat.messages.push({ role: 'assistant', content: `${result.content || ''}\n\n⏸ Action en attente d’approbation (${result.approval?.action || result.approval?.tool || 'action'}). Utilisez la carte ci-dessous pour approuver ou refuser.`, created_at: new Date().toISOString() });
     } else if (result.status === 'failed') {
       toast(result.error || 'Échec de l’agent', 'error');
       state.chat.messages.push({ role: 'assistant', content: `Erreur : ${result.error || 'inconnue'}`, created_at: new Date().toISOString() });
