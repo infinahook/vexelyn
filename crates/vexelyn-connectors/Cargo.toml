@@ -22,6 +22,7 @@ vexelyn-store.workspace = true
 vexelyn-trust.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
+tokio-tungstenite.workspace = true
 tracing.workspace = true
 url.workspace = true
 uuid.workspace = true

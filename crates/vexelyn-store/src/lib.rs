@@ -13,6 +13,7 @@ pub mod ops;
 pub mod security;
 pub mod terminal;
 pub mod trust;
+pub mod websocket;
 pub mod workflows;
 
 #[derive(Debug, Clone, serde::Serialize)]
@@ -63,3 +64,4 @@ pub use models::*;
 pub use security::{AdvisoryRecord, SecurityScanRecord};
 pub use terminal::{TerminalCommandFile, TerminalSessionFile};
 pub use vexelyn_domain::agent::ModelProfile;
+pub use websocket::WsSessionRecord;

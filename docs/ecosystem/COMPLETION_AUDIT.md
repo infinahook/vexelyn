@@ -10,7 +10,7 @@ Branche : `feat/ecosystem-security-platform` (base `main` @ 70c4ca7, service ins
 | OAuth mono-compte | livré (PKCE/state/callback/Vault/refresh/revoke, provider local) | métadonnées de compte, sélection, reconnexion, expiration, révocation persistée | `oauth_callback_e2e` |
 | Comptes multiples | **enrichi** (`0020` + `0021`) : connecteur+secret par compte, identité distante, display, propriétaire, scopes, dates, défaut, disconnect, revoke, statut dérivé | UI Accounts, expiration réelle (pas d'introspection token), OAuth multi-comptes avec provider externe | `account_metadata_default_disconnect_and_revoke` |
 | Providers GitHub/Google/Notion | absents (config OAuth générique possible) | presets providers + config + doc ; PARTIAL sans credentials réels | tests locaux |
-| WebSocket | absent | session manager, envoi/réception/abonnement, TLS, heartbeat, limites, SSRF, API, politique | à créer (serveur WS local) |
+| WebSocket | **livré (v1)** : sessions bornées, ws/wss, auth Vault, SSRF, taille, heartbeat, fermeture, reconnexion, API, politique | abonnements normalisés et quotas de débit absents ; TOCTOU DNS documenté | `ws_local`, `websocket_e2e` |
 | SSH | absent | hôtes connus stricts, clé Vault, allow-list commandes, timeouts, audit ; PARTIAL si sshd absent | à créer |
 | Analyse statique | **livré** : motifs JS/Python/shell, rapport persisté, score/décision, niveau honnête | AST/flot de données absents | `security.rs` 9 tests + `security_e2e` |
 | Dépendances/CVE | **livré hors-ligne** : parseurs Cargo.lock/package-lock/yarn/pnpm, avis locaux importables, plages, score | pas de flux OSV/RustSec automatique, pas de transitives résolues | `security_e2e` |

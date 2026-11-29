@@ -38,6 +38,10 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -421,6 +425,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -533,6 +541,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -649,6 +661,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -759,6 +775,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -869,6 +889,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -979,6 +1003,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1090,6 +1118,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1201,6 +1233,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1312,6 +1348,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1423,6 +1463,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1533,6 +1577,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1644,6 +1692,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1755,6 +1807,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1866,6 +1922,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -1977,6 +2037,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2088,6 +2152,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2199,6 +2267,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2310,6 +2382,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2421,6 +2497,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2532,6 +2612,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2645,6 +2729,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2756,6 +2844,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2867,6 +2959,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -2978,6 +3074,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3089,6 +3189,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3200,6 +3304,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3311,6 +3419,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3422,6 +3534,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3533,6 +3649,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3644,6 +3764,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3755,6 +3879,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3872,6 +4000,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -3983,6 +4115,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4106,6 +4242,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4218,6 +4358,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4330,6 +4474,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4450,6 +4598,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4562,6 +4714,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4679,6 +4835,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4796,6 +4956,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -4912,6 +5076,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5029,6 +5197,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5150,6 +5322,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5272,6 +5448,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5388,6 +5568,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5506,6 +5690,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5618,6 +5806,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5733,6 +5925,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5850,6 +6046,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -5970,6 +6170,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6088,6 +6292,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6208,6 +6416,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6326,6 +6538,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6447,6 +6663,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6566,6 +6786,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6685,6 +6909,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6803,6 +7031,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -6924,6 +7156,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -7045,6 +7281,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -7169,6 +7409,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,
@@ -7289,6 +7533,10 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **WebSocket Connector Engine** : sessions bornées (max 32), ws/wss TLS,
+  auth Vault, validation SSRF, limite de taille, heartbeat, fermeture,
+  reconnexion explicite, API + PolicyEngine/approbations, persistance
+  `0023_ws_sessions`, tests serveur local + API.
 - **Security Analysis Engine** : analyse manifeste/statique (motifs JS/Python/
   shell), dépendances (Cargo.lock/package-lock/yarn/pnpm), avis **locaux**
   importables, score explicable, décision `block` avec quarantaine automatique,

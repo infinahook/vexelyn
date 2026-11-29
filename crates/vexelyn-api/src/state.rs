@@ -45,6 +45,7 @@ pub struct AppState {
     pub computer: Arc<ComputerManager>,
     pub mcp: Arc<McpManager>,
     pub connectors: Arc<ConnectorManager>,
+    pub websockets: Arc<vexelyn_connectors::WebSocketManager>,
     pub plugins: Arc<PluginManager>,
     pub notifier: Arc<NotificationManager>,
     pub marketplace: Arc<MarketplaceManager>,
@@ -163,6 +164,12 @@ pub async fn build_state_with_workspace(
         workspace.id.to_string(),
     ));
     let connectors = Arc::new(ConnectorManager::new(
+        db.clone(),
+        vault.clone(),
+        workspace.id.to_string(),
+        config.security.allow_private_http,
+    ));
+    let websockets = Arc::new(vexelyn_connectors::WebSocketManager::new(
         db.clone(),
         vault.clone(),
         workspace.id.to_string(),
@@ -287,6 +294,7 @@ pub async fn build_state_with_workspace(
         computer,
         mcp,
         connectors,
+        websockets,
         plugins,
         notifier,
         marketplace,

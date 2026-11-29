@@ -26,6 +26,7 @@ pub mod system;
 pub mod teams;
 pub mod terminal;
 pub mod trust;
+pub mod websocket;
 pub mod workflows;
 
 use axum::Router;
@@ -39,6 +40,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(backups::router())
         .merge(apps::router())
         .merge(security::router())
+        .merge(websocket::router())
         .merge(builder::router())
         .merge(connectors::router())
         .merge(oauth::router())
