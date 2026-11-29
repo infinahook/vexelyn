@@ -71,6 +71,20 @@ model's prose:
 Results are stored in `mission_verifications` (task rows + mission summary) with
 the evidence array. States: `verified`, `unverified`, `failed`.
 
+## Context assembly
+
+`MissionExecutor::execute_task` builds each task prompt through
+`context::assemble_task_prompt`: budgeted sections (objective, task,
+dependencies, working memory from repairs/completed tasks, workspace-scoped
+memories) with head/tail compression. See `MEMORY_INTELLIGENCE.md`.
+
+## Studio
+
+The mission modal exposes an **Intelligence** view wired to the API: goal
+specification, plan versions with agent selection/coverage/route, verification
+rows with their evidence and the ordered timeline. It renders the persisted
+rows (or an explicit empty state), nothing is recomputed for display.
+
 ## Explainability
 
 `GET /missions/{id}/timeline` returns an ordered list composed of persisted

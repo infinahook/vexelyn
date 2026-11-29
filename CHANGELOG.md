@@ -25,6 +25,12 @@
   `mission.resource_limit` event.
 - Mission intelligence API: `/missions/{id}/spec`, `/plans`, `/verifications`,
   `/repairs`, `/timeline`.
+- **Context engineering**: per-task prompt assembled with a character budget,
+  head/tail compression, dependency quotas, working memory (recent repairs and
+  completed tasks) and workspace-scoped memory hits.
+- **Studio Intelligence view**: goal specification, plan versions with agent
+  selection/coverage/route, verification evidence and the mission timeline,
+  wired to the real endpoints.
 
 ### Tests
 

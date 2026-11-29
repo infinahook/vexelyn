@@ -3,6 +3,7 @@
 pub mod agent;
 pub mod capability;
 pub mod cognitive;
+pub mod context;
 pub mod mission;
 pub mod provider;
 pub mod tools;

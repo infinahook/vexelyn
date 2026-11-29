@@ -14,8 +14,8 @@ Legend: `VERIFIED` = exercised by an automated test against real code paths.
 | 7 | Bounded repair for idempotent tasks; non-idempotent fail-closed | VERIFIED | E2E: provider failure → `mission_repairs.outcome == recovered`; unit `repair_only_for_idempotent_tasks_below_max_attempts` | single strategy (retry with error context); no replan/rollback |
 | 8 | Resource-aware concurrency | VERIFIED | `parallel_limit` unit tests (low memory, medium, high load, healthy) + wired in `run_ready_tasks`; `mission.resource_limit` event | GPU/VRAM not part of the decision |
 | 9 | Mission timeline / explainability API | VERIFIED | `/missions/{id}/timeline` asserted ordered with `plan.version`, `repair`, `verification`, `event:*` | no Studio panel yet |
-| 10 | Memory & context intelligence for missions | PARTIAL | existing memory kinds/FTS/workspace isolation; documented design | working-memory/context-budget assembly not wired |
-| 11 | Studio intelligence/verification view | NOT_STARTED | — | API exists; UI pending |
+| 10 | Memory & context intelligence for missions | VERIFIED (textual) | `context` unit tests (budget, compression, sections); executed by `MissionExecutor::execute_task` with workspace-scoped `search_memories` | no embeddings/semantic retrieval; no automatic memory write from missions |
+| 11 | Studio intelligence/verification view | VERIFIED | Intelligence modal in the mission view (`openMissionIntelligence`) + CDP assertions on sections and explicit empty states | no timeline filters/paging in the UI |
 | 12 | E2E: spec → plan → execution → deliberate failure → repair → verification → report | VERIFIED | `objective_is_specified_planned_repaired_and_verified` (mock provider at the boundary only) | no live provider credential on this machine |
 | 13 | No regression | VERIFIED | `cargo test --workspace` (final run) | — |
 

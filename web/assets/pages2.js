@@ -208,9 +208,89 @@ async function openMission(id) {
       <div class="section-title">Tâches</div>
       <div class="list card">${tasks.length ? tasks.map((task) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(task.title)}</div><div class="list-sub">${esc(task.description || '')}</div><div class="row wrap mt">${badge(task.status)}${task.agent_id ? `<span class="badge mono">${shortId(task.agent_id)}</span>` : ''}${task.model ? `<span class="badge">${esc(task.model)}</span>` : ''}${task.required_capabilities?.length ? `<span class="badge">${esc(task.required_capabilities.join(', '))}</span>` : ''}${task.dependencies?.length ? `<span class="badge">${task.dependencies.length} dépendances</span>` : ''}</div></div><div class="list-actions"><button class="btn ghost small" onclick="S.openTaskOutput('${id}','${task.id}')">Sortie</button></div></div>`).join('') : emptyRow('Pas encore de plan', 'Planifiez la mission pour générer le graphe de tâches.')}</div>
       ${m.report ? `<div class="section-title">Rapport</div><div class="card pad"><div style="white-space:pre-wrap">${esc(m.report.summary)}</div>${m.report.verification?.length ? `<div class="row wrap mt">${m.report.verification.map((v) => `<span class="badge ${v.state === 'verified' ? 'success' : v.state === 'failed' ? 'danger' : 'warning'}">${esc(v.state)}</span>`).join('')}</div>` : ''}${m.report.warnings?.length ? `<div class="small muted mt">${m.report.warnings.map((w) => esc(w)).join('<br>')}</div>` : ''}</div>` : ''}`,
-    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${m.status === 'running' ? `<button class="btn" onclick="S.recoverMission('${id}')">Récupérer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${m.status === 'running' ? `<button class="btn" onclick="S.recoverMission('${id}')">Récupérer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn" onclick="S.openMissionIntelligence('${id}')">Intelligence</button><button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
   });
 }
+async function openMissionIntelligence(id) {
+  let missionData;
+  try {
+    missionData = await api(`/missions/${id}`);
+  } catch (error) {
+    toast(error.message, 'error');
+    return;
+  }
+  const m = missionData.mission || {};
+  const safe = (promise) => promise.catch((error) => ({ error: error.message }));
+  const [specData, plansData, verificationsData, timelineData] = await Promise.all([
+    safe(api(`/missions/${id}/spec`)),
+    safe(api(`/missions/${id}/plans`)),
+    safe(api(`/missions/${id}/verifications`)),
+    safe(api(`/missions/${id}/timeline?limit=200`)),
+  ]);
+  const spec = specData.spec || {};
+  const lists = (value) => (Array.isArray(value) && value.length ? value.map((item) => `<span class="badge">${esc(String(item))}</span>`).join(' ') : '<span class="muted small">—</span>');
+  const specSection = specData.error
+    ? `<div class="small" style="color:var(--danger)">Spécification indisponible : ${esc(specData.error)}</div>`
+    : `<div class="row wrap"><span class="badge violet">${esc(spec.intent || '?')}</span><span class="badge">${esc(spec.complexity || '?')}</span><span class="badge">${esc(String(spec.estimated_steps ?? '?'))} étapes</span><span class="badge">autonomie ${esc(spec.autonomy || '?')}</span></div>
+      <div class="kv mt"><div class="k">Capacités requises</div><div>${lists(spec.required_capabilities)}</div>
+      <div class="k">Critères de réussite</div><div class="small">${(spec.success_criteria || []).map((item) => esc(item)).join('<br>') || '—'}</div>
+      <div class="k">Contraintes</div><div class="small">${(spec.constraints || []).map((item) => esc(item)).join('<br>') || '—'}</div>
+      <div class="k">Risques</div><div class="small">${(spec.risks || []).map((item) => esc(item)).join('<br>') || '—'}</div>
+      <div class="k">Informations manquantes</div><div class="small">${(spec.missing_information || []).map((item) => esc(item)).join('<br>') || '—'}</div>
+      <div class="k">Hypothèses</div><div class="small">${(spec.assumptions || []).map((item) => esc(item)).join('<br>') || '—'}</div></div>`;
+  const versions = plansData.versions || [];
+  const plansSection = plansData.error
+    ? `<div class="small" style="color:var(--danger)">Plans indisponibles : ${esc(plansData.error)}</div>`
+    : versions.length
+      ? versions.map((version) => {
+        const selection = version.plan?.selection || {};
+        const agents = selection.agents || [];
+        const coverage = selection.coverage || [];
+        return `<div class="card pad mt"><div class="row"><span class="badge success">v${esc(String(version.version))}</span><span class="mono small">${esc(version.source)}</span><span class="spacer"></span><span class="small muted">${esc(String(version.estimated_tokens))} tokens estimés</span></div>
+          <div class="small muted mt">${esc(version.rationale || '')}</div>
+          <div class="section-title">Sélection d’agents</div>
+          ${agents.length ? agents.map((agent) => `<div class="row small"><span class="badge ${agent.score > 0 ? 'accent' : ''}">${esc(String(agent.score))}</span><span>${esc(agent.name)}</span><span class="muted">${esc(agent.role || '')}</span><span class="spacer"></span><span class="small muted">${esc((agent.reasons || []).join(' · ').slice(0, 160))}</span></div>`).join('') : '<div class="muted small">Aucune sélection enregistrée.</div>'}
+          <div class="section-title">Couverture des capacités</div>
+          <div class="row wrap">${coverage.map((item) => `<span class="badge ${item.covered ? 'success' : 'danger'}">${esc(item.capability)}${item.covered ? '' : ' (absente)'}</span>`).join(' ') || '<span class="muted small">—</span>'}</div>
+          ${selection.route?.reason ? `<div class="small muted mt">Route : ${esc(selection.route.reason)}</div>` : ''}</div>`;
+      }).join('')
+      : '<div class="muted small">Aucune version de plan persistée (mission non planifiée).</div>';
+  const verifications = verificationsData.verifications || [];
+  const verificationsSection = verificationsData.error
+    ? `<div class="small" style="color:var(--danger)">Vérifications indisponibles : ${esc(verificationsData.error)}</div>`
+    : verifications.length
+      ? verifications.map((row) => {
+        const evidence = row.evidence?.evidence || [];
+        return `<div class="card pad mt"><div class="row wrap"><span class="badge ${row.state === 'verified' ? 'success' : row.state === 'failed' ? 'danger' : 'warning'}">${esc(row.state)}</span><span class="small muted">${esc(row.task_id ? 'tâche ' + shortId(row.task_id) : 'mission')}</span><span class="spacer"></span><span class="small muted">${relTime(row.created_at)}</span></div>
+          <div class="small mt">${esc(row.reason)}</div>
+          ${evidence.map((item) => `<div class="small mono ${item.ok ? '' : 'muted'}" style="color:${item.ok ? 'inherit' : 'var(--danger)'}">${item.ok ? '✓' : '✗'} ${esc(item.kind)} — ${esc(item.detail)}</div>`).join('')}</div>`;
+      }).join('')
+      : '<div class="muted small">Aucune vérification persistée.</div>';
+  const items = timelineData.items || [];
+  const timelineSection = timelineData.error
+    ? `<div class="small" style="color:var(--danger)">Timeline indisponible : ${esc(timelineData.error)}</div>`
+    : items.length
+      ? items.slice(-80).map((item) => {
+        let detail = '';
+        if (item.kind === 'plan.version') detail = `v${item.detail?.version} · ${item.detail?.source_label || ''}`;
+        else if (item.kind === 'verification') detail = `${item.detail?.state} — ${item.detail?.reason || ''}`;
+        else if (item.kind === 'repair') detail = `${item.detail?.strategy} · ${item.detail?.outcome || 'en cours'}`;
+        else detail = item.detail?.status || item.detail?.summary || item.detail?.error || (typeof item.detail === 'object' ? JSON.stringify(item.detail).slice(0, 120) : String(item.detail || ''));
+        return `<div class="row small" style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="mono small muted" style="min-width:80px">${relTime(item.at)}</span><span class="badge">${esc(item.kind)}</span><span class="small">${esc(String(detail).slice(0, 200))}</span></div>`;
+      }).join('')
+      : '<div class="muted small">Aucun événement.</div>';
+  openModal({
+    title: `Intelligence — ${m.title || ''}`,
+    wide: true,
+    body: `<div class="section-title">Spécification de l’objectif</div><div class="card pad">${specSection}</div>
+      <div class="section-title">Versions de plan</div>${plansSection}
+      <div class="section-title">Vérifications et preuves</div>${verificationsSection}
+      <div class="section-title">Timeline</div><div class="card pad">${timelineSection}</div>
+      <p class="small muted mt">Toutes ces données proviennent des lignes persistées par le moteur réel ; aucune n’est calculée pour l’affichage.</p>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>`,
+  });
+}
+
 async function openTaskOutput(missionId, taskId) {
   const full = await api(`/missions/${missionId}`);
   const task = full.tasks.find((t) => t.id === taskId);

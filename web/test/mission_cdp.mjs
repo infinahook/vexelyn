@@ -30,5 +30,23 @@ const text = result.result?.result?.value || '';
 if (!text.includes('Gather evidence') || !text.includes('Synthesize') || !text.includes('dépendances')) {
   throw new Error('mission graph missing: ' + text.slice(0, 1000));
 }
+await call('Runtime.evaluate', { expression: `(async () => { await S.openMissionIntelligence(${JSON.stringify(missionId)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
+await sleep(1500);
+const intelResult = await call('Runtime.evaluate', { expression: "JSON.stringify({ fn: typeof S.openMissionIntelligence, sections: [...document.querySelectorAll('#modal-overlay .section-title')].map((node) => node.textContent), content: (document.getElementById('modal-overlay')?.textContent || '').slice(0, 4000) })", returnByValue: true });
+const intel = JSON.parse(intelResult.result?.result?.value || '{}');
+if (intel.fn !== 'function') throw new Error('S.openMissionIntelligence is not exposed');
+const sectionTitles = intel.sections || [];
+for (const needle of ['Spécification de l’objectif', 'Versions de plan', 'Vérifications et preuves', 'Timeline']) {
+  if (!sectionTitles.some((title) => String(title).includes(needle))) {
+    throw new Error('intelligence panel missing section ' + needle + ': ' + JSON.stringify(sectionTitles));
+  }
+}
+const content = String(intel.content || '');
+if (!content.includes('Capacités requises')) throw new Error('specification content missing: ' + content.slice(0, 500));
+if (!content.includes('autonomie')) throw new Error('specification autonomy missing: ' + content.slice(0, 500));
+const hasPlan = content.includes('Sélection d’agents');
+const hasEmptyPlan = content.includes('Aucune version de plan persistée');
+if (!hasPlan && !hasEmptyPlan) throw new Error('plan section rendered neither selection nor explicit empty state: ' + content.slice(0, 800));
+if (content.includes('Vérifications et preuves') === false) throw new Error('verification section missing');
 console.log('CDP_MISSION_OK');
 socket.close();
