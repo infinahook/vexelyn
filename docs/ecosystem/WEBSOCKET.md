@@ -4,13 +4,16 @@
 
 - Sessions bornées (max 32 par espace), cycle `connected → closed` (erreurs
   explicites), heartbeat ping périodique, fermeture propre, reconnexion.
-- Destinations `ws://` et `wss://` (TLS rustls), headers autorisés (pas de
-  `Host`/`Connection`/`Content-Length`), authentification optionnelle par
-  référence Vault (`Authorization: Bearer`).
-- Validation SSRF : résolution DNS, refus des adresses privées/loopback/
-  link-local/multicast sauf si `security.allow_private_http` est explicitement
-  activé. Limite connue : la connexion TCP est ouverte par URL ; une course
-  DNS-rebinding résiduelle existe (documentée, non exploitée dans les tests).
+- Destinations `ws://` et `wss://` (TLS rustls, racines webpki), headers
+  autorisés (pas de `Host`/`Connection`/`Content-Length`), authentification
+  optionnelle par référence Vault (`Authorization: Bearer`).
+- Validation SSRF **sans TOCTOU** : le nom est résolu une fois, **toutes** les
+  adresses sont validées (privées/loopback/link-local/multicast/plages
+  réservées refusées sauf `security.allow_private_http`), puis la connexion TCP
+  est ouverte **directement vers l'adresse validée**. Le nom d'origine ne sert
+  qu'au header `Host` et au SNI TLS ; aucune seconde résolution DNS n'a lieu
+  entre validation et connexion. Les adresses validées sont re-résolues à
+  chaque connexion et reconnexion.
 - Limites : taille des messages (défaut 256 Kio, max 8 Mio), timeout de
   connexion 15 s, réception bornée par timeout/limite, buffer de 64 messages.
 - Persistance des métadonnées de session (`0023_ws_sessions`), sans secret ;
@@ -34,6 +37,7 @@
 
 - `crates/vexelyn-connectors/tests/ws_local.rs` : serveur WS local réel
   (echo), envoi/réception, limite de taille, fermeture, refus SSRF privé,
-  persistance.
+  persistance ; **épinglage** (localhost → adresse validée, header `Host`
+  conservé) et reconnexion avec nouvelle résolution.
 - `crates/vexelyn-api/tests/websocket_e2e.rs` : politique (approbation requise),
   création, envoi, réception, message trop gros, fermeture.

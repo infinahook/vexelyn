@@ -40,6 +40,11 @@
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -441,6 +446,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -571,6 +581,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -705,6 +720,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -833,6 +853,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -961,6 +986,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1089,6 +1119,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1218,6 +1253,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1347,6 +1387,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1476,6 +1521,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1605,6 +1655,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1733,6 +1788,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1862,6 +1922,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1991,6 +2056,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2120,6 +2190,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2249,6 +2324,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2378,6 +2458,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2507,6 +2592,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2636,6 +2726,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2765,6 +2860,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2894,6 +2994,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3025,6 +3130,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3154,6 +3264,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3283,6 +3398,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3412,6 +3532,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3541,6 +3666,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3670,6 +3800,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3799,6 +3934,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3928,6 +4068,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4057,6 +4202,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4186,6 +4336,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4315,6 +4470,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4450,6 +4610,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4579,6 +4744,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4720,6 +4890,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4850,6 +5025,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4980,6 +5160,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5118,6 +5303,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5248,6 +5438,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5383,6 +5578,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5518,6 +5718,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5652,6 +5857,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5787,6 +5997,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5926,6 +6141,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6066,6 +6286,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6200,6 +6425,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6336,6 +6566,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6466,6 +6701,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6599,6 +6839,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6734,6 +6979,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6872,6 +7122,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7008,6 +7263,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7146,6 +7406,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7282,6 +7547,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7421,6 +7691,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7558,6 +7833,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7695,6 +7975,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7831,6 +8116,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7970,6 +8260,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -8109,6 +8404,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -8251,6 +8551,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -8389,6 +8694,11 @@ runtime and one evidence path.
   signées du catalogue non installées, sans installation automatique.
 - **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
   local, isolation des connecteurs/jetons, défaut et révocation par compte.
+- **Hardening DNS WebSocket** : connexion épinglée sur l'adresse validée
+  (Host/SNI d'origine), plus de TOCTOU ; revalidation à chaque reconnexion ;
+  tests d'épinglage/reconnexion.
+- **Watchdog runtime autonome** : arrêt à expiration sans aucun appel, état
+  persistant et audit ; test plugin réel dédié.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.

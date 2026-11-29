@@ -151,7 +151,7 @@ impl WebSocketManager {
         let _ = self.db.save_ws_session(&record).await;
     }
 
-    async fn validate_destination(&self, url: &Url) -> Result<()> {
+    async fn resolve_destination(&self, url: &Url) -> Result<Vec<std::net::SocketAddr>> {
         let scheme = url.scheme();
         if scheme != "ws" && scheme != "wss" {
             return Err(VexelynError::Validation(
@@ -172,22 +172,22 @@ impl WebSocketManager {
         let addresses = tokio::net::lookup_host((host, port))
             .await
             .map_err(|error| VexelynError::Validation(format!("DNS resolution failed: {error}")))?;
-        let mut resolved = 0usize;
+        let mut validated = Vec::new();
         for address in addresses {
-            resolved += 1;
             if !self.allow_private && is_forbidden_ip(&address.ip()) {
                 return Err(VexelynError::Forbidden(format!(
                     "WebSocket destination {} resolves to a private or forbidden address",
                     address.ip()
                 )));
             }
+            validated.push(address);
         }
-        if resolved == 0 {
+        if validated.is_empty() {
             return Err(VexelynError::Validation(
                 "WebSocket destination did not resolve".to_owned(),
             ));
         }
-        Ok(())
+        Ok(validated)
     }
 
     async fn build_request(
@@ -241,7 +241,7 @@ impl WebSocketManager {
         }
         let url = Url::parse(request.url.trim())
             .map_err(|error| VexelynError::Validation(format!("invalid URL: {error}")))?;
-        self.validate_destination(&url).await?;
+        let addresses = self.resolve_destination(&url).await?;
         if request.max_message_bytes == 0 || request.max_message_bytes > 8 * 1024 * 1024 {
             return Err(VexelynError::Validation(
                 "max_message_bytes must be between 1 and 8 MiB".to_owned(),
@@ -255,14 +255,94 @@ impl WebSocketManager {
                 ));
             }
         }
-        let client = self.build_request(&request).await?;
-        let (stream, _response) =
-            tokio::time::timeout(Duration::from_secs(15), connect_async(client))
+        let host = url
+            .host_str()
+            .ok_or_else(|| VexelynError::Validation("WebSocket URL has no host".to_owned()))?
+            .to_owned();
+        let secure = url.scheme() == "wss";
+        let request_handshake = self.build_request(&request).await?;
+        let mut stream: Option<WsStream> = None;
+        let mut last_error = None;
+        for address in addresses {
+            if stream.is_some() {
+                break;
+            }
+            // The TCP connection goes to the *validated* socket address; the URL
+            // host is only used for the HTTP Host header and TLS SNI. No second
+            // DNS resolution happens between validation and connection.
+            let tcp = match tokio::time::timeout(
+                Duration::from_secs(10),
+                tokio::net::TcpStream::connect(address),
+            )
+            .await
+            {
+                Ok(Ok(tcp)) => tcp,
+                Ok(Err(error)) => {
+                    last_error = Some(error.to_string());
+                    continue;
+                }
+                Err(_) => {
+                    last_error = Some("connect timeout".to_owned());
+                    continue;
+                }
+            };
+            let _ = tcp.set_nodelay(true);
+            let layered: MaybeTlsStream<tokio::net::TcpStream> = if secure {
+                let mut roots = tokio_rustls::rustls::RootCertStore::empty();
+                roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+                let config = tokio_rustls::rustls::ClientConfig::builder()
+                    .with_root_certificates(roots)
+                    .with_no_client_auth();
+                let connector = tokio_rustls::TlsConnector::from(std::sync::Arc::new(config));
+                let server_name =
+                    match tokio_rustls::rustls::pki_types::ServerName::try_from(host.clone()) {
+                        Ok(name) => name,
+                        Err(error) => {
+                            return Err(VexelynError::Validation(format!(
+                                "invalid TLS server name: {error}"
+                            )));
+                        }
+                    };
+                match tokio::time::timeout(
+                    Duration::from_secs(15),
+                    connector.connect(server_name, tcp),
+                )
                 .await
-                .map_err(|_| VexelynError::Tool("WebSocket connection timed out".to_owned()))?
-                .map_err(|error| {
-                    VexelynError::Tool(format!("WebSocket connection failed: {error}"))
-                })?;
+                {
+                    Ok(Ok(tls)) => MaybeTlsStream::Rustls(tls),
+                    Ok(Err(error)) => {
+                        last_error = Some(format!("TLS handshake failed: {error}"));
+                        continue;
+                    }
+                    Err(_) => {
+                        last_error = Some("TLS handshake timeout".to_owned());
+                        continue;
+                    }
+                }
+            } else {
+                MaybeTlsStream::Plain(tcp)
+            };
+            match tokio::time::timeout(
+                Duration::from_secs(15),
+                tokio_tungstenite::client_async(request_handshake.clone(), layered),
+            )
+            .await
+            {
+                Ok(Ok((candidate, _response))) => stream = Some(candidate),
+                Ok(Err(error)) => {
+                    last_error = Some(format!("WebSocket handshake failed: {error}"));
+                }
+                Err(_) => {
+                    last_error = Some("WebSocket handshake timeout".to_owned());
+                }
+            }
+        }
+        let Some(stream) = stream else {
+            return Err(VexelynError::Tool(format!(
+                "WebSocket connection failed: {}",
+                last_error.unwrap_or_else(|| "no validated address reachable".to_owned())
+            )));
+        };
         let (sink, mut source) = stream.split();
         let (sender, receiver) = broadcast::channel::<serde_json::Value>(64);
         let now = Utc::now();

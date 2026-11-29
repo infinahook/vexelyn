@@ -186,6 +186,7 @@ pub async fn build_state_with_workspace(
         workspace.id.to_string(),
         config.storage.data_dir.clone(),
     ));
+    plugins.enable_autonomous_watchdog();
     let backups = Arc::new(BackupService::new(
         db.clone(),
         config.storage.backups_dir.clone(),

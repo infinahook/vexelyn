@@ -267,6 +267,7 @@ impl PluginView {
 
 pub struct PluginManager {
     runtime_deadlines: tokio::sync::Mutex<std::collections::HashMap<String, std::time::Instant>>,
+    watchdog_self: std::sync::OnceLock<std::sync::Weak<PluginManager>>,
     db: Database,
     workspace_id: String,
     data_dir: PathBuf,
@@ -293,6 +294,7 @@ impl PluginManager {
             .unwrap_or_default();
         Self {
             runtime_deadlines: tokio::sync::Mutex::new(std::collections::HashMap::new()),
+            watchdog_self: std::sync::OnceLock::new(),
             db,
             workspace_id,
             data_dir,
@@ -572,6 +574,40 @@ impl PluginManager {
         Ok(PluginView::from_record(&record, false))
     }
 
+    /// Arm the autonomous runtime watchdog (called once the manager lives in an
+    /// Arc, e.g. in AppState). Without it, runtime limits are only checked on
+    /// calls, which is explicitly reported in the plugin view.
+    pub fn enable_autonomous_watchdog(self: &Arc<Self>) {
+        let _ = self.watchdog_self.set(Arc::downgrade(self));
+    }
+
+    async fn stop_expired(&self, id: &str) {
+        let expired = {
+            let mut deadlines = self.runtime_deadlines.lock().await;
+            match deadlines.get(id).copied() {
+                Some(deadline) if std::time::Instant::now() >= deadline => {
+                    deadlines.remove(id);
+                    true
+                }
+                _ => false,
+            }
+        };
+        if !expired {
+            return;
+        }
+        if let Some(client) = self.clients.write().await.remove(id) {
+            let _ = client.close().await;
+        }
+        if let Ok(mut record) = self.load(id).await {
+            if record.status == "running" {
+                record.status = "error".to_owned();
+                record.last_error =
+                    Some("max_runtime_seconds quota exceeded (autonomous watchdog)".to_owned());
+                let _ = self.save(&record).await;
+            }
+        }
+    }
+
     pub async fn start(&self, id: &str) -> Result<PluginView> {
         let mut record = self.load(id).await?;
         if !record.enabled {
@@ -665,11 +701,21 @@ impl PluginManager {
                 record.id.clone(),
                 std::time::Instant::now() + std::time::Duration::from_secs(seconds),
             );
+            if let Some(weak) = self.watchdog_self.get() {
+                if let Some(manager) = weak.upgrade() {
+                    let plugin_id = record.id.clone();
+                    tokio::spawn(async move {
+                        tokio::time::sleep(std::time::Duration::from_secs(seconds)).await;
+                        manager.stop_expired(&plugin_id).await;
+                    });
+                }
+            }
         }
         Ok(PluginView::from_record(&record, true))
     }
 
     pub async fn stop(&self, id: &str) -> Result<PluginView> {
+        self.runtime_deadlines.lock().await.remove(id);
         if let Some(client) = self.clients.write().await.remove(id) {
             let _ = client.close().await;
         }

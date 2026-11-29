@@ -12,7 +12,7 @@
 | RAM | `prlimit --as=<Mo>` autour de bwrap | oui |
 | CPU | `prlimit --cpu=<secondes>` | oui |
 | Timeout d'initialisation | timeout autour de `McpClient::connect` | oui |
-| Durée max de session | contrôle au moment des appels (`max_runtime_seconds`), arrêt + statut `error` | oui (pas de kill proactif sans appel) |
+| Durée max de session | **watchdog autonome** : tâche de fond armée au démarrage, arrêt à expiration sans aucun appel ; vérification de secours lors des appels | oui |
 | Taille de sortie MCP | limite MCP existante (client) | oui |
 | Réseau fin (débit, volume) | non implémenté | **non** |
 
@@ -24,6 +24,9 @@
 | standard | 512 Mo | 300 s | 15 s | illimité | si permission | si permission |
 | trusted | 1024 Mo | 600 s | 20 s | illimité | si permission | si permission |
 | development | 1024 Mo | 300 s | 20 s | illimité | si permission | si permission |
+
+Le watchdog est armé par `PluginManager::enable_autonomous_watchdog` (fait dans
+`AppState`) ; sans lui, seule la vérification au prochain appel s'applique.
 
 Les quotas explicites du manifeste (`quotas.max_memory_mb`, etc.) remplacent les
 valeurs du profil. Les profils n'accordent jamais de privilège implicite : une
@@ -39,6 +42,7 @@ ces valeurs et le sandbox utilisé.
 ## Tests
 
 - `crates/vexelyn-plugins/tests/quotas.rs` : plugin réel sous bwrap+prlimit avec
-  `max_runtime_seconds=1`, appel après dépassement ⇒ erreur « runtime quota
-  exceeded », plugin arrêté et statut `error`.
+  `max_runtime_seconds=1` ; (a) appel après dépassement ⇒ erreur quota, arrêt ;
+  (b) **aucun appel** après dépassement ⇒ le watchdog autonome arrête le plugin
+  et persiste `error` + raison.
 - Tests unitaires : profils/quotas effectifs, arguments `prlimit`.
