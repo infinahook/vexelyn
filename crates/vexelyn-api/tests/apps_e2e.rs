@@ -531,3 +531,52 @@ async fn manifest_export_and_import_round_trip_without_secrets() {
         "plugin import is refused explicitly"
     );
 }
+
+#[tokio::test]
+async fn github_reference_manifest_imports_and_connects_locally() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let document: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../docs/ecosystem/examples/github-app.json"
+    ))
+    .unwrap();
+    // The reference manifest targets api.github.com; for the isolated test we
+    // override it with the local service only (no network, no credentials).
+    let (status, imported) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import",
+        Some(json!({
+            "document": document,
+            "base_url": format!("http://{address}"),
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{imported}");
+    assert_eq!(imported["kind"], "connector");
+    assert_eq!(imported["app"]["name"], "GitHub");
+    assert_eq!(
+        imported["app"]["capabilities"],
+        json!(["get_repo", "list_commits"])
+    );
+    let app_id = imported["app"]["id"].as_str().unwrap().to_owned();
+    let (status, verified) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/verify"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{verified}");
+    let checks = verified["checks"].as_array().unwrap();
+    // No Vault reference was provided: the credential check must fail honestly.
+    assert_eq!(
+        checks
+            .iter()
+            .find(|check| check["id"] == "credential")
+            .unwrap()["passed"],
+        false
+    );
+    assert_eq!(verified["level"], "manifest_validated", "{verified}");
+}

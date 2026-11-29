@@ -80,6 +80,8 @@ struct ConnectorAppRequest {
     #[serde(default)]
     test_path: Option<String>,
     #[serde(default)]
+    auth_kind: Option<String>,
+    #[serde(default)]
     vendor: String,
     #[serde(default)]
     version: Option<String>,
@@ -386,10 +388,17 @@ async fn create_connector(
         .await?;
     let now = Utc::now();
     let version = request.version.unwrap_or_else(|| "1.0.0".to_owned());
+    let auth_kind = request.auth_kind.clone().unwrap_or_else(|| {
+        if vault_ref.is_some() {
+            "api_key".to_owned()
+        } else {
+            "none".to_owned()
+        }
+    });
     let manifest = serde_json::json!({
         "kind": "connector",
         "base_url": request.base_url.trim(),
-        "auth": { "kind": if vault_ref.is_some() { "api_key" } else { "none" } },
+        "auth": { "kind": auth_kind },
         "vault_ref": vault_ref,
         "test_path": test_path,
         "capabilities": request.capabilities.iter().map(|capability| serde_json::json!({
@@ -414,11 +423,7 @@ async fn create_connector(
             .iter()
             .map(|capability| capability.id.clone())
             .collect(),
-        auth_kind: if vault_ref.is_some() {
-            "api_key".to_owned()
-        } else {
-            "none".to_owned()
-        },
+        auth_kind: auth_kind.clone(),
         connector_id: Some(connector.id.clone()),
         extension_id: None,
         plugin_id: None,
@@ -477,6 +482,7 @@ async fn create_from_openapi(
         api_key: request.api_key,
         capabilities,
         test_path: None,
+        auth_kind: None,
         vendor: String::new(),
         version: Some(parsed.version.clone()),
         tags: vec!["generated".to_owned(), "openapi".to_owned()],
@@ -1184,6 +1190,11 @@ async fn import_app(
                 "api_key": request.api_key,
                 "capabilities": capabilities,
                 "test_path": manifest.get("test_path").cloned().unwrap_or_default(),
+                "auth_kind": manifest
+                    .get("auth")
+                    .and_then(|auth| auth.get("kind"))
+                    .cloned()
+                    .unwrap_or(serde_json::json!("none")),
                 "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
             });
             let Json(created) = create_connector_from_json(state.clone(), body).await?;

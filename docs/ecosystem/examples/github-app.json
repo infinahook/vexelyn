@@ -1,0 +1,24 @@
+{
+  "format": "vexelyn.app/v1",
+  "app": {
+    "name": "GitHub",
+    "description": "Connecteur GitHub REST (lecture) — nécessite un token dans le Vault.",
+    "category": "developer",
+    "vendor": "GitHub",
+    "version": "1.0.0",
+    "kind": "connector",
+    "auth_kind": "api_key",
+    "capabilities": ["get_repo", "list_commits"],
+    "tags": ["reference", "github"]
+  },
+  "manifest": {
+    "kind": "connector",
+    "base_url": "https://api.github.com",
+    "auth": { "kind": "api_key" },
+    "test_path": "/rate_limit",
+    "capabilities": [
+      { "id": "get_repo", "method": "GET", "path": "/repos/{owner}/{repo}", "description": "Métadonnées d'un dépôt" },
+      { "id": "list_commits", "method": "GET", "path": "/repos/{owner}/{repo}/commits", "description": "Derniers commits" }
+    ]
+  }
+}

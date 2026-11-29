@@ -26,6 +26,10 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -345,6 +349,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -393,6 +401,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -445,6 +457,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -491,6 +507,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -537,6 +557,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -583,6 +607,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -630,6 +658,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -677,6 +709,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -724,6 +760,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -771,6 +811,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -817,6 +861,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -864,6 +912,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -911,6 +963,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -958,6 +1014,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1005,6 +1065,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1052,6 +1116,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1099,6 +1167,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1146,6 +1218,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1193,6 +1269,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1240,6 +1320,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1289,6 +1373,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1336,6 +1424,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1383,6 +1475,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1430,6 +1526,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1477,6 +1577,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1524,6 +1628,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1571,6 +1679,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1618,6 +1730,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1665,6 +1781,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1712,6 +1832,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1759,6 +1883,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1812,6 +1940,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1859,6 +1991,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1918,6 +2054,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -1966,6 +2106,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2014,6 +2158,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2070,6 +2218,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2118,6 +2270,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2171,6 +2327,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2224,6 +2384,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2276,6 +2440,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2329,6 +2497,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2386,6 +2558,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2444,6 +2620,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2496,6 +2676,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2550,6 +2734,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2598,6 +2786,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2649,6 +2841,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2702,6 +2898,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2758,6 +2958,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2812,6 +3016,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2868,6 +3076,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2922,6 +3134,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -2979,6 +3195,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3034,6 +3254,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3089,6 +3313,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3143,6 +3371,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3200,6 +3432,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3257,6 +3493,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3317,6 +3557,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
@@ -3373,6 +3617,10 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **GitHub reference manifest** : `docs/ecosystem/examples/github-app.json`
+  (GitHub REST lecture) importable ; l'import préserve désormais le type
+  d'authentification déclaré, donc l'absence de credential Vault est signalée
+  honnêtement (niveau plafonné à `manifest_validated`).
 - **MCP allow-list visible** : les capacités d'app MCP exposent `allowed`,
   `executable` et la raison ; un outil hors allow-list n'est jamais marqué
   exécutable.
