@@ -34,6 +34,8 @@
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -397,6 +399,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -489,6 +493,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -585,6 +591,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -675,6 +683,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -765,6 +775,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -855,6 +867,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -946,6 +960,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1037,6 +1053,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1128,6 +1146,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1219,6 +1239,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1309,6 +1331,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1400,6 +1424,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1491,6 +1517,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1582,6 +1610,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1673,6 +1703,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1764,6 +1796,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1855,6 +1889,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -1946,6 +1982,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2037,6 +2075,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2128,6 +2168,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2221,6 +2263,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2312,6 +2356,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2403,6 +2449,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2494,6 +2542,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2585,6 +2635,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2676,6 +2728,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2767,6 +2821,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2858,6 +2914,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -2949,6 +3007,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3040,6 +3100,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3131,6 +3193,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3228,6 +3292,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3319,6 +3385,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3422,6 +3490,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3514,6 +3584,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3606,6 +3678,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3706,6 +3780,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3798,6 +3874,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3895,6 +3973,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -3992,6 +4072,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4088,6 +4170,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4185,6 +4269,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4286,6 +4372,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4388,6 +4476,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4484,6 +4574,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4582,6 +4674,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4674,6 +4768,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4769,6 +4865,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4866,6 +4964,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -4966,6 +5066,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5064,6 +5166,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5164,6 +5268,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5262,6 +5368,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5363,6 +5471,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5462,6 +5572,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5561,6 +5673,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5659,6 +5773,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5760,6 +5876,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5861,6 +5979,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -5965,6 +6085,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
@@ -6065,6 +6187,8 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **GraphQL** : `POST /apps/{id}/graphql` (query/variables, chemin configurable)
+  exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
 - **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le

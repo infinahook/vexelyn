@@ -130,19 +130,19 @@ async fn test(
 }
 
 #[derive(Debug, Deserialize)]
-struct RequestBody {
+pub(crate) struct RequestBody {
     #[serde(default = "default_method")]
-    method: String,
+    pub(crate) method: String,
     #[serde(default)]
-    path: String,
+    pub(crate) path: String,
     #[serde(default)]
-    query: BTreeMap<String, String>,
+    pub(crate) query: BTreeMap<String, String>,
     #[serde(default)]
-    headers: BTreeMap<String, String>,
+    pub(crate) headers: BTreeMap<String, String>,
     #[serde(default)]
-    body: Option<String>,
+    pub(crate) body: Option<String>,
     #[serde(default)]
-    approval_id: Option<String>,
+    pub(crate) approval_id: Option<String>,
 }
 
 fn default_method() -> String {
@@ -157,7 +157,7 @@ async fn request(
     execute_request(&state, &id, request).await.map(Json)
 }
 
-async fn execute_request(
+pub(crate) async fn execute_request(
     state: &AppState,
     id: &str,
     request: RequestBody,

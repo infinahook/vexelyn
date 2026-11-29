@@ -71,6 +71,14 @@ async fn serve_echo() -> std::net::SocketAddr {
             axum::routing::get(|| async { axum::Json(json!([{"name": "demo", "commits": []}])) }),
         )
         .route(
+            "/graphql",
+            axum::routing::post(
+                |axum::Json(body): axum::Json<serde_json::Value>| async move {
+                    axum::Json(json!({"data": {"echo": body}}))
+                },
+            ),
+        )
+        .route(
             "/flaky",
             axum::routing::get(|| async {
                 static CALLS: std::sync::atomic::AtomicUsize =
@@ -1083,4 +1091,60 @@ async fn intelligence_recommends_signed_marketplace_entries() {
     // Recommendation only: nothing installed or registered.
     let (_, listed) = request(&state, "GET", "/api/v1/ecosystem/apps", None).await;
     assert_eq!(listed["count"], 0);
+}
+
+#[tokio::test]
+async fn graphql_requests_go_through_policy_and_approval() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "GraphQL app", "base_url": format!("http://{address}"),
+            "test_path": "/health", "graphql_path": "/graphql",
+            "capabilities": [{ "id": "me", "method": "POST", "path": "/graphql" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (status, gated) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/graphql"),
+        Some(json!({ "query": "{ me { id } }" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "{gated}");
+    assert_eq!(gated["error"]["code"], "approval_required", "{gated}");
+    let (_, pending) = request(&state, "GET", "/api/v1/approvals?status=pending", None).await;
+    let approval_id = pending["approvals"].as_array().unwrap()[0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/approvals/{approval_id}/approve"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (status, executed) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/graphql"),
+        Some(json!({ "query": "{ me { id } }", "approval_id": approval_id })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{executed}");
+    let echo = executed["result"]["response"]["body"]
+        .as_str()
+        .unwrap_or_default();
+    assert!(echo.contains("me { id }"), "{executed}");
 }

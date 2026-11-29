@@ -31,6 +31,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
         .route("/ecosystem/apps/{id}/test", post(test))
         .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
+        .route("/ecosystem/apps/{id}/graphql", post(graphql))
         .route("/ecosystem/apps/{id}/oauth/refresh", post(oauth_refresh))
         .route("/ecosystem/apps/{id}/oauth/revoke", post(oauth_revoke))
         .route(
@@ -97,6 +98,8 @@ struct ConnectorAppRequest {
     api_key_header: Option<String>,
     #[serde(default)]
     min_interval_ms: u64,
+    #[serde(default)]
+    graphql_path: Option<String>,
     #[serde(default)]
     oauth: Option<OAuthRequest>,
     #[serde(default)]
@@ -495,6 +498,7 @@ async fn create_connector(
         "vault_ref": vault_ref,
         "test_path": test_path,
         "min_interval_ms": request.min_interval_ms,
+        "graphql_path": request.graphql_path,
         "capabilities": request.capabilities.iter().map(|capability| serde_json::json!({
             "id": capability.id,
             "method": capability.method.to_ascii_uppercase(),
@@ -579,6 +583,7 @@ async fn create_from_openapi(
         auth_kind: None,
         api_key_header: None,
         min_interval_ms: 0,
+        graphql_path: None,
         oauth: None,
         vendor: String::new(),
         version: Some(parsed.version.clone()),
@@ -781,6 +786,71 @@ async fn set_allowed_tools(
         "app": app,
         "server": server,
         "note": "Liste vide = tous les outils découverts sont autorisés; sinon seuls les noms listés passent.",
+    })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct GraphqlRequest {
+    query: String,
+    #[serde(default)]
+    variables: serde_json::Value,
+    #[serde(default)]
+    path: Option<String>,
+    #[serde(default)]
+    approval_id: Option<String>,
+}
+
+async fn graphql(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<GraphqlRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let Some(connector_id) = app.connector_id.clone() else {
+        return Err(ApiError::bad_request("not a connector app"));
+    };
+    let path = request
+        .path
+        .or_else(|| {
+            app.manifest
+                .get("graphql_path")
+                .and_then(|value| value.as_str())
+                .map(str::to_owned)
+        })
+        .unwrap_or_else(|| "/graphql".to_owned());
+    if !path.starts_with('/') || path.contains("://") {
+        return Err(ApiError::bad_request("graphql path must be relative"));
+    }
+    let body = serde_json::json!({
+        "query": request.query,
+        "variables": request.variables,
+    })
+    .to_string();
+    let mut headers = std::collections::BTreeMap::new();
+    headers.insert("content-type".to_owned(), "application/json".to_owned());
+    let result = crate::routes::connectors::execute_request(
+        &state,
+        &connector_id,
+        crate::routes::connectors::RequestBody {
+            method: "POST".to_owned(),
+            path,
+            query: Default::default(),
+            headers,
+            body: Some(body),
+            approval_id: request.approval_id,
+        },
+    )
+    .await?;
+    state
+        .db
+        .add_app_event(&app.id, "graphql", "requête GraphQL exécutée")
+        .await?;
+    Ok(Json(serde_json::json!({
+        "app_id": app.id,
+        "result": result,
     })))
 }
 
@@ -1597,6 +1667,7 @@ async fn import_document(
                     .get("min_interval_ms")
                     .and_then(|value| value.as_u64())
                     .unwrap_or(0),
+                "graphql_path": manifest.get("graphql_path").cloned().unwrap_or(serde_json::Value::Null),
                 "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
             });
             let Json(created) = create_connector_from_json(state.clone(), body)

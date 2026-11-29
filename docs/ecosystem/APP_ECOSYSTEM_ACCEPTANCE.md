@@ -6,7 +6,7 @@ Branche : `feat/universal-app-ecosystem` (base `0f61b0f`) · état vérifié au 
 |---|---|---|---|---|
 | 1 | App Registry persistant (fiches, états, versions, événements, recherche, favoris) | VERIFIED | migration `0017`, `apps_e2e::connector_app_is_registered_connected_and_removed` (fiche, versions, événements, recherche, overview) | pas d'UI dédiée aux versions |
 | 2 | Export/import de manifeste (unitaire + en masse) | VERIFIED | `manifest_export_and_import_round_trip_without_secrets`, `bulk_export_and_import_restores_connector_and_extension` ; format `vexelyn.app/v1` / `vexelyn.apps/v1`, aucun secret, plugin/MCP refusés explicitement | CLI bulk non exposée |
-| 3 | Connecteur REST réel (test, erreurs, timeouts, SSRF) | VERIFIED | `apps_e2e` : création + `POST /apps/{id}/test` contre serveur HTTP local réel ; client épinglé/SSRF existant | GraphQL/WebSocket/SSH non ajoutés |
+| 3 | Connecteur REST + GraphQL | VERIFIED | REST testé (test, erreurs, timeouts, SSRF) ; `POST /apps/{id}/graphql` construit la requête JSON, passe par `execute_request` (politique + approbation) et exécute réellement (`graphql_requests_go_through_policy_and_approval`) | WebSocket/SSH non ajoutés ; parseur GraphQL non inclus |
 | 4 | Auth API key Bearer + header personnalisé | VERIFIED | `api_key_header_authentication_is_sent_from_the_vault` (clé correcte/incorrecte, `X-API-Key` depuis le Vault) | — |
 | 5 | Rate limit par connecteur | VERIFIED | `connector_rate_limit_is_enforced_and_expires` (refus explicite, expiration) | limite en mémoire, par processus |
 | 6 | Retry borné | VERIFIED | `transient_503_is_retried_for_get_requests` (503×2 → 200) ; GET/HEAD seulement, POST jamais rejoué | pas de circuit breaker |
