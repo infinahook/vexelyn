@@ -19,6 +19,10 @@ pub fn router() -> Router<Arc<AppState>> {
             "/ecosystem/security/advisories",
             get(advisories).post(import_advisory),
         )
+        .route(
+            "/ecosystem/security/advisories/import",
+            post(import_advisories),
+        )
         .route("/ecosystem/apps/{id}/analyze", post(scan))
         .route("/ecosystem/apps/{id}/scans", get(scans))
         .route("/ecosystem/apps/{id}/scans/{scan_id}", get(scan_detail))
@@ -71,6 +75,71 @@ struct AdvisoryRequest {
     summary: String,
     #[serde(default)]
     fixed: Option<String>,
+}
+
+fn validate_advisory(request: &AdvisoryRequest) -> Result<(String, String), String> {
+    if request.package.trim().is_empty() || request.range.trim().is_empty() {
+        return Err("package and range are required".to_owned());
+    }
+    let severity = request.severity.to_ascii_lowercase();
+    if !matches!(severity.as_str(), "critical" | "high" | "medium" | "low") {
+        return Err("severity must be critical, high, medium or low".to_owned());
+    }
+    if !matches!(
+        request.ecosystem.as_str(),
+        "npm" | "crates.io" | "pypi" | "*"
+    ) {
+        return Err("ecosystem must be npm, crates.io, pypi or *".to_owned());
+    }
+    Ok((severity, request.ecosystem.clone()))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct BulkAdvisoriesRequest {
+    advisories: Vec<AdvisoryRequest>,
+}
+
+async fn import_advisories(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<BulkAdvisoriesRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    if request.advisories.len() > 10_000 {
+        return Err(ApiError::bad_request("too many advisories (max 10000)"));
+    }
+    let mut imported = 0usize;
+    let mut errors = Vec::new();
+    for (index, advisory) in request.advisories.into_iter().enumerate() {
+        match validate_advisory(&advisory) {
+            Ok((severity, ecosystem)) => {
+                let record = AdvisoryRecord {
+                    id: format!(
+                        "{}-{}",
+                        advisory
+                            .source
+                            .clone()
+                            .unwrap_or_else(|| "local".to_owned()),
+                        uuid::Uuid::now_v7()
+                    ),
+                    source: advisory.source.unwrap_or_else(|| "local".to_owned()),
+                    ecosystem,
+                    package: advisory.package,
+                    range: advisory.range,
+                    severity,
+                    summary: advisory.summary,
+                    fixed: advisory.fixed,
+                    created_at: Utc::now(),
+                };
+                state.db.save_advisory(&record).await?;
+                imported += 1;
+            }
+            Err(error) => errors.push(format!("entry {index}: {error}")),
+        }
+    }
+    Ok(Json(serde_json::json!({
+        "imported": imported,
+        "errors": errors,
+        "note": "Import local (hors ligne) ; la responsabilité de la fraîcheur des avis reste à l'opérateur.",
+    })))
 }
 
 async fn advisories(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {

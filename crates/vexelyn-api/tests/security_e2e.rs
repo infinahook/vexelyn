@@ -174,6 +174,29 @@ async fn security_scan_scores_persists_and_quarantines_on_critical() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
 
+    let (status, bulk) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/security/advisories/import",
+        Some(json!({ "advisories": [
+            { "ecosystem": "crates.io", "package": "time", "range": "<0.3.36", "severity": "high", "summary": "test" },
+            { "ecosystem": "npm", "package": "bad", "range": "*", "severity": "catastrophic" }
+        ]})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{bulk}");
+    assert_eq!(bulk["imported"], 1, "{bulk}");
+    assert_eq!(bulk["errors"].as_array().unwrap().len(), 1);
+    let (_, advisories) =
+        request(&state, "GET", "/api/v1/ecosystem/security/advisories", None).await;
+    assert!(
+        advisories["advisories"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|advisory| advisory["package"] == "time")
+    );
+
     let (status, unsafe_path) = request(
         &state,
         "POST",

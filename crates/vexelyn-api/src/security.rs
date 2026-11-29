@@ -132,6 +132,20 @@ struct Pattern {
     title: &'static str,
 }
 
+const SECRET_PATTERNS: &[(&str, &str, &str)] = &[
+    ("secret.aws-key", "akia", "critical"),
+    ("secret.github-token", "ghp_", "critical"),
+    ("secret.openai-key", "sk-", "high"),
+    ("secret.slack-token", "xoxb-", "critical"),
+    ("secret.google-key", "aiza", "high"),
+    (
+        "secret.private-key",
+        "begin openssh private key",
+        "critical",
+    ),
+    ("secret.private-key", "begin rsa private key", "critical"),
+];
+
 const PATTERNS: &[Pattern] = &[
     Pattern {
         id: "py.os-system",
@@ -236,6 +250,68 @@ const PATTERNS: &[Pattern] = &[
         title: "Escalade de privilèges",
     },
 ];
+
+fn scan_secrets(files: &BTreeMap<String, String>) -> Vec<Finding> {
+    let mut findings = Vec::new();
+    for (path, content) in files {
+        let lowered = content.to_lowercase();
+        for (id, needle, severity) in SECRET_PATTERNS {
+            if lowered.contains(needle) {
+                findings.push(Finding {
+                    id: (*id).to_owned(),
+                    category: "secret".to_owned(),
+                    severity: (*severity).to_owned(),
+                    title: "Secret potentiel détecté dans les sources".to_owned(),
+                    detail: format!(
+                        "motif de secret « {} » trouvé (valeur non affichée)",
+                        needle
+                    ),
+                    file: Some(path.clone()),
+                    package: None,
+                    version: None,
+                    fixed: None,
+                    source: "secret-scan-v1".to_owned(),
+                });
+            }
+        }
+    }
+    findings
+}
+
+fn scan_install_scripts(files: &BTreeMap<String, String>) -> Vec<Finding> {
+    let mut findings = Vec::new();
+    for (path, content) in files {
+        if !path.ends_with("package.json") {
+            continue;
+        }
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(content) else {
+            continue;
+        };
+        let Some(scripts) = value.get("scripts").and_then(|value| value.as_object()) else {
+            continue;
+        };
+        for key in ["preinstall", "install", "postinstall", "prepare"] {
+            if let Some(script) = scripts.get(key).and_then(|value| value.as_str()) {
+                findings.push(Finding {
+                    id: format!("install-script.{key}"),
+                    category: "install-script".to_owned(),
+                    severity: "medium".to_owned(),
+                    title: format!("Script d'installation '{key}' présent"),
+                    detail: format!(
+                        "script exécuté à l'installation : {}",
+                        script.chars().take(160).collect::<String>()
+                    ),
+                    file: Some(path.clone()),
+                    package: None,
+                    version: None,
+                    fixed: None,
+                    source: "install-script-v1".to_owned(),
+                });
+            }
+        }
+    }
+    findings
+}
 
 fn scan_files(files: &BTreeMap<String, String>) -> Vec<Finding> {
     let mut findings = Vec::new();
@@ -521,6 +597,20 @@ pub fn analyze(
         static_scan,
         "scan de motifs (pas d'AST ni de flot de données)",
     ));
+    let secret_findings = scan_secrets(files);
+    checks.push(check(
+        "secrets",
+        "Aucun secret en clair dans les sources",
+        secret_findings.is_empty(),
+        if secret_findings.is_empty() {
+            "aucun motif de secret".to_owned()
+        } else {
+            format!(
+                "{} motif(s) de secret (valeurs masquées)",
+                secret_findings.len()
+            )
+        },
+    ));
     let (dependencies, parsed_lockfiles) = parse_lockfiles(lockfiles);
     let dependency_check = !lockfiles.is_empty() && !parsed_lockfiles.is_empty();
     checks.push(check(
@@ -554,6 +644,9 @@ pub fn analyze(
     if static_scan {
         findings.extend(scan_files(files));
     }
+    let secrets = scan_secrets(files);
+    findings.extend(secrets.clone());
+    findings.extend(scan_install_scripts(files));
     if manifest_ok {
         findings.extend(manifest_findings(manifest));
     }
@@ -601,9 +694,11 @@ pub fn analyze(
             "pattern-static-v1".to_owned(),
             "lockfile-parser-v1".to_owned(),
             "advisory-local-v1".to_owned(),
+            "secret-scan-v1".to_owned(),
+            "install-script-v1".to_owned(),
         ],
         sources,
-        limits: "Analyse par motifs et lockfiles uniquement : pas d'AST/flot de données, pas de scan CVE en ligne, pas de test runtime. Une absence de résultat ne garantit pas l'absence de vulnérabilité.".to_owned(),
+        limits: "Analyse par motifs, secrets et lockfiles : pas d'AST/flot de données, pas de scan CVE en ligne, pas de test runtime. Les motifs de secrets sont heuristiques (faux positifs possibles) et les valeurs ne sont jamais affichées. Une absence de résultat ne garantit pas l'absence de vulnérabilité.".to_owned(),
     }
 }
 
@@ -792,6 +887,57 @@ mod tests {
             "dependencies_checked"
         );
         assert_eq!(certification_level(&with_deps, true), "security_reviewed");
+    }
+
+    #[test]
+    fn secrets_and_install_scripts_are_detected_and_never_echoed() {
+        let mut files = BTreeMap::new();
+        files.insert(
+            "config.py".to_owned(),
+            "token = 'ghp_abcdefghijklmnopqrstuvwxyz0123456789'".to_owned(),
+        );
+        files.insert(
+            "package.json".to_owned(),
+            serde_json::json!({
+                "name": "x",
+                "scripts": { "postinstall": "node setup.js" }
+            })
+            .to_string(),
+        );
+        let report = analyze(
+            &serde_json::json!({"name": "x"}),
+            &files,
+            &BTreeMap::new(),
+            &[],
+        );
+        assert!(
+            report
+                .findings
+                .iter()
+                .any(|finding| finding.category == "secret")
+        );
+        assert!(
+            report
+                .findings
+                .iter()
+                .any(|finding| finding.id == "install-script.postinstall")
+        );
+        assert!(
+            !report
+                .findings
+                .iter()
+                .any(|finding| finding.detail.contains("ghp_abcdef"))
+        );
+        assert_eq!(
+            report
+                .checks
+                .iter()
+                .find(|check| check.id == "secrets")
+                .unwrap()
+                .passed,
+            false
+        );
+        assert_eq!(report.decision, "block");
     }
 
     #[test]
