@@ -74,6 +74,17 @@ merged graph is validated, and a new plan version (`source=replan`) is written.
 The mission returns to `ready` with its previous report cleared; the old failure
 remains visible in the timeline.
 
+## Budgets and stop conditions
+
+`MissionExecutor::run_ready_tasks` sums `task.budget_used_usd` before every
+batch. If the mission budget is exhausted, no new task starts: the mission is
+failed with an explicit error, `mission.budget_exceeded` is emitted and
+`metadata.budget` records spent/budget. `GET /missions/{id}/budget` exposes the
+same figures. `POST /missions/{id}/replan` refuses an exhausted mission (409).
+
+Limits: cost is charged when a task completes (failed attempts are not billed),
+and no per-task pre-estimation exists yet.
+
 ## Verification
 
 `cognitive::verify_execution` checks the persisted execution rather than the

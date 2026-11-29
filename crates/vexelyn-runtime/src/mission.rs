@@ -248,6 +248,13 @@ impl MissionExecutor {
             )));
         }
         let tasks = self.db.list_tasks(mission_id).await?;
+        let spent: f64 = tasks.iter().map(|task| task.budget_used_usd).sum();
+        if mission.budget_usd <= spent {
+            return Err(VexelynError::Conflict(format!(
+                "mission budget is exhausted ({spent:.4} spent of {:.4}); increase the budget before replanning",
+                mission.budget_usd
+            )));
+        }
         let completed: Vec<Task> = tasks
             .iter()
             .filter(|task| task.status == TaskStatus::Completed)
@@ -744,6 +751,41 @@ impl MissionExecutor {
                 .filter(|task| task.status == TaskStatus::Completed)
                 .map(|task| task.id.clone())
                 .collect();
+            let spent: f64 = tasks.iter().map(|task| task.budget_used_usd).sum();
+            if mission.budget_usd <= spent {
+                let error = format!(
+                    "budget épuisé : {spent:.4} USD dépensés sur {:.4} USD autorisés",
+                    mission.budget_usd
+                );
+                mission.status = MissionStatus::Failed;
+                mission.completed_at = Some(Utc::now());
+                mission.metadata["budget"] = serde_json::json!({
+                    "exhausted": true,
+                    "spent_usd": spent,
+                    "budget_usd": mission.budget_usd,
+                    "error": error,
+                });
+                self.db.upsert_mission(&mission).await?;
+                self.emit(
+                    EventEnvelope::new(
+                        mission.workspace_id.clone(),
+                        "mission.budget_exceeded",
+                        serde_json::json!({
+                            "mission_id": mission.id,
+                            "spent_usd": spent,
+                            "budget_usd": mission.budget_usd,
+                            "error": error,
+                        }),
+                    )
+                    .with_mission(mission.id.clone())
+                    .with_level(EventLevel::Warning),
+                )
+                .await?;
+                return Ok(MissionOutcome::Failed {
+                    mission_id: mission.id,
+                    error,
+                });
+            }
             let (parallel_limit, parallel_reason) =
                 cognitive::parallel_limit(mission.max_parallel, &cognitive::resource_snapshot());
             if parallel_limit < mission.max_parallel && !resource_noted {

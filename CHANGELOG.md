@@ -28,6 +28,10 @@
 - **Context engineering**: per-task prompt assembled with a character budget,
   head/tail compression, dependency quotas, working memory (recent repairs and
   completed tasks) and workspace-scoped memory hits.
+- **Mission budgets**: the executor refuses to start a batch once the mission
+  budget is exhausted (0.0 budget included), fails the mission explicitly and
+  emits `mission.budget_exceeded`; `GET /missions/{id}/budget` exposes
+  budget/spent/remaining; replanning an exhausted mission is refused (409).
 - **Evidence arbitration**: `POST /missions/{id}/arbitrate` compares two task
   executions by their persisted proofs (ledger, exit codes, file SHA-256,
   sources), stores a motivated decision (`mission_arbitrations`), emits

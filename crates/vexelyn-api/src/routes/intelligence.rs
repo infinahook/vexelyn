@@ -29,6 +29,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/missions/{id}/replan", post(replan_mission))
         .route("/missions/{id}/arbitrate", post(arbitrate))
         .route("/missions/{id}/arbitrations", get(arbitrations))
+        .route("/missions/{id}/budget", get(budget))
 }
 
 async fn load_mission(
@@ -227,6 +228,43 @@ async fn collect_task_evidence(
         Ok(execution) => Ok(cognitive::verify_execution(&execution, content, roots)),
         Err(_) => Err("execution ledger entry missing"),
     }
+}
+
+async fn budget(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> Response {
+    let mission = match load_mission(&state, &id).await {
+        Ok(mission) => mission,
+        Err((status, body)) => return (status, body).into_response(),
+    };
+    let tasks = match state.db.list_tasks(&mission.id).await {
+        Ok(tasks) => tasks,
+        Err(error) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": error.to_string() })),
+            )
+                .into_response();
+        }
+    };
+    let spent: f64 = tasks.iter().map(|task| task.budget_used_usd).sum();
+    let remaining = (mission.budget_usd - spent).max(0.0);
+    Json(serde_json::json!({
+        "mission_id": id,
+        "budget_usd": mission.budget_usd,
+        "spent_usd": spent,
+        "remaining_usd": remaining,
+        "exhausted": spent >= mission.budget_usd,
+        "tasks": tasks
+            .iter()
+            .map(|task| serde_json::json!({
+                "id": task.id,
+                "title": task.title,
+                "status": task.status,
+                "budget_used_usd": task.budget_used_usd,
+            }))
+            .collect::<Vec<_>>(),
+        "note": "Une mission dont le budget est épuisé s'arrête en failed avec un événement mission.budget_exceeded ; aucun nouveau lot n'est lancé.",
+    }))
+    .into_response()
 }
 
 #[derive(Debug, Deserialize)]

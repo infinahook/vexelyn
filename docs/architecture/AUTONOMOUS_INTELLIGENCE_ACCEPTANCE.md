@@ -24,12 +24,16 @@ Legend: `VERIFIED` = exercised by an automated test against real code paths.
 
 | 16 | Evidence arbitration of two task conclusions | VERIFIED | `arbitrate_evidence` unit tests (stronger proof wins, failed rejected, ties → manual_review); `stronger_evidence_wins_and_is_persisted` compares a file-writing task with a text-only task, decision `a` persisted, `mission.arbitrated` in timeline | explicit endpoint (no automatic trigger); human review required on ties |
 
+| 17 | Mission budget enforcement and stop condition | VERIFIED | `exhausted_budget_stops_the_mission_and_blocks_replan`: zero budget → mission failed before any task, no executions, `mission.budget_exceeded` event, budget API exhausted, replan refused (409); funded mission completes | usage of failed attempts is not charged; no per-task pre-estimation |
+
 ## Exact test names
 
 - `vexelyn-runtime` unit: `cognitive::tests` (10 tests: classification, ranking,
   coverage, route hints, evidence, resources, repair policy).
 - `crates/vexelyn-api/tests/intelligence_e2e.rs`:
   `objective_is_specified_planned_repaired_and_verified`.
+- `crates/vexelyn-api/tests/budget_e2e.rs`:
+  `exhausted_budget_stops_the_mission_and_blocks_replan`.
 - `crates/vexelyn-api/tests/arbitration_e2e.rs`:
   `stronger_evidence_wins_and_is_persisted`.
 - `crates/vexelyn-api/tests/replan_e2e.rs`:
