@@ -7,6 +7,7 @@ use vexelyn_connectors::websocket::{WebSocketManager, WsConnectRequest};
 use vexelyn_store::Database;
 use vexelyn_trust::VaultService;
 
+#[allow(clippy::result_large_err)]
 async fn header_echo_server() -> (std::net::SocketAddr, tokio::sync::mpsc::Receiver<String>) {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
