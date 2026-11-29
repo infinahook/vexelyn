@@ -1,0 +1,38 @@
+# Universal Integration & Extension Security — audit de complétion
+
+Branche : `feat/ecosystem-security-platform` (base `main` @ 70c4ca7, service installé intact).
+
+| Fonctionnalité | État actuel | Modification requise | Tests |
+|---|---|---|---|
+| App Registry | livré (`0017`), apps/versions/events/validations/drafts | — | `apps_e2e` |
+| Connecteur REST | livré (auth Bearer/header Vault, SSRF, timeouts, taille, rate limit, retry GET/HEAD, test honnête) | — | `apps_e2e` 16 tests |
+| GraphQL | livré (`POST /apps/{id}/graphql`, politique+approbation) | — | `apps_e2e` |
+| OAuth mono-compte | livré (PKCE/state/callback/Vault/refresh/revoke, provider local) | métadonnées de compte, sélection, reconnexion, expiration, révocation persistée | `oauth_callback_e2e` |
+| Comptes multiples | partiel (`0020_app_accounts`, connecteur+secret par compte, ajout/liste/oauth-start/suppression) | identité distante, propriétaire, scopes, dates, défaut/sélection, disconnect/revoke/reconnect, expiration, UI | à créer |
+| Providers GitHub/Google/Notion | absents (config OAuth générique possible) | presets providers + config + doc ; PARTIAL sans credentials réels | tests locaux |
+| WebSocket | absent | session manager, envoi/réception/abonnement, TLS, heartbeat, limites, SSRF, API, politique | à créer (serveur WS local) |
+| SSH | absent | hôtes connus stricts, clé Vault, allow-list commandes, timeouts, audit ; PARTIAL si sshd absent | à créer |
+| Analyse statique | avertissements manifeste seulement | scanner motifs dangereux JS/Python/shell, rapport persisté, niveaux | à créer |
+| Dépendances/CVE | absent | parseurs Cargo.lock/package-lock/pnpm/yarn, avis locaux (OSV/RustSec import), score, hors-ligne, timeout | à créer |
+| Score de sécurité | absent | score explicable + décision critique bloquante | à créer |
+| Runtime isolation | bwrap existant, permissions plugin | profils, quotas CPU/RAM/temps/réseau, appliqué vs configuré via prlimit/timeout | à créer |
+| Certification | `validate_app` 5 niveaux (manifest→certified signature) | étendre static/dependencies/runtime/reviewed, quarantaine persistée, preuves | à étendre |
+| Quarantaine | livrée (connecteur/extension/plugin, capacités bloquées) | intégrer au nouveau niveau de confiance | test existant |
+| Capability Bridge | livré (prompt agent, connector.request, approbations, retrait) | inclure sessions WS/SSH et capacités certifiées uniquement | à étendre |
+| MCP | livré (outils, allow-list, ressources/prompts) | — | `mcp_*` |
+| Marketplace/Discover | livré (signés uniquement) | analyse avant installation, preuves | à étendre |
+| Studio Écosystème | livré (Overview, registre, Discover, Builder, Connections, Diagnostics, Sécurité partielle) | Accounts, WebSocket, SSH, Security Center, Runtime Monitor, Certification | CDP séparé |
+| CLI/SDK | `ecosystem`, `plugin new/validate/pack` | comptes, analyse, CVE, certification, quarantaine, quotas | commandes + tests ciblés |
+| PolicyEngine | appliqué aux connecteurs, MCP, GraphQL | appliquer aux comptes, WS, SSH, analyse, certification | à créer |
+| Migrations | `0017`–`0020` | `0021+` additives : comptes enrichis, sessions WS, hôtes SSH, scans/avis, quotas | migration tests |
+| E2E | OAuth, capability bridge, CDP, marketplace | 3 scénarios : OAuth multi-comptes, extension sécurisée (CVE→correction→certification), WS/SSH | à créer |
+
+## Stratégie
+
+1. Enrichir les comptes et l'API (données non secrètes uniquement, Vault par référence).
+2. Security Analysis Engine : manifeste → statique → dépendances (avis locaux importés, hors-ligne) → score/décision, persisté et lié au registre.
+3. WebSocket Connector Engine : sessions, limites, SSRF, API, politique, tests avec serveur local.
+4. SSH Connector Engine : OpenSSH système avec `StrictHostKeyChecking=yes`, known_hosts dédié et clé Vault ; PARTIAL si aucun sshd local.
+5. Runtime quotas : profils + `prlimit`/`timeout` sous bwrap, distinction configuré/appliqué, surveillance/arrêt.
+6. Certification Engine étendu + intégration quarantaine.
+7. Studio sous-vues, CLI, docs, tests, E2E, validation finale.
