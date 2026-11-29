@@ -513,7 +513,6 @@ impl Database {
     }
 
     pub async fn get_app_account(&self, id: &str) -> Result<AppAccount> {
-        use sqlx::Row;
         let row = sqlx::query("SELECT * FROM app_accounts WHERE id = ?")
             .bind(id)
             .fetch_optional(&self.pool)
