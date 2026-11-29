@@ -5,11 +5,11 @@
 | 1 | App Registry persistant (fiche, états, versions, événements, recherche, favoris) | VERIFIED | `apps_e2e.rs::connector_app_is_registered_connected_and_removed` (fiche, versions, événements, recherche, overview) + store `0017_app_registry.sql` | pas d'import/export de manifeste fichier |
 | 2 | App REST → ConnectorManager réel | VERIFIED | création + `POST /apps/{id}/test` contre un serveur HTTP local réel (2xx, corps) | types GraphQL/WebSocket/SSH non ajoutés |
 | 3 | OpenAPI → capabilities → installation explicite | VERIFIED | `app_manifest` (3 tests) + `openapi_document_generates_and_installs_an_app` | sous-ensemble OpenAPI 3 (paths/méthodes/servers) |
-| 4 | Capability bridge | PARTIAL | capacités listées avec l'outil réel (`connector.request`), exécutable seulement si connecté ; `ToolExecutor`/`PolicyEngine` inchangés | pas de tool dynamique par application ; découverte par l'agent via capacités déclarées |
+| 4 | Capability bridge (découverte → exécution → politique → désinstallation) | VERIFIED | `apps_agent_e2e.rs::connected_app_capability_is_discovered_approved_and_removed` : apps connectées injectées dans le prompt système (limité, données), appel `connector.request`, approbation réelle, résultat renvoyé, capacités retirées après désinstallation ; `/agents/{id}/capabilities` expose `applications` | pas de tool dynamique par application (l'outil est `connector.request`) |
 | 5 | Extensions/plugins/MCP enregistrés sans duplication | VERIFIED (code) | handlers `register_extension/plugin/mcp` réutilisant les managers | non couverts par un test dédié dans ce round |
 | 6 | Vault uniquement par référence | VERIFIED | `vault_ref` dans le manifeste, clé écrite via `VaultService::put`, réponse sans secret | OAuth connecteurs déjà existant (déjà testé ailleurs) |
-| 7 | Studio section Écosystème raccordée | PARTIAL | `web/assets/ecosystem.js` + nav : overview, liste, test, capacités, favoris, enable/disable, désinstallation, formulaire REST, import OpenAPI | pas de test CDP dédié ; pas de vue Builder/Marketplace dédiée (pages existantes conservées) |
-| 8 | PolicyEngine/approbations/audit | VERIFIED (par conception) | toute exécution passe par `connector.request` (outil existant, risque/politique/approbation) | pas de nouvel E2E agent → approbation → exécution dans ce round |
+| 7 | Studio section Écosystème raccordée | PARTIAL | `web/assets/ecosystem.js` + nav : overview, liste, test, capacités, favoris, enable/disable, désinstallation, formulaire REST, import OpenAPI | pas de test CDP dédié ; pas de vue Builder/Marketplace dédiée |
+| 8 | PolicyEngine/approbations/audit | VERIFIED | E2E ci-dessus : politique `connector.request` en `RequireApproval`, approbation humaine, exécution réelle, résultat dans la sortie ; audit/ledger existants | — |
 | 9 | Migrations additives | VERIFIED | `0016_mission_arbitrations`, `0017_app_registry` | — |
 | 10 | Désinstallation propre | VERIFIED | app + connecteur supprimés, 404 sur connecteur ; Vault ref supprimé si créé | plugins/MCP : le composant sous-jacent garde sa propre gestion |
 
@@ -26,5 +26,5 @@
 - App Builder IA via AgentRuntime (seul le générateur OpenAPI déterministe est livré).
 - Marketplace dédiée dans la section Écosystème (page Marketplace existante conservée).
 - Connecteurs OAuth réels (dépendent de credentials utilisateur — existants, non revalidés ici).
-- E2E agent→capacité→approbation→exécution→désinstallation.
+
 - Scope/refresh/révocation OAuth étendus (déjà implémentés dans ConnectorManager, hors périmètre de ce round).

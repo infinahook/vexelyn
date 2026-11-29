@@ -692,9 +692,47 @@ async fn agent_capabilities(
         }
         decisions.push(value);
     }
+    let applications: Vec<serde_json::Value> = state
+        .db
+        .list_apps(state.workspace.id.as_str())
+        .await
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|app| app.connection_state == "connected" && app.status != "disabled")
+        .map(|app| {
+            let capabilities: Vec<serde_json::Value> = app
+                .manifest
+                .get("capabilities")
+                .and_then(|value| value.as_array())
+                .map(|items| {
+                    items
+                        .iter()
+                        .map(|item| {
+                            serde_json::json!({
+                                "id": item.get("id").cloned().unwrap_or_default(),
+                                "method": item.get("method").cloned().unwrap_or_default(),
+                                "path": item.get("path").cloned().unwrap_or_default(),
+                                "tool": "connector.request",
+                                "connector_id": app.connector_id,
+                            })
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            serde_json::json!({
+                "id": app.id,
+                "name": app.name,
+                "kind": app.kind,
+                "status": app.status,
+                "connected": true,
+                "capabilities": capabilities,
+            })
+        })
+        .collect();
     Ok(Json(serde_json::json!({
         "agent_id": agent.id,
         "workspace_id": state.workspace.id,
-        "capabilities": decisions
+        "capabilities": decisions,
+        "applications": applications,
     })))
 }
