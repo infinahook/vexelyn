@@ -47,6 +47,9 @@ pub struct McpServerConfig {
     pub status: String,
     #[serde(default)]
     pub tools: Vec<McpTool>,
+    /// Optional allow-list of tool names; empty means all discovered tools.
+    #[serde(default)]
+    pub allowed_tools: Vec<String>,
     #[serde(default)]
     pub last_error: Option<String>,
 }

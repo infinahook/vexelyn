@@ -500,6 +500,7 @@ impl PluginManager {
             enabled: true,
             status: "running".to_owned(),
             tools: Vec::new(),
+            allowed_tools: Vec::new(),
             last_error: None,
         };
         let client = match vexelyn_mcp::client::McpClient::connect(config, Default::default()).await

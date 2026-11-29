@@ -21,6 +21,8 @@ pub struct McpServerView {
     pub status: String,
     pub env_keys: Vec<String>,
     pub tools: Vec<McpTool>,
+    #[serde(default)]
+    pub allowed_tools: Vec<String>,
     pub last_error: Option<String>,
 }
 
@@ -41,6 +43,7 @@ impl McpServerView {
             },
             env_keys: config.env.keys().cloned().collect(),
             tools: config.tools.clone(),
+            allowed_tools: config.allowed_tools.clone(),
             last_error: config.last_error.clone(),
         }
     }
@@ -208,6 +211,14 @@ impl McpManager {
         tool: &str,
         arguments: serde_json::Value,
     ) -> Result<serde_json::Value> {
+        let config = self.load_config(id).await?;
+        if !config.allowed_tools.is_empty()
+            && !config.allowed_tools.iter().any(|allowed| allowed == tool)
+        {
+            return Err(VexelynError::Forbidden(format!(
+                "MCP tool '{tool}' is not allowed on server '{id}'"
+            )));
+        }
         let client =
             self.clients.read().await.get(id).cloned().ok_or_else(|| {
                 VexelynError::Conflict(format!("MCP server {id} is not connected"))

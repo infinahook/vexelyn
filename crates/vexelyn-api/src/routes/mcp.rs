@@ -38,6 +38,8 @@ struct CreateServer {
     #[serde(default)]
     transport: McpTransport,
     #[serde(default)]
+    allowed_tools: Vec<String>,
+    #[serde(default)]
     command: Option<String>,
     #[serde(default)]
     args: Vec<String>,
@@ -71,6 +73,7 @@ async fn create(
         enabled: request.enabled,
         status: "disconnected".to_owned(),
         tools: Vec::new(),
+        allowed_tools: request.allowed_tools,
         last_error: None,
     };
     let view = state.mcp.create(config).await?;
