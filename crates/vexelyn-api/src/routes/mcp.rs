@@ -20,6 +20,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/mcp/servers/{id}/tools", get(tools))
         .route("/mcp/servers/{id}/resources", get(resources))
         .route("/mcp/servers/{id}/prompts", get(prompts))
+        .route("/mcp/servers/{id}/resources/read", get(read_resource))
+        .route("/mcp/servers/{id}/prompts/get", post(get_prompt))
         .route("/mcp/servers/{id}/capabilities", get(capabilities))
         .route(
             "/mcp/servers/{id}/capabilities/{tool}/verify",
@@ -128,6 +130,42 @@ async fn tools(
 ) -> ApiResult<Json<serde_json::Value>> {
     let server = state.mcp.get(&id).await?;
     Ok(Json(serde_json::json!({ "tools": server.tools })))
+}
+
+#[derive(Debug, Deserialize)]
+struct ReadResourceQuery {
+    uri: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct GetPromptRequest {
+    name: String,
+    #[serde(default)]
+    arguments: serde_json::Value,
+}
+
+async fn read_resource(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    axum::extract::Query(query): axum::extract::Query<ReadResourceQuery>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(serde_json::json!({
+        "server_id": id,
+        "uri": query.uri,
+        "result": state.mcp.read_resource(&id, &query.uri).await?,
+    })))
+}
+
+async fn get_prompt(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(request): Json<GetPromptRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    Ok(Json(serde_json::json!({
+        "server_id": id,
+        "name": request.name,
+        "result": state.mcp.get_prompt(&id, &request.name, request.arguments).await?,
+    })))
 }
 
 #[derive(Debug, Deserialize)]

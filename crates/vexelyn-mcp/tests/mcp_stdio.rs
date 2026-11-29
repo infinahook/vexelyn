@@ -62,6 +62,28 @@ async fn stdio_mcp_initialize_list_and_call() {
     assert_eq!(prompts.len(), 1);
     assert_eq!(prompts[0]["name"], "summarize");
 
+    let content = manager
+        .read_resource(&created.id, "mock://note")
+        .await
+        .unwrap();
+    assert_eq!(content["contents"][0]["text"], "contenu de mock://note");
+    assert_eq!(content["contents"][0]["mimeType"], "text/plain");
+
+    let prompt = manager
+        .get_prompt(
+            &created.id,
+            "summarize",
+            serde_json::json!({"text": "bonjour"}),
+        )
+        .await
+        .unwrap();
+    assert!(
+        prompt["messages"][0]["content"]["text"]
+            .as_str()
+            .unwrap()
+            .contains("bonjour")
+    );
+
     manager.disconnect(&created.id).await.unwrap();
     assert!(manager.resources(&created.id).await.is_err());
     assert!(manager.prompts(&created.id).await.is_err());

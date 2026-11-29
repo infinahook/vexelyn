@@ -26,6 +26,8 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -358,6 +360,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -419,6 +423,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -484,6 +490,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -543,6 +551,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -602,6 +612,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -661,6 +673,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -721,6 +735,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -781,6 +797,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -841,6 +859,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -901,6 +921,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -960,6 +982,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1020,6 +1044,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1080,6 +1106,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1140,6 +1168,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1200,6 +1230,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1260,6 +1292,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1320,6 +1354,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1380,6 +1416,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1440,6 +1478,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1500,6 +1540,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1562,6 +1604,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1622,6 +1666,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1682,6 +1728,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1742,6 +1790,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1802,6 +1852,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1862,6 +1914,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1922,6 +1976,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -1982,6 +2038,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2042,6 +2100,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2102,6 +2162,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2162,6 +2224,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2228,6 +2292,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2288,6 +2354,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2360,6 +2428,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2421,6 +2491,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2482,6 +2554,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2551,6 +2625,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2612,6 +2688,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2678,6 +2756,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2744,6 +2824,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2809,6 +2891,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2875,6 +2959,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -2945,6 +3031,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3016,6 +3104,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3081,6 +3171,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3148,6 +3240,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3209,6 +3303,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3273,6 +3369,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3339,6 +3437,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3408,6 +3508,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3475,6 +3577,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3544,6 +3648,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3611,6 +3717,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3681,6 +3789,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3749,6 +3859,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3817,6 +3929,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3884,6 +3998,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -3954,6 +4070,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -4024,6 +4142,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -4097,6 +4217,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,
@@ -4166,6 +4288,8 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
+  plus de la découverte.
 - **MCP ressources/prompts** : découverte `resources/list` et `prompts/list`
   exposée par `GET /mcp/servers/{id}/resources|prompts` (lecture seule).
 - **Édition de l'allow-list MCP** : `POST /apps/{id}/allowed-tools` (tri,

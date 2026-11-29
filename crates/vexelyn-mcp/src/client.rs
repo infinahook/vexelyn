@@ -215,6 +215,18 @@ impl McpClient {
             .unwrap_or_default())
     }
 
+    pub async fn read_resource(&self, uri: &str) -> Result<Value> {
+        self.request("resources/read", json!({ "uri": uri })).await
+    }
+
+    pub async fn get_prompt(&self, name: &str, arguments: Value) -> Result<Value> {
+        self.request(
+            "prompts/get",
+            json!({ "name": name, "arguments": arguments }),
+        )
+        .await
+    }
+
     pub async fn list_prompts(&self) -> Result<Vec<Value>> {
         let result = self.request("prompts/list", json!({})).await?;
         Ok(result

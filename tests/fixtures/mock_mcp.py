@@ -54,6 +54,19 @@ for line in sys.stdin:
         send({"jsonrpc": "2.0", "id": request_id, "result": {"resources": [
             {"uri": "mock://note", "name": "note", "description": "Note de test", "mimeType": "text/plain"}
         ]}})
+    elif method == "resources/read":
+        params = message.get("params", {})
+        uri = params.get("uri", "")
+        send({"jsonrpc": "2.0", "id": request_id, "result": {"contents": [
+            {"uri": uri, "mimeType": "text/plain", "text": "contenu de " + str(uri)}
+        ]}})
+    elif method == "prompts/get":
+        params = message.get("params", {})
+        name = params.get("name", "")
+        send({"jsonrpc": "2.0", "id": request_id, "result": {
+            "description": "Prompt " + str(name),
+            "messages": [{"role": "user", "content": {"type": "text", "text": "Résume " + str(params.get("arguments", {}).get("text", ""))}}],
+        }})
     elif method == "prompts/list":
         send({"jsonrpc": "2.0", "id": request_id, "result": {"prompts": [
             {"name": "summarize", "description": "Résume un texte", "arguments": [{"name": "text", "required": True}]}

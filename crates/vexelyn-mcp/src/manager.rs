@@ -238,6 +238,30 @@ impl McpManager {
         client.list_prompts().await
     }
 
+    pub async fn read_resource(&self, id: &str, uri: &str) -> Result<serde_json::Value> {
+        let client = self.client(id).await?;
+        client.read_resource(uri).await
+    }
+
+    pub async fn get_prompt(
+        &self,
+        id: &str,
+        name: &str,
+        arguments: serde_json::Value,
+    ) -> Result<serde_json::Value> {
+        let client = self.client(id).await?;
+        client.get_prompt(name, arguments).await
+    }
+
+    async fn client(&self, id: &str) -> Result<Arc<McpClient>> {
+        self.clients
+            .read()
+            .await
+            .get(id)
+            .cloned()
+            .ok_or_else(|| VexelynError::Conflict(format!("MCP server {id} is not connected")))
+    }
+
     pub async fn call(
         &self,
         id: &str,
