@@ -37,6 +37,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/disable", post(disable))
         .route("/ecosystem/apps/{id}/favorite", post(toggle_favorite))
         .route("/ecosystem/apps/{id}/uninstall", post(uninstall))
+        .route("/ecosystem/apps/{id}/export", get(export_app))
+        .route("/ecosystem/apps/import", post(import_app))
         .route("/ecosystem/discover", get(discover))
         .route("/ecosystem/discover/{id}/install", post(discover_install))
         .route("/ecosystem/overview", get(overview))
@@ -452,17 +454,25 @@ async fn register_extension(
     State(state): State<Arc<AppState>>,
     Json(request): Json<ExtensionAppRequest>,
 ) -> ApiResult<Json<serde_json::Value>> {
-    validate_manifest(&request.manifest).map_err(ApiError::bad_request)?;
+    let app = register_extension_app(&state, request.manifest, &request.category).await?;
+    Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn register_extension_app(
+    state: &AppState,
+    manifest: ExtensionManifest,
+    category: &str,
+) -> ApiResult<AppRecord> {
+    validate_manifest(&manifest).map_err(ApiError::bad_request)?;
     let workspace = state.workspace.id.as_str();
     if state
         .db
-        .get_extension(workspace, &request.manifest.id)
+        .get_extension(workspace, &manifest.id)
         .await
         .is_ok()
     {
         return Err(ApiError::conflict("extension id already exists"));
     }
-    let manifest = request.manifest.clone();
     let now = Utc::now();
     state
         .db
@@ -480,7 +490,7 @@ async fn register_extension(
         workspace_id: workspace.to_owned(),
         name: manifest.name.clone(),
         description: manifest.description.clone(),
-        category: normalize_category(&request.category),
+        category: normalize_category(category),
         vendor: String::new(),
         version: manifest.version.clone(),
         kind: "extension".to_owned(),
@@ -499,12 +509,12 @@ async fn register_extension(
         created_at: now,
         updated_at: now,
     };
-    persist_app(&state, &app).await?;
+    persist_app(state, &app).await?;
     let _ = state
         .db
         .add_app_event(&app.id, "installed", "extension manifest registered")
         .await;
-    Ok(Json(serde_json::json!({ "app": app })))
+    Ok(app)
 }
 
 async fn register_plugin(
@@ -1047,6 +1057,121 @@ async fn validations(
         "app_id": app.id,
         "validations": state.db.app_validations(&id).await?,
     })))
+}
+
+async fn export_app(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    Ok(Json(serde_json::json!({
+        "format": "vexelyn.app/v1",
+        "exported_at": Utc::now(),
+        "app": {
+            "id": app.id,
+            "name": app.name,
+            "description": app.description,
+            "category": app.category,
+            "vendor": app.vendor,
+            "version": app.version,
+            "kind": app.kind,
+            "auth_kind": app.auth_kind,
+            "capabilities": app.capabilities,
+            "tags": app.tags,
+        },
+        "manifest": app.manifest,
+        "note": "Aucun secret : le manifeste ne contient que des références Vault (vault://…).",
+    })))
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct ImportRequest {
+    document: serde_json::Value,
+    #[serde(default)]
+    api_key: Option<String>,
+    #[serde(default)]
+    base_url: Option<String>,
+}
+
+async fn import_app(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<ImportRequest>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let document = request.document;
+    if document.get("format").and_then(|value| value.as_str()) != Some("vexelyn.app/v1") {
+        return Err(ApiError::bad_request(
+            "unsupported import format; expected vexelyn.app/v1",
+        ));
+    }
+    let app = document
+        .get("app")
+        .ok_or_else(|| ApiError::bad_request("missing app metadata"))?;
+    let kind = app
+        .get("kind")
+        .and_then(|value| value.as_str())
+        .unwrap_or_default();
+    let manifest = document
+        .get("manifest")
+        .cloned()
+        .ok_or_else(|| ApiError::bad_request("missing manifest"))?;
+    match kind {
+        "connector" => {
+            let capabilities = manifest
+                .get("capabilities")
+                .cloned()
+                .ok_or_else(|| ApiError::bad_request("connector manifest has no capabilities"))?;
+            let base_url = request
+                .base_url
+                .or_else(|| {
+                    manifest
+                        .get("base_url")
+                        .and_then(|value| value.as_str())
+                        .map(str::to_owned)
+                })
+                .ok_or_else(|| ApiError::bad_request("missing base_url"))?;
+            let body = serde_json::json!({
+                "name": app.get("name").cloned().unwrap_or_default(),
+                "description": app.get("description").cloned().unwrap_or_default(),
+                "category": app.get("category").cloned().unwrap_or_default(),
+                "vendor": app.get("vendor").cloned().unwrap_or_default(),
+                "version": app.get("version").cloned().unwrap_or_default(),
+                "base_url": base_url,
+                "api_key": request.api_key,
+                "capabilities": capabilities,
+                "test_path": manifest.get("test_path").cloned().unwrap_or_default(),
+                "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
+            });
+            let Json(created) = create_connector_from_json(state.clone(), body).await?;
+            Ok(Json(serde_json::json!({
+                "imported": true,
+                "kind": "connector",
+                "app": created["app"],
+                "connector": created["connector"],
+            })))
+        }
+        "extension" => {
+            let manifest: ExtensionManifest =
+                serde_json::from_value(manifest).map_err(|error| {
+                    ApiError::bad_request(format!("invalid extension manifest: {error}"))
+                })?;
+            let category = app
+                .get("category")
+                .and_then(|value| value.as_str())
+                .unwrap_or_default();
+            let app = register_extension_app(&state, manifest, category).await?;
+            Ok(Json(serde_json::json!({
+                "imported": true,
+                "kind": "extension",
+                "app": app,
+            })))
+        }
+        other => Err(ApiError::bad_request(format!(
+            "cannot import a '{other}' app: install the underlying plugin/MCP server first, then register it"
+        ))),
+    }
 }
 
 async fn intelligence(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {

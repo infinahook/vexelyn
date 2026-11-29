@@ -2,7 +2,7 @@
 
 | # | Élément | État | Preuve | Limite |
 |---|---|---|---|---|
-| 1 | App Registry persistant (fiche, états, versions, événements, recherche, favoris) | VERIFIED | `apps_e2e.rs::connector_app_is_registered_connected_and_removed` (fiche, versions, événements, recherche, overview) + store `0017_app_registry.sql` | pas d'import/export de manifeste fichier |
+| 1 | App Registry persistant (fiche, états, versions, événements, recherche, favoris, import/export) | VERIFIED | fiche/versions/événements/recherche + **export `vexelyn.app/v1` et import** (connecteur recréé, extension enregistrée, aucun secret exporté, format/kind invalides rejetés) ; `manifest_export_and_import_round_trip_without_secrets` | import plugin/MCP refusé explicitement (composant à installer d'abord) |
 | 2 | App REST → ConnectorManager réel | VERIFIED | création + `POST /apps/{id}/test` contre un serveur HTTP local réel (2xx, corps) | types GraphQL/WebSocket/SSH non ajoutés |
 | 3 | OpenAPI → capabilities → installation explicite | VERIFIED | `app_manifest` (3 tests) + `openapi_document_generates_and_installs_an_app` | sous-ensemble OpenAPI 3 (paths/méthodes/servers) |
 | 4 | Capability bridge (découverte → exécution → politique → désinstallation) | VERIFIED | `apps_agent_e2e.rs::connected_app_capability_is_discovered_approved_and_removed` : apps connectées injectées dans le prompt système (limité, données), appel `connector.request`, approbation réelle, résultat renvoyé, capacités retirées après désinstallation ; `/agents/{id}/capabilities` expose `applications` | pas de tool dynamique par application (l'outil est `connector.request`) |

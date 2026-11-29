@@ -401,3 +401,133 @@ async fn discover_lists_catalog_and_refuses_unsigned_install() {
         "path traversal must be rejected: {status}"
     );
 }
+
+#[tokio::test]
+async fn manifest_export_and_import_round_trip_without_secrets() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Exportable app", "description": "export test", "category": "developer",
+            "base_url": format!("http://{address}"), "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health", "description": "Santé" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+
+    let (status, exported) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/export"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{exported}");
+    assert_eq!(exported["format"], "vexelyn.app/v1");
+    assert_eq!(exported["app"]["name"], "Exportable app");
+    assert_eq!(exported["app"]["capabilities"], json!(["health"]));
+    assert!(exported["manifest"]["auth"]["kind"] == "none");
+    assert!(
+        !exported.to_string().contains("api_key\":"),
+        "no secret in export"
+    );
+
+    let (status, imported) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import",
+        Some(json!({ "document": exported })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{imported}");
+    assert_eq!(imported["imported"], true);
+    assert_eq!(imported["kind"], "connector");
+    let imported_id = imported["app"]["id"].as_str().unwrap().to_owned();
+    assert_ne!(imported_id, app_id);
+    assert_eq!(imported["app"]["capabilities"], json!(["health"]));
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{imported_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(tested["ok"], true);
+
+    // Extension round-trip: export, uninstall (deletes the extension), re-import.
+    let (status, extension) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/extension",
+        Some(json!({ "manifest": {
+            "manifest_version": "1", "id": "roundtrip.ext", "name": "Roundtrip ext",
+            "version": "1.0.0", "type": "skill", "capabilities": ["roundtrip.run"],
+            "permissions": [], "dependencies": []
+        }})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{extension}");
+    let extension_app_id = extension["app"]["id"].as_str().unwrap().to_owned();
+    let (_, exported) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{extension_app_id}/export"),
+        None,
+    )
+    .await;
+    assert_eq!(exported["format"], "vexelyn.app/v1");
+    let (status, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{extension_app_id}/uninstall"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, imported) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import",
+        Some(json!({ "document": exported })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{imported}");
+    assert_eq!(imported["kind"], "extension");
+
+    let (status, _rejected) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import",
+        Some(json!({ "document": { "app": { "kind": "connector" }, "manifest": {} } })),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::BAD_REQUEST,
+        "missing format must be rejected"
+    );
+
+    let (status, _rejected) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/import",
+        Some(json!({ "document": {
+            "format": "vexelyn.app/v1",
+            "app": { "kind": "plugin", "name": "x" },
+            "manifest": {}
+        }})),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::BAD_REQUEST,
+        "plugin import is refused explicitly"
+    );
+}

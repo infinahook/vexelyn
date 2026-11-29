@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -337,6 +340,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -377,6 +383,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -421,6 +430,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -459,6 +471,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -497,6 +512,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -535,6 +553,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -574,6 +595,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -613,6 +637,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -652,6 +679,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -691,6 +721,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -729,6 +762,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -768,6 +804,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -807,6 +846,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -846,6 +888,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -885,6 +930,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -924,6 +972,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -963,6 +1014,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1002,6 +1056,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1041,6 +1098,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1080,6 +1140,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1121,6 +1184,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1160,6 +1226,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1199,6 +1268,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1238,6 +1310,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1277,6 +1352,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1316,6 +1394,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1355,6 +1436,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1394,6 +1478,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1433,6 +1520,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1472,6 +1562,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1511,6 +1604,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1556,6 +1652,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1595,6 +1694,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1646,6 +1748,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1686,6 +1791,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1726,6 +1834,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1774,6 +1885,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1814,6 +1928,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1859,6 +1976,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1904,6 +2024,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1948,6 +2071,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -1993,6 +2119,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2042,6 +2171,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2092,6 +2224,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2136,6 +2271,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2182,6 +2320,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2222,6 +2363,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2265,6 +2409,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2310,6 +2457,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2358,6 +2508,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2404,6 +2557,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2452,6 +2608,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2498,6 +2657,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2547,6 +2709,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2594,6 +2759,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2641,6 +2809,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2687,6 +2858,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2736,6 +2910,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2785,6 +2962,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2837,6 +3017,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
@@ -2885,6 +3068,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Import/export de manifeste** : `GET /apps/{id}/export` (`vexelyn.app/v1`,
+  sans secret) et `POST /apps/import` (connecteur recréé, extension enregistrée,
+  formats/kind invalides rejetés).
 - **Studio Écosystème vérifié en CDP** : test Chromium réel (données réelles,
   actions test/vérification, absence de valeurs fictives).
 - **App Builder IA** : `POST /ecosystem/builder/draft` (AgentRuntime réel, prompt
