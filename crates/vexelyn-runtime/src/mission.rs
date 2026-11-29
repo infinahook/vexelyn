@@ -7,7 +7,7 @@ use tokio::sync::broadcast;
 use vexelyn_domain::agent::Agent;
 use vexelyn_domain::error::{Result, VexelynError};
 use vexelyn_domain::events::{EventEnvelope, EventLevel, kind};
-use vexelyn_domain::ids::{AgentId, ExecutionId, MissionId, TaskId};
+use vexelyn_domain::ids::{AgentId, ExecutionId, MissionId, ProviderId, TaskId};
 use vexelyn_domain::memory::MemoryQuery;
 use vexelyn_domain::mission::{
     Mission, MissionReport, MissionStatus, Task, TaskPriority, TaskReport, TaskStatus,
@@ -821,16 +821,66 @@ impl MissionExecutor {
             VexelynError::Validation(format!("task '{}' has no assigned agent", task.title))
         })?;
         let mut agent = self.db.get_agent(&agent_id).await?;
+        let mut provider_override: Option<ProviderId> = None;
+        let mut model_override: Option<String> = None;
+        let mut model_decision = serde_json::Value::Null;
         if agent.provider_id.is_none() && agent.model.is_none() {
-            return Err(VexelynError::Validation(format!(
-                "agent '{}' has no model configured",
-                agent.name
-            )));
+            // Dynamic model selection: an agent without a pinned model is
+            // routed by the ModelRouter and the decision is persisted.
+            let requirements = RouteRequirements {
+                provider_id: None,
+                model: None,
+                needs_tools: !agent.tools.is_empty(),
+                needs_vision: false,
+                needs_streaming: false,
+                needs_embeddings: false,
+                needs_structured_output: false,
+                min_context: 4096,
+                prefer_local: false,
+                max_cost_per_mtok: None,
+            };
+            match self.router.route(&requirements).await {
+                Ok(route) => {
+                    model_decision = serde_json::json!({
+                        "provider_id": route.info.provider_id,
+                        "provider_name": route.provider_name,
+                        "model": route.model,
+                        "reason": "aucun modèle épinglé sur l'agent : sélection par le ModelRouter (capacités, coût, contexte)",
+                    });
+                    provider_override = Some(route.info.provider_id.clone());
+                    model_override = Some(route.model.clone());
+                }
+                Err(error) => {
+                    return Err(VexelynError::Validation(format!(
+                        "agent '{}' has no model configured and no route is available: {error}",
+                        agent.name
+                    )));
+                }
+            }
         }
         let mut task = task.clone();
         task.status = TaskStatus::Running;
         task.started_at = Some(Utc::now());
+        if !model_decision.is_null() {
+            task.inputs = serde_json::json!({ "model_decision": model_decision });
+        }
         self.db.upsert_task(&task).await?;
+        if !model_decision.is_null() {
+            self.emit(
+                EventEnvelope::new(
+                    mission.workspace_id.clone(),
+                    "mission.model_selected",
+                    serde_json::json!({
+                        "mission_id": mission.id,
+                        "task_id": task.id,
+                        "decision": model_decision,
+                    }),
+                )
+                .with_mission(mission.id.clone())
+                .with_task(task.id.clone()),
+            )
+            .await?;
+        }
         let dependencies = tasks
             .iter()
             .filter(|candidate| task.dependencies.contains(&candidate.id))
@@ -964,11 +1014,16 @@ impl MissionExecutor {
         }
         let outcome = self
             .agents
-            .start(
+            .start_with_context(
                 &agent.id,
                 &prompt,
                 Some(mission.id.clone()),
                 Some(task.id.clone()),
+                Vec::new(),
+                provider_override,
+                model_override,
+                Vec::new(),
+                None,
             )
             .await?;
         agent.status = vexelyn_domain::agent::AgentStatus::Ready;

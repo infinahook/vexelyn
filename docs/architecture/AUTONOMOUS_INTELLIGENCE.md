@@ -43,6 +43,15 @@ planner prompt as *data*, never instructions.
 - `route_hints` derives `needs_tools`, `needs_structured_output`, `min_context`
   and `prefer_local` from the goal; the planner route uses them.
 
+## Model routing
+
+Pinned agents keep their configured provider/model (`start_with_context` gets no
+override). An agent with no provider and no model is routed at execution time
+with `RouteRequirements { needs_tools: agent.tools non-empty, min_context: 4096 }`;
+the chosen route is applied as an explicit override and persisted on the task
+(`inputs.model_decision`) and as `mission.model_selected`. The planner already
+routes with `route_hints`.
+
 ## Execution and repair
 
 `ready_batch` is capped by `cognitive::parallel_limit`, which reads

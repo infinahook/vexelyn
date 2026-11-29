@@ -28,6 +28,12 @@
 - **Context engineering**: per-task prompt assembled with a character budget,
   head/tail compression, dependency quotas, working memory (recent repairs and
   completed tasks) and workspace-scoped memory hits.
+- **Dynamic model routing**: an agent with no pinned provider/model is routed by
+  `ModelRouter` at task execution (`min_context` 4096, tools capability when the
+  agent has tools); the decision (`provider_id`, `provider_name`, `model`,
+  reason) is stored on the task and emitted as `mission.model_selected`.
+- **VRAM-aware concurrency**: `parallel_limit` reads NVIDIA VRAM via
+  `nvidia-smi` (60 s cache) and caps at one task when VRAM is ≥ 90% used.
 - **Explicit reviewer task**: `POST /missions/{id}/review` appends one task
   depending on every task, chosen with the agent ranking (preferring a
   non-producer), receiving an evidence ledger digest (ledger state, exit codes,

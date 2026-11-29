@@ -980,6 +980,49 @@ pub struct ResourceSnapshot {
     pub available_bytes: u64,
     pub load_one: f64,
     pub cores: usize,
+    /// NVIDIA VRAM when `nvidia-smi` exposes it; 0 means unknown/unavailable.
+    pub vram_used_bytes: u64,
+    pub vram_total_bytes: u64,
+}
+
+/// Best-effort VRAM snapshot, cached for 60 s to keep the scheduler cheap.
+fn vram_snapshot() -> (u64, u64) {
+    use std::sync::{Mutex, OnceLock};
+    use std::time::{Duration, Instant};
+    type VramCache = Mutex<Option<(Instant, (u64, u64))>>;
+    static CACHE: OnceLock<VramCache> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(None));
+    if let Ok(guard) = cache.lock() {
+        if let Some((at, value)) = *guard {
+            if at.elapsed() < Duration::from_secs(60) {
+                return value;
+            }
+        }
+    }
+    let value = std::process::Command::new("nvidia-smi")
+        .args([
+            "--query-gpu=memory.used,memory.total",
+            "--format=csv,noheader,nounits",
+        ])
+        .output()
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| String::from_utf8_lossy(&output.stdout).to_string())
+        .and_then(|text| {
+            let line = text.lines().next()?.trim().to_owned();
+            let mut parts = line.split(',').map(|part| part.trim().to_owned());
+            let used: u64 = parts.next()?.parse().ok()?;
+            let total: u64 = parts.next()?.parse().ok()?;
+            Some((
+                used.saturating_mul(1024 * 1024),
+                total.saturating_mul(1024 * 1024),
+            ))
+        })
+        .unwrap_or((0, 0));
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some((Instant::now(), value));
+    }
+    value
 }
 
 pub fn resource_snapshot() -> ResourceSnapshot {
@@ -1009,10 +1052,13 @@ pub fn resource_snapshot() -> ResourceSnapshot {
     let cores = std::thread::available_parallelism()
         .map(|value| value.get())
         .unwrap_or(1);
+    let (vram_used_bytes, vram_total_bytes) = vram_snapshot();
     ResourceSnapshot {
         available_bytes,
         load_one,
         cores,
+        vram_used_bytes,
+        vram_total_bytes,
     }
 }
 
@@ -1026,6 +1072,18 @@ pub fn parallel_limit(requested: usize, snapshot: &ResourceSnapshot) -> (usize, 
             format!(
                 "available memory {} MiB < 1 GiB",
                 snapshot.available_bytes / (1024 * 1024)
+            ),
+        );
+    }
+    if snapshot.vram_total_bytes > 0
+        && snapshot.vram_used_bytes * 100 >= snapshot.vram_total_bytes * 90
+    {
+        return (
+            1,
+            format!(
+                "NVIDIA VRAM {} / {} MiB used (>= 90%): one task at a time",
+                snapshot.vram_used_bytes / (1024 * 1024),
+                snapshot.vram_total_bytes / (1024 * 1024)
             ),
         );
     }
@@ -1240,18 +1298,24 @@ mod tests {
             available_bytes: 512 * 1024 * 1024,
             load_one: 0.1,
             cores: 8,
+            vram_used_bytes: 0,
+            vram_total_bytes: 0,
         };
         assert_eq!(parallel_limit(4, &low_memory).0, 1);
         let medium = ResourceSnapshot {
             available_bytes: 2 * 1024 * 1024 * 1024,
             load_one: 0.1,
             cores: 8,
+            vram_used_bytes: 0,
+            vram_total_bytes: 0,
         };
         assert_eq!(parallel_limit(4, &medium).0, 2);
         let loaded = ResourceSnapshot {
             available_bytes: 8 * 1024 * 1024 * 1024,
             load_one: 32.0,
             cores: 8,
+            vram_used_bytes: 0,
+            vram_total_bytes: 0,
         };
         assert!(
             parallel_limit(8, &loaded).0 <= 4,
@@ -1261,9 +1325,30 @@ mod tests {
             available_bytes: 8 * 1024 * 1024 * 1024,
             load_one: 1.0,
             cores: 8,
+            vram_used_bytes: 0,
+            vram_total_bytes: 0,
         };
         assert_eq!(parallel_limit(4, &healthy).0, 4);
         assert!(!parallel_limit(4, &healthy).1.is_empty());
+    }
+
+    #[test]
+    fn saturated_vram_reduces_parallelism() {
+        let snapshot = ResourceSnapshot {
+            available_bytes: 8 * 1024 * 1024 * 1024,
+            load_one: 0.5,
+            cores: 8,
+            vram_used_bytes: 9 * 1024 * 1024 * 1024,
+            vram_total_bytes: 10 * 1024 * 1024 * 1024,
+        };
+        let (limit, reason) = parallel_limit(4, &snapshot);
+        assert_eq!(limit, 1);
+        assert!(reason.contains("VRAM"));
+        let healthy = ResourceSnapshot {
+            vram_used_bytes: 1024 * 1024 * 1024,
+            ..snapshot
+        };
+        assert_eq!(parallel_limit(4, &healthy).0, 4);
     }
 
     #[test]
