@@ -845,3 +845,99 @@ async fn bulk_export_and_import_restores_connector_and_extension() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
 }
+
+#[tokio::test]
+async fn quarantine_is_a_real_kill_switch() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Quarantine app", "base_url": format!("http://{address}"),
+            "test_path": "/health",
+            "capabilities": [{ "id": "health", "method": "GET", "path": "/health" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let connector_id = created["app"]["connector_id"].as_str().unwrap().to_owned();
+    let (_, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(tested["ok"], true, "{tested}");
+    let (_, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/capabilities"),
+        None,
+    )
+    .await;
+    assert_eq!(caps["capabilities"][0]["executable"], true, "{caps}");
+
+    let (status, quarantined) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/quarantine"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{quarantined}");
+    assert_eq!(quarantined["app"]["status"], "quarantined");
+    let (_, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/capabilities"),
+        None,
+    )
+    .await;
+    assert_eq!(caps["capabilities"][0]["executable"], false, "{caps}");
+    assert!(
+        caps["capabilities"][0]["reason"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("quarantaine")
+    );
+    let (_, connector) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/connectors/{connector_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(connector["connector"]["enabled"], false, "{connector}");
+
+    // Restoring re-enables the connector but the connection must be tested again.
+    let (status, restored) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/restore"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{restored}");
+    assert_eq!(restored["app"]["status"], "installed");
+    let (_, retested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(retested["ok"], true, "{retested}");
+    let (_, caps) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/ecosystem/apps/{app_id}/capabilities"),
+        None,
+    )
+    .await;
+    assert_eq!(caps["capabilities"][0]["executable"], true, "{caps}");
+}

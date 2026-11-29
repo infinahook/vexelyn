@@ -44,6 +44,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/disable", post(disable))
         .route("/ecosystem/apps/{id}/favorite", post(toggle_favorite))
         .route("/ecosystem/apps/{id}/uninstall", post(uninstall))
+        .route("/ecosystem/apps/{id}/quarantine", post(quarantine))
+        .route("/ecosystem/apps/{id}/restore", post(restore))
         .route("/ecosystem/apps/{id}/export", get(export_app))
         .route("/ecosystem/apps/import", post(import_app))
         .route("/ecosystem/apps/validate", post(validate_document))
@@ -308,6 +310,7 @@ async fn capabilities(
                 .cloned()
                 .and_then(|value| serde_json::from_value(value).ok())
                 .unwrap_or_default();
+            let blocked = matches!(app.status.as_str(), "quarantined" | "disabled");
             for capability in declared {
                 capabilities.push(serde_json::json!({
                     "id": capability.id,
@@ -315,8 +318,14 @@ async fn capabilities(
                     "path": capability.path,
                     "description": capability.description,
                     "tool": "connector.request",
-                    "executable": connected,
-                    "reason": if connected { "connected connector; call connector.request with this connector_id" } else { "app is not connected" },
+                    "executable": connected && !blocked,
+                    "reason": if blocked {
+                        "application en quarantaine ou désactivée".to_owned()
+                    } else if connected {
+                        "connected connector; call connector.request with this connector_id".to_owned()
+                    } else {
+                        "app is not connected".to_owned()
+                    },
                 }));
             }
         }
@@ -1006,6 +1015,92 @@ async fn toggle_favorite(
     app.updated_at = Utc::now();
     state.db.save_app(&app).await?;
     Ok(Json(serde_json::json!({ "app": app })))
+}
+
+async fn quarantine(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    set_quarantine(state, id, true).await
+}
+
+async fn restore(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    set_quarantine(state, id, false).await
+}
+
+async fn set_quarantine(
+    state: Arc<AppState>,
+    id: String,
+    quarantined: bool,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    match app.kind.as_str() {
+        "connector" => {
+            if let Some(connector_id) = &app.connector_id {
+                state
+                    .connectors
+                    .set_enabled(connector_id, !quarantined)
+                    .await?;
+            }
+        }
+        "extension" => {
+            if let Some(extension_id) = &app.extension_id {
+                let mut record = state
+                    .db
+                    .get_extension(state.workspace.id.as_str(), extension_id)
+                    .await?;
+                record.status = if quarantined {
+                    ExtensionStatus::Disabled
+                } else {
+                    ExtensionStatus::Active
+                };
+                record.updated_at = Utc::now();
+                state.db.save_extension(&record).await?;
+            }
+        }
+        "plugin" => {
+            if let Some(plugin_id) = &app.plugin_id {
+                if quarantined {
+                    state.plugins.disable(plugin_id).await?;
+                } else {
+                    state.plugins.enable(plugin_id).await?;
+                }
+            }
+        }
+        _ => {}
+    }
+    app.status = if quarantined {
+        "quarantined".to_owned()
+    } else {
+        "installed".to_owned()
+    };
+    if quarantined {
+        app.connection_state = "disconnected".to_owned();
+    }
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    state
+        .db
+        .add_app_event(
+            &app.id,
+            if quarantined {
+                "quarantined"
+            } else {
+                "restored"
+            },
+            "",
+        )
+        .await?;
+    Ok(Json(serde_json::json!({
+        "app": app,
+        "quarantined": quarantined,
+    })))
 }
 
 async fn uninstall(

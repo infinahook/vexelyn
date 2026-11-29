@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -376,6 +379,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -455,6 +461,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -538,6 +547,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -615,6 +627,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -692,6 +707,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -769,6 +787,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -847,6 +868,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -925,6 +949,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1003,6 +1030,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1081,6 +1111,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1158,6 +1191,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1236,6 +1272,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1314,6 +1353,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1392,6 +1434,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1470,6 +1515,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1548,6 +1596,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1626,6 +1677,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1704,6 +1758,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1782,6 +1839,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1860,6 +1920,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1940,6 +2003,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2018,6 +2084,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2096,6 +2165,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2174,6 +2246,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2252,6 +2327,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2330,6 +2408,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2408,6 +2489,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2486,6 +2570,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2564,6 +2651,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2642,6 +2732,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2720,6 +2813,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2804,6 +2900,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2882,6 +2981,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2972,6 +3074,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3051,6 +3156,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3130,6 +3238,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3217,6 +3328,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3296,6 +3410,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3380,6 +3497,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3464,6 +3584,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3547,6 +3670,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3631,6 +3757,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3719,6 +3848,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3808,6 +3940,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3891,6 +4026,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3976,6 +4114,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4055,6 +4196,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4137,6 +4281,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4221,6 +4368,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4308,6 +4458,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4393,6 +4546,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4480,6 +4636,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4565,6 +4724,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4653,6 +4815,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4739,6 +4904,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4825,6 +4993,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4910,6 +5081,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4998,6 +5172,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5086,6 +5263,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5177,6 +5357,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5264,6 +5447,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
+  connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
+  l'app de la découverte agent ; la restauration exige un nouveau test.
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
