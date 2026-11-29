@@ -117,6 +117,10 @@ pub struct ConnectorConfig {
     pub auth_ref: Option<String>,
     #[serde(default)]
     pub headers: BTreeMap<String, String>,
+    /// When set with an auth_ref, the secret is sent in this header instead of
+    /// `Authorization: Bearer`.
+    #[serde(default)]
+    pub auth_header: Option<String>,
     #[serde(default)]
     pub oauth: Option<OAuthConfig>,
     #[serde(default)]
@@ -710,7 +714,23 @@ impl ConnectorManager {
             .map_err(|_| VexelynError::Validation("invalid HTTP method".to_owned()))?;
         let mut request = client.request(method, url);
         if let Some(token) = self.auth_token(config).await? {
-            request = request.bearer_auth(token);
+            match config.auth_header.as_deref() {
+                Some(header)
+                    if !header.trim().is_empty()
+                        && !header.contains('\n')
+                        && !header.contains('\r') =>
+                {
+                    request = request.header(header, token);
+                }
+                Some(_) => {
+                    return Err(VexelynError::Validation(
+                        "connector auth header is invalid".to_owned(),
+                    ));
+                }
+                None => {
+                    request = request.bearer_auth(token);
+                }
+            }
         }
         if config.kind == ConnectorKind::Github {
             request = request

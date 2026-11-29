@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -368,6 +371,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -439,6 +445,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -514,6 +523,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -583,6 +595,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -652,6 +667,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -721,6 +739,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -791,6 +812,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -861,6 +885,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -931,6 +958,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1001,6 +1031,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1070,6 +1103,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1140,6 +1176,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1210,6 +1249,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1280,6 +1322,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1350,6 +1395,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1420,6 +1468,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1490,6 +1541,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1560,6 +1614,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1630,6 +1687,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1700,6 +1760,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1772,6 +1835,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1842,6 +1908,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1912,6 +1981,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -1982,6 +2054,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2052,6 +2127,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2122,6 +2200,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2192,6 +2273,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2262,6 +2346,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2332,6 +2419,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2402,6 +2492,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2472,6 +2565,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2548,6 +2644,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2618,6 +2717,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2700,6 +2802,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2771,6 +2876,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2842,6 +2950,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2921,6 +3032,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -2992,6 +3106,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3068,6 +3185,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3144,6 +3264,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3219,6 +3342,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3295,6 +3421,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3375,6 +3504,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3456,6 +3588,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3531,6 +3666,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3608,6 +3746,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3679,6 +3820,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3753,6 +3897,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3829,6 +3976,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3908,6 +4058,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -3985,6 +4138,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4064,6 +4220,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4141,6 +4300,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4221,6 +4383,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4299,6 +4464,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4377,6 +4545,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4454,6 +4625,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4534,6 +4708,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4614,6 +4791,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4697,6 +4877,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.
@@ -4776,6 +4959,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **API key en header** : `api_key_header` (ex. `X-API-Key`) envoyé depuis le
+  Vault au lieu de `Bearer`, conservé à l'import ; le test de connexion échoue
+  désormais sur HTTP >= 400 au lieu de considérer un 404 comme connecté.
 - **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
   révocation du provider quand il est configuré, supprime le secret du Vault et
   repasse le connecteur en non configuré ; E2E avec provider local.

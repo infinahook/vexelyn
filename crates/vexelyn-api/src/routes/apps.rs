@@ -89,6 +89,8 @@ struct ConnectorAppRequest {
     #[serde(default)]
     auth_kind: Option<String>,
     #[serde(default)]
+    api_key_header: Option<String>,
+    #[serde(default)]
     oauth: Option<OAuthRequest>,
     #[serde(default)]
     vendor: String,
@@ -439,6 +441,11 @@ async fn create_connector(
             base_url: request.base_url.trim().to_owned(),
             auth_ref: vault_ref.clone(),
             headers: Default::default(),
+            auth_header: request
+                .api_key_header
+                .clone()
+                .map(|header| header.trim().to_owned())
+                .filter(|header| !header.is_empty()),
             oauth: oauth_config.clone(),
             enabled: true,
             status: "unconfigured".to_owned(),
@@ -461,6 +468,7 @@ async fn create_connector(
         "base_url": request.base_url.trim(),
         "auth": {
             "kind": auth_kind,
+            "header": request.api_key_header,
             "oauth": oauth_config.as_ref().map(|oauth| serde_json::json!({
                 "authorization_url": oauth.authorization_url,
                 "token_url": oauth.token_url,
@@ -553,6 +561,7 @@ async fn create_from_openapi(
         capabilities,
         test_path: None,
         auth_kind: None,
+        api_key_header: None,
         oauth: None,
         vendor: String::new(),
         version: Some(parsed.version.clone()),
@@ -857,6 +866,23 @@ async fn test(
         )
         .await
     {
+        Ok(response) if !(200..400).contains(&response.status) => {
+            app.connection_state = "failed".to_owned();
+            app.status = "failed".to_owned();
+            app.last_error = Some(format!("HTTP {}", response.status));
+            app.updated_at = Utc::now();
+            state.db.save_app(&app).await?;
+            state
+                .db
+                .add_app_event(&app.id, "test_failed", &format!("HTTP {}", response.status))
+                .await?;
+            Ok(Json(serde_json::json!({
+                "app": app,
+                "ok": false,
+                "error": format!("HTTP {}", response.status),
+                "response": { "status": response.status, "body_preview": response.body.chars().take(500).collect::<String>() },
+            })))
+        }
         Ok(response) => {
             app.connection_state = "connected".to_owned();
             app.status = "connected".to_owned();
@@ -1378,6 +1404,11 @@ async fn import_app(
                     .and_then(|auth| auth.get("kind"))
                     .cloned()
                     .unwrap_or(serde_json::json!("none")),
+                "api_key_header": manifest
+                    .get("auth")
+                    .and_then(|auth| auth.get("header"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 "tags": app.get("tags").cloned().unwrap_or_else(|| serde_json::json!([])),
             });
             let Json(created) = create_connector_from_json(state.clone(), body).await?;

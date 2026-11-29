@@ -79,6 +79,7 @@ async fn create(
         base_url: request.base_url,
         auth_ref: request.auth_ref,
         headers: request.headers,
+        auth_header: None,
         oauth: request.oauth,
         enabled: request.enabled,
         status: "unconfigured".to_owned(),

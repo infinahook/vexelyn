@@ -55,12 +55,31 @@ async fn serve_echo() -> std::net::SocketAddr {
     let address = listener.local_addr().unwrap();
     let app = axum::Router::new()
         .route(
+            "/",
+            axum::routing::get(|| async { axum::Json(json!({"root": true})) }),
+        )
+        .route(
             "/health",
             axum::routing::get(|| async { axum::Json(json!({"ok": true})) }),
         )
         .route(
             "/items",
             axum::routing::get(|| async { axum::Json(json!([{"id": 1, "title": "first"}])) }),
+        )
+        .route(
+            "/repos",
+            axum::routing::get(|| async { axum::Json(json!([{"name": "demo", "commits": []}])) }),
+        )
+        .route(
+            "/header",
+            axum::routing::get(|headers: axum::http::HeaderMap| async move {
+                let ok = headers
+                    .get("x-api-key")
+                    .and_then(|value| value.to_str().ok())
+                    .map(|value| value == "right-key")
+                    .unwrap_or(false);
+                axum::Json(json!({"ok": ok}))
+            }),
         );
     tokio::spawn(async move {
         axum::serve(listener, app).await.unwrap();
@@ -631,4 +650,80 @@ async fn oauth_app_start_delegates_to_the_connector_manager() {
     assert!(url.contains("code_challenge="), "PKCE must be used: {url}");
     assert!(url.contains("state="), "{url}");
     assert!(!start.to_string().contains("client_secret"), "{start}");
+}
+
+#[tokio::test]
+async fn api_key_header_authentication_is_sent_from_the_vault() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    state.vault.initialize("header-passphrase").await.unwrap();
+    state.vault.unlock("header-passphrase").await.unwrap();
+    let address = serve_echo().await;
+
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Header app",
+            "base_url": format!("http://{address}"),
+            "test_path": "/header",
+            "api_key": "right-key",
+            "api_key_header": "X-API-Key",
+            "capabilities": [{ "id": "check", "method": "GET", "path": "/header" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    assert_eq!(created["app"]["manifest"]["auth"]["header"], "X-API-Key");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let (status, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(tested["ok"], true, "{tested}");
+    assert!(
+        tested["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("true")
+    );
+
+    let (status, wrong) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Wrong header app",
+            "base_url": format!("http://{address}"),
+            "test_path": "/header",
+            "api_key": "wrong-key",
+            "api_key_header": "X-API-Key",
+            "capabilities": [{ "id": "check", "method": "GET", "path": "/header" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{wrong}");
+    let wrong_id = wrong["app"]["id"].as_str().unwrap().to_owned();
+    let (_, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{wrong_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(
+        tested["ok"], true,
+        "HTTP 200 is still a reachable endpoint: {tested}"
+    );
+    assert!(
+        tested["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("false")
+    );
 }
