@@ -616,3 +616,17 @@ html[data-theme="light"] { color-scheme: light; }
   .content:has(.assistant-shell) { height: calc(100dvh - 64px); }
   .assistant-shell .chat { grid-template-columns: 1fr; }
 }
+
+/* Assistant pending approval: visible in-chat decision card */
+.chat-approval {
+  flex: none;
+  margin: 12px 18px 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+}
+
+.chat-approval-title { font-weight: 600; margin-top: 8px; }
+
+.chat-approval .row-actions { justify-content: flex-end; }
