@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -381,6 +384,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -465,6 +471,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -553,6 +562,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -635,6 +647,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -717,6 +732,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -799,6 +817,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -882,6 +903,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -965,6 +989,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1048,6 +1075,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1131,6 +1161,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1213,6 +1246,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1296,6 +1332,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1379,6 +1418,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1462,6 +1504,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1545,6 +1590,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1628,6 +1676,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1711,6 +1762,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1794,6 +1848,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1877,6 +1934,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -1960,6 +2020,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2045,6 +2108,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2128,6 +2194,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2211,6 +2280,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2294,6 +2366,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2377,6 +2452,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2460,6 +2538,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2543,6 +2624,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2626,6 +2710,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2709,6 +2796,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2792,6 +2882,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2875,6 +2968,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -2964,6 +3060,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3047,6 +3146,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3142,6 +3244,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3226,6 +3331,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3310,6 +3418,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3402,6 +3513,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3486,6 +3600,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3575,6 +3692,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3664,6 +3784,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3752,6 +3875,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3841,6 +3967,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -3934,6 +4063,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4028,6 +4160,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4116,6 +4251,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4206,6 +4344,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4290,6 +4431,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4377,6 +4521,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4466,6 +4613,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4558,6 +4708,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4648,6 +4801,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4740,6 +4896,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4830,6 +4989,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -4923,6 +5085,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5014,6 +5179,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5105,6 +5273,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5195,6 +5366,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5288,6 +5462,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5381,6 +5558,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5477,6 +5657,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
@@ -5569,6 +5752,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Retry borné connecteur** : GET/HEAD relancés jusqu'à 2 fois sur 502/503/504
+  ou erreur réseau (backoff 100/200 ms), POST jamais rejoué ; test serveur qui
+  répond 503 deux fois puis 200.
 - **Rate limit connecteur** : `min_interval_ms` appliqué par le manager avec
   refus explicite, persistance au manifeste et à l'import, expiration testée.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le

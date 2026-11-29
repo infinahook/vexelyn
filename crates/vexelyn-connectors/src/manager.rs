@@ -732,61 +732,98 @@ impl ConnectorManager {
         let (client, url) = build_pinned_client(url.as_str(), self.allow_private).await?;
         let method = reqwest::Method::from_bytes(method.to_ascii_uppercase().as_bytes())
             .map_err(|_| VexelynError::Validation("invalid HTTP method".to_owned()))?;
-        let mut request = client.request(method, url);
-        if let Some(token) = self.auth_token(config).await? {
-            match config.auth_header.as_deref() {
-                Some(header)
-                    if !header.trim().is_empty()
-                        && !header.contains('\n')
-                        && !header.contains('\r') =>
-                {
-                    request = request.header(header, token);
-                }
-                Some(_) => {
-                    return Err(VexelynError::Validation(
-                        "connector auth header is invalid".to_owned(),
-                    ));
-                }
-                None => {
-                    request = request.bearer_auth(token);
-                }
-            }
-        }
-        if config.kind == ConnectorKind::Github {
-            request = request
-                .header("Accept", "application/vnd.github+json")
-                .header("X-GitHub-Api-Version", "2022-11-28");
-        }
-        if config.kind == ConnectorKind::Notion {
-            request = request.header("Notion-Version", "2022-06-28");
-        }
-        for (key, value) in config.headers.iter().chain(headers.iter()) {
-            let lower = key.to_ascii_lowercase();
-            if matches!(
-                lower.as_str(),
-                "host" | "content-length" | "connection" | "transfer-encoding"
-            ) {
-                continue;
-            }
-            if value.contains('\n') || value.contains('\r') {
-                return Err(VexelynError::Validation(
-                    "HTTP header value contains a newline".to_owned(),
-                ));
-            }
-            request = request.header(key, value);
-        }
-        if let Some(body) = body {
+        let token = self.auth_token(config).await?;
+        if let Some(body) = &body {
             if body.len() > self.max_bytes {
                 return Err(VexelynError::Validation(
                     "request body too large".to_owned(),
                 ));
             }
-            request = request.body(body);
         }
-        let response = request
-            .send()
-            .await
-            .map_err(|error| VexelynError::Tool(format!("connector request failed: {error}")))?;
+        let retryable = matches!(method.as_str(), "GET" | "HEAD");
+        let attempts: usize = if retryable { 3 } else { 1 };
+        let mut response = None;
+        let mut last_error = None;
+        for attempt in 0..attempts {
+            let mut request = client.request(method.clone(), url.clone());
+            if let Some(token) = &token {
+                match config.auth_header.as_deref() {
+                    Some(header)
+                        if !header.trim().is_empty()
+                            && !header.contains('\n')
+                            && !header.contains('\r') =>
+                    {
+                        request = request.header(header, token.clone());
+                    }
+                    Some(_) => {
+                        return Err(VexelynError::Validation(
+                            "connector auth header is invalid".to_owned(),
+                        ));
+                    }
+                    None => {
+                        request = request.bearer_auth(token.clone());
+                    }
+                }
+            }
+            if config.kind == ConnectorKind::Github {
+                request = request
+                    .header("Accept", "application/vnd.github+json")
+                    .header("X-GitHub-Api-Version", "2022-11-28");
+            }
+            if config.kind == ConnectorKind::Notion {
+                request = request.header("Notion-Version", "2022-06-28");
+            }
+            for (key, value) in config.headers.iter().chain(headers.iter()) {
+                let lower = key.to_ascii_lowercase();
+                if matches!(
+                    lower.as_str(),
+                    "host" | "content-length" | "connection" | "transfer-encoding"
+                ) {
+                    continue;
+                }
+                if value.contains('\n') || value.contains('\r') {
+                    return Err(VexelynError::Validation(
+                        "HTTP header value contains a newline".to_owned(),
+                    ));
+                }
+                request = request.header(key, value);
+            }
+            if let Some(body) = &body {
+                request = request.body(body.clone());
+            }
+            match request.send().await {
+                Ok(candidate) => {
+                    let status = candidate.status().as_u16();
+                    if retryable && attempt + 1 < attempts && matches!(status, 502 | 503 | 504) {
+                        tokio::time::sleep(std::time::Duration::from_millis(
+                            100 * (attempt as u64 + 1),
+                        ))
+                        .await;
+                        continue;
+                    }
+                    response = Some(candidate);
+                    break;
+                }
+                Err(error) => {
+                    last_error = Some(error);
+                    if retryable && attempt + 1 < attempts {
+                        tokio::time::sleep(std::time::Duration::from_millis(
+                            100 * (attempt as u64 + 1),
+                        ))
+                        .await;
+                        continue;
+                    }
+                }
+            }
+        }
+        let response = response.ok_or_else(|| {
+            VexelynError::Tool(format!(
+                "connector request failed: {}",
+                last_error
+                    .map(|error| error.to_string())
+                    .unwrap_or_else(|| "no response".to_owned())
+            ))
+        })?;
         let status = response.status().as_u16();
         let headers = response
             .headers()

@@ -71,6 +71,22 @@ async fn serve_echo() -> std::net::SocketAddr {
             axum::routing::get(|| async { axum::Json(json!([{"name": "demo", "commits": []}])) }),
         )
         .route(
+            "/flaky",
+            axum::routing::get(|| async {
+                static CALLS: std::sync::atomic::AtomicUsize =
+                    std::sync::atomic::AtomicUsize::new(0);
+                let call = CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                if call < 2 {
+                    (
+                        StatusCode::SERVICE_UNAVAILABLE,
+                        axum::Json(json!({"flaky": true})),
+                    )
+                } else {
+                    (StatusCode::OK, axum::Json(json!({"recovered": true})))
+                }
+            }),
+        )
+        .route(
             "/header",
             axum::routing::get(|headers: axum::http::HeaderMap| async move {
                 let ok = headers
@@ -996,4 +1012,39 @@ async fn connector_rate_limit_is_enforced_and_expires() {
     )
     .await;
     assert_eq!(third["ok"], true, "the limit must expire: {third}");
+}
+
+#[tokio::test]
+async fn transient_503_is_retried_for_get_requests() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let address = serve_echo().await;
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Flaky app", "base_url": format!("http://{address}"),
+            "test_path": "/flaky",
+            "capabilities": [{ "id": "flaky", "method": "GET", "path": "/flaky" }]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let (_, tested) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(tested["ok"], true, "two 503 must be retried: {tested}");
+    assert_eq!(tested["response"]["status"], 200, "{tested}");
+    assert!(
+        tested["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("recovered")
+    );
 }
