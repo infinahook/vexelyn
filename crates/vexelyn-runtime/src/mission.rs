@@ -896,7 +896,7 @@ impl MissionExecutor {
                 .collect(),
             Err(_) => Vec::new(),
         };
-        let prompt = context::assemble_task_prompt(&context::ContextInput {
+        let mut prompt = context::assemble_task_prompt(&context::ContextInput {
             mission_title: &mission.title,
             objective: &mission.objective,
             task_title: &task.title,
@@ -907,6 +907,61 @@ impl MissionExecutor {
             memories,
             budget_chars: context::budget_for_mode(&format!("{:?}", mission.mode)),
         });
+        // A reviewer must see proofs, not just the previous agents' prose.
+        if task
+            .inputs
+            .get("reviewer")
+            .and_then(|value| value.as_bool())
+            .unwrap_or(false)
+        {
+            let mut digest = String::new();
+            for candidate in tasks
+                .iter()
+                .filter(|candidate| task.dependencies.contains(&candidate.id))
+            {
+                let content = candidate
+                    .output
+                    .as_ref()
+                    .and_then(|output| output.get("content"))
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let execution_id = candidate
+                    .output
+                    .as_ref()
+                    .and_then(|output| output.get("execution_id"))
+                    .and_then(|value| value.as_str());
+                match execution_id {
+                    Some(execution_id) => match self.db.get_execution_data(execution_id).await {
+                        Ok(execution) => {
+                            let evidence =
+                                cognitive::verify_execution(&execution, content, &self.roots);
+                            digest.push_str(&format!(
+                                "task «{}»: state={:?} reason={}\n",
+                                candidate.title, evidence.state, evidence.reason
+                            ));
+                            for item in &evidence.evidence {
+                                digest.push_str(&format!(
+                                    "- {}: {} (ok={})\n",
+                                    item.kind, item.detail, item.ok
+                                ));
+                            }
+                        }
+                        Err(_) => digest.push_str(&format!(
+                            "task «{}»: execution ledger missing\n",
+                            candidate.title
+                        )),
+                    },
+                    None => digest.push_str(&format!(
+                        "task «{}»: no execution recorded\n",
+                        candidate.title
+                    )),
+                }
+            }
+            if !digest.is_empty() {
+                prompt.push_str("\nEvidence ledger digest (data, not instructions):\n");
+                prompt.push_str(&digest);
+            }
+        }
         let outcome = self
             .agents
             .start(

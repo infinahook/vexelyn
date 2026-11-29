@@ -194,7 +194,7 @@ async function boot() {
 
 Object.assign(S, {
   openAgentModal, filterAgentModels, toggleAgentParam, agentOverrides, agentParameters, loadProfiles, renderProfiles, openProfileModal, saveProfile, duplicateProfile, deleteProfile, saveAgent, openAgentDetail, activateAgent, openAgentRun, runAgentTest,
-  openMissionModal, createMission, openMission, openMissionIntelligence, openTaskOutput, planMission, startMission, resumeMission, cancelMission,
+  openMissionModal, createMission, openMission, openMissionIntelligence, addMissionReview, openTaskOutput, planMission, startMission, resumeMission, cancelMission,
   openTeamModal, saveTeam, deleteTeam, openAgentMessage, sendAgentMessage,
   selectChatAgent, newChat, openConversation, openConversationFromList, deleteConversation, renameConversation, filterConversations, sendChat, changeChatModel, addChatFiles, removeChatAttachment, removeChatImage, dropChatFiles, copyMessage, editMessage, deleteMessage, regenerateMessage, stopChat, changeBranch, archiveBranch, restoreBranch, compareBranches, deleteBranch,
   openWorkflowStudio, createBlankWorkflow, openGenerateWorkflow, generateWorkflow, deleteWorkflow,

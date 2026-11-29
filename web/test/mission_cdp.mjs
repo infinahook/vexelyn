@@ -30,6 +30,9 @@ const text = result.result?.result?.value || '';
 if (!text.includes('Gather evidence') || !text.includes('Synthesize') || !text.includes('dépendances')) {
   throw new Error('mission graph missing: ' + text.slice(0, 1000));
 }
+const reviewButton = await call('Runtime.evaluate', { expression: "JSON.stringify([...document.querySelectorAll('#modal-overlay button')].map((node) => node.textContent.trim()))", returnByValue: true });
+const buttons = JSON.parse(reviewButton.result?.result?.value || '[]');
+if (!buttons.includes('Intelligence')) throw new Error('intelligence button missing in the mission view: ' + JSON.stringify(buttons));
 await call('Runtime.evaluate', { expression: `(async () => { await S.openMissionIntelligence(${JSON.stringify(missionId)}); return 'ok'; })()`, awaitPromise: true, returnByValue: true });
 await sleep(1500);
 const intelResult = await call('Runtime.evaluate', { expression: "JSON.stringify({ fn: typeof S.openMissionIntelligence, sections: [...document.querySelectorAll('#modal-overlay .section-title')].map((node) => node.textContent), content: (document.getElementById('modal-overlay')?.textContent || '').slice(0, 4000) })", returnByValue: true });

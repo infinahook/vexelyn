@@ -28,6 +28,11 @@
 - **Context engineering**: per-task prompt assembled with a character budget,
   head/tail compression, dependency quotas, working memory (recent repairs and
   completed tasks) and workspace-scoped memory hits.
+- **Explicit reviewer task**: `POST /missions/{id}/review` appends one task
+  depending on every task, chosen with the agent ranking (preferring a
+  non-producer), receiving an evidence ledger digest (ledger state, exit codes,
+  file SHA-256, source counts) and recorded as plan version v2
+  (`source=review_task`).
 - **Studio Intelligence view**: goal specification, plan versions with agent
   selection/coverage/route, verification evidence and the mission timeline,
   wired to the real endpoints.

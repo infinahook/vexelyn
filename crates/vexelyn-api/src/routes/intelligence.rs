@@ -7,11 +7,13 @@
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
+use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use std::sync::Arc;
+use vexelyn_domain::events::EventEnvelope;
 use vexelyn_domain::ids::MissionId;
+use vexelyn_domain::mission::{Task, TaskPriority, TaskStatus};
 use vexelyn_runtime::cognitive;
 
 use crate::state::AppState;
@@ -23,6 +25,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/missions/{id}/verifications", get(verifications))
         .route("/missions/{id}/repairs", get(repairs))
         .route("/missions/{id}/timeline", get(timeline))
+        .route("/missions/{id}/review", post(add_review))
 }
 
 async fn load_mission(
@@ -166,6 +169,258 @@ async fn repairs(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> 
         )
             .into_response(),
     }
+}
+
+#[derive(Debug, Deserialize, Default)]
+struct ReviewRequest {
+    #[serde(default)]
+    agent_id: Option<String>,
+}
+
+/// Add an explicit, independent review task that depends on every current task
+/// and receives an evidence digest at execution time. It reuses MissionExecutor
+/// and the approval/policy path; nothing is auto-approved.
+async fn add_review(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    request: Option<Json<ReviewRequest>>,
+) -> Response {
+    let mission = match load_mission(&state, &id).await {
+        Ok(mission) => mission,
+        Err((status, body)) => return (status, body).into_response(),
+    };
+    if mission.plan.is_none() {
+        return (
+            StatusCode::CONFLICT,
+            Json(serde_json::json!({ "error": "mission must be planned before a review can be added" })),
+        )
+            .into_response();
+    }
+    if !matches!(
+        mission.status,
+        vexelyn_domain::mission::MissionStatus::Planning
+            | vexelyn_domain::mission::MissionStatus::Ready
+            | vexelyn_domain::mission::MissionStatus::Paused
+    ) {
+        return (
+            StatusCode::CONFLICT,
+            Json(
+                serde_json::json!({ "error": "review must be planned before the mission starts" }),
+            ),
+        )
+            .into_response();
+    }
+    let tasks = match state.db.list_tasks(&mission.id).await {
+        Ok(tasks) => tasks,
+        Err(error) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": error.to_string() })),
+            )
+                .into_response();
+        }
+    };
+    if tasks.is_empty() {
+        return (
+            StatusCode::CONFLICT,
+            Json(serde_json::json!({ "error": "mission has no task to review" })),
+        )
+            .into_response();
+    }
+    if tasks.iter().any(|task| {
+        task.inputs
+            .get("reviewer")
+            .and_then(|value| value.as_bool())
+            .unwrap_or(false)
+    }) {
+        return (
+            StatusCode::CONFLICT,
+            Json(serde_json::json!({ "error": "a review task already exists" })),
+        )
+            .into_response();
+    }
+    let agents = match state.db.list_agents(false).await {
+        Ok(agents) => agents,
+        Err(error) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": error.to_string() })),
+            )
+                .into_response();
+        }
+    };
+    let goal = state
+        .db
+        .mission_goal(&id)
+        .await
+        .ok()
+        .flatten()
+        .and_then(|row| serde_json::from_value::<cognitive::GoalSpec>(row.spec).ok())
+        .unwrap_or_else(|| {
+            cognitive::analyze_objective(
+                &mission.objective,
+                &format!("{:?}", mission.mode).to_lowercase(),
+            )
+        });
+    let producer_ids: Vec<String> = tasks
+        .iter()
+        .filter_map(|task| task.agent_id.as_ref().map(|agent| agent.to_string()))
+        .collect();
+    let explicit = request
+        .as_ref()
+        .and_then(|Json(request)| request.agent_id.clone())
+        .filter(|value| !value.is_empty());
+    let auto = explicit.is_none();
+    let reviewer = match explicit {
+        Some(agent_id) => match state
+            .db
+            .get_agent(&vexelyn_domain::ids::AgentId::from(agent_id))
+            .await
+        {
+            Ok(agent) => agent,
+            Err(_) => {
+                return (
+                    StatusCode::NOT_FOUND,
+                    Json(serde_json::json!({ "error": "unknown reviewer agent" })),
+                )
+                    .into_response();
+            }
+        },
+        None => {
+            let ranked = cognitive::rank_agents(&goal, &agents);
+            let chosen = ranked
+                .iter()
+                .find(|candidate| !producer_ids.contains(&candidate.agent_id))
+                .or_else(|| ranked.first())
+                .cloned();
+            let Some(chosen) = chosen else {
+                return (
+                    StatusCode::CONFLICT,
+                    Json(serde_json::json!({ "error": "no agent is available to review" })),
+                )
+                    .into_response();
+            };
+            match state
+                .db
+                .get_agent(&vexelyn_domain::ids::AgentId::from(chosen.agent_id.clone()))
+                .await
+            {
+                Ok(agent) => agent,
+                Err(error) => {
+                    return (
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        Json(serde_json::json!({ "error": error.to_string() })),
+                    )
+                        .into_response();
+                }
+            }
+        }
+    };
+    let self_review = producer_ids.contains(&reviewer.id.to_string());
+    let dependencies: Vec<vexelyn_domain::ids::TaskId> =
+        tasks.iter().map(|task| task.id.clone()).collect();
+    let now = chrono::Utc::now();
+    let task = Task {
+        id: vexelyn_domain::ids::TaskId::new(),
+        mission_id: mission.id.clone(),
+        workspace_id: mission.workspace_id.clone(),
+        parent_id: None,
+        agent_id: Some(reviewer.id.clone()),
+        title: "Review evidence".to_owned(),
+        description: {
+            let example = "{\"verdict\":\"pass\"|\"fail\",\"reasons\":[...],\"concerns\":[...]}";
+            let suffix = if self_review {
+                " Attention: aucun autre agent n'était disponible, cette revue est donc une auto-revue."
+            } else {
+                ""
+            };
+            format!(
+                "Tu es le reviewer indépendant de cette mission. Examine uniquement les preuves fournies (ledger, codes de sortie, fichiers et empreintes, sources) et les sorties de tâches. Ne fais pas confiance à une affirmation sans preuve. Réponds en JSON: {example}.{suffix}"
+            )
+        },
+        required_capabilities: Vec::new(),
+        model: reviewer.model.clone(),
+        permissions: reviewer.permissions.clone(),
+        budget_used_usd: 0.0,
+        status: TaskStatus::Pending,
+        priority: TaskPriority::High,
+        dependencies,
+        inputs: serde_json::json!({ "reviewer": true, "auto": auto }),
+        expected_output: "verdict JSON vérifié par preuves".to_owned(),
+        output: None,
+        attempts: 0,
+        max_attempts: 2,
+        idempotent: true,
+        timeout_seconds: 600,
+        created_at: now,
+        started_at: None,
+        completed_at: None,
+        error: None,
+    };
+    if let Err(error) = state.db.upsert_task(&task).await {
+        return (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({ "error": error.to_string() })),
+        )
+            .into_response();
+    }
+    let mut mission = mission;
+    if let Some(plan) = mission.plan.as_mut() {
+        plan.tasks.push(task.clone());
+    }
+    if let Err(error) = state.db.upsert_mission(&mission).await {
+        return (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({ "error": error.to_string() })),
+        )
+            .into_response();
+    }
+    let selection = serde_json::json!({
+        "goal": goal,
+        "review": {
+            "agent_id": reviewer.id,
+            "agent_name": reviewer.name,
+            "self_review": self_review,
+            "depends_on": task.dependencies,
+        },
+    });
+    let record = serde_json::json!({ "plan": mission.plan, "selection": selection });
+    let plan_version = state
+        .db
+        .save_plan_version(
+            mission.id.as_str(),
+            &record,
+            "ajout explicite d'une tâche de revue indépendante",
+            0,
+            0.0,
+            "review_task",
+        )
+        .await
+        .ok()
+        .map(|version| version.version);
+    let _ = state
+        .emit(
+            EventEnvelope::new(
+                mission.workspace_id.clone(),
+                "mission.review_planned",
+                serde_json::json!({
+                    "mission_id": mission.id,
+                    "task_id": task.id,
+                    "reviewer": reviewer.name,
+                    "self_review": self_review,
+                }),
+            )
+            .with_mission(mission.id.clone()),
+        )
+        .await;
+    Json(serde_json::json!({
+        "task": task,
+        "reviewer": { "id": reviewer.id, "name": reviewer.name, "role": reviewer.role },
+        "self_review": self_review,
+        "plan_version": plan_version,
+        "warning": if self_review { "aucun autre agent disponible : auto-revue" } else { "" },
+    }))
+    .into_response()
 }
 
 #[derive(Debug, Deserialize)]

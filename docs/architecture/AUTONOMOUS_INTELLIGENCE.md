@@ -78,6 +78,13 @@ the evidence array. States: `verified`, `unverified`, `failed`.
 dependencies, working memory from repairs/completed tasks, workspace-scoped
 memories) with head/tail compression. See `MEMORY_INTELLIGENCE.md`.
 
+## Independent review
+
+`POST /missions/{id}/review` appends a review task with an evidence digest (see
+`MULTI_AGENT_ORCHESTRATION.md`) and records it as a plan version. This is the
+only reviewer automation: it is explicit, bounded to one task, and honest about
+self-review when no second agent exists.
+
 ## Studio
 
 The mission modal exposes an **Intelligence** view wired to the API: goal

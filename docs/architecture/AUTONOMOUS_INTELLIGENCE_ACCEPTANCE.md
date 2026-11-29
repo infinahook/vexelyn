@@ -18,6 +18,7 @@ Legend: `VERIFIED` = exercised by an automated test against real code paths.
 | 11 | Studio intelligence/verification view | VERIFIED | Intelligence modal in the mission view (`openMissionIntelligence`) + CDP assertions on sections and explicit empty states | no timeline filters/paging in the UI |
 | 12 | E2E: spec → plan → execution → deliberate failure → repair → verification → report | VERIFIED | `objective_is_specified_planned_repaired_and_verified` (mock provider at the boundary only) | no live provider credential on this machine |
 | 13 | No regression | VERIFIED | `cargo test --workspace` (final run) | — |
+| 14 | Independent reviewer task with evidence digest and plan version | VERIFIED | `reviewer_task_receives_evidence_and_completes`: plan v2 `review_task`, reviewer depends on all tasks, mock fails without `sha256` evidence, verdict persisted and verified | reviewer is chosen from existing agents; single-agent missions are self-review (reported) |
 
 ## Exact test names
 
