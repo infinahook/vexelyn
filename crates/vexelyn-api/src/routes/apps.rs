@@ -32,6 +32,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/test", post(test))
         .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
         .route("/ecosystem/apps/{id}/oauth/refresh", post(oauth_refresh))
+        .route("/ecosystem/apps/{id}/oauth/revoke", post(oauth_revoke))
         .route(
             "/ecosystem/apps/{id}/allowed-tools",
             post(set_allowed_tools),
@@ -108,6 +109,8 @@ struct OAuthRequest {
     scopes: Vec<String>,
     #[serde(default)]
     redirect_uri: Option<String>,
+    #[serde(default)]
+    revocation_url: Option<String>,
 }
 
 #[derive(Debug, serde::Deserialize)]
@@ -421,6 +424,7 @@ async fn create_connector(
             client_id: request_oauth.client_id,
             client_secret_ref,
             scopes: request_oauth.scopes,
+            revocation_url: request_oauth.revocation_url,
             redirect_uri: request_oauth
                 .redirect_uri
                 .unwrap_or_else(|| "http://127.0.0.1:8787/api/v1/oauth/callback".to_owned()),
@@ -751,6 +755,35 @@ async fn set_allowed_tools(
         "app": app,
         "server": server,
         "note": "Liste vide = tous les outils découverts sont autorisés; sinon seuls les noms listés passent.",
+    })))
+}
+
+async fn oauth_revoke(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let mut app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let Some(connector_id) = app.connector_id.clone() else {
+        return Err(ApiError::bad_request("not a connector app"));
+    };
+    let connector = state.connectors.revoke_oauth(&connector_id).await?;
+    app.connection_state = "disconnected".to_owned();
+    app.status = "installed".to_owned();
+    app.last_error = None;
+    app.updated_at = Utc::now();
+    state.db.save_app(&app).await?;
+    state
+        .db
+        .add_app_event(&app.id, "revoked", "OAuth grant revoked")
+        .await?;
+    Ok(Json(serde_json::json!({
+        "connector": connector,
+        "revoked": true,
+        "app": app,
+        "note": "Grant révoqué (si le provider expose une URL de révocation) et secret supprimé du Vault.",
     })))
 }
 

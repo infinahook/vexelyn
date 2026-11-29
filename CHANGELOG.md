@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -365,6 +368,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -433,6 +439,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -505,6 +514,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -571,6 +583,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -637,6 +652,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -703,6 +721,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -770,6 +791,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -837,6 +861,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -904,6 +931,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -971,6 +1001,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1037,6 +1070,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1104,6 +1140,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1171,6 +1210,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1238,6 +1280,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1305,6 +1350,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1372,6 +1420,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1439,6 +1490,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1506,6 +1560,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1573,6 +1630,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1640,6 +1700,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1709,6 +1772,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1776,6 +1842,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1843,6 +1912,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1910,6 +1982,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -1977,6 +2052,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2044,6 +2122,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2111,6 +2192,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2178,6 +2262,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2245,6 +2332,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2312,6 +2402,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2379,6 +2472,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2452,6 +2548,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2519,6 +2618,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2598,6 +2700,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2666,6 +2771,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2734,6 +2842,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2810,6 +2921,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2878,6 +2992,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -2951,6 +3068,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3024,6 +3144,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3096,6 +3219,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3169,6 +3295,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3246,6 +3375,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3324,6 +3456,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3396,6 +3531,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3470,6 +3608,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3538,6 +3679,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3609,6 +3753,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3682,6 +3829,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3758,6 +3908,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3832,6 +3985,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3908,6 +4064,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -3982,6 +4141,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4059,6 +4221,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4134,6 +4299,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4209,6 +4377,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4283,6 +4454,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4360,6 +4534,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4437,6 +4614,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4517,6 +4697,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.
@@ -4593,6 +4776,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Révocation OAuth** : `POST /apps/{id}/oauth/revoke` appelle l'endpoint de
+  révocation du provider quand il est configuré, supprime le secret du Vault et
+  repasse le connecteur en non configuré ; E2E avec provider local.
 - **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
   `refresh_token`, remplace le token au Vault et permet les appels suivants ;
   E2E avec provider local qui n'accepte que le token rafraîchi.

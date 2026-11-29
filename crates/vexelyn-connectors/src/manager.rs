@@ -62,6 +62,8 @@ pub struct OAuthConfig {
     pub client_secret_ref: Option<String>,
     #[serde(default)]
     pub scopes: Vec<String>,
+    #[serde(default)]
+    pub revocation_url: Option<String>,
     #[serde(default = "default_redirect")]
     pub redirect_uri: String,
 }
@@ -84,6 +86,16 @@ impl OAuthConfig {
                 return Err(VexelynError::Validation(format!(
                     "OAuth {label} must use http or https"
                 )));
+            }
+        }
+        if let Some(revocation_url) = &self.revocation_url {
+            let url = Url::parse(revocation_url).map_err(|_| {
+                VexelynError::Validation("OAuth revocation_url is not a valid URL".to_owned())
+            })?;
+            if !matches!(url.scheme(), "http" | "https") {
+                return Err(VexelynError::Validation(
+                    "OAuth revocation_url must use http or https".to_owned(),
+                ));
             }
         }
         if self.client_id.trim().is_empty() {
@@ -529,6 +541,54 @@ impl ConnectorManager {
             token = refreshed;
         }
         Ok(Some(token.access_token))
+    }
+
+    /// Revoke the OAuth grant (provider endpoint when configured) and delete the
+    /// Vault secret. The connector returns to the unconfigured state.
+    pub async fn revoke_oauth(&self, id: &str) -> Result<ConnectorView> {
+        let mut config = self.load(id).await?;
+        let oauth = config.oauth.clone().ok_or_else(|| {
+            VexelynError::Validation("connector has no OAuth configuration".to_owned())
+        })?;
+        let reference = config.auth_ref.clone().ok_or_else(|| {
+            VexelynError::Conflict("connector has no OAuth token to revoke".to_owned())
+        })?;
+        let item = VaultItemId::from(reference.trim_start_matches("vault://"));
+        let raw = self
+            .vault
+            .reveal(&item, "connector", &format!("connector {}", config.name))
+            .await?;
+        if let Some(revocation_url) = oauth.revocation_url.clone() {
+            let token = serde_json::from_str::<TokenSet>(&raw)
+                .map(|token| token.access_token)
+                .unwrap_or(raw.to_string());
+            let client = reqwest::Client::builder()
+                .timeout(StdDuration::from_secs(15))
+                .build()
+                .map_err(|error| VexelynError::Provider(error.to_string()))?;
+            let response = client
+                .post(revocation_url)
+                .form(&[("token", token), ("client_id", oauth.client_id.clone())])
+                .send()
+                .await
+                .map_err(|error| {
+                    VexelynError::Provider(format!("OAuth revocation failed: {error}"))
+                })?;
+            if !response.status().is_success() {
+                return Err(VexelynError::Provider(format!(
+                    "OAuth revocation endpoint returned HTTP {}",
+                    response.status().as_u16()
+                )));
+            }
+        }
+        self.vault
+            .delete(&item, &format!("connector {}", config.name))
+            .await?;
+        config.auth_ref = None;
+        config.status = "unconfigured".to_owned();
+        config.last_error = None;
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
     }
 
     /// Force a token refresh using the stored refresh token (explicit action).

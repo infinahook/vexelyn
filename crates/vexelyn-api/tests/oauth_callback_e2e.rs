@@ -317,3 +317,150 @@ async fn explicit_refresh_replaces_the_token_and_enables_calls() {
             .contains("true")
     );
 }
+
+async fn revoke_provider() -> (std::net::SocketAddr, Arc<std::sync::atomic::AtomicUsize>) {
+    use std::sync::atomic::AtomicUsize;
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let revocations = Arc::new(AtomicUsize::new(0));
+    let app = axum::Router::new()
+        .route(
+            "/token",
+            axum::routing::post(|| async {
+                axum::Json(json!({
+                    "access_token": "tok-revoke",
+                    "token_type": "Bearer",
+                    "expires_in": 3600,
+                    "refresh_token": "refresh-revoke"
+                }))
+            }),
+        )
+        .route(
+            "/resource",
+            axum::routing::get(|headers: axum::http::HeaderMap| async move {
+                let authorized = headers
+                    .get("authorization")
+                    .and_then(|value| value.to_str().ok())
+                    .map(|value| value == "Bearer tok-revoke")
+                    .unwrap_or(false);
+                if authorized {
+                    axum::Json(json!({"ok": true}))
+                } else {
+                    axum::Json(json!({"ok": false}))
+                }
+            }),
+        )
+        .route(
+            "/revoke",
+            axum::routing::post(
+                |axum::extract::State(counter): axum::extract::State<
+                    Arc<std::sync::atomic::AtomicUsize>,
+                >| async move {
+                    counter.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                    axum::Json(json!({"revoked": true}))
+                },
+            ),
+        )
+        .with_state(revocations.clone());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    (address, revocations)
+}
+
+#[tokio::test]
+async fn revocation_deletes_the_vault_token_and_disables_calls() {
+    let workspace = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = workspace.path().join("state");
+    config.storage.database_path = workspace.path().join("state/vexelyn.db");
+    config.storage.backups_dir = workspace.path().join("state/backups");
+    config.computer.session_root = workspace.path().join("state/sessions");
+    config.security.allowed_file_roots = vec![workspace.path().to_path_buf()];
+    config.security.require_auth = false;
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    let state = build_state(config).await.unwrap();
+    state.vault.initialize("revoke-passphrase").await.unwrap();
+    state.vault.unlock("revoke-passphrase").await.unwrap();
+    let (provider, revocations) = revoke_provider().await;
+    let base = format!("http://{provider}");
+
+    let (status, created, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Revoke app",
+            "base_url": base,
+            "test_path": "/resource",
+            "capabilities": [{ "id": "check", "method": "GET", "path": "/resource" }],
+            "oauth": {
+                "authorization_url": format!("{base}/authorize"),
+                "token_url": format!("{base}/token"),
+                "revocation_url": format!("{base}/revoke"),
+                "client_id": "client-revoke",
+                "scopes": ["read"],
+                "redirect_uri": "http://127.0.0.1:1/api/v1/oauth/callback"
+            }
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let (_, start, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/start"),
+        Some(json!({})),
+    )
+    .await;
+    let state_id = start["state"].as_str().unwrap().to_owned();
+    let (status, _, _) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/oauth/callback?code=code-revoke&state={state_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, before, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(before["ok"], true, "{before}");
+
+    let (status, revoked, raw) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/revoke"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{revoked}");
+    assert_eq!(revocations.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert_eq!(revoked["connector"]["oauth_connected"], false);
+    assert_eq!(revoked["connector"]["auth_configured"], false);
+    assert_eq!(revoked["app"]["connection_state"], "disconnected");
+    assert!(
+        !raw.contains("tok-"),
+        "token must be deleted, not returned: {raw}"
+    );
+
+    let (_, after, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(
+        after["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("false"),
+        true,
+        "{after}"
+    );
+}
