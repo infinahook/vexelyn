@@ -318,5 +318,4 @@ See [PROJECT_STATUS.md](PROJECT_STATUS.md) and
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-VEXELYN is an independent project and is not affiliated with OpenMausBot, NOD,
-n8n, OpenAI, Anthropic, Ollama or any other provider.
+VEXELYN is an independent project.
