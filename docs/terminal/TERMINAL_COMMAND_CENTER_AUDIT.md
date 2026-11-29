@@ -324,12 +324,41 @@ command safe.
   to the new surface; both existing CDP tests pass again, including the proof
   that an agent command never appears in the user PTY.
 
-### 6.8 Not delivered in this branch
+### 6.8 Artifacts and command workflows
+
+Artifacts are derived, never invented: an entry exists only when an execution
+in the ledger contains a **completed** `fs.write` tool call whose path still
+canonicalizes inside `allowed_file_roots`. The API reports name, media type,
+size, SHA-256 (≤4 MiB), provenance (execution/mission/task/agent) and a bounded
+text preview; downloads are capped at 8 MiB. `tests/artifacts.rs` covers the
+happy path, out-of-root exclusion, mission filtering and vanished files.
+
+The reverse direction reuses the workflow engine: `POST /terminal/workflows`
+turns typed commands into a draft workflow whose trigger is manual and whose
+steps are the new `shell_command` node kind. Each step calls `shell.exec`
+through `ToolExecutor`, so PolicyEngine, approvals, audit and the sandboxed
+environment (cleared env, `HOME=cwd`) apply unchanged. Shell operators are
+refused, so a pipeline must be expressed as explicit steps. The E2E test runs
+the generated workflow, approves each paused step, and asserts real output.
+
+The mission launcher in the Agents dock posts the objective to the real
+planner with agent, mode and budget, refuses with an explicit message when no
+agent exists, and surfaces the planner or provider error otherwise — it never
+fakes a plan.
+
+`tests/agent_artifact_e2e.rs` closes the loop at the other end: a local
+OpenAI-compatible mock emits one `fs.write`; the test proves the file does not
+exist before the approval, exists after it, is present in the execution ledger,
+and is then listed by `/artifacts` with its hash and preview.
+
+### 6.9 Not delivered in this branch
 
 - tmux-style survival of PTY sessions across a **server restart** (buffers
   survive and can be replayed read-only; the process does not).
-- Artifact manager and command-to-workflow authoring from the terminal.
 - Semantic (embedding) history search; current search is textual.
+- Visual artifact comparison (diff between two artifacts) and deletion policy.
+- A full planner-driven mission (Phase S) executed and inspected end to end
+  from the terminal dock; only a single-agent run is covered today.
 - GPU monitoring for non-NVIDIA hardware.
 
 These are listed in `PROJECT_STATUS.md` rather than presented as working.

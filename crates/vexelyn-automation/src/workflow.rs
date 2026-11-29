@@ -576,6 +576,44 @@ impl WorkflowEngine {
                 };
                 self.invoke_tool("workflow", action).await
             }
+            NodeKind::ShellCommand => {
+                let program = config
+                    .get("program")
+                    .and_then(|value| value.as_str())
+                    .ok_or_else(|| {
+                        VexelynError::Validation("shell command node requires program".to_owned())
+                    })?;
+                let args = config
+                    .get("args")
+                    .and_then(|value| value.as_array())
+                    .map(|values| {
+                        values
+                            .iter()
+                            .filter_map(|value| value.as_str().map(str::to_owned))
+                            .collect::<Vec<_>>()
+                    })
+                    .unwrap_or_default();
+                let mut params = serde_json::json!({ "program": program, "args": args });
+                if let Some(cwd) = config.get("cwd").and_then(|value| value.as_str()) {
+                    params["cwd"] = serde_json::json!(cwd);
+                }
+                if let Some(stdin) = config.get("stdin").and_then(|value| value.as_str()) {
+                    params["stdin"] = serde_json::json!(stdin);
+                }
+                let action = ActionRequest {
+                    action: "workflow.shell.exec".to_owned(),
+                    tool: "shell.exec".to_owned(),
+                    agent_id: None,
+                    mission_id: None,
+                    task_id: None,
+                    params: params.clone(),
+                    target: Some(program.to_owned()),
+                    risk: RiskLevel::Execute,
+                    idempotency_key: None,
+                    context: serde_json::json!({ "workflow_id": workflow.id, "run_id": state.run_id }),
+                };
+                self.invoke_tool("workflow", action).await
+            }
             NodeKind::ReadFile | NodeKind::WriteFile => {
                 let tool = if node.kind == NodeKind::ReadFile {
                     "fs.read"

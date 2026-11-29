@@ -1953,7 +1953,7 @@ fn trim_text(value: &str, max: usize) -> String {
     text
 }
 
-fn execution_summary(data: &serde_json::Value) -> serde_json::Value {
+pub(crate) fn execution_summary(data: &serde_json::Value) -> serde_json::Value {
     let mut tools: Vec<serde_json::Value> = Vec::new();
     let mut tool_index = std::collections::HashMap::<String, usize>::new();
     if let Some(messages) = data.get("messages").and_then(|value| value.as_array()) {

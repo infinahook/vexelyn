@@ -858,6 +858,90 @@ function termAssistantInsert() {
   toast('Commande insérée, pas exécutée. Vérifiez puis validez.', 'success');
 }
 
+
+// --------------------------------------------------------------- artifacts dock
+async function termRenderArtifacts(body) {
+  state.term.artifacts = state.term.artifacts || [];
+  state.term.artifact = null;
+  body.innerHTML = `<div class="term-dock-section"><div class="term-dock-section-head"><h4>Artefacts produits</h4><span class="small muted">fichiers réellement écrits</span><span class="spacer"></span><button class="btn small ghost" onclick="S.termArtifactsRefresh()">Actualiser</button></div>
+      <select class="select small" id="term-artifact-mission" onchange="S.termArtifactsFilter(this.value)"><option value="">— toutes les missions —</option>${(state.missions || []).slice(0, 40).map((mission) => `<option value="${esc(mission.id)}">${esc((mission.title || mission.id).slice(0, 60))}</option>`).join('')}</select>
+      <div id="term-artifact-list"><div class="small muted pad">chargement…</div></div>
+      <div id="term-artifact-preview"></div></div>`;
+  await termArtifactsLoad();
+}
+
+async function termArtifactsLoad() {
+  const target = $('#term-artifact-list');
+  if (!target) return;
+  const mission = state.term.artifactMission || '';
+  try {
+    const data = await api(`/artifacts?limit=120${mission ? `&mission_id=${encodeURIComponent(mission)}` : ''}`);
+    state.term.artifacts = data.artifacts || [];
+    state.term.artifactsNote = data.note || '';
+    target.innerHTML = state.term.artifacts.length
+      ? state.term.artifacts.map((artifact) => `<button class="term-artifact-row" onclick="S.termArtifactSelect('${artifact.id}')"><span class="badge ${artifact.status === 'present' ? 'success' : 'warning'}">${esc(artifact.status)}</span><span class="term-artifact-name">${esc(artifact.name)}</span><span class="spacer"></span><span class="small muted">${termBytes(artifact.size_bytes)}</span></button>`).join('')
+      : `<div class="muted small pad">Aucun artefact : un artefact n'apparaît qu'après un outil fs.write réussi. ${esc(state.term.artifactsNote || '')}</div>`;
+  } catch (error) {
+    target.innerHTML = `<div class="term-error">${esc(error.message)}</div>`;
+  }
+}
+
+function termArtifactsFilter(value) {
+  state.term.artifactMission = value || '';
+  termArtifactsLoad().catch(() => {});
+}
+
+async function termArtifactSelect(id) {
+  const target = $('#term-artifact-preview');
+  if (!target) return;
+  state.term.artifact = id;
+  target.innerHTML = '<div class="small muted">chargement…</div>';
+  try {
+    const data = await api(`/artifacts/${id}`);
+    const artifact = data.artifact;
+    target.innerHTML = `<div class="term-dock-section"><div class="term-dock-section-head"><h4>${esc(artifact.name)}</h4><span class="spacer"></span><a class="btn small ghost" href="/api/v1/artifacts/${artifact.id}/download">Télécharger</a></div>
+      <div class="small muted mono">${esc(artifact.path)}</div>
+      <div class="small muted mt">${esc(artifact.media_type)} · ${termBytes(artifact.size_bytes)} · ${esc(artifact.status)}${artifact.sha256 ? ` · sha256 ${esc(artifact.sha256.slice(0, 16))}…` : ''}</div>
+      <div class="small muted">agent ${esc(agentLabel(artifact.agent_id) || artifact.agent_id || '—')}${artifact.mission_id ? ` · mission ${esc(missionLabel(artifact.mission_id) || artifact.mission_id.slice(0, 8))}` : ''}</div>
+      ${data.preview !== null && data.preview !== undefined ? `<pre class="term-pre term-artifact-preview">${esc(data.preview)}</pre>` : '<div class="muted small pad">Aperçu indisponible pour ce type de fichier.</div>'}</div>`;
+  } catch (error) {
+    target.innerHTML = `<div class="term-error">${esc(error.message)}</div>`;
+  }
+}
+
+function termArtifactsRefresh() {
+  termArtifactsLoad().catch(() => {});
+}
+
+// --------------------------------------------------------------- workflow from shell
+async function termCreateWorkflowFromShell() {
+  const session = termActive();
+  if (!session) { toast('Aucune session active.', 'error'); return; }
+  const input = $('#term-workflow-name');
+  const name = (input?.value || '').trim() || `Terminal — ${new Date().toLocaleString()}`;
+  let commands = [];
+  try {
+    const data = await api(`/terminal/history/commands?session=${encodeURIComponent(session.id)}&limit=10`);
+    commands = (data.commands || []).map((entry) => entry.command).reverse();
+  } catch (error) {
+    toast(error.message, 'error');
+    return;
+  }
+  if (!commands.length) { toast('Aucune commande enregistrée pour cette session. Tapez des commandes, puis réessayez.', 'error'); return; }
+  const steps = commands.map((command) => ({ command }));
+  try {
+    const created = await api('/terminal/workflows', { method: 'POST', body: { name, steps } });
+    const workflow = created.workflow;
+    toast(`Workflow brouillon créé (${created.steps} étapes).`, 'success');
+    const target = $('#term-workflow-result');
+    if (target) {
+      target.innerHTML = `<div class="term-workflow-result"><div class="small"><strong>${esc(workflow.name)}</strong> · brouillon · ${created.steps} étape(s)</div><div class="small muted">Chaque étape passe par shell.exec : PolicyEngine et approbations s'appliquent.</div><button class="btn small mt" onclick="S.nav('workflows')">Ouvrir les workflows</button></div>`;
+    }
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
 // --------------------------------------------------------------- agent console
 function agentLabel(id) {
   const agent = (state.agents || []).find((item) => item.id === id);
@@ -939,6 +1023,7 @@ const TERM_DOCKS = {
   system: 'Système',
   dev: 'Git & Cargo',
   history: 'Historique',
+  artifacts: 'Artefacts',
 };
 
 function termToggleDock() {
@@ -970,6 +1055,7 @@ function termRenderDock() {
   if (state.term.dock === 'system') return termRenderSystem(body);
   if (state.term.dock === 'dev') return termRenderDev(body);
   if (state.term.dock === 'history') return termRenderHistory(body);
+  if (state.term.dock === 'artifacts') return termRenderArtifacts(body);
 }
 
 function termMissionHtml() {
@@ -980,9 +1066,50 @@ function termMissionHtml() {
   const executions = detail.executions || [];
   return `<div class="term-mission-head"><span class="badge ${executionStatusTone(mission.status)}">${esc(mission.status || '?')}</span><span class="small">${esc(mission.title || '')}</span></div>
     <div class="small muted">${esc((mission.objective || '').slice(0, 220))}</div>
-    <div class="row wrap mt"><button class="btn small ghost" onclick="S.termMissionExplain()" title="Demander à l’assistant d’expliquer cette activité">Expliquer</button>${mission.status === 'running' ? '<button class="btn small danger" onclick="S.termMissionCancel()">Annuler</button>' : ''}${['interrupted', 'paused', 'uncertain'].includes(mission.status) ? '<button class="btn small" onclick="S.termMissionResume()">Reprendre</button>' : ''}</div>
+    <div class="row wrap mt"><button class="btn small ghost" onclick="S.termMissionExplain()" title="Demander à l’assistant d’expliquer cette activité">Expliquer</button>${mission.status === 'planning' || mission.status === 'created' ? '<button class="btn small" onclick="S.termMissionStart()">Démarrer</button>' : ''}${mission.status === 'running' ? '<button class="btn small danger" onclick="S.termMissionCancel()">Annuler</button>' : ''}${['interrupted', 'paused', 'uncertain'].includes(mission.status) ? '<button class="btn small" onclick="S.termMissionResume()">Reprendre</button>' : ''}</div>
     <div class="term-mission-tasks mt">${tasks.map((task) => `<div class="term-mission-task"><div class="row wrap"><span class="badge ${executionStatusTone(task.status)}">${esc(task.status || '?')}</span><span class="small">${esc((task.title || task.description || '').slice(0, 90))}</span><span class="spacer"></span><span class="small muted">${esc(task.agent_id ? agentLabel(task.agent_id) : '')}</span></div>${task.error ? `<div class="term-error">${esc(task.error)}</div>` : ''}${task.result ? `<pre class="term-pre">${esc(String(task.result).slice(0, 800))}</pre>` : ''}</div>`).join('') || '<div class="muted small">Aucune tâche planifiée.</div>'}</div>
     <div class="small muted mt">${executions.length} exécution(s) liée(s) · <span class="mono">${esc(String(mission.id || '').slice(0, 8))}</span></div>`;
+}
+
+
+async function termMissionLaunch() {
+  const objective = ($('#term-mission-objective')?.value || '').trim();
+  if (!objective) { toast('Décrivez l’objectif de la mission.', 'error'); return; }
+  const agentId = $('#term-mission-agent')?.value || '';
+  const mode = $('#term-mission-mode')?.value || 'balanced';
+  const budget = Number($('#term-mission-budget')?.value) || 2;
+  const result = $('#term-mission-launch-result');
+  if (!(state.agents || []).length) {
+    const message = 'Aucun agent disponible : le planner a besoin d’au moins un agent. Créez-en un dans Agents, puis relancez.';
+    if (result) result.innerHTML = `<div class="term-error mt">${esc(message)} <button class="btn small ghost" onclick="S.nav('agents')">Ouvrir Agents</button></div>`;
+    toast(message, 'error');
+    return;
+  }
+  try {
+    const created = await api('/missions', { method: 'POST', body: {
+      title: objective.slice(0, 80), objective, mode,
+      agent_ids: agentId ? [agentId] : [],
+      budget_usd: budget, plan: true,
+    } });
+    state.term.missionId = created.mission.id;
+    await loadMissions();
+    await termMissionRefresh();
+    if (result) result.innerHTML = `<div class="small mt"><span class="badge success">planifiée</span> ${created.tasks?.length || 0} tâche(s) — utilisez « Démarrer » dans le suivi ci-dessous.</div>`;
+    termRenderDock();
+    if (state.term.dock === 'agents') termMissionRefresh().catch(() => {});
+  } catch (error) {
+    if (result) result.innerHTML = `<div class="term-error mt">${esc(error.message)}</div>`;
+    else toast(error.message, 'error');
+  }
+}
+
+async function termMissionStart() {
+  if (!state.term.missionId) return;
+  try {
+    const outcome = await api(`/missions/${state.term.missionId}/start`, { method: 'POST', body: {} });
+    toast(`Mission : ${outcome.status || 'démarrée'}.`, 'success');
+    await termMissionRefresh();
+  } catch (error) { toast(error.message, 'error'); }
 }
 
 async function termMissionSelect(id) {
@@ -1048,7 +1175,17 @@ function termMissionExplain() {
 function termRenderAgents(body) {
   const executions = state.term.executions || [];
   const live = state.term.live || [];
-  const missionSection = `<div class="term-dock-section"><div class="term-dock-section-head"><h4>Mission</h4><span class="small muted">suivi réel</span><span class="spacer"></span><button class="btn small ghost" onclick="S.termMissionRefresh()">Rafraîchir</button></div>
+  const launcher = `<div class="term-dock-section"><div class="term-dock-section-head"><h4>Lancer une mission</h4><span class="small muted">planner réel</span></div>
+      <textarea class="input small term-assistant-prompt" id="term-mission-objective" rows="2" placeholder="Objectif de la mission…"></textarea>
+      <div class="row wrap mt">
+        <select class="select small" id="term-mission-agent"><option value="">— orchestrateur automatique —</option>${(state.agents || []).map((agent) => `<option value="${esc(agent.id)}">${esc(agent.name)}</option>`).join('')}</select>
+        <select class="select small" id="term-mission-mode">${[['balanced', 'balanced'], ['fast', 'fast'], ['deep', 'deep'], ['research', 'research'], ['precision', 'precision'], ['economical', 'economical']].map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select>
+        <input class="input small" id="term-mission-budget" type="number" min="0" step="0.5" value="2" title="Budget USD" style="max-width:80px">
+        <button class="btn small" onclick="S.termMissionLaunch()">Planifier</button>
+      </div>
+      <div class="small muted mt">Le planner réel (MissionExecutor) découpe l'objectif ; sans provider configuré, la planification échoue explicitement.</div>
+      <div id="term-mission-launch-result"></div></div>`;
+  const missionSection = launcher + `<div class="term-dock-section"><div class="term-dock-section-head"><h4>Mission</h4><span class="small muted">suivi réel</span><span class="spacer"></span><button class="btn small ghost" onclick="S.termMissionRefresh()">Rafraîchir</button></div>
       <select class="select small" onchange="S.termMissionSelect(this.value)"><option value="">— sélectionner une mission —</option>${(state.missions || []).slice(0, 40).map((mission) => `<option value="${esc(mission.id)}" ${state.term.missionId === mission.id ? 'selected' : ''}>${esc((mission.title || mission.objective || mission.id).slice(0, 70))}</option>`).join('')}</select>
       <div id="term-mission">${termMissionHtml()}</div></div>`;
   if (!executions.length && !live.length) {
@@ -1192,7 +1329,11 @@ async function termRenderDev(body) {
       <div id="term-dev-git"></div></div>
     <div class="term-dock-section"><div class="term-dock-section-head"><h4>Cargo</h4><span class="small muted" id="term-cargo-state">prêt</span></div>
       <div class="term-cargo-actions">${[['check', 'check'], ['build', 'build'], ['build-release', 'build --release'], ['test', 'test'], ['fmt-check', 'fmt --check'], ['clippy', 'clippy'], ['doc', 'doc']].map(([task, label]) => `<button class="btn small" onclick="S.termCargoRun('${task}')">${label}</button>`).join('')}</div>
-      <pre class="term-pre term-cargo-output" id="term-cargo-output">Aucune exécution.</pre></div>`;
+      <pre class="term-pre term-cargo-output" id="term-cargo-output">Aucune exécution.</pre></div>
+    <div class="term-dock-section"><div class="term-dock-section-head"><h4>Workflow depuis le shell</h4></div>
+      <div class="small muted">Transforme les 10 dernières commandes de la session active en brouillon de workflow.</div>
+      <div class="term-dev-path mt"><input class="input small" id="term-workflow-name" placeholder="nom du workflow"><button class="btn small" onclick="S.termCreateWorkflowFromShell()">Créer</button></div>
+      <div id="term-workflow-result"></div></div>`;
   if (!workspace) {
     body.querySelector('#term-dev-git').innerHTML = '<div class="muted small pad">Ouvrez une session avec un répertoire de travail.</div>';
     return;
@@ -1377,6 +1518,9 @@ const TERM_PALETTE = () => [
   { id: 'dock-system', label: 'Panneau Système', hint: 'CPU, RAM, GPU, disques, réseau', run: () => S.termSetDock('system') },
   { id: 'dock-dev', label: 'Panneau Git & Cargo', run: () => S.termSetDock('dev') },
   { id: 'dock-history', label: 'Panneau Historique', hint: 'sessions et commandes', run: () => S.termSetDock('history') },
+  { id: 'dock-artifacts', label: 'Panneau Artefacts', hint: 'fichiers produits par les agents', run: () => S.termSetDock('artifacts') },
+  { id: 'mission-launch', label: 'Lancer une mission', hint: 'planner réel, budget et mode', run: () => { S.termSetDock('agents'); setTimeout(() => document.querySelector('#term-mission-objective')?.focus(), 100); } },
+  { id: 'workflow-from-shell', label: 'Workflow depuis les commandes du shell', run: () => { S.termSetDock('dev'); S.termCreateWorkflowFromShell(); } },
   { id: 'cargo-check', label: 'Cargo check', hint: 'workspace du panneau Dev', run: () => S.termCargoRun('check') },
   { id: 'cargo-test', label: 'Cargo test', run: () => S.termCargoRun('test') },
   { id: 'git-refresh', label: 'Rafraîchir Git', run: () => termDevLoadGit() },
@@ -1470,6 +1614,8 @@ Object.assign(S, {
   termSystemRefresh, termSystemProcesses, termSystemFilter, termKill,
   termDevRefresh, termDevSetPath, termGitDiff, termCargoRun,
   termHistoryRefresh, termHistorySearch, termHistoryReplay, termInsertCommand,
+  termArtifactsRefresh, termArtifactsFilter, termArtifactSelect, termCreateWorkflowFromShell,
   termMissionSelect, termMissionRefresh, termMissionCancel, termMissionResume, termMissionExplain,
+  termMissionLaunch, termMissionStart,
   termDispose: termNavAway, termNavAway,
 });

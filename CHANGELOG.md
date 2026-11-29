@@ -33,6 +33,18 @@
   elsewhere) over implemented actions only.
 - Intelligent history: persisted sessions, recorded commands with secret
   masking, command search, and replay of live or closed session buffers.
+- Artifact manager: files really written by a successful `fs.write` tool call
+  are inventoried with provenance (execution, mission, task, agent), size,
+  SHA-256, media type, confinement check, text preview and bounded download.
+  A file that disappeared is not claimed; a path outside the allowed roots is
+  never listed.
+- Terminal → workflow: the last commands of a session become a draft workflow
+  whose steps are the new `shell_command` node kind, executed through the
+  existing workflow engine and `shell.exec` (PolicyEngine + one-use approval per
+  step). Shell operators are refused so composition stays explicit.
+- `NodeKind::ShellCommand` in the domain and workflow engine.
+- Mission launcher in the terminal: objective, agent, mode, budget, real
+  planner call; explicit guidance when no agent or provider exists.
 
 ### Fixed
 
@@ -56,8 +68,13 @@
   secret masking, limits, shell/cwd validation, risk classification and
   provider-less assistant degradation.
 - New Chromium CDP coverage: tabs, split panes with both PTYs connected and
-  fitted, palette, real system percentages, persisted command search and the
-  risk analyser, plus viewport/screen-vs-host geometry assertions.
+  fitted, palette, real system percentages, persisted command search, the
+  artifacts empty state, workflow creation from typed commands and the risk
+  analyser, plus viewport/screen-vs-host geometry assertions.
+- New artifact suite and an agent→artifact E2E: a local OpenAI-compatible mock
+  emits one `fs.write` call; the test proves no file exists before the
+  approval, that the write is executed after approval, that the execution
+  ledger records it, and that the artifact appears with its hash and preview.
 - Updated `terminal_cdp.mjs` for detach/reattach replay and the new DOM.
 
 ## [0.41.2] — 2026-11-29

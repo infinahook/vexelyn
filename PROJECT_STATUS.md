@@ -44,6 +44,9 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 | Developer integration | INTEGRATED/TESTED | Git status/diff/log/branches + guarded stage/commit/stash, Cargo check/build/test/fmt/clippy/doc jobs with streamed output and diagnostics; 6 integration tests |
 | Terminal assistant | INTEGRATED/TESTED | dedicated tool-less `Terminal Assistant` agent through AgentRuntime, five modes, deterministic risk analyser; provider-less request returns 503 with a hint |
 | Terminal history | INTEGRATED/TESTED | persisted sessions/commands (secrets masked), command search, live and closed-session replay |
+| Terminal artifacts | INTEGRATED/TESTED | files written by successful `fs.write` calls, provenance, SHA-256, preview/download, confinement; `artifacts` suite + agent→artifact E2E |
+| Terminal workflows | INTEGRATED/TESTED | commands → draft workflow with `shell_command` nodes executed by the workflow engine, one approval per sensitive step; E2E test with real `printf` output |
+| Terminal mission launcher | INTEGRATED | objective/agent/mode/budget → real planner; explicit refusal when no agent or provider exists |
 | Browser (Chromium/CDP) | INTEGRATED/TESTED | real Chromium launched, navigate/observe/click/type/screenshot API and Studio; live test |
 | Computer (Xvfb desktop) | INTEGRATED/TESTED | local, bubblewrap container, opt-in host, remote SSH via Xvfb; screenshot/click/type/close |
 | MCP client | INTEGRATED/TESTED | stdio/HTTP JSON-RPC, initialize, tools/list, tools/call, mock-server test |
@@ -80,8 +83,6 @@ exists somewhere: it must be wired to the API/Studio and covered by a test.
 - Signed marketplace revocation revocation index and expiry.
 - Voice.
 - Automatic rollback of failed mission batches.
-- Terminal artifacts manager and command-to-workflow authoring (the workflow
-  engine exists, but the terminal does not create workflows yet).
 - Terminal semantic search: history is textual (LIKE), no embeddings.
 - GPU metrics beyond NVIDIA `nvidia-smi` (AMD/Intel utilisation).
 - Windows/macOS builds and native desktop UI.

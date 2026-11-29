@@ -2,7 +2,7 @@ use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use axum::routing::{get, patch};
+use axum::routing::{get, patch, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use std::path::PathBuf;
@@ -12,6 +12,11 @@ use tokio::sync::broadcast;
 
 use crate::state::AppState;
 use crate::terminal::{TerminalError, TerminalEvent};
+use chrono::Utc;
+use vexelyn_domain::ids::WorkflowId;
+use vexelyn_domain::workflow::{
+    NodeKind, Position, Workflow, WorkflowEdge, WorkflowNode, WorkflowStatus,
+};
 use vexelyn_store::TerminalSessionFile;
 
 pub fn router() -> Router<Arc<AppState>> {
@@ -32,7 +37,142 @@ pub fn router() -> Router<Arc<AppState>> {
             axum::routing::delete(delete_history),
         )
         .route("/terminal/history/commands", get(search_commands))
+        .route("/terminal/workflows", post(create_workflow))
         .route("/terminal/ws", get(upgrade))
+}
+
+#[derive(Debug, Deserialize)]
+struct WorkflowStep {
+    command: String,
+    cwd: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct WorkflowFromSteps {
+    name: String,
+    description: Option<String>,
+    steps: Vec<WorkflowStep>,
+}
+
+fn workflow_error(status: StatusCode, message: impl Into<String>) -> Response {
+    (status, Json(serde_json::json!({ "error": message.into() }))).into_response()
+}
+
+/// Turn a sequence of typed commands into a draft workflow whose steps run
+/// through `shell.exec` (policy-checked, approval-gated, audited). Shell
+/// metacharacters are refused: composition belongs in explicit steps.
+async fn create_workflow(
+    State(state): State<Arc<AppState>>,
+    Json(request): Json<WorkflowFromSteps>,
+) -> Response {
+    let name = request.name.trim();
+    if name.is_empty() || name.len() > 120 {
+        return workflow_error(
+            StatusCode::BAD_REQUEST,
+            "workflow name must be 1..120 characters",
+        );
+    }
+    if request.steps.is_empty() || request.steps.len() > 20 {
+        return workflow_error(StatusCode::BAD_REQUEST, "a workflow needs 1..20 steps");
+    }
+    let mut nodes = Vec::new();
+    let mut edges = Vec::new();
+    let trigger_id = uuid::Uuid::now_v7().to_string();
+    nodes.push(WorkflowNode {
+        id: trigger_id.clone(),
+        kind: NodeKind::ManualTrigger,
+        name: "Déclenchement manuel".to_owned(),
+        config: serde_json::json!({}),
+        position: Position { x: 40.0, y: 120.0 },
+        disabled: false,
+        retries: 1,
+        timeout_seconds: 300,
+    });
+    let mut previous = trigger_id;
+    for (index, step) in request.steps.iter().enumerate() {
+        let command = step.command.trim();
+        if command.is_empty() {
+            return workflow_error(StatusCode::BAD_REQUEST, "empty command in workflow steps");
+        }
+        if command
+            .chars()
+            .any(|c| matches!(c, '|' | '&' | ';' | '<' | '>' | '`' | '\n' | '\r'))
+            || command.contains("$(")
+        {
+            return workflow_error(
+                StatusCode::BAD_REQUEST,
+                format!("step {index}: shell operators are not allowed, split it into steps"),
+            );
+        }
+        let words = crate::terminal_ai::shell_words(command);
+        let Some(program) = words.first() else {
+            return workflow_error(StatusCode::BAD_REQUEST, "empty program");
+        };
+        if program.contains('/') && !std::path::Path::new(program).is_absolute() {
+            return workflow_error(
+                StatusCode::BAD_REQUEST,
+                format!("step {index}: program path must be absolute"),
+            );
+        }
+        let args = words[1..].to_vec();
+        let node_id = uuid::Uuid::now_v7().to_string();
+        let mut config = serde_json::json!({ "program": program, "args": args });
+        if let Some(cwd) = step.cwd.as_deref().filter(|value| !value.trim().is_empty()) {
+            config["cwd"] = serde_json::json!(cwd);
+        }
+        nodes.push(WorkflowNode {
+            id: node_id.clone(),
+            kind: NodeKind::ShellCommand,
+            name: command.chars().take(80).collect(),
+            config,
+            position: Position {
+                x: 260.0 + (index as f64) * 220.0,
+                y: 120.0,
+            },
+            disabled: false,
+            retries: 1,
+            timeout_seconds: 300,
+        });
+        edges.push(WorkflowEdge {
+            id: uuid::Uuid::now_v7().to_string(),
+            source: previous.clone(),
+            source_port: "out".to_owned(),
+            target: node_id.clone(),
+            target_port: "in".to_owned(),
+            condition: None,
+        });
+        previous = node_id;
+    }
+    let now = Utc::now();
+    let workflow = Workflow {
+        id: WorkflowId::new(),
+        workspace_id: state.workspace.id.clone(),
+        name: name.to_owned(),
+        description: request.description.unwrap_or_else(|| {
+            "Workflow créé depuis le Terminal (commandes réelles, contrôlées par la politique)"
+                .to_owned()
+        }),
+        version: 1,
+        status: WorkflowStatus::Draft,
+        nodes,
+        edges,
+        variables: serde_json::json!({}),
+        permissions: Vec::new(),
+        created_at: now,
+        updated_at: now,
+    };
+    if let Err(error) = workflow.validate() {
+        return workflow_error(StatusCode::BAD_REQUEST, error.to_string());
+    }
+    if let Err(error) = state.db.upsert_workflow(&workflow).await {
+        return workflow_error(StatusCode::INTERNAL_SERVER_ERROR, error.to_string());
+    }
+    Json(serde_json::json!({
+        "workflow": workflow,
+        "steps": request.steps.len(),
+        "note": "Brouillon : chaque étape est exécutée par shell.exec, donc soumise au PolicyEngine et aux approbations.",
+    }))
+    .into_response()
 }
 
 async fn info(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {

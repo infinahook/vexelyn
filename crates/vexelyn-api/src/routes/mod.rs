@@ -1,4 +1,5 @@
 pub mod agents;
+pub mod artifacts;
 pub mod backups;
 pub mod browser;
 pub mod computer;
@@ -52,6 +53,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(schedules::router())
         .merge(teams::router())
         .merge(terminal::router())
+        .merge(artifacts::router())
         .merge(system::router())
         .merge(dev::router())
         .merge(crate::terminal_ai::router())

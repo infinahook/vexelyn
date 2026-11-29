@@ -172,7 +172,7 @@ fn push_segment(segments: &mut Vec<Segment>, current: &mut String) {
     });
 }
 
-fn shell_words(raw: &str) -> Vec<String> {
+pub(crate) fn shell_words(raw: &str) -> Vec<String> {
     let mut words = Vec::new();
     let mut current = String::new();
     let mut in_single = false;

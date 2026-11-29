@@ -429,6 +429,11 @@ code, pre, .mono { font-family: var(--mono); }
 .term-mission-head { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
 .term-mission-tasks { display: flex; flex-direction: column; gap: 5px; max-height: 260px; overflow: auto; }
 .term-mission-task { border: 1px solid var(--line); border-radius: 7px; padding: 6px 7px; background: rgba(255,255,255,.02); }
+.term-artifact-row { display: flex; align-items: center; gap: 7px; width: 100%; border: 0; background: transparent; color: var(--ink-2); padding: 5px 6px; border-radius: 6px; font-size: 11.5px; text-align: left; }
+.term-artifact-row:hover { background: rgba(255,255,255,.04); }
+.term-artifact-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-artifact-preview { max-height: 300px; }
+.term-workflow-result { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 .term-palette { position: fixed; inset: 0; z-index: 300; background: rgba(2,4,8,.55); backdrop-filter: blur(3px); display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; }
 .term-palette-box { width: min(620px, 92vw); background: #0b0f16; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.55); overflow: hidden; }
 .term-palette-input { width: 100%; height: 46px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); padding: 0 14px; font-size: 14px; outline: none; }

@@ -49,6 +49,9 @@ pub enum NodeKind {
     WriteFile,
     Search,
     HttpRequest,
+    /// Run one program with arguments on the server (policy-checked and
+    /// approval-gated through the ToolExecutor, exactly like `shell.exec`).
+    ShellCommand,
     Gmail,
     Calendar,
     Github,
@@ -86,7 +89,7 @@ impl NodeKind {
             If | Switch | Merge | Loop | Iterator | Filter | Wait | Delay | Retry
             | ErrorHandler => "logic",
             Json | Transform | Set | Map | Database | ReadFile | WriteFile | Search
-            | HttpRequest => "data",
+            | HttpRequest | ShellCommand => "data",
             Gmail | Calendar | Github | Slack | Discord | Notion | Webhook | Mcp => "app",
             Approval | PermissionCheck | SecretReference | AuditEvent => "security",
         }

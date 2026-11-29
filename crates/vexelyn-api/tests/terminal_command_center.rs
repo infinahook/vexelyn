@@ -402,3 +402,114 @@ async fn terminal_command_center_ui_via_chromium_cdp() {
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("CDP_COMMAND_CENTER_OK"));
 }
+
+#[tokio::test]
+async fn terminal_commands_become_a_policy_checked_workflow() {
+    let dir = tempfile::tempdir().unwrap();
+    let state = state_with(|_| {}, dir.path()).await;
+
+    // Shell composition is refused: it must become explicit steps.
+    let (status, body) = request(
+        &state,
+        "POST",
+        "/api/v1/terminal/workflows",
+        Some(json!({ "name": "opaque", "steps": [{ "command": "echo hi > /tmp/x" }] })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+
+    let (status, created) = request(
+        &state,
+        "POST",
+        "/api/v1/terminal/workflows",
+        Some(json!({
+            "name": "Vérification terminal",
+            "steps": [
+                { "command": "printf terminal-workflow-ok" },
+                { "command": "uname -s" }
+            ]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let workflow = &created["workflow"];
+    assert_eq!(workflow["status"], "draft");
+    assert_eq!(workflow["nodes"].as_array().unwrap().len(), 3);
+    assert_eq!(workflow["edges"].as_array().unwrap().len(), 2);
+    assert_eq!(workflow["nodes"][1]["kind"], "shell_command");
+    assert_eq!(workflow["nodes"][1]["config"]["program"], "printf");
+    let workflow_id = workflow["id"].as_str().unwrap().to_owned();
+
+    let (status, run) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/workflows/{workflow_id}/run"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{run}");
+    let run_id = run["run"]["id"].as_str().unwrap().to_owned();
+    assert!(
+        matches!(
+            run["status"].as_str(),
+            Some("completed") | Some("waiting_approval")
+        ),
+        "unexpected initial workflow state: {run}"
+    );
+
+    // shell.exec is Execute risk: every step pauses for a human decision.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    let mut approvals = 0;
+    let final_run = loop {
+        let (status, detail) = request(
+            &state,
+            "GET",
+            &format!("/api/v1/workflows/runs/{run_id}"),
+            None,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{detail}");
+        let state_name = detail["run"]["status"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned();
+        if state_name == "completed" {
+            break detail;
+        }
+        assert!(state_name != "failed", "workflow failed: {detail}");
+        if state_name == "waiting_approval" {
+            let approval_id = detail["run"]["state"]["pending"]["approval_id"]
+                .as_str()
+                .unwrap_or_default()
+                .to_owned();
+            assert!(
+                !approval_id.is_empty(),
+                "pending approval id missing: {detail}"
+            );
+            let (status, approved) = request(
+                &state,
+                "POST",
+                &format!("/api/v1/approvals/{approval_id}/approve"),
+                Some(json!({ "note": "test approval" })),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK, "{approved}");
+            approvals += 1;
+            assert!(approvals <= 4, "too many approvals requested: {detail}");
+        }
+        assert!(
+            std::time::Instant::now() < deadline,
+            "workflow did not finish: {detail}"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(120)).await;
+    };
+    assert!(
+        approvals >= 1,
+        "the workflow must require approval for shell steps"
+    );
+    let rendered = final_run.to_string();
+    assert!(
+        rendered.contains("terminal-workflow-ok"),
+        "real command output missing from the workflow run: {rendered}"
+    );
+}

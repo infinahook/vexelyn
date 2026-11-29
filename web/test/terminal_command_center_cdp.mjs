@@ -131,5 +131,40 @@ await sleep(1800);
 const risk = await evaluate("document.querySelector('#term-dock-body .term-risk')?.innerText || ''");
 if (!risk.toLowerCase().includes('critical')) throw new Error('risk analysis missing critical level: ' + risk.slice(0, 300));
 
+// --- mission launcher: wired to the real planner, explicit failure without a provider
+await evaluate("S.termSetDock('agents')");
+await sleep(600);
+await evaluate(`(() => { const objective = document.querySelector('#term-mission-objective'); if (objective) objective.value = 'Inspecte le projet de démonstration'; S.termMissionLaunch(); })()`);
+await sleep(1500);
+const launch = await evaluate(`(() => {
+  const result = document.querySelector('#term-mission-launch-result')?.innerText || '';
+  const toast = document.querySelector('#toasts')?.innerText || '';
+  return { result, toast };
+})()`);
+if (!launch.result && !launch.toast) throw new Error('mission launcher produced no feedback: ' + JSON.stringify(launch));
+if (!/agent|provider|erreur|error|planifiée|planifi/i.test(launch.result + launch.toast)) {
+  throw new Error('mission launcher feedback is not explicit: ' + JSON.stringify(launch));
+}
+
+// --- artifacts panel: explicit empty state, no invented entries
+await evaluate("S.termSetDock('artifacts')");
+await sleep(1200);
+const artifacts = await evaluate("document.querySelector('#term-dock-body')?.innerText || ''");
+if (!artifacts.includes('Aucun artefact')) throw new Error('artifacts empty state missing: ' + artifacts.slice(0, 300));
+
+// --- workflow created from the typed commands of the active session
+await evaluate("S.termSetDock('dev')");
+await sleep(500);
+await evaluate(`(() => { const input = document.querySelector('#term-workflow-name'); if (input) input.value = 'CDP workflow'; S.termCreateWorkflowFromShell(); })()`);
+await sleep(2000);
+const workflow = await evaluate(`(async () => {
+  const result = document.querySelector('#term-workflow-result')?.innerText || '';
+  const data = await fetch('/api/v1/workflows').then((response) => response.json());
+  const created = (data.workflows || []).find((item) => item.name === 'CDP workflow');
+  return { result, found: Boolean(created), nodes: created?.nodes?.map((node) => node.kind) || [] };
+})()`, true);
+if (!workflow.found) throw new Error('workflow was not persisted: ' + JSON.stringify(workflow));
+if (!workflow.nodes.includes('shell_command')) throw new Error('workflow has no shell_command node: ' + JSON.stringify(workflow));
+
 console.log('CDP_COMMAND_CENTER_OK');
 socket.close();

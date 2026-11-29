@@ -16,10 +16,10 @@ TESTED · VERIFIED · BLOCKED.
 | 9 | Model router | TESTED | capability/cost/local selection, failures |
 | 10 | Agent CLI drivers | DESIGNED | contracts separated; no CLI driver shipped |
 | 11 | Computer Use | INTEGRATED/TESTED (local) | isolated Xvfb desktop: screenshot, click, type, key, close; container/remote/host not shipped |
-| 12 | Terminal | INTEGRATED/TESTED | real PTY via portable-pty + WebSocket; persistent sessions with replay ring, tabs, splits, palette, agent console, system monitor and Git/Cargo dock; CDP + integration tests |
+| 12 | Terminal | INTEGRATED/TESTED | real PTY via portable-pty + WebSocket; persistent sessions with replay ring, tabs, splits, palette, agent console, system monitor, Git/Cargo dock, artifacts and command→workflow; CDP + integration tests |
 | 13 | File explorer | TESTED | confined roots, traversal/symlink/sensitive checks |
 | 14 | Browser automation | INTEGRATED/TESTED | Chromium CDP: launch, navigate, observe, click, type, JS eval, screenshot, close; live test |
-| 15 | Workflow engine | TESTED | DAG, branches, HTTP/files/LLM/agent/approval nodes |
+| 15 | Workflow engine | TESTED | DAG, branches, HTTP/files/LLM/agent/approval nodes, `shell_command` executed through `shell.exec` |
 | 16 | Workflow canvas | INTEGRATED | drag nodes, add links, config, save, run |
 | 17 | AI workflow generation | IMPLEMENTED | JSON schema, validation, always Draft |
 | 18 | Connectors (OAuth) | INTEGRATED/TESTED | authorization URL, S256 PKCE, one-time state, callback, token exchange, refresh, Vault storage |
