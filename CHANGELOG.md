@@ -26,6 +26,9 @@
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -362,6 +365,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -427,6 +433,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -496,6 +505,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -559,6 +571,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -622,6 +637,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -685,6 +703,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -749,6 +770,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -813,6 +837,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -877,6 +904,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -941,6 +971,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1004,6 +1037,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1068,6 +1104,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1132,6 +1171,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1196,6 +1238,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1260,6 +1305,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1324,6 +1372,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1388,6 +1439,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1452,6 +1506,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1516,6 +1573,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1580,6 +1640,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1646,6 +1709,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1710,6 +1776,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1774,6 +1843,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1838,6 +1910,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1902,6 +1977,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -1966,6 +2044,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2030,6 +2111,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2094,6 +2178,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2158,6 +2245,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2222,6 +2312,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2286,6 +2379,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2356,6 +2452,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2420,6 +2519,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2496,6 +2598,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2561,6 +2666,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2626,6 +2734,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2699,6 +2810,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2764,6 +2878,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2834,6 +2951,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2904,6 +3024,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -2973,6 +3096,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3043,6 +3169,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3117,6 +3246,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3192,6 +3324,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3261,6 +3396,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3332,6 +3470,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3397,6 +3538,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3465,6 +3609,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3535,6 +3682,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3608,6 +3758,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3679,6 +3832,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3752,6 +3908,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3823,6 +3982,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3897,6 +4059,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -3969,6 +4134,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4041,6 +4209,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4112,6 +4283,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4186,6 +4360,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4260,6 +4437,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4337,6 +4517,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en
@@ -4410,6 +4593,9 @@ runtime and one evidence path.
 - **Discover/Marketplace unifié** : `GET /ecosystem/discover` et
   `POST /ecosystem/discover/{id}/install` réutilisent `MarketplaceManager` ;
   seuls les plugins signés sont installables, l'installation crée la fiche d'app.
+- **Refresh OAuth explicite** : `POST /apps/{id}/oauth/refresh` force l'échange
+  `refresh_token`, remplace le token au Vault et permet les appels suivants ;
+  E2E avec provider local qui n'accepte que le token rafraîchi.
 - **OAuth callback vérifié** : E2E avec provider local (code exchange → Vault →
   appel connecteur authentifié), token jamais rendu.
 - **MCP read/get** : `resources/read` et `prompts/get` exposés par l'API, en

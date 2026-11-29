@@ -176,3 +176,144 @@ async fn oauth_callback_exchanges_code_and_unlocks_real_connector_calls() {
             .contains("connected")
     );
 }
+
+async fn refresh_provider() -> std::net::SocketAddr {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let app = axum::Router::new()
+        .route(
+            "/token",
+            axum::routing::post(
+                |form: axum::extract::Form<std::collections::HashMap<String, String>>| async move {
+                    let grant = form.0.get("grant_type").cloned().unwrap_or_default();
+                    if grant == "refresh_token" {
+                        axum::Json(json!({
+                            "access_token": "tok-refreshed",
+                            "token_type": "Bearer",
+                            "expires_in": 3600,
+                            "refresh_token": "refresh-2"
+                        }))
+                    } else {
+                        axum::Json(json!({
+                            "access_token": "tok-first",
+                            "token_type": "Bearer",
+                            "expires_in": 3600,
+                            "refresh_token": "refresh-1"
+                        }))
+                    }
+                },
+            ),
+        )
+        .route(
+            "/resource",
+            axum::routing::get(|headers: axum::http::HeaderMap| async move {
+                let authorized = headers
+                    .get("authorization")
+                    .and_then(|value| value.to_str().ok())
+                    .map(|value| value == "Bearer tok-refreshed")
+                    .unwrap_or(false);
+                axum::Json(json!({ "refreshed": authorized }))
+            }),
+        );
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    address
+}
+
+#[tokio::test]
+async fn explicit_refresh_replaces_the_token_and_enables_calls() {
+    let workspace = tempfile::tempdir().unwrap();
+    let mut config = AppConfig::default();
+    config.storage.data_dir = workspace.path().join("state");
+    config.storage.database_path = workspace.path().join("state/vexelyn.db");
+    config.storage.backups_dir = workspace.path().join("state/backups");
+    config.computer.session_root = workspace.path().join("state/sessions");
+    config.security.allowed_file_roots = vec![workspace.path().to_path_buf()];
+    config.security.require_auth = false;
+    config.security.allow_private_http = true;
+    config.ui.open_browser = false;
+    let state = build_state(config).await.unwrap();
+    state.vault.initialize("refresh-passphrase").await.unwrap();
+    state.vault.unlock("refresh-passphrase").await.unwrap();
+    let provider = refresh_provider().await;
+    let base = format!("http://{provider}");
+
+    let (status, created, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/apps/connector",
+        Some(json!({
+            "name": "Refresh app",
+            "base_url": base,
+            "test_path": "/resource",
+            "capabilities": [{ "id": "list", "method": "GET", "path": "/resource" }],
+            "oauth": {
+                "authorization_url": format!("{base}/authorize"),
+                "token_url": format!("{base}/token"),
+                "client_id": "client-refresh",
+                "scopes": ["read"],
+                "redirect_uri": "http://127.0.0.1:1/api/v1/oauth/callback"
+            }
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{created}");
+    let app_id = created["app"]["id"].as_str().unwrap().to_owned();
+    let (_, start, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/start"),
+        Some(json!({})),
+    )
+    .await;
+    let state_id = start["state"].as_str().unwrap().to_owned();
+    let (status, _, html) = request(
+        &state,
+        "GET",
+        &format!("/api/v1/oauth/callback?code=code-refresh&state={state_id}"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{html}");
+
+    // Before refresh the provider only accepts tok-refreshed.
+    let (_, before, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(before["ok"], true, "{before}");
+    assert!(
+        before["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("false")
+    );
+
+    let (status, refreshed, raw) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/oauth/refresh"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{refreshed}");
+    assert_eq!(refreshed["connector"]["oauth_connected"], true);
+    assert!(!raw.contains("tok-"), "token must stay in the Vault: {raw}");
+
+    let (_, after, _) = request(
+        &state,
+        "POST",
+        &format!("/api/v1/ecosystem/apps/{app_id}/test"),
+        Some(json!({})),
+    )
+    .await;
+    assert_eq!(after["ok"], true, "{after}");
+    assert!(
+        after["response"]["body_preview"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("true")
+    );
+}

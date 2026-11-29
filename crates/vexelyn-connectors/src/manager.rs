@@ -531,6 +531,39 @@ impl ConnectorManager {
         Ok(Some(token.access_token))
     }
 
+    /// Force a token refresh using the stored refresh token (explicit action).
+    pub async fn refresh_oauth(&self, id: &str) -> Result<ConnectorView> {
+        let mut config = self.load(id).await?;
+        let oauth = config.oauth.clone().ok_or_else(|| {
+            VexelynError::Validation("connector has no OAuth configuration".to_owned())
+        })?;
+        let reference = config.auth_ref.clone().ok_or_else(|| {
+            VexelynError::Conflict("connector has no OAuth token to refresh".to_owned())
+        })?;
+        let item = VaultItemId::from(reference.trim_start_matches("vault://"));
+        let raw = self
+            .vault
+            .reveal(&item, "connector", &format!("connector {}", config.name))
+            .await?;
+        let token: TokenSet = serde_json::from_str(&raw).map_err(|_| {
+            VexelynError::Conflict("stored OAuth token is not refreshable".to_owned())
+        })?;
+        let refresh_token = token.refresh_token.clone().ok_or_else(|| {
+            VexelynError::Conflict("no refresh token is stored for this connector".to_owned())
+        })?;
+        let mut refreshed = self.refresh(&oauth, &refresh_token).await?;
+        if refreshed.refresh_token.is_none() {
+            refreshed.refresh_token = Some(refresh_token);
+        }
+        self.vault
+            .update_secret(&item, &serde_json::to_string(&refreshed)?, "oauth")
+            .await?;
+        config.status = "ready".to_owned();
+        config.last_error = None;
+        self.save(&config).await?;
+        Ok(ConnectorView::from_config(&config))
+    }
+
     pub async fn test(&self, id: &str) -> Result<ConnectorResponse> {
         let mut config = self.load(id).await?;
         match self

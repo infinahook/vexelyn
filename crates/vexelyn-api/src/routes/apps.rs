@@ -31,6 +31,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/capabilities", get(capabilities))
         .route("/ecosystem/apps/{id}/test", post(test))
         .route("/ecosystem/apps/{id}/oauth/start", post(oauth_start))
+        .route("/ecosystem/apps/{id}/oauth/refresh", post(oauth_refresh))
         .route(
             "/ecosystem/apps/{id}/allowed-tools",
             post(set_allowed_tools),
@@ -750,6 +751,25 @@ async fn set_allowed_tools(
         "app": app,
         "server": server,
         "note": "Liste vide = tous les outils découverts sont autorisés; sinon seuls les noms listés passent.",
+    })))
+}
+
+async fn oauth_refresh(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let app = state.db.get_app(&id).await?;
+    if app.workspace_id != state.workspace.id.as_str() {
+        return Err(ApiError::not_found("app not found"));
+    }
+    let Some(connector_id) = app.connector_id.clone() else {
+        return Err(ApiError::bad_request("not a connector app"));
+    };
+    let connector = state.connectors.refresh_oauth(&connector_id).await?;
+    Ok(Json(serde_json::json!({
+        "connector": connector,
+        "refreshed": true,
+        "note": "Le nouveau token reste dans le Vault ; seul son statut est renvoyé.",
     })))
 }
 
