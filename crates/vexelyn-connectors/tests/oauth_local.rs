@@ -36,6 +36,7 @@ async fn oauth_authorization_code_flow_stores_token_in_vault() {
             client_secret_ref: None,
             scopes: vec!["read".to_owned()],
             redirect_uri: "http://127.0.0.1:9/callback".to_owned(),
+            revocation_url: None,
         }),
         enabled: true,
         status: "unconfigured".to_owned(),

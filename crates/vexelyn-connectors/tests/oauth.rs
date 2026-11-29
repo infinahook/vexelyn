@@ -60,6 +60,7 @@ async fn oauth_pkce_exchanges_code_and_uses_bearer_token() {
         client_secret_ref: None,
         scopes: vec!["read".to_owned()],
         redirect_uri: "http://127.0.0.1:8787/api/v1/oauth/callback".to_owned(),
+        revocation_url: None,
     };
     let config = ConnectorConfig {
         id: String::new(),
