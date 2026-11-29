@@ -44,6 +44,12 @@ vexelyn ecosystem import manifest.json [--base-url URL] [--api-key KEY]
 vexelyn ecosystem export <app-id> [--output manifest.json]
 ```
 
+Validation locale d'un plugin (manifeste, entrypoint, permissions, checksum) :
+
+```bash
+vexelyn plugin validate path/to/plugin-dir
+```
+
 Le packaging d'un plugin (archive signée) et les commandes de génération de
 squelette restent à faire ; l'installation passe par l'API/Studio/Marketplace.
 

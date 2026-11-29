@@ -1,12 +1,9 @@
 {
-  "manifest_version": "1",
-  "id": "echo-plugin",
-  "name": "Echo plugin",
+  "name": "echo-plugin",
   "version": "1.0.0",
-  "description": "Plugin isolé de démonstration (processus séparé).",
-  "entrypoint": { "command": "node", "args": ["main.js"] },
-  "permissions": ["network.none"],
-  "tools": [
-    { "name": "echo.ping", "description": "Renvoie un message", "input_schema": { "type": "object" } }
-  ]
+  "description": "Plugin isolé de démonstration (processus séparé, protocole MCP stdio).",
+  "entrypoint": "main.js",
+  "args": [],
+  "permissions": ["filesystem:read"],
+  "protocol": "mcp-stdio"
 }

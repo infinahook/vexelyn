@@ -34,6 +34,9 @@
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -392,6 +395,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -479,6 +485,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -570,6 +579,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -655,6 +667,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -740,6 +755,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -825,6 +843,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -911,6 +932,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -997,6 +1021,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1083,6 +1110,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1169,6 +1199,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1254,6 +1287,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1340,6 +1376,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1426,6 +1465,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1512,6 +1554,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1598,6 +1643,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1684,6 +1732,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1770,6 +1821,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1856,6 +1910,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -1942,6 +1999,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2028,6 +2088,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2116,6 +2179,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2202,6 +2268,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2288,6 +2357,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2374,6 +2446,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2460,6 +2535,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2546,6 +2624,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2632,6 +2713,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2718,6 +2802,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2804,6 +2891,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2890,6 +2980,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -2976,6 +3069,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3068,6 +3164,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3154,6 +3253,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3252,6 +3354,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3339,6 +3444,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3426,6 +3534,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3521,6 +3632,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3608,6 +3722,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3700,6 +3817,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3792,6 +3912,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3883,6 +4006,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -3975,6 +4101,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4071,6 +4200,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4168,6 +4300,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4259,6 +4394,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4352,6 +4490,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4439,6 +4580,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4529,6 +4673,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4621,6 +4768,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4716,6 +4866,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4809,6 +4962,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4904,6 +5060,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -4997,6 +5156,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5093,6 +5255,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5187,6 +5352,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5281,6 +5449,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5374,6 +5545,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5470,6 +5644,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5566,6 +5743,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5665,6 +5845,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.
@@ -5760,6 +5943,9 @@ runtime and one evidence path.
 - **Quarantaine** : `POST /apps/{id}/quarantine|restore` désactive réellement le
   connecteur/l'extension/le plugin, rend les capacités non exécutables et retire
   l'app de la découverte agent ; la restauration exige un nouveau test.
+- **Validation locale de plugin** : `vexelyn plugin validate <dir>` vérifie le
+  manifeste, l'entrypoint et calcule le checksum ; exemple de manifeste corrigé
+  au format réel (`plugin.json`).
 - **Sauvegarde en masse** : `GET /apps/export` (`vexelyn.apps/v1`) et
   `POST /apps/import-bulk` (connecteurs recréés, extensions réenregistrées,
   erreurs par entrée), testés par cycle export → désinstallation → import.

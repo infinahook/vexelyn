@@ -5,6 +5,6 @@ pub mod manager;
 pub mod marketplace;
 pub mod tools;
 
-pub use manager::{PluginManager, PluginManifest, PluginView};
+pub use manager::{PluginManager, PluginManifest, PluginView, digest_directory};
 pub use marketplace::{MarketplaceEntry, MarketplaceManager};
 pub use tools::plugin_tools;

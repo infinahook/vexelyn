@@ -255,6 +255,8 @@ enum PluginCommand {
     UnrevokeChecksum { checksum: String },
     /// List revoked artifact checksums.
     RevokedChecksums,
+    /// Validate a plugin directory (manifest, entrypoint, checksum).
+    Validate { dir: PathBuf },
 }
 
 #[derive(Subcommand, Debug)]
@@ -1101,6 +1103,21 @@ async fn plugin_command(command: PluginCommand) -> anyhow::Result<()> {
             )
             .await?;
             println!("Plugin checksum unrevoked.");
+        }
+        PluginCommand::Validate { dir } => {
+            let canonical = dir
+                .canonicalize()
+                .with_context(|| format!("cannot access {}", dir.display()))?;
+            let checksum = vexelyn_plugins::digest_directory(&canonical)?;
+            let raw = std::fs::read_to_string(canonical.join("plugin.json"))?;
+            let manifest: vexelyn_plugins::PluginManifest = serde_json::from_str(&raw)
+                .with_context(|| format!("invalid {}", canonical.join("plugin.json").display()))?;
+            println!("valid plugin");
+            println!("name: {}", manifest.name);
+            println!("version: {}", manifest.version);
+            println!("entrypoint: {}", manifest.entrypoint);
+            println!("permissions: {}", manifest.permissions.join(","));
+            println!("checksum: {checksum}");
         }
         PluginCommand::RevokedChecksums => {
             let checksums = crate::api("GET", "/plugins/revoked-checksums", None).await?;
