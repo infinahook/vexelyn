@@ -38,6 +38,8 @@
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -437,6 +439,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -565,6 +569,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -697,6 +703,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -823,6 +831,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -949,6 +959,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1075,6 +1087,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1202,6 +1216,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1329,6 +1345,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1456,6 +1474,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1583,6 +1603,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1709,6 +1731,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1836,6 +1860,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -1963,6 +1989,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2090,6 +2118,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2217,6 +2247,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2344,6 +2376,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2471,6 +2505,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2598,6 +2634,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2725,6 +2763,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2852,6 +2892,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -2981,6 +3023,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3108,6 +3152,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3235,6 +3281,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3362,6 +3410,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3489,6 +3539,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3616,6 +3668,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3743,6 +3797,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3870,6 +3926,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -3997,6 +4055,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4124,6 +4184,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4251,6 +4313,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4384,6 +4448,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4511,6 +4577,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4650,6 +4718,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4778,6 +4848,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -4906,6 +4978,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5042,6 +5116,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5170,6 +5246,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5303,6 +5381,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5436,6 +5516,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5568,6 +5650,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5701,6 +5785,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5838,6 +5924,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -5976,6 +6064,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6108,6 +6198,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6242,6 +6334,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6370,6 +6464,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6501,6 +6597,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6634,6 +6732,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6770,6 +6870,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -6904,6 +7006,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7040,6 +7144,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7174,6 +7280,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7311,6 +7419,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7446,6 +7556,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7581,6 +7693,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7715,6 +7829,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7852,6 +7968,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -7989,6 +8107,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -8129,6 +8249,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
@@ -8265,6 +8387,8 @@ runtime and one evidence path.
   exécuté via le chemin politique/approbation existant, avec événement d'app.
 - **Recommandations marketplace** : l'intelligence propose les extensions
   signées du catalogue non installées, sans installation automatique.
+- **E2E OAuth multi-comptes** : deux comptes réellement autorisés via provider
+  local, isolation des connecteurs/jetons, défaut et révocation par compte.
 - **Runtime quotas réels** : profils restricted/standard/trusted/development,
   prlimit RAM/CPU, timeout d'init, watchdog `max_runtime_seconds`, vue `enforced`
   (appliqué vs configuré), test plugin réel sous bwrap+prlimit.
