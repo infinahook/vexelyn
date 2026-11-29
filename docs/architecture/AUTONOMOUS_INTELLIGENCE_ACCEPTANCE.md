@@ -20,12 +20,16 @@ Legend: `VERIFIED` = exercised by an automated test against real code paths.
 | 13 | No regression | VERIFIED | `cargo test --workspace` (final run) | — |
 | 14 | Independent reviewer task with evidence digest and plan version | VERIFIED | `reviewer_task_receives_evidence_and_completes`: plan v2 `review_task`, reviewer depends on all tasks, mock fails without `sha256` evidence, verdict persisted and verified | reviewer is chosen from existing agents; single-agent missions are self-review (reported) |
 
+| 15 | Explicit replanning of a failed/paused mission, versioned, completed kept | VERIFIED | `failed_mission_is_replanned_and_completes`: doomed task fails, `POST /replan` keeps completed work, plan v2 `source=replan`, replacement task completes, `mission.replanned` timeline event | explicit only (no automatic replan trigger); failure context is textual |
+
 ## Exact test names
 
 - `vexelyn-runtime` unit: `cognitive::tests` (10 tests: classification, ranking,
   coverage, route hints, evidence, resources, repair policy).
 - `crates/vexelyn-api/tests/intelligence_e2e.rs`:
   `objective_is_specified_planned_repaired_and_verified`.
+- `crates/vexelyn-api/tests/replan_e2e.rs`:
+  `failed_mission_is_replanned_and_completes`.
 - Existing missions: `mission_planner_executes_dependency_graph_end_to_end`,
   `mission_waits_for_approval_and_resumes_after_approval`,
   `mission_uses_web_and_documents_then_reports`.

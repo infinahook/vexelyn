@@ -65,6 +65,15 @@ On task failure, a task is retried only when it is **idempotent** and below
 emits `task_status` with `status=repairing`. Non-idempotent failures remain
 fail-closed.
 
+## Replanning
+
+`POST /missions/{id}/replan` (failed or paused missions only): completed tasks
+are kept, the planner receives the failure context (task title/status/error) as
+data, new tasks depend on the completed ones so they can use their outputs, the
+merged graph is validated, and a new plan version (`source=replan`) is written.
+The mission returns to `ready` with its previous report cleared; the old failure
+remains visible in the timeline.
+
 ## Verification
 
 `cognitive::verify_execution` checks the persisted execution rather than the

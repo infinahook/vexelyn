@@ -208,9 +208,21 @@ async function openMission(id) {
       <div class="section-title">Tâches</div>
       <div class="list card">${tasks.length ? tasks.map((task) => `<div class="list-row"><div class="list-main"><div class="list-title">${esc(task.title)}</div><div class="list-sub">${esc(task.description || '')}</div><div class="row wrap mt">${badge(task.status)}${task.agent_id ? `<span class="badge mono">${shortId(task.agent_id)}</span>` : ''}${task.model ? `<span class="badge">${esc(task.model)}</span>` : ''}${task.required_capabilities?.length ? `<span class="badge">${esc(task.required_capabilities.join(', '))}</span>` : ''}${task.dependencies?.length ? `<span class="badge">${task.dependencies.length} dépendances</span>` : ''}</div></div><div class="list-actions"><button class="btn ghost small" onclick="S.openTaskOutput('${id}','${task.id}')">Sortie</button></div></div>`).join('') : emptyRow('Pas encore de plan', 'Planifiez la mission pour générer le graphe de tâches.')}</div>
       ${m.report ? `<div class="section-title">Rapport</div><div class="card pad"><div style="white-space:pre-wrap">${esc(m.report.summary)}</div>${m.report.verification?.length ? `<div class="row wrap mt">${m.report.verification.map((v) => `<span class="badge ${v.state === 'verified' ? 'success' : v.state === 'failed' ? 'danger' : 'warning'}">${esc(v.state)}</span>`).join('')}</div>` : ''}${m.report.warnings?.length ? `<div class="small muted mt">${m.report.warnings.map((w) => esc(w)).join('<br>')}</div>` : ''}</div>` : ''}`,
-    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${m.status === 'running' ? `<button class="btn" onclick="S.recoverMission('${id}')">Récupérer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}<button class="btn" onclick="S.openMissionIntelligence('${id}')">Intelligence</button>${m.plan && !tasks.some((task) => task.inputs?.reviewer) && ['planning','ready','paused'].includes(m.status) ? `<button class="btn" onclick="S.addMissionReview('${id}')">Revue</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
+    footer: `<button class="btn" onclick="S.closeModal()">Fermer</button>${m.status === 'planning' ? `<button class="btn violet" onclick="S.planMission('${id}')">Planifier</button>` : ''}${canStart ? `<button class="btn primary" onclick="S.startMission('${id}')">Démarrer</button>` : ''}${m.status === 'running' ? `<button class="btn" onclick="S.recoverMission('${id}')">Récupérer</button>` : ''}${executionId ? `<button class="btn primary" onclick="S.resumeMission('${id}','${executionId}')">Reprendre</button>` : ''}${['failed','paused'].includes(m.status) && m.plan ? `<button class="btn" onclick="S.replanMission('${id}')">Replanifier</button>` : ''}<button class="btn" onclick="S.openMissionIntelligence('${id}')">Intelligence</button>${m.plan && !tasks.some((task) => task.inputs?.reviewer) && ['planning','ready','paused'].includes(m.status) ? `<button class="btn" onclick="S.addMissionReview('${id}')">Revue</button>` : ''}<button class="btn danger" onclick="S.cancelMission('${id}')">Annuler</button>`,
   });
 }
+async function replanMission(id) {
+  try {
+    const result = await api(`/missions/${id}/replan`, { method: 'POST', body: {} });
+    toast(`Mission replanifiée : ${result.tasks?.length || 0} tâche(s), tâches terminées conservées.`, 'success');
+    closeModal();
+    await renderPage();
+    await openMission(id);
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
 async function addMissionReview(id) {
   try {
     const result = await api(`/missions/${id}/review`, { method: 'POST', body: {} });

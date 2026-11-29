@@ -28,6 +28,11 @@
 - **Context engineering**: per-task prompt assembled with a character budget,
   head/tail compression, dependency quotas, working memory (recent repairs and
   completed tasks) and workspace-scoped memory hits.
+- **Explicit replanning**: `POST /missions/{id}/replan` on a failed or paused
+  mission keeps completed tasks, re-plans the remaining work with the failure
+  context, validates the merged graph, records a new plan version
+  (`source=replan`), resets the mission to ready (report cleared) and emits
+  `mission.replanned`.
 - **Dynamic model routing**: an agent with no pinned provider/model is routed by
   `ModelRouter` at task execution (`min_context` 4096, tools capability when the
   agent has tools); the decision (`provider_id`, `provider_name`, `model`,

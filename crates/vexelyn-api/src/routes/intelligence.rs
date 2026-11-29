@@ -26,6 +26,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/missions/{id}/repairs", get(repairs))
         .route("/missions/{id}/timeline", get(timeline))
         .route("/missions/{id}/review", post(add_review))
+        .route("/missions/{id}/replan", post(replan_mission))
 }
 
 async fn load_mission(
@@ -165,6 +166,36 @@ async fn repairs(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> 
         .into_response(),
         Err(error) => (
             StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({ "error": error.to_string() })),
+        )
+            .into_response(),
+    }
+}
+
+/// Replan a failed or paused mission (keeps completed tasks, records v-next).
+async fn replan_mission(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> Response {
+    let mission = match load_mission(&state, &id).await {
+        Ok(mission) => mission,
+        Err((status, body)) => return (status, body).into_response(),
+    };
+    match state.missions.replan(&mission.id).await {
+        Ok(replanned) => {
+            let tasks = state.db.list_tasks(&replanned.id).await.unwrap_or_default();
+            Json(serde_json::json!({
+                "mission": replanned,
+                "tasks": tasks,
+                "replanned": true,
+                "note": "Les tâches terminées sont conservées ; les autres sont remplacées par un nouveau plan (source=replan).",
+            }))
+            .into_response()
+        }
+        Err(vexelyn_domain::error::VexelynError::Conflict(message)) => (
+            StatusCode::CONFLICT,
+            Json(serde_json::json!({ "error": message })),
+        )
+            .into_response(),
+        Err(error) => (
+            StatusCode::BAD_GATEWAY,
             Json(serde_json::json!({ "error": error.to_string() })),
         )
             .into_response(),
