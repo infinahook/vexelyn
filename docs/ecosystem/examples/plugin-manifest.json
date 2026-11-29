@@ -1,0 +1,12 @@
+{
+  "manifest_version": "1",
+  "id": "echo-plugin",
+  "name": "Echo plugin",
+  "version": "1.0.0",
+  "description": "Plugin isolé de démonstration (processus séparé).",
+  "entrypoint": { "command": "node", "args": ["main.js"] },
+  "permissions": ["network.none"],
+  "tools": [
+    { "name": "echo.ping", "description": "Renvoie un message", "input_schema": { "type": "object" } }
+  ]
+}

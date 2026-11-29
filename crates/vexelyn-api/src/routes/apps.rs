@@ -37,6 +37,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/ecosystem/apps/{id}/disable", post(disable))
         .route("/ecosystem/apps/{id}/favorite", post(toggle_favorite))
         .route("/ecosystem/apps/{id}/uninstall", post(uninstall))
+        .route("/ecosystem/discover", get(discover))
+        .route("/ecosystem/discover/{id}/install", post(discover_install))
         .route("/ecosystem/overview", get(overview))
 }
 
@@ -507,46 +509,7 @@ async fn register_plugin(
         .into_iter()
         .find(|plugin| plugin.id == request.plugin_id)
         .ok_or_else(|| ApiError::not_found("plugin not installed"))?;
-    let now = Utc::now();
-    let app = AppRecord {
-        id: Uuid::now_v7().to_string(),
-        workspace_id: state.workspace.id.to_string(),
-        name: plugin.name.clone(),
-        description: plugin.description.clone(),
-        category: "plugin".to_owned(),
-        vendor: String::new(),
-        version: plugin.version.clone(),
-        kind: "plugin".to_owned(),
-        manifest: serde_json::json!({
-            "kind": "plugin",
-            "plugin_id": plugin.id,
-            "sandbox": plugin.sandbox,
-            "checksum": plugin.checksum,
-            "signed": plugin.signed,
-            "signer": plugin.signer,
-        }),
-        capabilities: plugin.tools.iter().map(|tool| tool.name.clone()).collect(),
-        auth_kind: "none".to_owned(),
-        connector_id: None,
-        extension_id: None,
-        plugin_id: Some(plugin.id.clone()),
-        mcp_server_id: None,
-        status: if plugin.enabled {
-            "installed".to_owned()
-        } else {
-            "disabled".to_owned()
-        },
-        connection_state: if plugin.enabled {
-            "connected".to_owned()
-        } else {
-            "disconnected".to_owned()
-        },
-        last_error: plugin.last_error.clone(),
-        favorite: false,
-        tags: Vec::new(),
-        created_at: now,
-        updated_at: now,
-    };
+    let app = plugin_app(&state, &plugin).await?;
     persist_app(&state, &app).await?;
     let _ = state
         .db
@@ -806,6 +769,119 @@ async fn uninstall(
     ))
 }
 
+async fn discover(State(state): State<Arc<AppState>>) -> ApiResult<Json<serde_json::Value>> {
+    let entries = state.marketplace.list().await?;
+    let installed_apps = state.db.list_apps(state.workspace.id.as_str()).await?;
+    let registered: Vec<String> = installed_apps
+        .iter()
+        .filter_map(|app| app.plugin_id.clone())
+        .collect();
+    let items: Vec<serde_json::Value> = entries
+        .iter()
+        .map(|entry| {
+            serde_json::json!({
+                "id": entry.id,
+                "name": entry.name,
+                "version": entry.version,
+                "description": entry.description,
+                "remote": entry.remote,
+                "signed": entry.signed,
+                "installed": entry.installed,
+                "registered_as_app": registered.iter().any(|id| id == &entry.id),
+                "install_allowed": entry.signed,
+                "reason": if entry.signed { "signature disponible" } else { "installation refusée : plugin non signé" },
+            })
+        })
+        .collect();
+    Ok(Json(serde_json::json!({
+        "entries": items,
+        "count": items.len(),
+        "marketplace_root": state.marketplace.root().display().to_string(),
+        "note": "Catalogue local + dépôts distants rafraîchis explicitement; seuls les plugins signés sont installables.",
+    })))
+}
+
+async fn discover_install(
+    State(state): State<Arc<AppState>>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<serde_json::Value>> {
+    let plugin = state.marketplace.install(&id).await?;
+    let existing = state
+        .db
+        .list_apps(state.workspace.id.as_str())
+        .await?
+        .into_iter()
+        .find(|app| app.plugin_id.as_deref() == Some(plugin.id.as_str()));
+    if let Some(app) = existing {
+        return Ok(Json(serde_json::json!({
+            "plugin": plugin,
+            "app": app,
+            "already_registered": true,
+        })));
+    }
+    let app = plugin_app(&state, &plugin).await?;
+    persist_app(&state, &app).await?;
+    let _ = state
+        .db
+        .add_app_event(
+            &app.id,
+            "installed",
+            "marketplace plugin installed and registered",
+        )
+        .await;
+    Ok(Json(serde_json::json!({
+        "plugin": plugin,
+        "app": app,
+        "already_registered": false,
+    })))
+}
+
+async fn plugin_app(
+    state: &AppState,
+    plugin: &vexelyn_plugins::manager::PluginView,
+) -> ApiResult<AppRecord> {
+    let now = Utc::now();
+    Ok(AppRecord {
+        id: Uuid::now_v7().to_string(),
+        workspace_id: state.workspace.id.to_string(),
+        name: plugin.name.clone(),
+        description: plugin.description.clone(),
+        category: "plugin".to_owned(),
+        vendor: String::new(),
+        version: plugin.version.clone(),
+        kind: "plugin".to_owned(),
+        manifest: serde_json::json!({
+            "kind": "plugin",
+            "plugin_id": plugin.id,
+            "sandbox": plugin.sandbox,
+            "checksum": plugin.checksum,
+            "signed": plugin.signed,
+            "signer": plugin.signer,
+        }),
+        capabilities: plugin.tools.iter().map(|tool| tool.name.clone()).collect(),
+        auth_kind: "none".to_owned(),
+        connector_id: None,
+        extension_id: None,
+        plugin_id: Some(plugin.id.clone()),
+        mcp_server_id: None,
+        status: if plugin.enabled {
+            "installed".to_owned()
+        } else {
+            "disabled".to_owned()
+        },
+        connection_state: if plugin.enabled {
+            "connected".to_owned()
+        } else {
+            "disconnected".to_owned()
+        },
+        last_error: plugin.last_error.clone(),
+        favorite: false,
+        tags: Vec::new(),
+        created_at: now,
+        updated_at: now,
+    })
+}
+
 async fn verify(
     State(state): State<Arc<AppState>>,
     Path(id): Path<String>,
@@ -876,7 +952,11 @@ async fn verify(
                 {
                     connected = (200..400).contains(&response.status);
                 }
-                app.connection_state = if connected { "connected".to_owned() } else { "failed".to_owned() };
+                app.connection_state = if connected {
+                    "connected".to_owned()
+                } else {
+                    "failed".to_owned()
+                };
                 if connected {
                     app.status = "installed".to_owned();
                     app.last_error = None;

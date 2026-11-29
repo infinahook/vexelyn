@@ -1,0 +1,11 @@
+{
+  "name": "Notes API",
+  "description": "Connecteur REST de démonstration",
+  "category": "productivity",
+  "base_url": "http://127.0.0.1:8080/api",
+  "test_path": "/health",
+  "capabilities": [
+    { "id": "list_notes", "method": "GET", "path": "/notes", "description": "Liste les notes" },
+    { "id": "create_note", "method": "POST", "path": "/notes", "description": "Crée une note" }
+  ]
+}

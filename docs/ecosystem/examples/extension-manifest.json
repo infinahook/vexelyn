@@ -1,0 +1,12 @@
+{
+  "manifest_version": "1",
+  "id": "notes.reader",
+  "name": "Notes reader",
+  "description": "Extension de démonstration exposant une capacité de lecture.",
+  "version": "1.0.0",
+  "type": "skill",
+  "compatibility": { "vexelyn_min": "0.42.0" },
+  "capabilities": ["notes.read"],
+  "permissions": [],
+  "dependencies": []
+}

@@ -353,3 +353,51 @@ async fn validation_levels_are_honest_and_intelligence_explains_issues() {
         false
     );
 }
+
+#[tokio::test]
+async fn discover_lists_catalog_and_refuses_unsigned_install() {
+    let workspace = tempfile::tempdir().unwrap();
+    let state = state_in(workspace.path()).await;
+    let entry = workspace.path().join("state/marketplace/local-tool");
+    std::fs::create_dir_all(&entry).unwrap();
+    std::fs::write(
+        entry.join("plugin.json"),
+        serde_json::to_string(&json!({
+            "name": "Local tool", "version": "1.2.3", "description": "plugin local de test"
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let (status, discover) = request(&state, "GET", "/api/v1/ecosystem/discover", None).await;
+    assert_eq!(status, StatusCode::OK, "{discover}");
+    let entries = discover["entries"].as_array().unwrap();
+    assert_eq!(entries.len(), 1, "{discover}");
+    assert_eq!(entries[0]["name"], "Local tool");
+    assert_eq!(entries[0]["signed"], false);
+    assert_eq!(entries[0]["install_allowed"], false);
+    assert_eq!(entries[0]["installed"], false);
+
+    // The real installer refuses an unsigned plugin; no fake success.
+    let (status, install) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/discover/local-tool/install",
+        Some(json!({})),
+    )
+    .await;
+    assert_ne!(status, StatusCode::OK, "{install}");
+    assert!(install["error"].is_object(), "{install}");
+
+    let (status, _) = request(
+        &state,
+        "POST",
+        "/api/v1/ecosystem/discover/..%2Fetc/install",
+        Some(json!({})),
+    )
+    .await;
+    assert!(
+        status.is_client_error(),
+        "path traversal must be rejected: {status}"
+    );
+}

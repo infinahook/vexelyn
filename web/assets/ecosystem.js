@@ -5,6 +5,7 @@ async function renderEcosystem(content) {
   const overview = await api('/ecosystem/overview');
   const apps = (await api('/ecosystem/apps')).apps || [];
   const intelligence = await api('/ecosystem/intelligence');
+  const discover = await api('/ecosystem/discover');
   const stats = overview.apps || {};
   const card = (label, value, hint = '') => `
     <div class="card stat"><div class="stat-label">${esc(label)}</div>
@@ -56,6 +57,20 @@ async function renderEcosystem(content) {
         <thead><tr><th>Nom</th><th>Type</th><th>Version</th><th>État</th><th>Connexion</th><th>Capacités</th><th>Vérification</th><th>Actions</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
+    </div>
+    <div class="card mt"><h3>Découvrir</h3>
+      ${(discover.entries || []).length
+        ? `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Version</th><th>Source</th><th>Signature</th><th>Installé</th><th></th></tr></thead>
+          <tbody>${discover.entries.map((entry) => `<tr>
+            <td><strong>${esc(entry.name)}</strong><div class="muted small">${esc(entry.description || '')}</div></td>
+            <td>${esc(entry.version || '—')}</td>
+            <td>${entry.remote ? 'dépôt distant' : 'catalogue local'}</td>
+            <td><span class="badge ${entry.signed ? 'ok' : 'danger'}">${entry.signed ? 'signé' : 'non signé'}</span></td>
+            <td>${entry.installed ? 'oui' : 'non'}</td>
+            <td>${entry.installed || !entry.install_allowed ? '' : `<button class="btn small" onclick="S.installFromDiscover('${entry.id}')">Installer</button>`}</td>
+          </tr>`).join('')}</tbody></table></div>`
+        : '<p class="muted">Aucune entrée dans le catalogue local ou les dépôts configurés. Ajoutez un plugin dans le répertoire marketplace ou rafraîchissez un dépôt depuis la page Marketplace.</p>'}
+      <p class="small muted">Seuls les plugins signés sont installables ; aucun bouton n’est affiché pour les autres.</p>
     </div>
     <div class="card mt"><h3>Diagnostics de l’écosystème</h3>
       ${(intelligence.issues || []).length
@@ -175,6 +190,16 @@ async function showAppCapabilities(id) {
   }
 }
 
+async function installFromDiscover(id) {
+  try {
+    const result = await api(`/ecosystem/discover/${encodeURIComponent(id)}/install`, { method: 'POST', body: {} });
+    toast(`Plugin « ${result.plugin.name} » installé et enregistré.`, 'success');
+    await renderEcosystem($('#page-content'));
+  } catch (error) {
+    toast(error.message, 'error');
+  }
+}
+
 async function verifyApp(id) {
   try {
     const result = await api(`/ecosystem/apps/${id}/verify`, { method: 'POST', body: {} });
@@ -212,6 +237,6 @@ async function uninstallApp(id) {
 if (typeof S !== 'undefined') {
   Object.assign(S, {
     renderEcosystem, openConnectorAppForm, createConnectorApp, openOpenApiImport,
-    importOpenApi, testApp, verifyApp, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
+    importOpenApi, testApp, verifyApp, installFromDiscover, showAppCapabilities, toggleAppFavorite, toggleApp, uninstallApp,
   });
 }
