@@ -8,6 +8,7 @@ pub mod core;
 pub mod dev;
 pub mod ecosystem;
 pub mod files;
+pub mod intelligence;
 pub mod knowledge;
 pub mod marketplace;
 pub mod mcp;
@@ -54,6 +55,7 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .merge(teams::router())
         .merge(terminal::router())
         .merge(artifacts::router())
+        .merge(intelligence::router())
         .merge(system::router())
         .merge(dev::router())
         .merge(crate::terminal_ai::router())

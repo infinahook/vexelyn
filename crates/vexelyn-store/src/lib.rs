@@ -4,6 +4,7 @@
 
 pub mod agents;
 pub mod db;
+pub mod intelligence;
 pub mod knowledge;
 pub mod missions;
 pub mod models;
@@ -52,6 +53,9 @@ pub struct CapabilityVerification {
 }
 
 pub use db::Database;
+pub use intelligence::{
+    MissionGoalFile, MissionRepairFile, MissionVerificationFile, PlanVersionFile,
+};
 pub use models::*;
 pub use terminal::{TerminalCommandFile, TerminalSessionFile};
 pub use vexelyn_domain::agent::ModelProfile;

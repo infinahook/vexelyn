@@ -134,13 +134,14 @@ pub async fn build_state_with_workspace(
     auto_unlock_vault(&vault).await;
     let _ = registry.rebuild(&db, &vault).await;
     let router = Arc::new(ModelRouter::new(registry.clone()));
+    let allowed_roots = if config.security.allowed_file_roots.is_empty() {
+        vec![dirs_home()]
+    } else {
+        config.security.allowed_file_roots.clone()
+    };
     let tool_config = NativeToolConfig {
         workspace_id: workspace.id.clone(),
-        allowed_roots: if config.security.allowed_file_roots.is_empty() {
-            vec![dirs_home()]
-        } else {
-            config.security.allowed_file_roots.clone()
-        },
+        allowed_roots: allowed_roots.clone(),
         allow_private_http: config.security.allow_private_http,
         searxng_url: config.web.searxng_url.clone(),
         ..Default::default()
@@ -241,12 +242,10 @@ pub async fn build_state_with_workspace(
         events.clone(),
     ));
     let _ = delegate_handle.set(agents.clone());
-    let missions = Arc::new(MissionExecutor::new(
-        db.clone(),
-        router.clone(),
-        agents.clone(),
-        events.clone(),
-    ));
+    let missions = Arc::new(
+        MissionExecutor::new(db.clone(), router.clone(), agents.clone(), events.clone())
+            .with_roots(allowed_roots.clone()),
+    );
     let workflows = Arc::new(WorkflowEngine::new(
         db.clone(),
         tools.clone(),

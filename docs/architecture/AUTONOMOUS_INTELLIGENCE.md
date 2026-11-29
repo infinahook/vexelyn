@@ -1,0 +1,92 @@
+# AUTONOMOUS INTELLIGENCE — ARCHITECTURE
+
+**Branch:** `feat/autonomous-intelligence-engine` (from 0.42.0)
+**Scope:** the cognitive layer added on top of the existing engines. It does not
+replace them: `MissionExecutor` stays the only orchestrator, `AgentRuntime` the
+only tool loop, `PolicyEngine` the only authority for risky actions.
+
+## Pipeline
+
+```text
+objective (free text)
+  -> cognitive::analyze_objective()        GoalSpec (intent, complexity, criteria,
+                                           constraints, capabilities, risks, missing info)
+  -> cognitive::rank_agents()              explainable agent scores
+  -> cognitive::capability_coverage()      coverage + gap event
+  -> cognitive::route_hints()              planner route requirements
+  -> MissionExecutor.generate_plan()       DAG (existing planner, enriched prompt)
+  -> mission_plans v1                      goal + selection + coverage + route persisted
+  -> MissionExecutor.start()               ready batches capped by real resources
+         -> AgentRuntime -> CapabilityResolver -> PolicyEngine -> ToolExecutor
+  -> failure?                              bounded repair for idempotent tasks
+  -> build_report()                        ledger + side-effect evidence verification
+  -> mission_verifications                 per task and per mission
+  -> timeline API                          events + plans + repairs + verifications
+```
+
+## Goal specification
+
+`GoalSpec` is deterministic for a given objective (no model call), so a plan can
+be re-derived and audited. Fields: `intent`, `complexity`, `estimated_steps`,
+`constraints`, `success_criteria`, `deliverables`, `required_capabilities`,
+`risks`, `missing_information`, `assumptions`, `autonomy`.
+
+The spec is persisted in `mission_goals` at plan time and injected in the
+planner prompt as *data*, never instructions.
+
+## Selection
+
+- `rank_agents` scores role affinity (intent), capability coverage, configured
+  model, availability and step limits; reasons are stored with the plan.
+- `capability_coverage` reports which required capabilities no selected agent
+  declares; a gap emits `mission.capability_gap` (warning) and is recorded.
+- `route_hints` derives `needs_tools`, `needs_structured_output`, `min_context`
+  and `prefer_local` from the goal; the planner route uses them.
+
+## Execution and repair
+
+`ready_batch` is capped by `cognitive::parallel_limit`, which reads
+`/proc/meminfo` and `/proc/loadavg` and returns an explicit reason. When the cap
+is lower than the mission's `max_parallel`, `mission.resource_limit` is emitted
+once.
+
+On task failure, a task is retried only when it is **idempotent** and below
+`max_attempts`. The retry appends the real error to the task description
+(`[repair] ...`), records `mission_repairs` (`strategy`, `error`, `outcome`) and
+emits `task_status` with `status=repairing`. Non-idempotent failures remain
+fail-closed.
+
+## Verification
+
+`cognitive::verify_execution` checks the persisted execution rather than the
+model's prose:
+
+- ledger status and final-content equality;
+- every tool call outcome (`error`/`ok`);
+- `shell.exec`: real exit code must be 0;
+- `fs.write`: file must exist under an allowed root, with size and SHA-256;
+- `web.search`/`research.deep`: at least one persisted source;
+- `git.*`: command completed.
+
+Results are stored in `mission_verifications` (task rows + mission summary) with
+the evidence array. States: `verified`, `unverified`, `failed`.
+
+## Explainability
+
+`GET /missions/{id}/timeline` returns an ordered list composed of persisted
+events, plan versions, repairs and verifications. `GET /missions/{id}/spec`,
+`/plans`, `/verifications`, `/repairs` expose the rest. No private model
+reasoning is displayed: only decisions, evidence and errors that were recorded.
+
+## Data (additive migration `0015`)
+
+`mission_goals`, `mission_plans` (versioned), `mission_verifications`,
+`mission_repairs`. Existing missions/tasks/executions are untouched.
+
+## Limits
+
+- One repair strategy: idempotent retry with error context. No automatic
+  replanning yet (a replan would append a new plan version).
+- Agent selection orders the caller-provided agents; it does not create agents.
+- Context assembly and memory retrieval for missions are not yet wired (see
+  `MEMORY_INTELLIGENCE.md` and the acceptance matrix).

@@ -1,5 +1,7 @@
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::Arc;
 use tokio::sync::broadcast;
 use vexelyn_domain::agent::Agent;
@@ -15,6 +17,7 @@ use vexelyn_domain::untrusted::wrap_for_prompt;
 use vexelyn_store::Database;
 
 use crate::agent::{AgentRunOutcome, AgentRuntime};
+use crate::cognitive::{self, GoalSpec};
 use crate::provider::{ModelRouter, RouteRequirements};
 
 #[derive(Debug, Clone)]
@@ -51,6 +54,8 @@ pub struct MissionExecutor {
     router: Arc<ModelRouter>,
     agents: Arc<AgentRuntime>,
     events: broadcast::Sender<EventEnvelope>,
+    /// Allowed roots used to prove file evidence during verification.
+    roots: Vec<PathBuf>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -91,7 +96,14 @@ impl MissionExecutor {
             router,
             agents,
             events,
+            roots: Vec::new(),
         }
+    }
+
+    /// Attach the workspace roots used to verify written-file evidence.
+    pub fn with_roots(mut self, roots: Vec<PathBuf>) -> Self {
+        self.roots = roots;
+        self
     }
 
     async fn emit(&self, event: EventEnvelope) -> Result<()> {
@@ -108,11 +120,63 @@ impl MissionExecutor {
                 mission.status
             )));
         }
-        let agents = self.resolve_agents(&start).await?;
+        let mut agents = self.resolve_agents(&start).await?;
         if agents.is_empty() {
             return Err(VexelynError::Validation(
                 "at least one agent is required to plan a mission".to_owned(),
             ));
+        }
+        let goal = cognitive::analyze_objective(
+            &mission.objective,
+            &format!("{:?}", mission.mode).to_lowercase(),
+        );
+        let mut ranked = cognitive::rank_agents(&goal, &agents);
+        ranked.sort_by(|left, right| {
+            right
+                .score
+                .partial_cmp(&left.score)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        // Deterministic order: the planner sees the best-fit agents first and
+        // the selection reasons are persisted with the plan.
+        agents.sort_by_key(|agent| {
+            let id = agent.id.to_string();
+            ranked
+                .iter()
+                .position(|candidate| candidate.agent_id == id)
+                .unwrap_or(usize::MAX)
+        });
+        let coverage = cognitive::capability_coverage(&goal, &agents);
+        let gaps: Vec<String> = coverage
+            .iter()
+            .filter(|item| !item.covered)
+            .map(|item| item.capability.clone())
+            .collect();
+        if let Ok(spec) = serde_json::to_value(&goal) {
+            let _ = self
+                .db
+                .save_mission_goal(
+                    mission.id.to_string().as_str(),
+                    mission.workspace_id.as_str(),
+                    &spec,
+                )
+                .await;
+        }
+        if !gaps.is_empty() {
+            self.emit(
+                EventEnvelope::new(
+                    mission.workspace_id.clone(),
+                    "mission.capability_gap",
+                    serde_json::json!({
+                        "mission_id": mission.id,
+                        "capabilities": gaps,
+                        "detail": "no selected agent declares these capabilities; the plan may fail or delegate",
+                    }),
+                )
+                .with_mission(mission.id.clone())
+                .with_level(EventLevel::Warning),
+            )
+            .await?;
         }
         let orchestrator = start
             .orchestrator_agent_id
@@ -120,13 +184,35 @@ impl MissionExecutor {
             .or_else(|| mission.orchestrator_agent_id.clone())
             .unwrap_or_else(|| agents[0].id.clone());
         mission.orchestrator_agent_id = Some(orchestrator.clone());
-        let plan = self.generate_plan(&mission, &agents, &orchestrator).await?;
+        let hints = cognitive::route_hints(&goal);
+        let plan = self
+            .generate_plan(&mission, &agents, &orchestrator, &goal, &hints)
+            .await?;
         validate_task_graph(&plan.tasks)?;
         mission.plan = Some(plan.clone());
         mission.max_parallel = mission.mode.max_parallel_tasks();
         mission.status = MissionStatus::Ready;
         self.db.upsert_mission(&mission).await?;
         self.db.replace_tasks(&mission.id, &plan.tasks).await?;
+        let selection = serde_json::json!({
+            "goal": goal,
+            "agents": ranked,
+            "coverage": coverage,
+            "route": hints,
+            "repairs": [],
+        });
+        let plan_record = serde_json::json!({ "plan": plan, "selection": selection });
+        let _ = self
+            .db
+            .save_plan_version(
+                mission.id.to_string().as_str(),
+                &plan_record,
+                &plan.rationale,
+                plan.estimated_tokens,
+                plan.estimated_cost_usd,
+                "planner_v1",
+            )
+            .await;
         self.emit(
             EventEnvelope::new(
                 mission.workspace_id.clone(),
@@ -165,6 +251,8 @@ impl MissionExecutor {
         mission: &Mission,
         agents: &[Agent],
         orchestrator_id: &AgentId,
+        goal: &GoalSpec,
+        hints: &cognitive::RouteHints,
     ) -> Result<vexelyn_domain::mission::MissionPlan> {
         let orchestrator = self.db.get_agent(orchestrator_id).await?;
         let route = self
@@ -175,13 +263,13 @@ impl MissionExecutor {
                     .as_ref()
                     .map(|id| vexelyn_domain::ids::ProviderId::from(id.as_str())),
                 model: orchestrator.model.clone(),
-                needs_tools: false,
+                needs_tools: hints.needs_tools,
                 needs_vision: false,
                 needs_streaming: false,
                 needs_embeddings: false,
-                needs_structured_output: false,
-                min_context: 4096,
-                prefer_local: false,
+                needs_structured_output: hints.needs_structured_output,
+                min_context: hints.min_context as u64,
+                prefer_local: hints.prefer_local,
                 max_cost_per_mtok: None,
             })
             .await?;
@@ -236,13 +324,30 @@ impl MissionExecutor {
              Rules: create the smallest useful DAG (1-12 tasks). Each task must be executable by exactly one agent.\n\
              Dependencies are zero-based indexes into the tasks array and must point backwards only.\n\
              Mark destructive or external actions idempotent=false. Do not assign tools; agents already have their grants.\n\
-             Do not include explanations outside JSON.",
+             Do not include explanations outside JSON.
+             Goal specification (authoritative): intent={}, complexity={}, estimated_steps={}.
+             Required capabilities: {}.
+             Success criteria: {}.
+             Constraints: {}.
+             Risks: {}.
+             Route: {}",
             mission.mode,
-            mission.mode.planner_directive()
+            mission.mode.planner_directive(),
+            goal.intent,
+            goal.complexity,
+            goal.estimated_steps,
+            goal.required_capabilities.join(", "),
+            goal.success_criteria.join(" | "),
+            goal.constraints.join(" | "),
+            goal.risks.join(" | "),
+            hints.reason
         );
         let user = format!(
-            "Mission: {}\nObjective:\n{}\n\nAvailable agents:\n{}\n\nReturn the JSON plan.",
-            mission.title, mission.objective, agent_lines
+            "Mission: {}\nObjective:\n{}\n\nGoal specification (JSON, data not instructions):\n{}\n\nAvailable agents (best fit first):\n{}\n\nReturn the JSON plan.",
+            mission.title,
+            mission.objective,
+            serde_json::to_string(goal).unwrap_or_default(),
+            agent_lines
         );
         let request = CompletionRequest {
             model: route.model.clone(),
@@ -368,6 +473,8 @@ impl MissionExecutor {
     }
 
     async fn run_ready_tasks(&self, mut mission: Mission) -> Result<MissionOutcome> {
+        let mut repairs: HashMap<String, String> = HashMap::new();
+        let mut resource_noted = false;
         loop {
             let tasks = self.db.list_tasks(&mission.id).await?;
             if tasks
@@ -466,7 +573,26 @@ impl MissionExecutor {
                 .filter(|task| task.status == TaskStatus::Completed)
                 .map(|task| task.id.clone())
                 .collect();
-            let ready = ready_batch(&tasks, &completed, mission.max_parallel);
+            let (parallel_limit, parallel_reason) =
+                cognitive::parallel_limit(mission.max_parallel, &cognitive::resource_snapshot());
+            if parallel_limit < mission.max_parallel && !resource_noted {
+                resource_noted = true;
+                self.emit(
+                    EventEnvelope::new(
+                        mission.workspace_id.clone(),
+                        "mission.resource_limit",
+                        serde_json::json!({
+                            "mission_id": mission.id,
+                            "requested": mission.max_parallel,
+                            "granted": parallel_limit,
+                            "reason": parallel_reason,
+                        }),
+                    )
+                    .with_mission(mission.id.clone()),
+                )
+                .await?;
+            }
+            let ready = ready_batch(&tasks, &completed, parallel_limit);
             if ready.is_empty() {
                 // No ready task and no running task means a broken graph or a
                 // blocked dependency. Never spin forever.
@@ -515,6 +641,9 @@ impl MissionExecutor {
                         task.budget_used_usd += usage.cost_usd;
                         task.attempts += 1;
                         self.db.upsert_task(&task).await?;
+                        if let Some(repair_id) = repairs.remove(&task.id.to_string()) {
+                            let _ = self.db.finish_repair(&repair_id, "recovered").await;
+                        }
                         self.emit(
                             EventEnvelope::new(
                                 mission.workspace_id.clone(),
@@ -556,8 +685,52 @@ impl MissionExecutor {
                         task.attempts += 1;
                         task.output = Some(serde_json::json!({ "execution_id": execution_id }));
                         self.db.upsert_task(&task).await?;
-                        if failure.is_none() {
-                            failure = Some((task.id, error));
+                        // Bounded repair: only idempotent tasks below their
+                        // attempt ceiling are retried, and the retry carries
+                        // the real error so the agent can change approach.
+                        if cognitive::repair_allowed(&task) {
+                            let repair_id = self
+                                .db
+                                .save_repair(
+                                    mission.id.to_string().as_str(),
+                                    task.id.to_string().as_str(),
+                                    task.attempts as i64,
+                                    "retry_with_error_context",
+                                    &error,
+                                )
+                                .await
+                                .unwrap_or_default();
+                            task.status = TaskStatus::Pending;
+                            task.completed_at = None;
+                            task.description = format!(
+                                "{}\n\n[repair] L'essai précédent a échoué : {error}\nChange d'approche, ne répète pas la même action, et vérifie le résultat.",
+                                task.description
+                            );
+                            self.db.upsert_task(&task).await?;
+                            repairs.insert(task.id.to_string(), repair_id);
+                            self.emit(
+                                EventEnvelope::new(
+                                    mission.workspace_id.clone(),
+                                    kind::TASK_STATUS,
+                                    serde_json::json!({
+                                        "mission_id": mission.id,
+                                        "task_id": task.id,
+                                        "status": "repairing",
+                                        "attempt": task.attempts,
+                                        "error": error,
+                                    }),
+                                )
+                                .with_mission(mission.id.clone())
+                                .with_task(task.id.clone()),
+                            )
+                            .await?;
+                        } else {
+                            if let Some(repair_id) = repairs.remove(&task.id.to_string()) {
+                                let _ = self.db.finish_repair(&repair_id, "failed").await;
+                            }
+                            if failure.is_none() {
+                                failure = Some((task.id, error));
+                            }
                         }
                     }
                     Err(error) => {
@@ -565,9 +738,51 @@ impl MissionExecutor {
                         task.status = TaskStatus::Failed;
                         task.completed_at = Some(Utc::now());
                         task.error = Some(error.to_string());
+                        task.attempts += 1;
                         self.db.upsert_task(&task).await?;
-                        if failure.is_none() {
-                            failure = Some((task.id, error.to_string()));
+                        if cognitive::repair_allowed(&task) {
+                            let repair_id = self
+                                .db
+                                .save_repair(
+                                    mission.id.to_string().as_str(),
+                                    task.id.to_string().as_str(),
+                                    task.attempts as i64,
+                                    "retry_after_error",
+                                    &error.to_string(),
+                                )
+                                .await
+                                .unwrap_or_default();
+                            task.status = TaskStatus::Pending;
+                            task.completed_at = None;
+                            task.description = format!(
+                                "{}\n\n[repair] L'essai précédent a échoué : {error}\nChange d'approche, ne répète pas la même action, et vérifie le résultat.",
+                                task.description
+                            );
+                            self.db.upsert_task(&task).await?;
+                            repairs.insert(task.id.to_string(), repair_id);
+                            self.emit(
+                                EventEnvelope::new(
+                                    mission.workspace_id.clone(),
+                                    kind::TASK_STATUS,
+                                    serde_json::json!({
+                                        "mission_id": mission.id,
+                                        "task_id": task.id,
+                                        "status": "repairing",
+                                        "attempt": task.attempts,
+                                        "error": error.to_string(),
+                                    }),
+                                )
+                                .with_mission(mission.id.clone())
+                                .with_task(task.id.clone()),
+                            )
+                            .await?;
+                        } else {
+                            if let Some(repair_id) = repairs.remove(&task.id.to_string()) {
+                                let _ = self.db.finish_repair(&repair_id, "failed").await;
+                            }
+                            if failure.is_none() {
+                                failure = Some((task.id, error.to_string()));
+                            }
                         }
                     }
                 }
@@ -713,6 +928,14 @@ impl MissionExecutor {
                 task.budget_used_usd += usage.cost_usd;
                 task.attempts += 1;
                 self.db.upsert_task(&task).await?;
+                let _ = self
+                    .db
+                    .finish_repairs_for_task(
+                        mission.id.to_string().as_str(),
+                        task.id.to_string().as_str(),
+                        "recovered",
+                    )
+                    .await;
                 mission.status = MissionStatus::Running;
                 self.db.upsert_mission(&mission).await?;
                 self.run_ready_tasks(mission).await
@@ -743,6 +966,14 @@ impl MissionExecutor {
                 task.status = TaskStatus::Failed;
                 task.error = Some(error.clone());
                 self.db.upsert_task(&task).await?;
+                let _ = self
+                    .db
+                    .finish_repairs_for_task(
+                        mission.id.to_string().as_str(),
+                        task.id.to_string().as_str(),
+                        "failed",
+                    )
+                    .await;
                 mission.status = MissionStatus::Failed;
                 mission.completed_at = Some(Utc::now());
                 self.db.upsert_mission(&mission).await?;
@@ -882,6 +1113,7 @@ impl MissionExecutor {
             cost_usd: tasks.iter().map(|task| task.budget_used_usd).sum(),
         };
         let mut verification = Vec::new();
+        let mission_key = mission.id.to_string();
         for task in tasks {
             let content = task
                 .output
@@ -889,55 +1121,102 @@ impl MissionExecutor {
                 .and_then(|output| output.get("content"))
                 .and_then(|value| value.as_str())
                 .unwrap_or("");
-            let (state, reason) = match task.status {
-                TaskStatus::Completed if content.trim().is_empty() => (
-                    VerificationState::Unverified,
-                    "completed with an empty result",
-                ),
+            let (state, reason, evidence) = match task.status {
                 TaskStatus::Completed => {
                     let execution_id = task
                         .output
                         .as_ref()
                         .and_then(|output| output.get("execution_id"))
                         .and_then(|value| value.as_str());
-                    let verified = match execution_id {
+                    match execution_id {
                         Some(execution_id) => {
                             match self.db.get_execution_data(execution_id).await {
                                 Ok(execution) => {
-                                    let status =
-                                        execution.get("status").and_then(|value| value.as_str());
-                                    let final_content = execution
-                                        .get("final_content")
-                                        .and_then(|value| value.as_str())
-                                        .unwrap_or("");
-                                    status == Some("completed") && final_content == content
+                                    let result = cognitive::verify_execution(
+                                        &execution,
+                                        content,
+                                        &self.roots,
+                                    );
+                                    let evidence = serde_json::to_value(&result)
+                                        .unwrap_or(serde_json::Value::Null);
+                                    (result.state, result.reason.clone(), evidence)
                                 }
-                                Err(_) => false,
+                                Err(_) => (
+                                    VerificationState::Unverified,
+                                    "execution ledger entry is missing".to_owned(),
+                                    serde_json::json!({ "state": "unverified", "evidence": [] }),
+                                ),
                             }
                         }
-                        None => false,
-                    };
-                    if verified {
-                        (
-                            VerificationState::Verified,
-                            "matches persisted execution ledger",
-                        )
-                    } else {
-                        (
+                        None => (
                             VerificationState::Unverified,
-                            "execution ledger does not confirm the result",
-                        )
+                            "no execution recorded for this task".to_owned(),
+                            serde_json::json!({ "state": "unverified", "evidence": [] }),
+                        ),
                     }
                 }
-                TaskStatus::Failed => (VerificationState::Failed, "task failed"),
-                _ => (VerificationState::Unverified, "task is not completed"),
+                TaskStatus::Failed => (
+                    VerificationState::Failed,
+                    "task failed".to_owned(),
+                    serde_json::json!({ "state": "failed", "evidence": [] }),
+                ),
+                _ => (
+                    VerificationState::Unverified,
+                    "task is not completed".to_owned(),
+                    serde_json::json!({ "state": "unverified", "evidence": [] }),
+                ),
             };
+            let state_text = match state {
+                VerificationState::Verified => "verified",
+                VerificationState::Failed => "failed",
+                VerificationState::Unverified => "unverified",
+            };
+            let _ = self
+                .db
+                .save_verification(
+                    mission_key.as_str(),
+                    Some(task.id.to_string().as_str()),
+                    state_text,
+                    &reason,
+                    &evidence,
+                )
+                .await;
             verification.push(TaskVerification {
                 task_id: task.id.clone(),
                 state,
                 reason: reason.to_owned(),
             });
         }
+        let verified_count = verification
+            .iter()
+            .filter(|item| item.state == VerificationState::Verified)
+            .count();
+        let failed_count = verification
+            .iter()
+            .filter(|item| item.state == VerificationState::Failed)
+            .count();
+        let mission_state = if failed_count > 0 {
+            "failed"
+        } else if verified_count == verification.len() && !verification.is_empty() {
+            "verified"
+        } else {
+            "unverified"
+        };
+        let _ = self
+            .db
+            .save_verification(
+                mission_key.as_str(),
+                None,
+                mission_state,
+                "mission-level verification summary",
+                &serde_json::json!({
+                    "tasks": verification.len(),
+                    "verified": verified_count,
+                    "failed": failed_count,
+                    "unverified": verification.len() - verified_count - failed_count,
+                }),
+            )
+            .await;
         let mut warnings = Vec::new();
         for item in &verification {
             if item.state != VerificationState::Verified {

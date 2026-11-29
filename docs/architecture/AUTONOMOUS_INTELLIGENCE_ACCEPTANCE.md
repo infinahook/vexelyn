@@ -1,0 +1,38 @@
+# AUTONOMOUS INTELLIGENCE — ACCEPTANCE MATRIX
+
+Legend: `VERIFIED` = exercised by an automated test against real code paths.
+`PARTIAL` = implemented but not fully proven/connected. `NOT_STARTED`.
+
+| # | Capability | State | Evidence | Gap |
+|---|---|---|---|---|
+| 1 | Goal specification (intent, complexity, constraints, criteria, deliverables, capabilities, risks, missing info, assumptions) | VERIFIED | `cognitive::tests::*` (deterministic); `objective_is_specified_planned_repaired_and_verified` asserts persisted spec | heuristics, not an LLM analysis |
+| 2 | Agent selection by role/capability/availability with recorded scores and reasons | VERIFIED | same E2E: plan v1 `selection.agents[]` contains score + reasons; unit `ranks_developer_over_researcher_for_code` | ranks the provided agents, does not create/benchmark them |
+| 3 | Capability discovery and coverage | PARTIAL | `capability_coverage` + `mission.capability_gap` event; unit test | gap is a warning, not a hard pre-execution gate |
+| 4 | Model route requirements recorded | PARTIAL | `route_hints` applied to the planner route; persisted in plan v1 | per-task model still comes from the agent definition |
+| 5 | Plan versioning | VERIFIED | `mission_plans` v1 written at plan time; `/missions/{id}/plans`; E2E asserts version 1 + selection | automatic replanning not implemented (a replan would append v2) |
+| 6 | Evidence-based verification (ledger, exit code, files + SHA-256; source counts recorded) | VERIFIED | `verify_execution` unit tests (verified/failed/unverified); E2E asserts `shell.exit_code`, `file.written` with `sha256=`, mission row `verified` | semantic correctness is not proven |
+| 7 | Bounded repair for idempotent tasks; non-idempotent fail-closed | VERIFIED | E2E: provider failure → `mission_repairs.outcome == recovered`; unit `repair_only_for_idempotent_tasks_below_max_attempts` | single strategy (retry with error context); no replan/rollback |
+| 8 | Resource-aware concurrency | VERIFIED | `parallel_limit` unit tests (low memory, medium, high load, healthy) + wired in `run_ready_tasks`; `mission.resource_limit` event | GPU/VRAM not part of the decision |
+| 9 | Mission timeline / explainability API | VERIFIED | `/missions/{id}/timeline` asserted ordered with `plan.version`, `repair`, `verification`, `event:*` | no Studio panel yet |
+| 10 | Memory & context intelligence for missions | PARTIAL | existing memory kinds/FTS/workspace isolation; documented design | working-memory/context-budget assembly not wired |
+| 11 | Studio intelligence/verification view | NOT_STARTED | — | API exists; UI pending |
+| 12 | E2E: spec → plan → execution → deliberate failure → repair → verification → report | VERIFIED | `objective_is_specified_planned_repaired_and_verified` (mock provider at the boundary only) | no live provider credential on this machine |
+| 13 | No regression | VERIFIED | `cargo test --workspace` (final run) | — |
+
+## Exact test names
+
+- `vexelyn-runtime` unit: `cognitive::tests` (10 tests: classification, ranking,
+  coverage, route hints, evidence, resources, repair policy).
+- `crates/vexelyn-api/tests/intelligence_e2e.rs`:
+  `objective_is_specified_planned_repaired_and_verified`.
+- Existing missions: `mission_planner_executes_dependency_graph_end_to_end`,
+  `mission_waits_for_approval_and_resumes_after_approval`,
+  `mission_uses_web_and_documents_then_reports`.
+
+## Remaining limits (honest)
+
+- The cognitive layer is deterministic heuristics + existing engines; it does
+  not pretend to be a new reasoning model.
+- No automatic replanning, no rollback, no reviewer agent automation.
+- Memory/context assembly and the Studio intelligence panel are the next P1
+  items; they are not advertised as done.

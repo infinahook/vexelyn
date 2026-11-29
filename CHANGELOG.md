@@ -1,5 +1,39 @@
 # Changelog
 
+## [Unreleased] — Autonomous intelligence engine
+
+### Added
+
+- Deterministic **goal specification** (intent, complexity, constraints,
+  success criteria, deliverables, required capabilities, risks, missing
+  information, assumptions) persisted per mission and injected into the planner
+  as data.
+- **Agent selection** with explainable scores/reasons persisted in plan
+  version 1, plus a capability coverage report and `mission.capability_gap`
+  events.
+- **Model route hints** derived from the goal and applied to the planner route.
+- **Versioned plans** (`mission_plans`) written by the real planner, exposed
+  through the API.
+- **Evidence-based verification** (`mission_verifications`): ledger equality,
+  tool outcomes, shell exit codes, written files with size/SHA-256 and persisted
+  sources; task and mission-level states.
+- **Bounded repair** (`mission_repairs`): idempotent tasks below their attempt
+  ceiling are retried with the real error in the prompt; non-idempotent
+  failures stay fail-closed.
+- **Resource-aware concurrency**: `max_parallel` is capped by measured
+  `/proc/meminfo` and `/proc/loadavg`, with an explicit
+  `mission.resource_limit` event.
+- Mission intelligence API: `/missions/{id}/spec`, `/plans`, `/verifications`,
+  `/repairs`, `/timeline`.
+
+### Tests
+
+- 10 cognitive unit tests (classification, ranking, coverage, route hints,
+  evidence, resource caps, repair policy).
+- `objective_is_specified_planned_repaired_and_verified`: real mission with a
+  deliberate provider failure, bounded repair, approvals, evidence verification,
+  ordered timeline and report.
+
 ## [0.42.0] — 2026-11-29 — Terminal Command Center
 
 ### Added
