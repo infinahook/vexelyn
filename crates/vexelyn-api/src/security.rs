@@ -928,14 +928,13 @@ mod tests {
                 .iter()
                 .any(|finding| finding.detail.contains("ghp_abcdef"))
         );
-        assert_eq!(
-            report
+        assert!(
+            !report
                 .checks
                 .iter()
                 .find(|check| check.id == "secrets")
                 .unwrap()
-                .passed,
-            false
+                .passed
         );
         assert_eq!(report.decision, "block");
     }
