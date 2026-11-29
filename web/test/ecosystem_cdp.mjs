@@ -98,6 +98,18 @@ for (const route of ['marketplace', 'connectors', 'plugins', 'mcp', 'assistant']
     if (!m.shell) throw new Error('assistant shell missing: ' + JSON.stringify(m));
     if (!(m.pageScroll <= m.viewport + 2)) throw new Error('assistant page must not scroll: ' + JSON.stringify(m));
     if (m.logOverflow !== 'auto') throw new Error('chat log must be the scrolling area: ' + JSON.stringify(m));
+    const follow = await call('Runtime.evaluate', { expression: `(() => {
+      const log = document.querySelector('#chat-log');
+      log.innerHTML = Array.from({ length: 80 }, (_, i) => '<div style="height:40px">ligne ' + i + '</div>').join('');
+      return new Promise((resolve) => setTimeout(() => resolve(JSON.stringify({
+        observer: !!window.__vexChatObserver,
+        bottom: log.scrollHeight - log.scrollTop - log.clientHeight < 6,
+        follow: window.state?.chat?.follow !== false,
+      })), 400));
+    })()`, awaitPromise: true, returnByValue: true });
+    const f = JSON.parse(follow.result?.result?.value || '{}');
+    if (!f.observer) throw new Error('chat follow observer missing: ' + JSON.stringify(f));
+    if (!f.bottom) throw new Error('chat does not follow new content: ' + JSON.stringify(f));
   }
 }
 

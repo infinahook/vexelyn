@@ -404,7 +404,7 @@ async function renderAssistant(root) {
   const input = $('#chat-input');
   if (input) input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); S.sendChat(); } });
   renderChatAttachments();
-  scrollChat();
+  setupChatFollow();
 }
 
 async function loadBranches() {
@@ -645,7 +645,41 @@ async function regenerateMessage(id) {
   try { toast('Régénération…'); await api(`/conversations/${state.chat.conversationId}/regenerate`, { method: 'POST', body: {} }); await renderPage(); }
   catch (error) { toast(error.message, 'error'); }
 }
-function scrollChat() { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; }
+function scrollChat(force = false) {
+  const log = $('#chat-log');
+  if (!log) return;
+  if (force) state.chat.follow = true;
+  if (state.chat.follow === false) return;
+  const toBottom = () => { log.scrollTop = log.scrollHeight; };
+  // Double rAF: the flex layout and markdown/code blocks must be measured first.
+  requestAnimationFrame(() => requestAnimationFrame(toBottom));
+}
+
+function chatAtBottom(log) {
+  return log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+}
+
+function setupChatFollow() {
+  const log = $('#chat-log');
+  if (!log) return;
+  if (window.__vexChatObserver) {
+    try { window.__vexChatObserver.disconnect(); } catch {}
+  }
+  const conversation = state.chat.conversationId || 'new';
+  if (state.chat.followFor !== conversation) {
+    state.chat.followFor = conversation;
+    state.chat.follow = true;
+  }
+  log.addEventListener('scroll', () => {
+    state.chat.follow = chatAtBottom(log);
+  }, { passive: true });
+  const observer = new MutationObserver(() => {
+    if (state.chat.follow !== false) scrollChat();
+  });
+  observer.observe(log, { childList: true, subtree: true, characterData: true });
+  window.__vexChatObserver = observer;
+  scrollChat(true);
+}
 
 function chatModelOptions() {
   const providers = (state.providers || []).filter((p) => p.enabled !== false);
@@ -712,13 +746,17 @@ function removeChatImage(index) { state.chat.images.splice(index, 1); renderChat
 function dropChatFiles(event) { event.preventDefault(); S.addChatFiles(event.dataTransfer?.files); }
 
 async function selectChatAgent(id) {
+  state.chat.follow = true;
+  state.chat.followFor = null;
   state.chat.agentId = id;
   state.chat.conversationId = null;
   state.chat.messages = [];
   await renderPage();
 }
-async function newChat() { state.chat.conversationId = null; state.chat.branchId = null; state.chat.branches = []; state.chat.messages = []; state.chat.attachments = []; state.chat.images = []; state.chat.live = ''; await renderPage(); }
+async function newChat() { state.chat.follow = true; state.chat.followFor = null; state.chat.conversationId = null; state.chat.branchId = null; state.chat.branches = []; state.chat.messages = []; state.chat.attachments = []; state.chat.images = []; state.chat.live = ''; await renderPage(); }
 async function openConversation(id) {
+  state.chat.follow = true;
+  state.chat.followFor = null;
   state.chat.conversationId = id;
   await renderPage();
 }
@@ -792,8 +830,9 @@ async function sendChat() {
   renderChatWitness();
   state.chat.messages.push({ role: 'user', content: prompt, created_at: new Date().toISOString() });
   if (input) input.value = '';
+  state.chat.follow = true;
   $('#chat-log').innerHTML = renderMessages();
-  scrollChat();
+  scrollChat(true);
   try {
     const payload = { prompt, mode: state.chat.mode };
     if (state.chat.executionId) payload.execution_id = state.chat.executionId;
